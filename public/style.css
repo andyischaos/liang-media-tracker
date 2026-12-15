@@ -192,6 +192,8 @@ footer { margin-top: 3.3rem; border-top: 4px double var(--ink); justify-content:
 .source, .reaction, .comparison { padding: 1.6rem 0; overflow-wrap: anywhere; }
 .source + .source, .reaction, .comparison + .comparison { border-top: 1px solid var(--line); }
 .source:target, .comparison:target, .block:target { box-shadow: -6px 0 var(--yellow); padding-left: 1.15rem; }
+.source-return { display: none; }
+.source:target .source-return { display: inline-block; margin-bottom: .7rem; }
 .source-heading { color: var(--gray); }
 .source-heading span:first-child, .source-heading .eyebrow { color: var(--red); }
 .source-heading .eyebrow { display: block; padding-bottom: .5rem; }
@@ -254,6 +256,10 @@ footer { margin-top: 3.3rem; border-top: 4px double var(--ink); justify-content:
 .method .block p { font-size: 1.05rem; line-height: 1.65; }
 .method h3 { margin-top: 1.7rem; }
 .method .block a, .correction-note a { color: var(--red); }
+
+@media (min-width: 861px) and (min-height: 800px) {
+  .scorecard { position: sticky; top: 1.25rem; }
+}
 
 @media (max-width: 1080px) {
   .wrap { width: 93%; }

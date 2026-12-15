@@ -4864,28 +4864,14 @@
           "title": "N+ Univision: same case, different potential penalties, with attorney Suri Jiménez",
           "url": "https://www.univision.com/noticias/asesinato-de-chef-en-el-metro-de-ny-mismo-caso-diferentes-penas-a-los-adolescentes-implicados-video",
           "format": "National video interview",
-          "access": "Official nine-minute player and its automated transcript through guest sign-off. Garbled passages not relied on. No playback.",
-          "observation": "After the plea, the interviewer asks about proof of the charge, the threshold for a hate crime, extensions of an initial term, parental liability and factors in releasing another suspect.",
+          "access": "Official nine-minute player with an automated transcript through guest sign-off. No independent playback. Dialogue notes are approximate; unclear passages are excluded. No ratings.",
+          "observation": "The automated transcript indicates questions about proof, the threshold for a hate crime, placement extensions, parental liability and release decisions.",
           "time": "2026-12-14T13:44:29-05:00",
           "by": "N+ Univision; interviewer not identified in legible captions",
-          "words": "“Máximo inicial” (initial maximum) is the publisher’s qualification.",
-          "voices": "Guest Suri Jiménez, identified as a criminal lawyer and former prosecutor, emphasizes rehabilitation, annual review and difficulty proving parental liability. Asked about a hate charge, he stresses symbolic consequences; the interviewer moves on without securing an evidentiary test.",
-          "visuals": "Transcript cues: “Bajo qué circunstancias” introduces extension; the parents question follows the response. No confirmed studio layout.",
-          "signals": {
-            "wording": [
-              0,
-              "The questions separate possible outcomes and use conditional language."
-            ],
-            "framing": [
-              0,
-              "The preface and follow-up distinguish an initial term from possible extension."
-            ],
-            "voices": [
-              1,
-              "The guest focuses on consequences, not the case evidence required to prove bias. The interviewer does not return to that part of the question."
-            ]
-          },
-          "review": "full",
+          "words": "The automatic text distinguishes an initial maximum from a possible extension.",
+          "voices": "The guest, Suri Jiménez, is identified as a criminal lawyer and former prosecutor. The transcript suggests discussion of rehabilitation, annual review and the difficulty of establishing parental liability.",
+          "visuals": "In the automatic text the question about parents follows the extension discussion. The studio layout could not be verified.",
+          "review": "automatic",
           "reports": {
             "attack": "2026-12-14",
             "death": "2026-12-14"
@@ -4918,7 +4904,7 @@
             ],
             "framing": [
               1,
-              "The term is summarized without the extension qualification offered in the same day’s legal interview."
+              "The recap summarizes the term without the possibility of extension after review under New York Family Court Act § 355.3."
             ],
             "voices": [
               1,
@@ -5034,8 +5020,8 @@
             "univision-lawyer",
             "univision-plea"
           ],
-          "analysis": "The age explainer’s inconsistent labels matter because the Dec 14 legal interviewer specifically distinguishes initial detention from possible extension. The same evening’s shorter recap does not carry that detail.",
-          "limit": "A writing error or compression is not proof of intent. The lawyer’s answers are attributed analysis, not an authoritative legal ruling.",
+          "analysis": "The age explainer uses inconsistent labels. The automated text of the Dec 14 legal interview appears to distinguish initial placement from possible extension. That distinction is absent from the shorter evening recap.",
+          "limit": "The interview transcript is automated and unverified. The comparison is provisional and does not change the ratings. A writing error or compression is not proof of intent.",
           "kind": "within",
           "links": [
             {

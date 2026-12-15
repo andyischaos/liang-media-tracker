@@ -20,6 +20,7 @@ for (const control of form.querySelectorAll("[name]")) {
 
 function compare(a, b, sort) {
   if (sort === "name") return a.dataset.name.localeCompare(b.dataset.name, "en");
+  if (sort === "items") return b.dataset.items - a.dataset.items;
   const key = sort === "high" || sort === "low" ? "score" : sort;
   const left = a.dataset[key];
   const right = b.dataset[key];

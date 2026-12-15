@@ -30,7 +30,7 @@ Open `http://127.0.0.1:8000/liang-media-tracker/`. All records and citations are
 - Optional `signals` map `wording`, `framing` and `voices` to `[rating, reason]` pairs, for example `[1, "The presenter did not qualify a disputed assertion until the closing exchange."]`. Use 0 for no issue seen, 1 for a qualified concern and 2 for a clear issue. Omit unknowns. Never rate excerpts, paywalls, opinion, duplicates, republished material or social posts. Check for multiple URLs carrying the same work.
 - A comparison lists at least two `ids` from one outlet, plus `analysis` and `limit`. Include Liang and another case by default. Set `kind: "within"` only to contrast distinct Liang pieces; these are counted separately. Account for different facts, dates and genres.
 
-The index requires at least two distinct ratings **per measure**. Average each measure’s ratings, average the three means, multiply by 50 and round once. No timing, volume, missing item, comparison or reaction changes the result. Review the generated methodology page and the per-item reasons alongside the number.
+The index requires at least two distinct ratings **per measure**. Average each measure’s ratings, average the three means, multiply by 50 and round once. No timing, volume, missing item, comparison or reaction changes the result. Use `review: "automatic"` for unverified automatic transcription alone, with no `signals`. Review the generated methodology page and the per-item reasons alongside the number. The directory defaults to the largest rated samples, not the highest scores.
 
 ## Audience discussions
 

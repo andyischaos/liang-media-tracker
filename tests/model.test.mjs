@@ -58,7 +58,7 @@ test("dimension means have equal weight; missing observations are not zeroes", (
 });
 
 test("restricted material, other events and unreasoned codings cannot enter the index", () => {
-  for (const review of ["paywall", "opinion", "partial", "syndicated", "duplicate", "social", "unrated"]) {
+  for (const review of ["paywall", "opinion", "partial", "syndicated", "joint", "duplicate", "social", "automatic", "unrated"]) {
     assert.throws(() => compile(data([item(1, { review, signals: neutral })])), /fully reviewed/);
   }
   assert.throws(() => compile(data([item(1, { case: "floyd", signals: neutral })])), /comparator/);

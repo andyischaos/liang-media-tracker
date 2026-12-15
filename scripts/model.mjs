@@ -15,7 +15,7 @@ export const levels = ["No issue observed", "Qualified concern", "Clear concern"
 export const minimum = 2;
 
 export const reviews = {
-  full: "Original news · full review",
+  full: "Reviewed news report or segment",
   partial: "Partial access",
   paywall: "Paywall",
   opinion: "Opinion or commentary",
@@ -23,6 +23,7 @@ export const reviews = {
   joint: "Joint reporting · not rated",
   duplicate: "Same reporting",
   social: "Social post",
+  automatic: "Unverified automatic transcript · not rated",
   unrated: "Not rated",
 };
 
@@ -33,7 +34,7 @@ export const platforms = ["Reddit", "X", "YouTube", "Wenxuecity"];
 export const dateBases = {
   host: "Host copy", pickup: "Wire pickup", indexed: "Indexed edition", update: "Update",
   preview: "Preview", original: "Original edition", aired: "Broadcast", upload: "Upload",
-  listing: "Program listing", social: "Social post",
+  listing: "Program listing", program: "Program page", social: "Social post",
 };
 
 export function daysAfter(date, event) {
@@ -262,6 +263,6 @@ export function compile(input) {
       reactions: [],
     };
   });
-  records.sort((a, b) => b.liang.length - a.liang.length || a.name.localeCompare(b.name, "en"));
+  records.sort((a, b) => b.index.count - a.index.count || a.name.localeCompare(b.name, "en"));
   return { records, reactions: audienceFor(input, records, urls) };
 }

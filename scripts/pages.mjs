@@ -83,11 +83,11 @@ function filters() {
       ${select("medium", "Medium", [["", "All media"], ...choices(media)])}
       ${select("scope", "Scope", [["", "All regions"], ...choices(scopes)])}
       ${select("evidence", "Evidence available", [
-        ["", "All records"], ["liang", "Liang items"], ["rated", "Index available"],
+        ["", "All records"], ["liang", "Liang items"], ["rated", "Index available"], ["sparse", "Insufficient data"],
         ["cross", "Across cases"], ["within", "Within Liang"], ["reactions", "Audience reactions"], ["gap", "No Liang item found"],
       ])}
       ${select("sort", "Sort outlets by", [
-        ["", "Most items"], ["name", "Outlet A–Z"], ["attack", "Earliest attack report"],
+        ["", "Most rated items"], ["items", "Most Liang items"], ["name", "Outlet A–Z"], ["attack", "Earliest attack report"],
         ["death", "Earliest death report"], ["high", "Highest index"], ["low", "Lowest index"],
       ])}</div>`);
 }
@@ -133,12 +133,12 @@ function pairCounts(comparisons) {
 function row(record) {
   const { index, attack, death, comparisons, reactions, liang } = record;
   const flags = [liang.length ? "liang" : "gap"];
-  if (index.value !== null) flags.push("rated");
+  flags.push(index.value !== null ? "rated" : "sparse");
   flags.push(...new Set(comparisons.map(pair => pair.kind)));
   if (reactions.length) flags.push("reactions");
   return `<tr data-name="${searchText(record)}" data-medium="${record.medium}" data-scope="${record.scope}"
       data-evidence="${flags.join(" ")}" data-attack="${attack?.date ?? ""}" data-death="${death?.date ?? ""}"
-      data-score="${index.value ?? ""}">
+      data-score="${index.value ?? ""}" data-items="${liang.length}">
     <th scope="row"><a href="${pathFor(record)}">${h(record.name)}</a><small>${meta(record)}</small></th>
     <td><span class="cell-label">Attack report</span>${timing(attack)}</td>
     <td><span class="cell-label">Death report</span>${timing(death)}</td>
@@ -151,6 +151,7 @@ function row(record) {
 
 function home(records, through) {
   const items = records.reduce((n, outlet) => n + outlet.liang.length, 0);
+  const rated = records.filter(outlet => outlet.index.value !== null).length;
   return page({
     through, title: "Who covered Liang?", section: "Coverage", root: "./", interactive: true,
     description: "Compare when newsrooms reported the attack on Jacky Jie Cai Liang and his death, how they framed the story, and the evidence behind Liang’s Index.",
@@ -163,7 +164,7 @@ function home(records, through) {
       <img class="illustration" src="press.svg" width="220" height="180" alt="">
       <aside class="primer">
         <h2><mark>Liang’s Index</mark> <span>0–100</span></h2>
-        <p>Higher scores mean more signs of bias in wording, framing and treatment of sources. We need two rated reports per measure. Timing never counts.</p>
+        <p>Higher scores mean more signs of bias in wording, framing and treatment of sources. ${count(rated, "outlet")} met the minimum of two ratings per measure. Timing never counts.</p>
         <a class="text-link" href="method/">Scoring rules ${arrow}</a>
       </aside>
     </section>
@@ -277,7 +278,7 @@ function sourceResult(record, item) {
   const tags = [];
   if (item.voices) tags.push("voices");
   if (item.sampled) tags.push("sampled");
-  if (item.sampled || item.clip || ["aired", "upload", "listing"].includes(item.dateBasis)) tags.push("program");
+  if (item.sampled || item.clip || ["aired", "upload", "listing", "program"].includes(item.dateBasis)) tags.push("program");
   if (item.signals) tags.push("rated");
   const notes = `../${pathFor(record)}#${item.id}`;
   return `<article class="result" data-event="${item.case}" data-medium="${record.medium}" data-evidence="${tags.join(" ")}">
@@ -317,15 +318,15 @@ function sourcesPage(records, through) {
       <h1>Guests, clips <em>&amp; reports.</em></h1>
       <p class="deck">Search by guest, host, show, headline or outlet. Open the notes for interview context, time cues and what was actually viewed. Original links may contain disturbing material.</p>
       <nav class="jump search-examples" aria-label="Example searches" hidden>
-        <a href="?q=Susan+Zhuang">Susan Zhuang</a>
-        <a href="?q=Meet+the+Press">Meet the Press</a>
+        <a href="?q=Susan+Zhuang&amp;evidence=program">Susan Zhuang</a>
+        <a href="?q=Meet+the+Press&amp;evidence=program">Meet the Press</a>
         <a href="?q=The+Lead&amp;medium=Television&amp;evidence=program">The Lead</a>
         <a href="?evidence=sampled">Muted video samples</a>
       </nav>
     </div>
     <section class="directory source-list" aria-label="Source directory">
       ${searchForm("sources", options, "Search guests, shows and stories")}
-      ${resultLine(items.length, "item", `Full sample: ${count(unique, "unique source")} · A single episode can have several case entries`)}
+      ${resultLine(items.length, "item", `Full sample: ${count(unique, "unique source link")} · A single episode can have several case entries`)}
       <div id="results">${items.map(({ record, item }) => sourceResult(record, item)).join("")}</div>
     </section>`,
   });
@@ -343,10 +344,11 @@ function itemRatings(item) {
   </div>`;
 }
 
-function source(item) {
+function source(item, record) {
   const notes = [["words", "Language"], ["voices", "Voices & context"], ["visuals", "Images & video"]];
   const updates = Object.entries(item.reports ?? {}).filter(([, day]) => day !== item.date);
   return `<article class="source" id="${item.id}">
+    <a class="source-return text-link" href="#top">↑ ${h(record.name)} overview</a>
     <div class="source-heading">${item.case !== "liang" ? `<span class="eyebrow">${h(caseLabel(item))}</span>` : ""}
       <span>${itemDate(item)}</span> · ${item.dateBasis ? `${dateBases[item.dateBasis]} · ` : ""}${h(item.format)}${item.sampled ? " · Muted video sample" : ""}
       <a href="#${item.id}" aria-label="Link to notes on ${h(item.title)}">#</a>
@@ -461,7 +463,7 @@ function outletPage(record, through) {
       <div>
         <section id="liang" class="block">
           <h2>Liang coverage</h2>
-          ${liang.length ? liang.map(source).join("") :
+          ${liang.length ? liang.map(item => source(item, record)).join("") :
             `<p>No dated Liang item was verified in this search. This does not establish that ${h(name)} published nothing.</p>`}
         </section>
         ${comparisons.length ? `<section id="comparisons" class="block">
@@ -469,7 +471,7 @@ function outletPage(record, through) {
           <p class="note"><a href="../../method/#context">Different facts and reporting conditions</a> limit what comparisons can show. They do not add index points.</p>
         </section>` : ""}
         ${other.length ? `<section id="context" class="block">
-          <h2>Other cases</h2>${other.map(source).join("")}
+          <h2>Other cases</h2>${other.map(item => source(item, record)).join("")}
         </section>` : ""}
         ${reactions.length ? `<section id="audience" class="block">
           <h2>Audience reactions</h2>
@@ -501,7 +503,7 @@ function methodPage(through) {
       <section class="block" id="index">
         <h2>Three questions per report</h2>
         <p><strong>Wording.</strong> Does the newsroom itself use loaded language or make an accusation in its own voice? A clearly attributed quote is not the reporter’s assertion.</p>
-        <p>Emphatic wording can be factually defensible. A qualified concern about an adjective flags a choice of emphasis, not a falsehood. A direct insult in a reporter’s own voice is stronger evidence.</p>
+        <p>Emphatic wording can be factually defensible. We treat “brutal” in the newsroom’s own headline or opening as a qualified concern about emphasis, not a falsehood. The same word in an attributed statement is not scored as the reporter’s language. A direct insult by a reporter is stronger evidence.</p>
         <p><strong>Framing.</strong> Do the headline, emphasis or visuals materially mislead about the reporting underneath? Does the story present a disputed claim as settled?</p>
         <p><strong>Treatment of sources.</strong> When a guest or source makes a contested claim, does the reporter or host supply relevant context? A guest’s view alone is not the outlet’s view.</p>
         <p>For each question, <strong>0</strong> means no concrete issue was seen, <strong>1</strong> a qualified concern and <strong>2</strong> a clear, documented issue. The reason appears with the item. Missing evidence stays unrated.</p>
@@ -509,6 +511,8 @@ function methodPage(through) {
         <p>Each measure needs ratings on at least ${minimum} distinct, fully reviewed original Liang news reports. Otherwise the outlet shows <strong>Insufficient data</strong>, even when we have individual observations.</p>
         <p>Divide the points on each measure by its number of ratings. Average the three results, multiply by 50 and round once to the nearest whole number. Each measure has the same weight, even if their sample sizes differ. The scale runs from 0 to 100; higher means more concern. A zero does not prove a lack of bias.</p>
         <p>Only accessible full reporting, complete transcripts or reviewed broadcast segments qualify. A complete authorized copy can support an assessment of its originating newsroom, not a second rating for the host. Headlines alone, snippets, paywalled items, opinion, reposts, duplicates, social posts and other cases never receive points. We do not score the speed, volume or absence of coverage.</p>
+        <p>The directory starts with the largest rated samples, not the highest scores. Item counts include dated previews and opinion pieces. Source counts refer to distinct links, not independent investigations: multiple outlets may carry the same dispatch.</p>
+        <p>Unverified automatic transcripts can help locate a discussion, but cannot support a rating on their own. We distinguish them from publisher transcripts and identify uncertainty in relay captions. The linked titles include translated headlines and descriptive labels for segments, not necessarily the original wording at first publication.</p>
       </section>
       <section class="block" id="timeline">
         <h2>The case timeline</h2>
