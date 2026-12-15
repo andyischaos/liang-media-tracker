@@ -8,15 +8,13 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const data = join(root, "data");
 const output = join(root, "dist", "liang-media-tracker");
 const read = file => JSON.parse(readFileSync(join(data, file), "utf8"));
-const input = { through: read("edition.json").through, outlets: [], reactions: [] };
+const { subjects, references, reactions } = read("audience.json");
+const input = { through: read("edition.json").through, outlets: [], subjects, references, reactions };
 for (const name of readdirSync(data).sort()) {
-  if (!name.endsWith(".json") || name === "edition.json") continue;
+  if (!name.endsWith(".json") || ["edition.json", "audience.json"].includes(name)) continue;
   const packet = read(name);
-  if (!Array.isArray(packet.outlets) && !Array.isArray(packet.reactions)) {
-    throw new Error(`${name}: expected an outlets or reactions array`);
-  }
-  input.outlets.push(...(packet.outlets ?? []));
-  input.reactions.push(...(packet.reactions ?? []));
+  if (!Array.isArray(packet.outlets)) throw new Error(`${name}: expected an outlets array`);
+  input.outlets.push(...packet.outlets);
 }
 
 const pages = render(input);

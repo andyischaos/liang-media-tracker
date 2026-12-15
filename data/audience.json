@@ -1,0 +1,411 @@
+{
+  "subjects": {
+    "abc": { "label": "ABC News", "kind": "outlet" },
+    "us": { "label": "Across US outlets", "kind": "cross" },
+    "cnn-fox": { "label": "CNN and Fox News", "kind": "cross" },
+    "international": { "label": "US and international coverage", "kind": "cross" },
+    "cnn": { "label": "CNN", "kind": "outlet" },
+    "wenxuecity": { "label": "Wenxuecity", "kind": "outlet" },
+    "tmz": { "label": "TMZ", "kind": "outlet" },
+    "uk": { "label": "British coverage", "kind": "cross" },
+    "germany": { "label": "German coverage", "kind": "cross" },
+    "daily": { "label": "The Daily · The New York Times", "kind": "program" },
+    "consider-this": { "label": "Consider This · NPR", "kind": "program" },
+    "daily-show": { "label": "The Daily Show", "kind": "program" },
+    "code-switch": { "label": "Code Switch · NPR", "kind": "program" },
+    "post": { "label": "New York Post", "kind": "outlet" },
+    "meet-the-press": { "label": "Meet the Press · NBC News", "kind": "program" },
+    "china": { "label": "Chinese coverage", "kind": "cross" },
+    "cbs": { "label": "CBS News · Courthouse caption", "kind": "outlet" },
+    "cbs-ny": { "label": "CBS New York · Subway footage", "kind": "outlet" },
+    "inside-edition": { "label": "Inside Edition", "kind": "program" }
+  },
+  "references": {
+    "abc-alert": { "label": "ABC News alert on X", "url": "https://x.com/ABC/status/2128950918351646866" },
+    "abc-death": { "label": "ABC News death report", "url": "https://abcnews.com/US/chef-assaulted-new-york-city-subway-platform-dies/story?id=138670549" },
+    "da": { "label": "Brooklyn DA, Dec 4", "url": "https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/" },
+    "abc-campus": { "label": "ABC News on the campus video", "url": "https://abcnews.com/US/university-mississippi-officials-condemn-alleged-racist-taunts-viral/story?id=137970520" },
+    "abc-early": { "label": "ABC News, Dec 2", "url": "https://abcnews.com/US/chef-life-support-after-allegedly-beaten-teen-12/story?id=138604240" },
+    "fox-death": { "label": "Fox News death report", "url": "https://www.foxnews.com/us/michael-ruiz-brooklyn-chef-dies-injuries-thanksgiving-eve-assault-coma-week" },
+    "cnn-death": { "label": "CNN death report", "url": "https://www.cnn.com/2026/12/04/us/new-york-chef-dies-after-subway-attack" },
+    "cbs-ny-death": { "label": "CBS New York, Dec 4", "url": "https://www.cbsnews.com/newyork/news/liang-jie-cai-brooklyn-subway-beating-victim-dies/" },
+    "nbc-death": { "label": "NBC News, Dec 4", "url": "https://www.nbcnews.com/news/us-news/new-york-city-subway-rider-dies-alleged-brutal-subway-attack-12-year-o-rcna612901" },
+    "attention-thread": { "label": "Original Dec 4 discussion", "url": "https://www.reddit.com/r/changemyview/comments/1yd0c0a/cmv_there_has_been_a_lack_of_coverage_and_outrage/" },
+    "fox-early": { "label": "Fox News, Dec 1", "url": "https://www.foxnews.com/us/michael-ruiz-chef-coma-thanksgiving-eve-attack-young-suspects-12-17-arrested" },
+    "independent": { "label": "The Independent, Dec 5", "url": "https://www.the-independent.com/news/world/americas/liang-jie-cai-death-new-york-chef-china-subway-b3097268.html" },
+    "cbs-ny-early": { "label": "CBS New York, Nov 28", "url": "https://www.cbsnews.com/newyork/news/brooklyn-subway-assault-12-year-old-arrested/" },
+    "abc-floyd": { "label": "ABC News on the Floyd investigation", "url": "https://abcnews.com/US/fbi-probing-death-black-man-pinned-police-breathe/story?id=70880693" },
+    "wen-comparison": { "label": "Wenxuecity, Dec 7 (Chinese)", "url": "https://www.wenxuecity.com/news/2026/12/07/126858392.html" },
+    "fox-critique": { "label": "Fox News on the coverage debate", "url": "https://www.foxnews.com/media/joe-sweeney-calls-out-media-coverage-chinese-immigrant-brooklyn-chef-assaulted-teens" },
+    "cnn-march": { "label": "CNN rally transcript, Dec 5", "url": "https://transcripts.cnn.com/show/cnr/date/2026-12-05/segment/05" },
+    "tmz-visas": { "label": "TMZ on family visas", "url": "https://www.tmz.com/2026/12/07/nyc-subway-attack-victim-gofundme-millions/" },
+    "nbc-march": { "label": "NBC News on the march, Dec 6", "url": "https://www.nbcnews.com/news/us-news/outrage-chef-liang-jie-cai-subway-beating-rcna613093" },
+    "guardian": { "label": "The Guardian, Dec 4", "url": "https://www.theguardian.com/us-news/2026/dec/04/new-york-city-chef-dies-subway-station-attack" },
+    "cbs-visas": { "label": "CBS News on family visas", "url": "https://www.cbsnews.com/news/jie-cai-liang-family-nyc-subway-attack-visas/" },
+    "welt": { "label": "WELT wire report (German)", "url": "https://www.welt.de/newsticker/dpa_nt/infoline_nt/panorama_nt/article6b1797e29131fa5726bd0a72/new-york-mordanklage-gegen-jugendliche-nach-u-bahn-attacke.html" },
+    "wen-column": { "label": "Wenxuecity column (Chinese)", "url": "https://www.wenxuecity.com/news/2026/12/09/126860578.html" },
+    "nyt-comparison": { "label": "Times comparison (Chinese)", "url": "https://cn.nytimes.com/china/20261209/china-subway-train-attacks/" },
+    "daily-archive": { "label": "The Daily episode archive", "url": "https://aishorty.com/podcasts/the-daily" },
+    "nyt-explainer": { "label": "Times explainer (Chinese)", "url": "https://cn.nytimes.com/usa/20261207/brooklyn-subway-attack-what-we-know/" },
+    "npr-consider": { "label": "Consider This, Dec 7", "url": "https://www.npr.org/2026/12/07/nx-s1-6067986/jacky-liangs-killing-and-a-conversation-on-anti-asian-hate" },
+    "daily-protests": { "label": "The Daily, June 1, 2020", "url": "https://podcasts.apple.com/us/podcast/a-weekend-of-pain-and-protest/id1200361736?i=1000476412252" },
+    "kron-vigil": { "label": "KRON on the San Francisco vigil", "url": "https://www.kron4.com/news/bay-area/chinese-immigrant-killing-revives-san-francisco-stop-asian-hate-activists/" },
+    "npr-rallies": { "label": "NPR via Houston Public Media, Dec 12", "url": "https://www.houstonpublicmedia.org/npr/2026/12/12/nx-s1-6076840/nationwide-rallies-honor-jacky-liang-chinese-chef-killed-in-the-new-york-subway/" },
+    "ny-transit": { "label": "New York transit announcement, Dec 8", "url": "https://www.governor.ny.gov/news/video-audio-photos-rush-transcript-governor-hochul-makes-subway-safety-announcement" },
+    "daily-feed": { "label": "The Daily publisher feed", "url": "https://feeds.simplecast.com/Sl5CSM3S" },
+    "daily-show-clip": { "label": "Viewer’s excerpt on Reddit", "url": "https://www.reddit.com/r/DailyShow/comments/1yioaz5/why_is_dailyshow_not_covering_this_jackyliang/" },
+    "code-switch": { "label": "Code Switch, Dec 11", "url": "https://www.npr.org/2026/12/11/nx-s1-6070827/jacky-liang-and-the-trope-of-black-on-asian-crime" },
+    "code-transcript": { "label": "Code Switch transcript", "url": "https://www.npr.org/transcripts/nx-s1-6070827" },
+    "npr-lawyer": { "label": "NPR interview with the family’s lawyer", "url": "https://www.npr.org/2026/12/08/nx-s1-6069487/whats-next-for-the-family-of-liang-jie-cai-who-was-slain-in-the-subway" },
+    "post-column": { "label": "Post opinion column, Dec 9", "url": "https://nypost.com/2026/12/09/opinion/miranda-devine-jacky-liangs-subway-murder-proves-nyc-dems-are-trapped-by-woke-stockholm-syndrome/" },
+    "post-georgia": { "label": "Post report, March 19, 2021", "url": "https://nypost.com/2021/03/19/sheriffs-spokesman-jay-baker-booted-from-atlanta-spa-shooting-case/" },
+    "mtp-video": { "label": "NBC News interview on YouTube", "url": "https://www.youtube.com/watch?v=9B0CTP_KAPE" },
+    "mtp-transcript": { "label": "Meet the Press transcript", "url": "https://www.nbcnews.com/meet-the-press/transcripts/meet-press-december-13-2026-rcna614234" },
+    "mtp-clip": { "label": "NBC’s Liang excerpt", "url": "https://www.nbcnews.com/meet-the-press/video/mamdani-on-jacky-liang-violence-against-asian-americans-is-conversation-that-is-far-overdue-275189829682" },
+    "china-daily": { "label": "China Daily, Dec 8", "url": "https://epaper.chinadaily.com.cn/a/202612/08/WS6b1752f7e4b07a432ddcadc2.html" },
+    "london": { "label": "Evening Standard via Yahoo UK", "url": "https://uk.news.yahoo.com/thousands-protest-trafalgar-square-murder-110207241.html" },
+    "cnn-first": { "label": "CNN’s First of All, Dec 12", "url": "https://www.cnn.com/audio/podcasts/first-of-all-with-victor-blackwell/episodes/5241d372-b5a6-11f0-826e-f74fa3880f63" },
+    "abc-timeline": { "label": "ABC News Floyd timeline", "url": "https://abcnews.com/US/timeline-impact-george-floyds-death-minneapolis/story?id=70999322" },
+    "cbs-caption": { "label": "CBS News original X caption", "url": "https://x.com/CBSNews/status/2132555149424111647" },
+    "nbc-ny-court": { "label": "NBC New York on the sequence", "url": "https://www.nbcnewyork.com/news/local/jacky-liang-beating-suspects-court-monday/6584572/" },
+    "cbs-note": { "label": "CBS News editor’s note on X", "url": "https://x.com/CBSNews/status/2132674894030901395" },
+    "cbs-court": { "label": "CBS News court report", "url": "https://www.cbsnews.com/news/jacky-liang-nyc-subway-attack-teen-suspects-court/" },
+    "ibt-court": { "label": "International Business Times UK", "url": "https://www.ibtimes.co.uk/cbs-footage-jacky-liang-courthouse-clash-context-1838753" },
+    "cbs-ny-video": { "label": "CBS New York broadcast on YouTube", "url": "https://www.youtube.com/watch?v=y76rZxBBnF4" },
+    "abc7-video": { "label": "ABC7 New York on the recordings", "url": "https://abc7ny.com/post/jacky-liang-case-new-video-shows-moments-leading-deadly-subway-attack/20162462/" },
+    "inside-video": { "label": "Inside Edition on YouTube", "url": "https://www.youtube.com/watch?v=81U5ltH_cX0" },
+    "inside-listing": { "label": "Inside Edition listing", "url": "https://www.insideedition.com/media/videos/81U5ltH_cX0" }
+  },
+  "reactions": [
+    {
+      "id": "abc-wording", "subject": "abc", "platform": "X", "date": "2026-12-04",
+      "url": "https://x.com/MilenaAmit/status/2128962532627124393",
+      "observation": "A reader found “succumbed to his injuries” too indirect and wanted ABC to call the death a murder.",
+      "context": "ABC’s alert also said “viciously assaulted.” The DA said on Dec 4 that murder charges would be sought after the medical examiner’s report. The reply preceded the article’s displayed publication time.",
+      "access": "Alert at 3:33 p.m. ET, reply at 4:19 p.m. The article shows 5:27 p.m. and was later updated.",
+      "coverage": "abc-alert", "checks": ["abc-death", "da"]
+    },
+    {
+      "id": "early-attention", "subject": "us", "platform": "Reddit", "date": "2026-12-04",
+      "url": "https://www.reddit.com/r/changemyview/comments/1yd0c0a/cmv_there_has_been_a_lack_of_coverage_and_outrage/",
+      "observation": "A poster saw less coverage and discussion of Liang than of a university doorbell video, particularly outside Asian community forums.",
+      "context": "The post appeared at 4:45 p.m. ET on the day Liang died. ABC had covered the university incident on Nov 9 and Liang’s hospitalization on Dec 2. Publication does not establish prominence.",
+      "access": "The poster did not name ABC and later qualified the claim in this thread.",
+      "checks": ["abc-campus", "abc-early"]
+    },
+    {
+      "id": "homepages", "subject": "cnn-fox", "platform": "Reddit", "date": "2026-12-04",
+      "url": "https://www.reddit.com/r/AsianMasculinity/comments/1yd0swb/comment/19tmvv4um4q78/",
+      "observation": "A reader compared the CNN and Fox News homepages, reporting a story on one and no mention on the other. They suspected censorship but did not say which site was which.",
+      "context": "Fox lists 4 p.m. ET. CNN’s publication time was about 40 seconds before the 5:32 p.m. comment. Neither article shows what was on either homepage when the reader looked, or why.",
+      "access": "Publication dates and times only. No contemporaneous homepage capture.",
+      "checks": ["fox-death", "cnn-death"]
+    },
+    {
+      "id": "abc-alert-details", "subject": "abc", "platform": "X", "date": "2026-12-04",
+      "url": "https://x.com/trafridrod/status/2128986569411547170",
+      "observation": "A reply asked why ABC did not say who had assaulted Liang.",
+      "context": "The short alert gave no suspect details. The linked article gives ages, arrests and charges and explains why it withheld the minors’ names.",
+      "access": "Reply at 5:55 p.m. ET. The article as reviewed is not an archived copy of its original version.",
+      "coverage": "abc-alert", "checks": ["abc-death"]
+    },
+    {
+      "id": "discussion-vs-reporting", "subject": "us", "platform": "Reddit", "date": "2026-12-04",
+      "url": "https://www.reddit.com/r/changemyview/comments/1yd0c0a/comment/19tmybt9m62cl/",
+      "observation": "A reply argued that less online debate did not mean less reporting and pointed to local and regional coverage.",
+      "context": "CBS New York and NBC News both had death reports before this 6:27 p.m. ET reply. NBC credited its New York station. Distribution is not the same as independent reporting.",
+      "access": "The broader claim about every regional paper was not verified.",
+      "checks": ["cbs-ny-death", "nbc-death"]
+    },
+    {
+      "id": "attention-follow-up", "subject": "us", "platform": "Reddit", "date": "2026-12-04",
+      "url": "https://www.reddit.com/r/changemyview/comments/1yd0c0a/comment/19tn5k4ecnhb6/",
+      "observation": "That evening the original poster acknowledged more coverage but still saw less engagement on Reddit than over the university video.",
+      "context": "The follow-up narrowed the complaint to engagement. It suggested that public pressure helped, but the thread does not establish why outlets published.",
+      "access": "Same poster, 9:09 p.m. ET. This is not another independent response.",
+      "checks": ["attention-thread"]
+    },
+    {
+      "id": "international-list", "subject": "international", "platform": "Reddit", "date": "2026-12-05",
+      "url": "https://www.reddit.com/r/changemyview/comments/1yd0c0a/comment/19to7bjxu25pc/",
+      "observation": "A reader countered with local, national and international stories, including reporting before Liang died.",
+      "context": "Fox covered arrests on Dec 1. The Guardian reported the death on Dec 4 and The Independent on Dec 5 before this reply. The links show availability, not homepage placement.",
+      "access": "Selected articles checked, not every link in the list.",
+      "checks": ["fox-early", "guardian", "independent"]
+    },
+    {
+      "id": "cnn-timing", "subject": "cnn", "platform": "Reddit", "date": "2026-12-05",
+      "url": "https://www.reddit.com/r/changemyview/comments/1yd0c0a/comment/19toifnnt7h45/",
+      "observation": "A reader said delay, not silence, was the problem. They compared CNN’s timing with national attention after George Floyd’s death.",
+      "context": "CNN’s Dec 4 report came nine days after the attack but on the day Liang died. CBS New York reported the assault without naming him by Nov 28. Police involvement also distinguishes Floyd’s case.",
+      "access": "The reader named CNN but not a URL. The linked report is a date match, not proof of CNN’s first coverage on every channel.",
+      "coverage": "cnn-death", "checks": ["cbs-ny-early", "abc-floyd"]
+    },
+    {
+      "id": "wen-police", "subject": "wenxuecity", "platform": "Wenxuecity", "date": "2026-12-07",
+      "url": "https://www.wenxuecity.com/news/index.php?act=comment&postid=126858392&channel=news#items126858405",
+      "observation": "A reader challenged a Floyd and Black Lives Matter comparison: police use of state power and an alleged attack by private individuals raise different accountability questions.",
+      "context": "The article quoted a political commentator, not a study of CNN’s output. Fox’s account also cites CNN’s Dec 5 rally coverage. Neither establishes how much attention was enough.",
+      "access": "Paraphrased from Chinese. Comment time shown as 08:11, without a time zone.",
+      "coverage": "wen-comparison", "checks": ["fox-critique", "cnn-march"]
+    },
+    {
+      "id": "tmz-reach", "subject": "tmz", "platform": "Reddit", "date": "2026-12-07",
+      "url": "https://www.reddit.com/r/changemyview/comments/1yd0c0a/comment/19trq22bn0hgl/",
+      "observation": "A reader pointed to TMZ’s visa story as a sign that the case had reached entertainment news.",
+      "context": "TMZ reported on visas and fundraising before the 10:37 a.m. ET comment. Its Nov 24 attack date conflicts with the Brooklyn DA’s Nov 25 date.",
+      "access": "The reader named the story rather than linking it. TMZ lists a Dec 8 update.",
+      "coverage": "tmz-visas", "checks": ["da"]
+    },
+    {
+      "id": "tmz-follow-up", "subject": "tmz", "platform": "Reddit", "date": "2026-12-07",
+      "url": "https://www.reddit.com/r/changemyview/comments/1yd0c0a/comment/19tsau8blv810/",
+      "observation": "The original poster agreed the story had spread considerably since Dec 4 but remained concerned about early visibility.",
+      "context": "NBC News covered the weekend march on Dec 6 and TMZ covered family visas on Dec 7. Neither establishes what readers saw when the thread began.",
+      "access": "Follow-up by the author of the original Dec 4 discussion.",
+      "coverage": "tmz-visas", "checks": ["nbc-march", "attention-thread"]
+    },
+    {
+      "id": "eleven-links", "subject": "international", "platform": "Reddit", "date": "2026-12-08",
+      "url": "https://www.reddit.com/r/stupidpeoplefacebook/comments/1yfpdqp/comment/19tsrpftyv1dx/",
+      "observation": "A reply linked 11 stories, including CBS, NBC, CNN and The Guardian, to dispute a claim that newsrooms were ignoring Liang.",
+      "context": "The Guardian covered the death, NBC the weekend march and CBS the family’s statement and visas. Different developments do not add up to 11 independent investigations or a measure of airtime.",
+      "access": "Not all articles in the list were readable.",
+      "checks": ["guardian", "nbc-march", "cbs-visas"]
+    },
+    {
+      "id": "british-news", "subject": "uk", "platform": "Reddit", "date": "2026-12-08",
+      "url": "https://www.reddit.com/r/stupidpeoplefacebook/comments/1yfpdqp/comment/19tsvwyyqxozp/",
+      "observation": "A reader said British news had made them aware of both stories in a comparison about missing coverage.",
+      "context": "The Guardian reported on Liang on Dec 4 and The Independent on Dec 5. This establishes some British coverage, not which reports the reader saw or equal treatment.",
+      "access": "The reply named no outlet. Only the Liang side was checked.",
+      "checks": ["guardian", "independent"]
+    },
+    {
+      "id": "german-news", "subject": "germany", "platform": "Reddit", "date": "2026-12-08",
+      "url": "https://www.reddit.com/r/stupidpeoplefacebook/comments/1yfpdqp/comment/19tsw7fsqzhs4/",
+      "observation": "Another reply reported seeing both stories in German news and suggested that visibility depended on readers’ usual sources.",
+      "context": "A German-language wire report on Liang was online at WELT before the reply. One article cannot establish visibility across Germany or what this reader saw.",
+      "access": "WELT’s publication time was 05:38 UTC; the reply followed at 07:22 UTC.",
+      "checks": ["welt"]
+    },
+    {
+      "id": "wen-responsibility", "subject": "wenxuecity", "platform": "Wenxuecity", "date": "2026-12-09",
+      "url": "https://www.wenxuecity.com/news/index.php?act=comment&postid=126860578&channel=news#items126860891",
+      "observation": "A reader asked whether a column’s argument that the host country is responsible for safety would apply equally to violence in China.",
+      "context": "The column was rebutting a New York Times comparison of official and media reactions in New York and Tokyo. The Times distinguished the different roles of a victim and a suspect in the two cases.",
+      "access": "Paraphrased from Chinese. A reply to the column, not directly to the Times. No time zone shown.",
+      "coverage": "wen-column", "checks": ["nyt-comparison"]
+    },
+    {
+      "id": "daily-priorities", "subject": "daily", "platform": "Reddit", "date": "2026-12-09",
+      "url": "https://www.reddit.com/r/Thedaily/comments/1yh3iut/but_why/",
+      "observation": "A listener questioned why The Daily prioritized Washington renovations and encryption over a dedicated Liang episode despite the rallies.",
+      "context": "The Dec 8 and 9 listings confirm those topics. No Liang-focused title appeared in the Nov 25–Dec 15 listings reviewed. That does not rule out a brief mention. The newspaper separately published a Liang explainer.",
+      "access": "Episode descriptions, archived titles and the rolling publisher feed, not subscriber audio.",
+      "checks": ["daily-archive", "daily-feed", "nyt-explainer"]
+    },
+    {
+      "id": "consider-this-local", "subject": "consider-this", "platform": "Reddit", "date": "2026-12-09",
+      "url": "https://www.reddit.com/r/Thedaily/comments/1yh3iut/comment/19tw2kho06j2a/",
+      "observation": "A listener pointed to NPR’s Consider This to counter the argument that Liang’s story was too local for a national podcast.",
+      "context": "NPR listed a 13-minute episode on Dec 7. The description separates discussion of anti-Asian violence from the unresolved question of motive. That does not dictate another program’s choices.",
+      "access": "Public episode description and listing, not the full audio.",
+      "coverage": "npr-consider"
+    },
+    {
+      "id": "daily-floyd", "subject": "daily", "platform": "Reddit", "date": "2026-12-10",
+      "highlight": "The Daily and Floyd protests",
+      "url": "https://www.reddit.com/r/Thedaily/comments/1yh3iut/comment/19twb90k8uw3n/",
+      "observation": "A listener proposed following The Daily’s 2020 example by interviewing marchers before the criminal case was resolved.",
+      "context": "The June 1, 2020 episode reported from protests seven days after Floyd died. Seven days after Liang’s death, on Dec 11, the show covered deportations. This is a difference in topic, not an explanation of motive.",
+      "access": "The Dec 11 episode came after the reply. The comparison uses descriptions, not total airtime.",
+      "checks": ["daily-protests", "daily-archive"]
+    },
+    {
+      "id": "daily-scale", "subject": "daily", "platform": "Reddit", "date": "2026-12-10",
+      "url": "https://www.reddit.com/r/Thedaily/comments/1yh3iut/comment/19twcp2dshxxh/",
+      "observation": "A reply argued that police involvement and the rapid spread of protests made Floyd’s case a different national story.",
+      "context": "The 2020 episode description mentions protests in at least 140 cities. Liang vigils were not confined to New York: KRON covered San Francisco on Dec 5. Nationwide rallies on Dec 12 came later.",
+      "access": "Episode description and reports published both before and after this exchange.",
+      "checks": ["daily-protests", "kron-vigil", "npr-rallies"]
+    },
+    {
+      "id": "daily-transit", "subject": "daily", "platform": "Reddit", "date": "2026-12-10",
+      "url": "https://www.reddit.com/r/Thedaily/comments/1yh3iut/comment/19twdf8k4hkhs/",
+      "observation": "The listener who proposed the Floyd comparison said marches and transit policy were news even while facts remained contested.",
+      "context": "CNN covered the march on Dec 5, and the state announced expanded subway staffing on Dec 8. Both were potential topics. Neither tells us why the podcast chose other stories.",
+      "access": "Follow-up by the same listener in the Floyd discussion.",
+      "checks": ["cnn-march", "ny-transit"]
+    },
+    {
+      "id": "daily-roundup", "subject": "daily", "platform": "Reddit", "date": "2026-12-10",
+      "url": "https://www.reddit.com/r/Thedaily/comments/1yh3iut/comment/19tx86eusp4at/",
+      "observation": "Another listener wanted at least a closing news brief while acknowledging they could have missed one.",
+      "context": "An episode title can identify a dedicated story but not every item in a closing roundup. The absence of a brief is unverified.",
+      "access": "Public podcast feed, not a complete set of closing audio or transcripts.",
+      "checks": ["daily-feed"]
+    },
+    {
+      "id": "daily-show-length", "subject": "daily-show", "platform": "Reddit", "date": "2026-12-11",
+      "url": "https://www.reddit.com/r/DailyShow/comments/1yioaz5/why_is_dailyshow_not_covering_this_jackyliang/",
+      "observation": "A viewer wanted more than a short closing acknowledgment of Liang on the satirical TV show.",
+      "context": "The viewer’s roughly 23-second excerpt names the case and points to a support effort. The criticism concerns depth, not literal silence.",
+      "access": "Viewer-posted excerpt and captions, not a verified complete broadcast."
+    },
+    {
+      "id": "daily-show-reply", "subject": "daily-show", "platform": "Reddit", "date": "2026-12-11",
+      "url": "https://www.reddit.com/r/DailyShow/comments/1yioaz5/comment/19tze7b8r9o84/",
+      "observation": "A reply said the acknowledgment was itself evidence of attention and cautioned against guessing the producers’ motives.",
+      "context": "The excerpt supports the limited point that the show mentioned Liang. It does not establish total airtime or explain the producers’ choices.",
+      "access": "Same viewer-posted clip. This TV show is distinct from the Times podcast.",
+      "checks": ["daily-show-clip"]
+    },
+    {
+      "id": "code-switch-focus", "subject": "code-switch", "platform": "X", "date": "2026-12-11",
+      "url": "https://x.com/jayquintana_jr/status/2131553204206997782",
+      "observation": "A reply thought the program was more concerned with reactions to the crime than with the crime itself.",
+      "context": "The introduction describes the attack and charges and condemns the conduct. The discussion then shifts to public narratives, accountability and grief. A change of focus is not omission.",
+      "access": "The reply addressed a shared headline. It does not establish that the reader heard the episode.",
+      "coverage": "code-switch", "checks": ["code-transcript"]
+    },
+    {
+      "id": "code-switch-voices", "subject": "code-switch", "platform": "X", "date": "2026-12-12",
+      "url": "https://x.com/TheKvetcher/status/2131929431677559076",
+      "observation": "A reader questioned having a host and editor lead the analysis rather than bringing an Asian perspective into the conversation.",
+      "context": "Two staff members lead the exchange. The transcript also includes archival excerpts from a novelist and an advocate. A separate NPR interview featured the family’s lawyer.",
+      "access": "The main discussion and archival voices are distinct. No assumptions about participants’ backgrounds.",
+      "coverage": "code-switch", "checks": ["code-transcript", "npr-lawyer"]
+    },
+    {
+      "id": "code-switch-title", "subject": "code-switch", "platform": "X", "date": "2026-12-12",
+      "url": "https://x.com/mtacorn/status/2131937005630009506",
+      "observation": "A reply interpreted “trope” in the Code Switch title as dismissing real violence.",
+      "context": "The transcript acknowledges violence against Asian Americans while distinguishing this attack from generalizations about entire groups.",
+      "access": "A reply to a shared screenshot. The transcript clarifies usage, not competing crime statistics.",
+      "coverage": "code-switch", "checks": ["code-transcript"]
+    },
+    {
+      "id": "post-georgia", "subject": "post", "platform": "Reddit", "date": "2026-12-12",
+      "url": "https://www.reddit.com/r/asianamerican/comments/1yjfcaw/comment/19u1hc74nou4i/",
+      "observation": "A reader’s site search suggested the Post covered Liang more often and more forcefully than the 2021 Georgia spa shootings.",
+      "context": "A Dec 9 opinion column criticizes city policy. The Post also reported backlash to a police explanation in Georgia on March 19, 2021. An opinion column and a news story are not equivalent samples.",
+      "access": "The reader’s search counts could not be reproduced with comparable time windows and genres.",
+      "checks": ["post-column", "post-georgia"]
+    },
+    {
+      "id": "mtp-headline", "subject": "meet-the-press", "platform": "YouTube", "date": "2026-12-13", "inferred": true,
+      "highlight": "Meet the Press headline",
+      "url": "https://www.youtube.com/watch?v=9B0CTP_KAPE&lc=UgzNLiZgNDWnKsxlWM94AaABAg",
+      "observation": "Under an interview headlined around the Milwaukee mosque attack, a viewer asked what the New York mayor had said about Liang.",
+      "context": "The headline and description focus on Milwaukee. NBC’s transcript shows two opening questions on Milwaukee and then two on Liang, about targeting and penalties. A viewer’s question does not establish an omission.",
+      "access": "Dec 13 upload. YouTube showed “2 days ago” on Dec 15.",
+      "coverage": "mtp-video", "checks": ["mtp-transcript"]
+    },
+    {
+      "id": "mtp-reply", "subject": "meet-the-press", "platform": "YouTube", "date": "2026-12-13", "inferred": true,
+      "url": "https://www.youtube.com/watch?v=9B0CTP_KAPE&lc=UgzNLiZgNDWnKsxlWM94AaABAg.AeMcSlfo68WAeMdpM2ZdR9",
+      "observation": "A reply pointed out that the mayor discussed Liang in the same interview.",
+      "context": "The transcript confirms the exchange. NBC also published a separate four-minute Liang excerpt that day. The interview headline was not a complete list of topics.",
+      "access": "Nested reply on the Dec 13 upload. YouTube showed “2 days ago” on Dec 15.",
+      "coverage": "mtp-video", "checks": ["mtp-transcript", "mtp-clip"]
+    },
+    {
+      "id": "china-safety", "subject": "china", "platform": "Reddit", "date": "2026-12-13",
+      "url": "https://www.reddit.com/r/AskBrits/comments/1yjzfsg/what_are_your_thoughts_on_the_jie_cai_jacky_liang/",
+      "observation": "A poster thought Chinese media’s emphasis on safety abroad might help explain the turnout at UK demonstrations.",
+      "context": "China Daily’s Dec 8 report leads with a ministry call for safety overseas. One report cannot establish what motivated demonstrators or how all Chinese outlets covered Liang.",
+      "access": "The post named no article. China Daily is a separate example.",
+      "checks": ["china-daily"]
+    },
+    {
+      "id": "china-turnout", "subject": "china", "platform": "Reddit", "date": "2026-12-13",
+      "url": "https://www.reddit.com/r/AskBrits/comments/1yjzfsg/comment/19u2yr6wfzeeb/",
+      "observation": "A reply emphasized local safety and frustration about the visibility of anti-Asian discrimination rather than the influence of Chinese media.",
+      "context": "The next day’s Evening Standard report described safety and anti-discrimination messages at the London march. It was not a participant survey and does not rule out media influence.",
+      "access": "The Dec 14 report, syndicated by Yahoo UK, postdates the reply.",
+      "checks": ["london"]
+    },
+    {
+      "id": "milwaukee-attention", "subject": "us", "platform": "Reddit", "date": "2026-12-13",
+      "url": "https://www.reddit.com/r/asianamerican/comments/1yjfcaw/comment/19u3b0s43kzur/",
+      "observation": "A reader thought Liang received more coverage than the Milwaukee mosque attack and objected to framing Liang’s case as conflict between minority groups.",
+      "context": "The reply came nine days after Liang died but only two days after Milwaukee. CNN’s Dec 12 program and NBC’s Dec 13 interview both covered both cases. That does not measure relative volume.",
+      "access": "CNN program listing and NBC transcript. The reader did not identify either outlet.",
+      "checks": ["cnn-first", "mtp-transcript"]
+    },
+    {
+      "id": "floyd-front-pages", "subject": "us", "platform": "Reddit", "date": "2026-12-13",
+      "url": "https://www.reddit.com/r/NoStupidQuestions/comments/1yjg0b3/comment/19u3enonf3ysi/",
+      "observation": "A commenter wanted the front-page prominence they remembered from coverage of George Floyd and Black Lives Matter in 2020.",
+      "context": "ABC documented multi-city protests and demands for police reform. NPR covered nationwide Liang rallies on Dec 12. Comparing prominence would require dated front pages, not simply published articles.",
+      "access": "The comment named no outlet. No matched homepage captures were available.",
+      "checks": ["abc-timeline", "npr-rallies"]
+    },
+    {
+      "id": "cbs-caption", "subject": "cbs", "platform": "X", "date": "2026-12-14",
+      "highlight": "CBS courthouse caption",
+      "url": "https://x.com/justimportant2/status/2132584186171326844",
+      "observation": "A reply objected to “went after” in CBS News’s courthouse caption, saying the shouting followed an earlier gesture.",
+      "context": "The 2:15 p.m. ET caption left out the gesture. NBC New York reports a gesture followed by shouting. At 10:11 p.m., CBS added the context in a separate reply, saying the gesture was outside the frame.",
+      "access": "The complaint came at 4:11 p.m. ET. The posts document missing context, not deliberate cropping.",
+      "coverage": "cbs-caption", "checks": ["cbs-note", "nbc-ny-court"]
+    },
+    {
+      "id": "unnamed-reports", "subject": "us", "platform": "Reddit", "date": "2026-12-14",
+      "url": "https://www.reddit.com/r/chinatown_nyc/comments/1yl2agd/comment/19u4yiygdz4o4/",
+      "observation": "A commenter contrasted substantial mid-December coverage with what they recalled as little early attention on major sites.",
+      "context": "Before Liang died, CBS New York covered the assault without naming him, Fox covered arrests and ABC named him. A search for his name alone could miss early reporting.",
+      "access": "The reports establish publication, not placement on major homepages.",
+      "checks": ["cbs-ny-early", "fox-early", "abc-early"]
+    },
+    {
+      "id": "cbs-clarification", "subject": "cbs", "platform": "X", "date": "2026-12-14",
+      "url": "https://x.com/LeoJean581/status/2132678442504327345",
+      "observation": "A reply to the editor’s note questioned why CBS provided the context only after readers flagged the omission.",
+      "context": "The clarification followed the original caption by just under eight hours. Reader-added context was visible during review, but the record does not establish when it appeared or whether it prompted CBS to respond.",
+      "access": "Reply at 10:25 p.m. ET. The separate Community Notes detail page required sign-in.",
+      "coverage": "cbs-note", "checks": ["cbs-caption", "nbc-ny-court"]
+    },
+    {
+      "id": "cbs-framing", "subject": "cbs", "platform": "Reddit", "date": "2026-12-14",
+      "url": "https://www.reddit.com/r/nyc/comments/1yl1ft9/comment/19u55f2b2jrxf/",
+      "observation": "A reader said the tight shot made the shouting seem unprovoked and alleged that CBS zoomed in to hide an earlier gesture.",
+      "context": "CBS acknowledged the preceding gesture but said it occurred outside its frame. NBC New York reports the same sequence. Missing context is documented; deliberate cropping is not.",
+      "access": "The 11:15 p.m. ET comment followed CBS’s clarification. We cannot tell whether the reader saw it. No original camera files were reviewed.",
+      "coverage": "cbs-caption", "checks": ["cbs-note", "nbc-ny-court"]
+    },
+    {
+      "id": "cbs-verb", "subject": "cbs", "platform": "Reddit", "date": "2026-12-15",
+      "url": "https://www.reddit.com/r/chinatown_nyc/comments/1yl7u6x/comment/19u587b1z2rtv/",
+      "observation": "A viewer read “went after” as suggesting a physical attack rather than a verbal response.",
+      "context": "The caption used those words but did not explicitly allege physical contact. NBC New York reported shouting after a gesture. The separate CBS article focused on court proceedings.",
+      "access": "This discussion concerns the caption. It is not an independent record of every movement in the hallway.",
+      "coverage": "cbs-caption", "checks": ["cbs-note", "nbc-ny-court", "cbs-court", "ibt-court"]
+    },
+    {
+      "id": "cbs-ny-sequence", "subject": "cbs-ny", "platform": "YouTube", "date": "2026-12-15", "inferred": true,
+      "url": "https://www.youtube.com/watch?v=y76rZxBBnF4&lc=UgxCYrxg-tRE9tM11Ot4AaABAg",
+      "observation": "A viewer questioned which subway footage the station selected and wanted to see the sequence in order.",
+      "context": "The station narrates the lead-up around 1:07 and says around 1:48 that it is stopping the footage because it is disturbing. This explains one cut, not every selection. It is not CBS News’s courthouse post.",
+      "access": "Station transcript, not raw footage. The comment showed “11 hours ago” at 2:10 p.m. ET on Dec 15.",
+      "coverage": "cbs-ny-video", "checks": ["cbs-court"]
+    },
+    {
+      "id": "cbs-ny-sound", "subject": "cbs-ny", "platform": "YouTube", "date": "2026-12-15", "inferred": true,
+      "url": "https://www.youtube.com/watch?v=y76rZxBBnF4&lc=UgygXp2Qp_n1fXF1aLB4AaABAg",
+      "observation": "A viewer asked whether sound from phone recordings could help prevent a misreading of the images.",
+      "context": "ABC7 distinguishes train footage from a later phone recording. A transcript cannot establish what audio was recorded, supplied to the station or muted. The question is not evidence of suppressed audio.",
+      "access": "Station transcript and ABC7 account. The comment showed “27 minutes ago” at 2:11 p.m. ET on Dec 15.",
+      "coverage": "cbs-ny-video", "checks": ["abc7-video"]
+    },
+    {
+      "id": "inside-court", "subject": "inside-edition", "platform": "YouTube", "date": "2026-12-15", "inferred": true,
+      "url": "https://www.youtube.com/watch?v=81U5ltH_cX0&lc=UgxT5Ifjb3b973gxdMl4AaABAg",
+      "observation": "A viewer thought the report favored one side by leaving out the gesture that preceded shouting at the courthouse.",
+      "context": "The narration describes shouting around 0:12 without explaining the gesture. NBC New York puts the gesture first. A transcript alone cannot resolve every visual detail or show editorial intent.",
+      "access": "Dec 14 upload and transcript. The comment showed “5 hours ago” at 2:13 p.m. ET on Dec 15.",
+      "coverage": "inside-video", "checks": ["inside-listing", "nbc-ny-court"]
+    }
+  ]
+}

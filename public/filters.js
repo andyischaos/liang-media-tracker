@@ -36,6 +36,8 @@ function update() {
     row.hidden = !normalize(data.name).includes(search)
       || (values.medium && values.medium !== data.medium)
       || (values.scope && values.scope !== data.scope)
+      || (values.kind && values.kind !== data.kind)
+      || (values.platform && values.platform !== data.platform)
       || (values.evidence && !data.evidence.split(" ").includes(values.evidence))
       || (values.event && !data.event.split(" ").includes(values.event));
     if (!row.hidden) matches++;

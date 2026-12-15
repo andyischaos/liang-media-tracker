@@ -18,16 +18,22 @@ Open `http://127.0.0.1:8000/liang-media-tracker/`. All records and citations are
 
 ## Update the evidence
 
-`data/edition.json` holds the review date (`through`, YYYY-MM-DD). This bounds the sample, not a claim of end-of-day completeness. Other JSON files under `data/` hold `outlets` or `reactions` arrays. They are public, including fields not shown on screen. Never commit private research notes. Check every publisher link, byline, date, quote attribution and access limitation before publishing. Keep existing IDs stable.
+`data/edition.json` holds the review date (`through`, YYYY-MM-DD). This bounds the sample, not a claim of end-of-day completeness. Apart from `data/audience.json`, other JSON files under `data/` hold `outlets` arrays. They are public, including fields not shown on screen. Never commit private research notes. Check every publisher link, byline, date, quote attribution and access limitation before publishing. Keep existing IDs stable.
 
 - An outlet has `id`, `name`, `country`, `medium`, `scope`, `audit`, `items`, `comparisons` and optional search `aliases`. Keep national, local affiliate and syndicated work distinct. Record search limits in `audit`.
 - An item has an outlet-prefixed `id`, `case` (`liang`, `milwaukee` or `floyd`), `date`, `title`, `url`, `format`, `access` and `observation`. Use the publisher’s calendar date, and add `time` only with a verified ISO offset. Add `by`, `words`, `voices`, `visuals` and `clip` (`url`, `label`) where supported. Distinguish what was read, heard or viewed. Link to authorized sources rather than copying media.
 - For a transcript covering more than one case, identify each exchange with a distinct `passage` label. Use the same outlet, source URL, publication date, time and format, and a different case and item ID per passage. The transcript counts once. Group multiple exchanges about the same case into a single item.
 - For Liang items, set `review` using the classifications in [the model](scripts/model.mjs). Reserve `full` for complete original news reporting. In `reports`, record `attack` and/or `death` as the dates of the earliest verified versions explicitly reporting each fact. Use the update date if that is the first version that documents it. Omit unverified milestones, not just times. Do not infer a death report from the publication date.
 - Optional `signals` map `wording`, `framing` and `voices` to `[rating, reason]` pairs, for example `[1, "The presenter did not qualify a disputed assertion until the closing exchange."]`. Use 0 for no issue seen, 1 for a qualified concern and 2 for a clear issue. Omit unknowns. Never rate excerpts, paywalls, opinion, duplicates, republished material or social posts. Check for multiple URLs carrying the same work.
-- A comparison lists `ids` from one outlet, including Liang and another case, plus `analysis` and `limit`. Account for different facts, dates and genres. A reaction records `outlet` (ID), `url`, `date`, `platform`, `observation`, `context`, `access` and an optional `coverageUrl` matching a Liang item. Reactions are not representative or scored.
+- A comparison lists `ids` from one outlet, including Liang and another case, plus `analysis` and `limit`. Account for different facts, dates and genres.
 
 The index requires at least two distinct ratings **per measure**. Average each measure’s ratings, average the three means, multiply by 50 and round once. No timing, volume, missing item, comparison or reaction changes the result. Review the generated methodology page and the per-item reasons alongside the number.
+
+## Audience discussions
+
+In `data/audience.json`, each reaction has a stable `id`, `subject`, direct public `url`, `date`, `platform`, paraphrased `observation`, supporting or contrary `context`, and `access` limits. Mark estimated days with `inferred: true`. Never put handles in visible copy. These are examples and follow-ups, not a count of independent people.
+
+Use `subjects` for discussion labels and kinds (`cross`, `program`, `outlet`). Optionally list actual outlet IDs in `outlets` when a discussion names them. Use `references` for labeled links. A reaction’s optional `coverage` points to a related source; it can exist outside the news sample. An exact match to a Liang item links to that record. Additional `checks` are independent context and **do not** associate a reaction with the outlets they cite. Keep unmatched and cross-outlet responses on the audience page rather than creating outlet records.
 
 ## Publish
 

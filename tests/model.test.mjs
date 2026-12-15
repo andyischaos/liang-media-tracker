@@ -30,19 +30,19 @@ test("an unnamed early report and a confirmed later update use separate calendar
     item(1, { date: "2026-12-06", reports: { attack: "2026-12-06", death: "2026-12-06" } }),
     item(2, { date: "2026-11-26", time: "2026-11-26T00:10:00-05:00", reports: { attack: "2026-11-26", death: "2026-12-05" } }),
     item(3, { date: "2026-12-04", reports: { attack: "2026-12-04" } }),
-  ]));
+  ])).records;
   assert.deepEqual(outlet.attack, { id: "paper-2", date: "2026-11-26", days: 1 });
   assert.deepEqual(outlet.death, { id: "paper-2", date: "2026-12-05", days: 1 });
-  assert.equal(compile(data([item(3)]))[0].death, null);
+  assert.equal(compile(data([item(3)])).records[0].death, null);
 });
 
 test("zero is a result, not an alias for sparse reporting", () => {
   const a = item(1, { signals: neutral });
   const b = item(2, { signals: neutral });
-  assert.equal(compile(data([]))[0].index.value, null);
-  assert.equal(compile(data([a]))[0].index.value, null);
-  assert.equal(compile(data([a, item(2, { signals: { wording: neutral.wording } })]))[0].index.value, null);
-  assert.equal(compile(data([a, b]))[0].index.value, 0);
+  assert.equal(compile(data([])).records[0].index.value, null);
+  assert.equal(compile(data([a])).records[0].index.value, null);
+  assert.equal(compile(data([a, item(2, { signals: { wording: neutral.wording } })])).records[0].index.value, null);
+  assert.equal(compile(data([a, b])).records[0].index.value, 0);
 });
 
 test("dimension means have equal weight; missing observations are not zeroes", () => {
@@ -51,7 +51,7 @@ test("dimension means have equal weight; missing observations are not zeroes", (
     item(2, { signals: { ...neutral, framing: [2, "Definite."], voices: [1, "Mixed."] } }),
     item(3, { signals: { wording: [2, "Loaded."] } }),
     item(4, { review: "paywall" }),
-  ]));
+  ])).records;
   assert.equal(outlet.index.value, 36);
   assert.equal(outlet.index.count, 3);
   assert.deepEqual(outlet.index.parts.map(part => part.count), [3, 2, 2]);
@@ -86,7 +86,7 @@ test("separate case passages in one transcript give one source and at most one L
     passage: "Opening interview", review: undefined,
   });
   const pair = { ids: [liang.id, other.id], analysis: "Same guest.", limit: "Different cases." };
-  const [outlet] = compile(data([other, liang], { comparisons: [pair] }));
+  const [outlet] = compile(data([other, liang], { comparisons: [pair] })).records;
   assert.equal(outlet.sourceCount, 1);
   assert.equal(outlet.comparisons[0].sourceCount, 1);
   assert.deepEqual(outlet.comparisons[0].sources, [liang, other]);
@@ -99,18 +99,37 @@ test("separate case passages in one transcript give one source and at most one L
   }
 });
 
-test("audience responses require matching evidence and never change scoring or dates", () => {
+test("audience context survives without an outlet; only direct matches link to news items", () => {
   const source = item(1, { signals: neutral });
   const input = data([source]);
-  input.reactions = [{
-    outlet: "paper", coverageUrl: source.url, url: "https://example.org/post",
-    date: "2026-12-10", platform: "Forum", observation: "Reader reaction.",
+  input.subjects = {
+    news: { label: "Paper", kind: "outlet", outlets: ["paper"] },
+    across: { label: "National discussion", kind: "cross" },
+  };
+  input.references = {
+    article: { label: "Story", url: source.url },
+    caption: { label: "Caption", url: "https://example.org/caption" },
+  };
+  const post = {
+    id: "reply", subject: "news", coverage: "article", url: "https://example.org/post",
+    date: "2026-12-10", platform: "Reddit", observation: "Reader reaction.",
     context: "Individual response.", access: "Open",
-  }];
-  const [outlet] = compile(input);
-  assert.equal(outlet.reactions[0].coverage.id, source.id);
+  };
+  input.reactions = [
+    post,
+    { ...post, id: "later", url: `${post.url}/2`, coverage: "caption" },
+    { ...post, id: "cross", url: `${post.url}/3`, subject: "across", coverage: undefined, checks: ["article"] },
+  ];
+  const { records: [outlet], reactions } = compile(input);
+  assert.equal(reactions.length, 3);
+  assert.deepEqual(reactions[2].matches, []);
+  assert.equal(outlet.reactions.length, 2);
+  assert.equal(outlet.reactions[0].matches[0].itemId, source.id);
+  assert.equal(outlet.reactions[1].matches[0].itemId, null);
+  assert.equal(outlet.reactions[1].coverage.url, input.references.caption.url);
   assert.equal(outlet.index.value, null);
   assert.equal(outlet.attack, null);
-  input.reactions[0].coverageUrl = "https://example.org/unrelated";
-  assert.throws(() => compile(input), /does not link/);
+  for (const extra of [{ signals: neutral }, { checks: ["unknown"] }, { url: source.url }]) {
+    assert.throws(() => compile({ ...input, reactions: [{ ...post, ...extra }] }), /audience|repeated/);
+  }
 });

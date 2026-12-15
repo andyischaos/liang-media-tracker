@@ -1,4 +1,4 @@
-import { compile, daysAfter, dimensions, events, levels, media, minimum, reviews, scopes } from "./model.mjs";
+import { compile, daysAfter, dimensions, discussions, events, levels, media, minimum, platforms, reviews, scopes } from "./model.mjs";
 
 const repo = "https://github.com/andyischaos/liang-media-tracker";
 const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
@@ -24,7 +24,7 @@ function issue(record) {
 }
 
 function page({ title, description, section, root, through, record, body, interactive = false }) {
-  const nav = [["Coverage", ""], ["Comparisons", "compare/"], ["Methodology", "method/"]];
+  const nav = [["Coverage", ""], ["Comparisons", "compare/"], ["Audience", "audience/"], ["Methodology", "method/"]];
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -65,16 +65,19 @@ function select(name, label, options) {
       `<option value="${h(value)}">${h(text)}</option>`).join("")}</select></label>`;
 }
 
-function filters(comparing = false) {
-  const choices = list => list.map(value => [value, value]);
-  return `<form id="filters" role="search" aria-label="Find ${comparing ? "comparisons" : "outlets"}" hidden>
+function searchForm(label, controls, placeholder = "Search outlets") {
+  return `<form id="filters" role="search" aria-label="Find ${label}" hidden>
     <label class="search">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-      <input type="search" name="q" aria-label="Search outlets" placeholder="Search outlets" autocomplete="off">
+      <input type="search" name="q" aria-label="${placeholder}" placeholder="${placeholder}" autocomplete="off">
     </label>
-    ${comparing ? select("event", "Compare Liang with", [
-      ["", "All comparisons"], ["milwaukee", "Milwaukee mosque attack"], ["floyd", "George Floyd / BLM"],
-    ]) : `
+    ${controls}
+  </form>`;
+}
+
+function filters() {
+  const choices = list => list.map(value => [value, value]);
+  return searchForm("outlets", `
       <button class="refine" type="button" aria-expanded="false" aria-controls="options">Filter &amp; sort <span></span></button>
       <div id="options">
       ${select("medium", "Medium", [["", "All media"], ...choices(media)])}
@@ -86,8 +89,7 @@ function filters(comparing = false) {
       ${select("sort", "Sort outlets by", [
         ["", "Most items"], ["name", "Outlet A–Z"], ["attack", "Earliest attack report"],
         ["death", "Earliest death report"], ["high", "Highest index"], ["low", "Lowest index"],
-      ])}</div>`}
-  </form>`;
+      ])}</div>`);
 }
 
 function resultLine(total, unit, note) {
@@ -96,7 +98,7 @@ function resultLine(total, unit, note) {
     <button type="reset" form="filters" hidden>Clear filters</button>
     <span class="note">${note}</span>
   </div>
-  <p id="no-results" hidden>No matches. Try another outlet name or clear the filters.</p>`;
+  <p id="no-results" hidden>No matches. Try another search or clear the filters.</p>`;
 }
 
 function timing(first, detailed = false) {
@@ -238,7 +240,9 @@ function comparePage(records, through) {
       <a class="text-link" href="../method/#context">Why these cases differ ${arrow}</a>
     </div>
     <section class="directory compare-list" aria-label="Same-outlet comparisons">
-      ${filters(true)}
+      ${searchForm("comparisons", select("event", "Compare Liang with", [
+        ["", "All comparisons"], ["milwaukee", "Milwaukee mosque attack"], ["floyd", "George Floyd / BLM"],
+      ]))}
       ${resultLine(pairs.length, "comparison", reviewed(through))}
       <div id="results">${pairs.join("")}</div>
     </section>`,
@@ -277,13 +281,61 @@ function source(item) {
   </article>`;
 }
 
-function audience(entry) {
-  return `<article class="reaction">
-    <h3>${out(entry.url, entry.platform)} · ${date(entry.date)}</h3>
-    <p>${h(entry.observation)}</p>
-    <p class="note">${h(entry.context)} ${h(entry.access)}</p>
-    ${entry.coverage ? `<a href="#${entry.coverage.id}">Referenced coverage ${arrow}</a>` : ""}
+function response(entry, record) {
+  const { id, subject, platform, observation, context, access, matches, coverage, checks } = entry;
+  const links = coverage ? [coverage, ...checks] : checks;
+  const heading = record ? "h3" : "h2";
+  const search = [subject.label, ...matches.map(m => m.name), observation, context].join(" ");
+  const anchor = `response-${id}`;
+  const restrictions = { X: "X may require sign-in.", Reddit: "Reddit may request browser verification.", YouTube: "Comments may require sign-in." };
+  return `<article class="reaction" id="${anchor}" data-name="${h(search)}" data-platform="${platform}" data-kind="${subject.kind}">
+    <div class="response-meta">
+      <span>${platform} · ${date(entry.date)}${entry.inferred ? ` · <mark>Inferred date</mark>` : ""}</span>
+      ${out(entry.url, `Original ${platform === "X" ? "post" : "discussion"}`)}
+    </div>
+    <${heading}>${h(subject.label)}</${heading}>
+    <div class="response-content">
+      <div><strong class="eyebrow">Audience response</strong><p>${h(observation)}</p></div>
+      <div><strong class="eyebrow">What the sources show</strong><p>${h(context)}</p>
+        ${links.length ? `<div class="citations">${links.map(ref => out(ref.url, ref.label)).join("")}</div>` : ""}
+      </div>
+    </div>
+    <p class="access"><strong>Limits:</strong> ${h(access)} ${restrictions[platform] ?? ""}</p>
+    <div class="response-links">
+      ${matches.filter(match => match.id !== record?.id || match.itemId).map(match => {
+        const path = match.id === record?.id ? "" : (record ? "../../" : "../") + pathFor(match);
+        return `<a href="${path}${match.itemId ? `#${match.itemId}` : ""}">${h(match.name)} ${match.itemId ? "item notes" : "record"} ${arrow}</a>`;
+      }).join("")}
+      <a href="${record ? "../../audience/" : "./"}#${anchor}">Link to this response</a>
+    </div>
   </article>`;
+}
+
+function audiencePage(reactions, through) {
+  const sources = platforms.map(name => [name, `${name} (${reactions.filter(r => r.platform === name).length})`]);
+  return page({
+    through, title: "Audience", section: "Audience", root: "../", interactive: true,
+    description: "Read public responses to coverage of Jacky Liang with source checks, counterexamples and access limits.",
+    body: `<div class="page-heading">
+      <p class="eyebrow">Audience · ${reviewed(through)}</p>
+      <h1>What people <em>questioned.</em></h1>
+      <p class="deck">These public posts, comments and follow-ups are examples, not a poll or a count of independent people. We compare each with the available record. None affect Liang’s Index.</p>
+      <details class="reading-note">
+        <summary>How we selected and dated responses</summary>
+        <p>We looked for public discussion in English and Chinese about wording, visibility, guests, clips and comparisons. The sample includes replies that dispute earlier claims. Multiple entries can come from one thread or account. We can’t verify identities, affiliations or what someone read or watched.</p>
+        <p>We paraphrase rather than display handles. A source linked for context is not necessarily one the reader cited. Dates for Reddit and X use New York time. YouTube dates are estimates from relative ages and upload dates. Wenxuecity dates follow the page without an identified time zone.</p>
+        <p>Searches and replies were sometimes restricted. Links can require sign-in or browser verification and may show names or disturbing material. We do not embed posts or footage.</p>
+      </details>
+      <nav class="jump" aria-label="Selected discussions">${reactions.filter(entry => entry.highlight).map(entry =>
+        `<a href="./#response-${entry.id}">${h(entry.highlight)}</a>`).join("")}</nav>
+    </div>
+    <section class="directory audience-list" aria-label="Audience responses">
+      ${searchForm("responses", select("kind", "Discussion type", [["", "All discussions"], ...Object.entries(discussions)])
+        + select("platform", "Platform", [["", "All platforms"], ...sources]), "Search outlets, programs or topics")}
+      ${resultLine(reactions.length, "response", "Most recent dates first · Original links may require sign-in or browser verification")}
+      <div id="results">${reactions.map(entry => response(entry)).join("")}</div>
+    </section>`,
+  });
 }
 
 function scorecard(record) {
@@ -337,8 +389,8 @@ function outletPage(record, through) {
         </section>` : ""}
         ${reactions.length ? `<section id="audience" class="block">
           <h2>Audience reactions</h2>
-          <p>These are individual public responses, not a poll or proof of bias. They never count toward the index.</p>
-          ${reactions.map(audience).join("")}
+          <p>These examples include follow-ups, not independent votes. They never count toward the index. <a href="../../audience/">All audience discussions</a></p>
+          ${reactions.map(entry => response(entry, record)).join("")}
         </section>` : ""}
         <p class="correction-note">Missing a report or spotted an error? <a href="${issue(record)}">Suggest a correction on GitHub ↗</a></p>
       </div>
@@ -396,7 +448,7 @@ function methodPage(through) {
         <h2>Limits and corrections</h2>
         <p>This is a selected sample, not a census. The review date identifies this edition, not a guarantee that we captured every report by the end of that day. News sites change, and searches can miss local editions, broadcasts, earlier headlines and corrections. Each record explains what we could check. Absence here does not prove silence.</p>
         <p>Network, affiliate and wire reporting are distinct. A television newsroom’s article is not proof of airtime. A transcript cannot verify what appeared on screen. We link to publishers rather than embedding footage; external pages can change or contain disturbing material. We note access barriers, not ways around them.</p>
-        <p>Audience responses are individual observations, not representative polling or evidence that a criticism is true. Editorial coding involves judgment. Read the linked sources and item-level reasons before comparing small samples.</p>
+        <p><a href="../audience/">Audience responses</a> are selected examples and follow-ups, not independent votes or evidence that a criticism is true. Editorial coding involves judgment. Read the linked sources and item-level reasons before comparing small samples.</p>
         <p><a href="${issue()}">Suggest a correction on GitHub ↗</a> with the outlet, date and source. Issues are public. Do not include private information, minors’ identities or graphic footage.</p>
       </section>
     </article>`,
@@ -404,11 +456,12 @@ function methodPage(through) {
 }
 
 export function render(input) {
-  const records = compile(input);
+  const { records, reactions } = compile(input);
   const { through } = input;
   const pages = new Map([
     ["index.html", home(records, through)],
     ["compare/index.html", comparePage(records, through)],
+    ["audience/index.html", audiencePage(reactions, through)],
     ["method/index.html", methodPage(through)],
   ]);
   for (const record of records) {

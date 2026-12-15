@@ -27,6 +27,8 @@ export const reviews = {
 
 export const media = ["Newspaper", "Television", "Radio", "Wire", "Digital", "Magazine"];
 export const scopes = ["US national", "US local", "International"];
+export const discussions = { cross: "Across outlets", program: "Programs", outlet: "Individual outlets" };
+export const platforms = ["Reddit", "X", "YouTube", "Wenxuecity"];
 
 export function daysAfter(date, event) {
   return (Date.parse(date) - Date.parse(events[event].date)) / 86_400_000;
@@ -138,10 +140,64 @@ function earliest(items, event) {
   return first;
 }
 
-export function compile({ through, outlets, reactions = [] }) {
+function audienceFor({ through, reactions = [], subjects = {}, references = {} }, records, news) {
+  check(Array.isArray(reactions), "Invalid reactions list");
+  const byOutlet = new Map(records.map(record => [record.id, record]));
+  for (const [key, subject] of Object.entries(subjects)) {
+    fields(subject, ["label", "kind"], key);
+    check(Object.hasOwn(discussions, subject.kind), `${key}: unknown discussion type`);
+    const ids = subject.outlets ?? [];
+    check(Array.isArray(ids) && ids.length === new Set(ids).size && ids.every(id => byOutlet.has(id)),
+      `${key}: unknown or repeated audience outlet`);
+  }
+  for (const [key, source] of Object.entries(references)) {
+    fields(source, ["label", "url"], key);
+    link(source.url, key);
+  }
+
+  const posts = new Set();
+  const ids = new Set();
+  const entries = reactions.map(reaction => {
+    const { id, platform, coverage, checks = [] } = reaction;
+    fields(reaction, ["id", "subject", "url", "date", "platform", "observation", "context", "access"], "Reaction");
+    check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) && !ids.has(id), `Invalid or repeated reaction ID: ${id}`);
+    ids.add(id);
+    check(!reaction.signals && !reaction.reports, `${id}: audience material cannot be rated or timed as coverage`);
+    check(platforms.includes(platform) && Object.hasOwn(subjects, reaction.subject), `${id}: unknown platform or subject`);
+    day(reaction.date, events.attack.date, through, id);
+    check(reaction.inferred === undefined || typeof reaction.inferred === "boolean", `${id}: invalid date precision`);
+    const post = link(reaction.url, id);
+    const address = new URL(reaction.url);
+    if (platform === "YouTube") check(address.searchParams.get("lc"), `${id}: missing comment link`);
+    const key = platform === "Wenxuecity" ? post + address.hash : post;
+    check(!posts.has(key) && !news.has(post), `${id}: repeated reaction or news source`);
+    posts.add(key);
+
+    const subject = subjects[reaction.subject];
+    check(Array.isArray(checks), `${id}: invalid supporting links`);
+    const citations = coverage === undefined ? checks : [coverage, ...checks];
+    check(citations.length === new Set(citations).size && citations.every(ref => Object.hasOwn(references, ref)),
+      `${id}: unknown or repeated audience reference`);
+    const related = references[coverage];
+    const direct = related && news.get(link(related.url, id))?.find(entry => entry.item.case === "liang");
+    const targets = subject.outlets ?? (direct ? [direct.outlet] : []);
+    check(!direct || targets.includes(direct.outlet), `${id}: coverage belongs to a different outlet`);
+    const matches = targets.map(outlet => ({
+      id: outlet, name: byOutlet.get(outlet).name, itemId: direct?.outlet === outlet ? direct.item.id : null,
+    }));
+    return { ...reaction, subject, coverage: related, checks: checks.map(ref => references[ref]), matches };
+  }).sort((a, b) => b.date.localeCompare(a.date));
+
+  for (const entry of entries) {
+    for (const match of entry.matches) byOutlet.get(match.id).reactions.push(entry);
+  }
+  return entries;
+}
+
+export function compile(input) {
+  const { through, outlets } = input;
   day(through, events.attack.date, "9999-12-31", "Review cutoff");
   check(Array.isArray(outlets) && outlets.length, "No outlets to publish");
-  check(Array.isArray(reactions), "Invalid reactions list");
   const ids = new Set();
   const urls = new Map();
   const records = outlets.map(outlet => {
@@ -178,22 +234,6 @@ export function compile({ through, outlets, reactions = [] }) {
       reactions: [],
     };
   });
-  const posts = new Set();
-  for (const reaction of reactions) {
-    fields(reaction, ["outlet", "url", "date", "platform", "observation", "context", "access"], "Reaction");
-    const record = records.find(outlet => outlet.id === reaction.outlet);
-    check(record, `Unknown reaction outlet: ${reaction.outlet}`);
-    day(reaction.date, events.attack.date, through, reaction.outlet);
-    const post = link(reaction.url, reaction.outlet);
-    check(!posts.has(post) && !urls.has(post), `${reaction.outlet}: repeated reaction or news source`);
-    posts.add(post);
-    let coverage;
-    if (reaction.coverageUrl) {
-      const key = link(reaction.coverageUrl, reaction.outlet);
-      coverage = record.liang.find(item => link(item.url, item.id) === key);
-      check(coverage, `${reaction.outlet}: reaction does not link to a recorded Liang item`);
-    }
-    record.reactions.push({ ...reaction, coverage });
-  }
-  return records.sort((a, b) => b.liang.length - a.liang.length || a.name.localeCompare(b.name, "en"));
+  records.sort((a, b) => b.liang.length - a.liang.length || a.name.localeCompare(b.name, "en"));
+  return { records, reactions: audienceFor(input, records, urls) };
 }
