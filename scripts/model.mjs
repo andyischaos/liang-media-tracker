@@ -74,7 +74,7 @@ export function uniqueSourceCount(items) {
 }
 
 function distinctPassage(a, b) {
-  return a.case !== b.case && a.date === b.date && a.time === b.time && a.format === b.format
+  return a.case !== b.case && a.date === b.date && a.time === b.time
     && a.passage && b.passage && a.passage.trim().toLowerCase() !== b.passage.trim().toLowerCase();
 }
 
@@ -103,6 +103,7 @@ function validateItem(item, outlet, through, urls) {
   for (const name of ["by", "words", "voices", "visuals", "passage"]) {
     if (item[name] !== undefined) fields(item, [name], id);
   }
+  if (item.sampled !== undefined) check(item.sampled === true && text(item.visuals), `${id}: video sample needs visual notes`);
   const key = link(item.url, id);
   const previous = urls.get(key) ?? [];
   check(previous.every(entry => entry.outlet === outlet.id && distinctPassage(entry.item, item)),
@@ -238,12 +239,17 @@ export function compile(input) {
     const pairs = comparisons.map(pair => {
       fields(pair, ["analysis", "limit"], `${id} comparison`);
       validateLinks(pair.links, id);
-      check(Array.isArray(pair.ids) && new Set(pair.ids).size === pair.ids.length
+      check(Array.isArray(pair.ids) && pair.ids.length >= 2 && new Set(pair.ids).size === pair.ids.length
         && pair.ids.every(key => byId.has(key)), `${id}: invalid comparison references`);
       const sources = pair.ids.map(key => byId.get(key));
-      check(sources.some(item => item.case === "liang") && sources.some(item => item.case !== "liang"),
-        `${id}: comparison needs Liang and a different case`);
-      return { ...pair, sources, sourceCount: uniqueSourceCount(sources) };
+      const kind = pair.kind ?? "cross";
+      if (kind === "within") {
+        check(sources.every(item => item.case === "liang"), `${id}: within-case comparison must be Liang only`);
+      } else {
+        check(kind === "cross" && sources.some(item => item.case === "liang") && sources.some(item => item.case !== "liang"),
+          `${id}: comparison needs Liang and a different case`);
+      }
+      return { ...pair, kind, sources, sourceCount: uniqueSourceCount(sources) };
     });
     const sorted = [...items].sort((a, b) => a.date.localeCompare(b.date));
     const liang = sorted.filter(item => item.case === "liang");

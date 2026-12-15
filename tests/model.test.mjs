@@ -78,12 +78,25 @@ test("invalid dates, repeated sources, bad links and broken comparisons fail the
   assert.throws(() => compile(data([item(1), item(2)], { comparisons: [pair] })), /different case/);
 });
 
+test("an explicitly within-Liang comparison includes social context without adding a rating or starting a clock", () => {
+  const post = item(1, { review: "social", dateBasis: "social" });
+  const report = item(2, { date: "2026-12-05", reports: { death: "2026-12-05" }, signals: neutral });
+  const pair = { kind: "within", ids: [post.id, report.id], analysis: "Two formats.", limit: "Different times." };
+  const [outlet] = compile(data([post, report], { comparisons: [pair] })).records;
+  assert.equal(outlet.comparisons[0].kind, "within");
+  assert.equal(outlet.index.value, null);
+  assert.equal(outlet.death.id, report.id);
+  assert.throws(() => compile(data([post, item(2, { case: "floyd", review: undefined })], { comparisons: [pair] })), /Liang only/);
+  assert.throws(() => compile(data([post], { comparisons: [{ ...pair, ids: [post.id] }] })), /references/);
+  assert.throws(() => compile(data([{ ...post, reports: { death: post.date } }])), /milestone/);
+});
+
 test("separate case passages in one transcript give one source and at most one Liang rating", () => {
   const shared = { format: "Transcript", date: "2026-12-13", url: "https://example.org/episode" };
   const liang = item(1, { ...shared, passage: "Subway questions", signals: neutral });
   const other = item(2, {
     ...shared, url: `${shared.url}?utm_source=test#opening`, case: "milwaukee",
-    passage: "Opening interview", review: undefined,
+    passage: "Opening interview", format: "News brief", review: undefined,
   });
   const pair = { ids: [liang.id, other.id], analysis: "Same guest.", limit: "Different cases." };
   const [outlet] = compile(data([other, liang], { comparisons: [pair] })).records;

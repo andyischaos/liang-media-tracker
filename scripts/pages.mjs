@@ -24,7 +24,7 @@ function issue(record) {
 }
 
 function page({ title, description, section, root, through, record, body, interactive = false }) {
-  const nav = [["Coverage", ""], ["Comparisons", "compare/"], ["Audience", "audience/"], ["Methodology", "method/"]];
+  const nav = [["Coverage", ""], ["Sources", "sources/"], ["Compare", "compare/"], ["Audience", "audience/"], ["Method", "method/"]];
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -84,7 +84,7 @@ function filters() {
       ${select("scope", "Scope", [["", "All regions"], ...choices(scopes)])}
       ${select("evidence", "Evidence available", [
         ["", "All records"], ["liang", "Liang items"], ["rated", "Index available"],
-        ["pairs", "With comparisons"], ["reactions", "Audience reactions"], ["gap", "No Liang item found"],
+        ["cross", "Across cases"], ["within", "Within Liang"], ["reactions", "Audience reactions"], ["gap", "No Liang item found"],
       ])}
       ${select("sort", "Sort outlets by", [
         ["", "Most items"], ["name", "Outlet A–Z"], ["attack", "Earliest attack report"],
@@ -95,6 +95,7 @@ function filters() {
 function resultLine(total, unit, note) {
   return `<div class="results-line">
     <span id="total" role="status" data-unit="${unit}">${count(total, unit)}</span>
+    ${unit === "outlet" ? `<a id="find-sources" class="text-link" href="sources/">Find guests &amp; clips ${arrow}</a>` : ""}
     <button type="reset" form="filters" hidden>Clear filters</button>
     <span class="note">${note}</span>
   </div>
@@ -123,11 +124,17 @@ function meta(record) {
   return `${h(record.medium)} <span aria-hidden="true">·</span> ${h(record.scope === "International" ? record.country : record.scope)}`;
 }
 
+function pairCounts(comparisons) {
+  const within = comparisons.filter(pair => pair.kind === "within").length;
+  const cross = comparisons.length - within;
+  return [cross && `${cross} cross-case`, within && `${within} within Liang`].filter(Boolean).join(" · ");
+}
+
 function row(record) {
   const { index, attack, death, comparisons, reactions, liang } = record;
   const flags = [liang.length ? "liang" : "gap"];
   if (index.value !== null) flags.push("rated");
-  if (comparisons.length) flags.push("pairs");
+  flags.push(...new Set(comparisons.map(pair => pair.kind)));
   if (reactions.length) flags.push("reactions");
   return `<tr data-name="${searchText(record)}" data-medium="${record.medium}" data-scope="${record.scope}"
       data-evidence="${flags.join(" ")}" data-attack="${attack?.date ?? ""}" data-death="${death?.date ?? ""}"
@@ -136,7 +143,7 @@ function row(record) {
     <td><span class="cell-label">Attack report</span>${timing(attack)}</td>
     <td><span class="cell-label">Death report</span>${timing(death)}</td>
     <td class="amount"><span class="cell-label">Liang items</span><strong>${liang.length}</strong>
-      <small>${comparisons.length ? count(comparisons.length, "comparison") : count(record.sourceCount - liang.length, "other source")}</small></td>
+      <small>${comparisons.length ? pairCounts(comparisons) : count(record.sourceCount - liang.length, "other source")}</small></td>
     <td><span class="cell-label">Liang’s Index</span>${score(record)}</td>
     <td class="go">${arrow}</td>
   </tr>`;
@@ -220,18 +227,21 @@ function citations(links) {
 function comparison(record, pair, listing = false) {
   const path = listing ? `../${pathFor(record)}` : "";
   const id = pairId(record, pair);
+  const within = pair.kind === "within";
+  const tags = within ? "within" : `cross ${pair.sources.map(item => item.case).join(" ")}`;
   return `<article class="comparison" id="${listing ? `${record.id}-${id}` : id}"
-      data-name="${searchText(record)}" data-event="${pair.sources.map(item => item.case).join(" ")}">
+      data-name="${searchText(record)}" data-event="${tags}">
+    <div class="pair-kind">${within ? "Within Liang · formats and voices" : "Across cases"}</div>
     ${listing ? `<h2><a href="${path}#${id}">${h(record.name)} ${arrow}</a></h2>` : ""}
     ${sharedSources(pair.sources, pair.sourceCount)}
     <div class="sides">${pair.sources.map(item => `
       <section>
-        <span class="eyebrow">${h(caseLabel(item))}</span>
+        <span class="eyebrow">${h(within ? item.format : caseLabel(item))}</span>
         <small>${comparisonDate(item)}</small>
         <h3>${out(item.url, item.title)}</h3>
         ${passage(item)}
         <p>${h(item.words ?? item.observation)}</p>
-        <a class="text-link" href="${path}#${item.id}">${h(item.format)} · Review notes ${arrow}</a>
+        <a class="text-link" href="${path}#${item.id}">${within ? "" : h(item.format) + " · "}Review notes ${arrow}</a>
       </section>`).join("")}</div>
     <p><strong>What stands out:</strong> ${h(pair.analysis)}</p>
     <p class="limit"><strong>Limit:</strong> ${h(pair.limit)}</p>
@@ -240,24 +250,83 @@ function comparison(record, pair, listing = false) {
 }
 
 function comparePage(records, through) {
-  const pairs = records.flatMap(record => record.comparisons.map(pair => comparison(record, pair, true)));
+  const pairs = records.flatMap(record => record.comparisons);
   const highlights = records.flatMap(record => record.comparisons.filter(pair => pair.highlight)
     .map(pair => `<a href="./#${record.id}-${pairId(record, pair)}">${h(pair.highlight)}</a>`));
   return page({
-    through, title: "Comparisons", section: "Comparisons", root: "../", interactive: true,
+    through, title: "Comparisons", section: "Compare", root: "../", interactive: true,
     description: "Read same-outlet comparisons with the Milwaukee mosque attack and the killing of George Floyd and the 2020 Black Lives Matter protests.",
     body: `<div class="page-heading">
-      <p class="eyebrow">Side by side</p><h1>One outlet, <em>different cases.</em></h1>
-      <p class="deck">Compare Liang reporting with coverage of the Milwaukee mosque attack or George Floyd’s killing and the 2020 Black Lives Matter protests. Differences in facts and timing matter. These comparisons do not change the index.</p>
+      <p class="eyebrow">Side by side</p><h1>One outlet, <em>different stories.</em></h1>
+      <p class="deck">Compare Liang coverage with reporting on the Milwaukee mosque attack or George Floyd’s killing and the 2020 Black Lives Matter protests. “Within Liang” compares guests and formats on this case alone. Neither kind changes the index.</p>
       <a class="text-link" href="../method/#context">Why these cases differ ${arrow}</a>
       ${highlights.length ? `<nav class="jump" aria-label="Selected comparisons">${highlights.join("")}</nav>` : ""}
     </div>
     <section class="directory compare-list" aria-label="Same-outlet comparisons">
-      ${searchForm("comparisons", select("event", "Compare Liang with", [
-        ["", "All comparisons"], ["milwaukee", "Milwaukee mosque attack"], ["floyd", "George Floyd / BLM"],
+      ${searchForm("comparisons", select("event", "Comparison type or case", [
+        ["", "All comparisons"], ["cross", "Across cases"], ["milwaukee", "Milwaukee mosque attack"],
+        ["floyd", "George Floyd / BLM"], ["within", "Within Liang · formats and voices"],
       ]))}
-      ${resultLine(pairs.length, "comparison", reviewed(through))}
-      <div id="results">${pairs.join("")}</div>
+      ${resultLine(pairs.length, "comparison", `Full sample: ${pairCounts(pairs)} · ${reviewed(through)}`)}
+      <div id="results">${records.flatMap(record => record.comparisons.map(pair => comparison(record, pair, true))).join("")}</div>
+    </section>`,
+  });
+}
+
+function sourceResult(record, item) {
+  const tags = [];
+  if (item.voices) tags.push("voices");
+  if (item.sampled) tags.push("sampled");
+  if (item.sampled || item.clip || ["aired", "upload", "listing"].includes(item.dateBasis)) tags.push("program");
+  if (item.signals) tags.push("rated");
+  const notes = `../${pathFor(record)}#${item.id}`;
+  return `<article class="result" data-event="${item.case}" data-medium="${record.medium}" data-evidence="${tags.join(" ")}">
+    <div>
+      <strong>${h(record.name)}</strong>
+      <small>${h(caseLabel(item))}</small>
+      <small>${date(item.date)}${item.dateBasis ? ` · ${dateBases[item.dateBasis]}` : ""}</small>
+    </div>
+    <div>
+      <h2><a href="${notes}">${h(item.title)}</a></h2>
+      <p class="byline">${h([item.format, item.by].filter(Boolean).join(" · "))}</p>
+      <p>${h(item.voices ?? item.observation)}</p>
+      <div class="citations">
+        <a href="${notes}">Read source notes ${arrow}</a>
+        ${out(item.url, "Open original")}
+        ${item.clip ? out(item.clip.url, item.clip.label) : ""}
+      </div>
+    </div>
+  </article>`;
+}
+
+function sourcesPage(records, through) {
+  const items = records.flatMap(record => record.items.map(item => ({ record, item })));
+  items.sort((a, b) => b.item.date.localeCompare(a.item.date));
+  const unique = records.reduce((n, record) => n + record.sourceCount, 0);
+  const options = select("event", "Case", [
+    ["", "All cases"], ["liang", "Jacky Liang"], ["milwaukee", "Milwaukee"], ["floyd", "George Floyd / BLM"],
+  ]) + select("medium", "Outlet medium", [["", "All media"], ...media.map(name => [name, name])])
+    + select("evidence", "Material", [
+      ["", "All material"], ["program", "Shows & clips"], ["sampled", "Video samples"], ["voices", "Speaker notes"], ["rated", "Rated reports"],
+    ]);
+  return page({
+    through, title: "Source finder", section: "Sources", root: "../", interactive: true,
+    description: "Search source notes by guest, presenter, show, article or outlet. Open the original or go directly to a segment’s context.",
+    body: `<div class="page-heading">
+      <p class="eyebrow">Source finder · ${reviewed(through)}</p>
+      <h1>Guests, clips <em>&amp; reports.</em></h1>
+      <p class="deck">Search by guest, host, show, headline or outlet. Open the notes for interview context, time cues and what was actually viewed. Original links may contain disturbing material.</p>
+      <nav class="jump search-examples" aria-label="Example searches" hidden>
+        <a href="?q=Susan+Zhuang">Susan Zhuang</a>
+        <a href="?q=Meet+the+Press">Meet the Press</a>
+        <a href="?q=The+Lead&amp;medium=Television&amp;evidence=program">The Lead</a>
+        <a href="?evidence=sampled">Muted video samples</a>
+      </nav>
+    </div>
+    <section class="directory source-list" aria-label="Source directory">
+      ${searchForm("sources", options, "Search guests, shows and stories")}
+      ${resultLine(items.length, "item", `Full sample: ${count(unique, "unique source")} · A single episode can have several case entries`)}
+      <div id="results">${items.map(({ record, item }) => sourceResult(record, item)).join("")}</div>
     </section>`,
   });
 }
@@ -279,7 +348,7 @@ function source(item) {
   const updates = Object.entries(item.reports ?? {}).filter(([, day]) => day !== item.date);
   return `<article class="source" id="${item.id}">
     <div class="source-heading">${item.case !== "liang" ? `<span class="eyebrow">${h(caseLabel(item))}</span>` : ""}
-      <span>${itemDate(item)}</span> · ${item.dateBasis ? `${dateBases[item.dateBasis]} · ` : ""}${h(item.format)}
+      <span>${itemDate(item)}</span> · ${item.dateBasis ? `${dateBases[item.dateBasis]} · ` : ""}${h(item.format)}${item.sampled ? " · Muted video sample" : ""}
       <a href="#${item.id}" aria-label="Link to notes on ${h(item.title)}">#</a>
     </div>
     <h3>${out(item.url, item.title)}</h3>
@@ -382,7 +451,7 @@ function outletPage(record, through) {
       ${sharedSources(record.items, record.sourceCount)}
       <nav class="jump" aria-label="On this page">
         <a href="#liang">Liang items (${liang.length})</a>
-        ${comparisons.length ? `<a href="#comparisons">Comparisons (${comparisons.length})</a>` : ""}
+        ${comparisons.length ? `<a href="#comparisons">Comparisons (${pairCounts(comparisons)})</a>` : ""}
         ${other.length ? `<a href="#context">Other cases (${other.length})</a>` : ""}
         ${reactions.length ? `<a href="#audience">Audience (${reactions.length})</a>` : ""}
       </nav>
@@ -417,7 +486,7 @@ function methodPage(through) {
   const statement = "https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/";
   const charges = "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/";
   return page({
-    through, title: "Methodology", section: "Methodology", root: "../",
+    through, title: "Methodology", section: "Method", root: "../",
     description: "The dates, editorial judgments, review thresholds and limitations behind Liang’s Media Tracker.",
     body: `<article class="method">
       <div class="page-heading">
@@ -464,7 +533,9 @@ function methodPage(through) {
       <section class="block" id="limits">
         <h2>Limits and corrections</h2>
         <p>This is a selected sample, not a census. The review date identifies this edition, not a guarantee that we captured every report by the end of that day. News sites change, and searches can miss local editions, broadcasts, earlier headlines and corrections. Each record explains what we could check. Absence here does not prove silence.</p>
-        <p>Network, affiliate and wire reporting are distinct. A television newsroom’s article is not proof of airtime. A transcript cannot verify what appeared on screen. We link to publishers rather than embedding footage; external pages can change or contain disturbing material. We note access barriers, not ways around them.</p>
+        <p>ABC News, ABS-CBN News and NPR are separate organizations. No current outlet matching “NBR” was confirmed. If it refers to <em>Nightly Business Report</em>, ${out("https://www.sopbs.org/announcements/nbr-says-goodnight/", "Southern Oregon PBS")} dates its final episode to December 2019.</p>
+        <p>Network, affiliate and wire reporting are distinct. A website story or video upload is not proof of airtime. A broadcast date identifies the program edition. A relay clock, chapter marker or clip offset helps locate a passage; it is not a measure of airtime. <a href="../sources/">Search guests and programs</a> for the source notes.</p>
+        <p>A transcript cannot verify what appeared on screen. Where we checked selected frames, the notes identify the specific muted video sample and distinguish visible labels from captioned speech. We link rather than embedding footage; external pages can change or contain disturbing material.</p>
         <p><a href="../audience/">Audience responses</a> are selected examples and follow-ups, not independent votes or evidence that a criticism is true. Editorial coding involves judgment. Read the linked sources and item-level reasons before comparing small samples.</p>
         <p><a href="${issue()}">Suggest a correction on GitHub ↗</a> with the outlet, date and source. Issues are public. Do not include private information, minors’ identities or graphic footage.</p>
       </section>
@@ -477,6 +548,7 @@ export function render(input) {
   const { through } = input;
   const pages = new Map([
     ["index.html", home(records, through)],
+    ["sources/index.html", sourcesPage(records, through)],
     ["compare/index.html", comparePage(records, through)],
     ["audience/index.html", audiencePage(reactions, through)],
     ["method/index.html", methodPage(through)],

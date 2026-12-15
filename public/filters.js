@@ -5,8 +5,11 @@ const clear = document.querySelector("button[form=filters]");
 const refine = form.querySelector(".refine");
 const empty = document.getElementById("no-results");
 const rows = Array.from(results.children);
+const finder = document.getElementById("find-sources");
+const examples = document.querySelector(".search-examples");
 const url = new URL(location.href);
 const normalize = value => value.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
+const names = new Map(rows.map(row => [row, normalize(row.dataset.name ?? row.textContent)]));
 
 for (const control of form.querySelectorAll("[name]")) {
   const value = url.searchParams.get(control.name);
@@ -33,7 +36,7 @@ function update() {
   let matches = 0;
   for (const row of rows) {
     const data = row.dataset;
-    row.hidden = !normalize(data.name).includes(search)
+    row.hidden = !names.get(row).includes(search)
       || (values.medium && values.medium !== data.medium)
       || (values.scope && values.scope !== data.scope)
       || (values.kind && values.kind !== data.kind)
@@ -47,6 +50,7 @@ function update() {
     previousSort = sort;
   }
   total.textContent = `${matches === rows.length ? matches : `${matches} of ${rows.length}`} ${total.dataset.unit}${rows.length === 1 ? "" : "s"}`;
+  if (finder) finder.href = values.q ? `sources/?${new URLSearchParams({ q: values.q })}` : "sources/";
   clear.hidden = !Object.values(values).some(Boolean);
   if (refine) {
     const active = [values.medium, values.scope, values.evidence, sort].filter(Boolean).length;
@@ -74,3 +78,4 @@ form.addEventListener("reset", () => {
 });
 update();
 form.hidden = false;
+if (examples) examples.hidden = false;

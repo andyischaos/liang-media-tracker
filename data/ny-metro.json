@@ -1073,6 +1073,7 @@
         },
         {
           "id": "cbsnewyork-liang-ramos",
+          "dateBasis": "upload",
           "case": "liang",
           "date": "2026-12-04",
           "time": "2026-12-04T23:51:00-05:00",
@@ -1200,6 +1201,7 @@
         },
         {
           "id": "cbsnewyork-milwaukee-ramos",
+          "dateBasis": "upload",
           "case": "milwaukee",
           "date": "2026-12-11",
           "time": "2026-12-11T17:12:00-05:00",
@@ -1280,6 +1282,7 @@
         },
         {
           "id": "fox5ny-liang-sarni",
+          "dateBasis": "upload",
           "case": "liang",
           "date": "2026-12-03",
           "time": "2026-12-03T14:41:33-05:00",
@@ -1386,6 +1389,7 @@
         },
         {
           "id": "fox5ny-liang-bridge-video",
+          "dateBasis": "upload",
           "case": "liang",
           "date": "2026-12-05",
           "time": "2026-12-05T18:19:42-05:00",
@@ -1403,6 +1407,7 @@
         },
         {
           "id": "fox5ny-liang-da-video",
+          "dateBasis": "upload",
           "case": "liang",
           "date": "2026-12-14",
           "time": "2026-12-14T17:16:03-05:00",
@@ -1463,6 +1468,7 @@
         },
         {
           "id": "fox5ny-floyd-video",
+          "dateBasis": "upload",
           "case": "floyd",
           "date": "2020-06-02",
           "time": "2020-06-02T22:00:00-04:00",
@@ -1474,6 +1480,7 @@
         },
         {
           "id": "fox5ny-milwaukee-video",
+          "dateBasis": "upload",
           "case": "milwaukee",
           "date": "2026-12-11",
           "time": "2026-12-11T16:13:00-05:00",
@@ -2123,6 +2130,7 @@
         },
         {
           "id": "nbcnewyork-liang-clip",
+          "dateBasis": "upload",
           "case": "liang",
           "date": "2026-12-04",
           "time": "2026-12-04T21:35:33-05:00",
@@ -2281,6 +2289,7 @@
         },
         {
           "id": "nbcnewyork-milwaukee-video",
+          "dateBasis": "upload",
           "case": "milwaukee",
           "date": "2026-12-11",
           "time": "2026-12-11T17:54:54-05:00",
@@ -2581,6 +2590,7 @@
       "items": [
         {
           "id": "wnyc-liang-nycnow",
+          "dateBasis": "listing",
           "case": "liang",
           "date": "2026-12-09",
           "time": "2026-12-09T16:44:55-05:00",
@@ -2628,6 +2638,7 @@
         },
         {
           "id": "wnyc-floyd-mayor",
+          "dateBasis": "listing",
           "case": "floyd",
           "date": "2020-06-05",
           "title": "Ask The Mayor · The Brian Lehrer Show",
@@ -2907,6 +2918,7 @@
       "items": [
         {
           "id": "thecity-liang-call",
+          "dateBasis": "listing",
           "case": "liang",
           "date": "2026-12-07",
           "time": "2026-12-07T13:05:43-05:00",
@@ -2926,6 +2938,7 @@
         },
         {
           "id": "thecity-liang-trains",
+          "dateBasis": "listing",
           "case": "liang",
           "date": "2026-12-14",
           "time": "2026-12-14T12:39:11-05:00",

@@ -1,10 +1,10 @@
 {
   "subjects": {
-    "abc": { "label": "ABC News", "kind": "outlet" },
+    "abc": { "label": "ABC News", "kind": "outlet", "outlets": ["abc"] },
     "us": { "label": "Across US outlets", "kind": "cross" },
-    "cnn-fox": { "label": "CNN and Fox News", "kind": "cross" },
+    "cnn-fox": { "label": "CNN and Fox News", "kind": "cross", "outlets": ["cnn", "fox-news"] },
     "international": { "label": "US and international coverage", "kind": "cross" },
-    "cnn": { "label": "CNN", "kind": "outlet" },
+    "cnn": { "label": "CNN", "kind": "outlet", "outlets": ["cnn"] },
     "wenxuecity": { "label": "Wenxuecity", "kind": "outlet" },
     "tmz": { "label": "TMZ", "kind": "outlet" },
     "uk": { "label": "British coverage", "kind": "cross" },
@@ -14,9 +14,9 @@
     "daily-show": { "label": "The Daily Show", "kind": "program" },
     "code-switch": { "label": "Code Switch · NPR", "kind": "program" },
     "post": { "label": "New York Post", "kind": "outlet", "outlets": ["nypost"] },
-    "meet-the-press": { "label": "Meet the Press · NBC News", "kind": "program" },
+    "meet-the-press": { "label": "Meet the Press · NBC News", "kind": "program", "outlets": ["nbc"] },
     "china": { "label": "Chinese coverage", "kind": "cross" },
-    "cbs": { "label": "CBS News · Courthouse caption", "kind": "outlet" },
+    "cbs": { "label": "CBS News · Courthouse caption", "kind": "outlet", "outlets": ["cbs"] },
     "cbs-ny": { "label": "CBS New York · Subway footage", "kind": "outlet", "outlets": ["cbsnewyork"] },
     "inside-edition": { "label": "Inside Edition", "kind": "program" }
   },
