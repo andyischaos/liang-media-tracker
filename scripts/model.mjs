@@ -61,6 +61,15 @@ function link(value, label) {
   return url.hostname.replace(/^www\./, "") + url.pathname.replace(/\/$/, "") + url.search;
 }
 
+export function uniqueSourceCount(items) {
+  return new Set(items.map(item => link(item.url, item.id))).size;
+}
+
+function distinctPassage(a, b) {
+  return a.case !== b.case && a.date === b.date && a.time === b.time && a.format === b.format
+    && a.passage && b.passage && a.passage.trim().toLowerCase() !== b.passage.trim().toLowerCase();
+}
+
 function validateItem(item, outlet, through, urls) {
   const { id, date, time, review, reports, signals } = item;
   fields(item, ["id", "date", "title", "url", "format", "access", "observation"], outlet.id);
@@ -73,12 +82,15 @@ function validateItem(item, outlet, through, urls) {
       && /T([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?(Z|[+-]\d\d:[0-5]\d)$/.test(time)
       && Number.isFinite(Date.parse(time)), `${id}: time must match date and include its offset`);
   }
-  const key = link(item.url, id);
-  check(!urls.has(key), `${id}: repeated source URL ${item.url}`);
-  urls.add(key);
-  for (const name of ["by", "words", "voices", "visuals"]) {
+  for (const name of ["by", "words", "voices", "visuals", "passage"]) {
     if (item[name] !== undefined) fields(item, [name], id);
   }
+  const key = link(item.url, id);
+  const previous = urls.get(key) ?? [];
+  check(previous.every(entry => entry.outlet === outlet.id && distinctPassage(entry.item, item)),
+    `${id}: repeated source URL without distinct cross-case passages ${item.url}`);
+  previous.push({ outlet: outlet.id, item });
+  urls.set(key, previous);
   if (item.clip !== undefined) {
     fields(item.clip, ["label", "url"], id);
     link(item.clip.url, id);
@@ -131,7 +143,7 @@ export function compile({ through, outlets, reactions = [] }) {
   check(Array.isArray(outlets) && outlets.length, "No outlets to publish");
   check(Array.isArray(reactions), "Invalid reactions list");
   const ids = new Set();
-  const urls = new Set();
+  const urls = new Map();
   const records = outlets.map(outlet => {
     const { id, items, comparisons } = outlet;
     fields(outlet, ["id", "name", "country", "medium", "scope", "audit"], "Outlet");
@@ -153,12 +165,12 @@ export function compile({ through, outlets, reactions = [] }) {
       const sources = pair.ids.map(key => byId.get(key));
       check(sources.some(item => item.case === "liang") && sources.some(item => item.case !== "liang"),
         `${id}: comparison needs Liang and a different case`);
-      return { ...pair, sources };
+      return { ...pair, sources, sourceCount: uniqueSourceCount(sources) };
     });
     const sorted = [...items].sort((a, b) => a.date.localeCompare(b.date));
     const liang = sorted.filter(item => item.case === "liang");
     return {
-      ...outlet, items: sorted, comparisons: pairs, liang,
+      ...outlet, items: sorted, comparisons: pairs, liang, sourceCount: uniqueSourceCount(sorted),
       other: sorted.filter(item => item.case !== "liang"),
       index: indexFor(liang),
       attack: earliest(liang, "attack"),

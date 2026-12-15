@@ -131,7 +131,7 @@ function row(record) {
     <td><span class="cell-label">Attack report</span>${timing(attack)}</td>
     <td><span class="cell-label">Death report</span>${timing(death)}</td>
     <td class="amount"><span class="cell-label">Liang items</span><strong>${liang.length}</strong>
-      <small>${comparisons.length ? count(comparisons.length, "comparison") : count(record.other.length, "other source")}</small></td>
+      <small>${comparisons.length ? count(comparisons.length, "comparison") : count(record.sourceCount - liang.length, "other source")}</small></td>
     <td><span class="cell-label">Liang’s Index</span>${score(record)}</td>
     <td class="go">${arrow}</td>
   </tr>`;
@@ -196,17 +196,29 @@ function pairId(record, pair) {
   return `comparison-${record.comparisons.indexOf(pair) + 1}`;
 }
 
+function passage(item) {
+  return item.passage ? `<p class="byline"><strong>Passage:</strong> ${h(item.passage)}</p>` : "";
+}
+
+function sharedSources(items, sourceCount) {
+  return sourceCount < items.length
+    ? `<p class="note">${items.length} case entries · ${count(sourceCount, "unique source")}. Separate passages from the same source count once.</p>`
+    : "";
+}
+
 function comparison(record, pair, listing = false) {
   const path = listing ? `../${pathFor(record)}` : "";
   const id = pairId(record, pair);
   return `<article class="comparison" id="${listing ? `${record.id}-${id}` : id}"
       data-name="${searchText(record)}" data-event="${pair.sources.map(item => item.case).join(" ")}">
     ${listing ? `<h2><a href="${path}#${id}">${h(record.name)} ${arrow}</a></h2>` : ""}
+    ${sharedSources(pair.sources, pair.sourceCount)}
     <div class="sides">${pair.sources.map(item => `
       <section>
         <span class="eyebrow">${h(caseLabel(item))}</span>
         <small>${comparisonDate(item)}</small>
         <h3>${out(item.url, item.title)}</h3>
+        ${passage(item)}
         <p>${h(item.words ?? item.observation)}</p>
         <a class="text-link" href="${path}#${item.id}">${h(item.format)} · Review notes ${arrow}</a>
       </section>`).join("")}</div>
@@ -254,6 +266,7 @@ function source(item) {
       <a href="#${item.id}" aria-label="Link to notes on ${h(item.title)}">#</a>
     </div>
     <h3>${out(item.url, item.title)}</h3>
+    ${passage(item)}
     ${item.by ? `<p class="byline">${h(item.by)}</p>` : ""}
     <p>${h(item.observation)}</p>
     ${notes.filter(([key]) => item[key]).map(([key, name]) => `<p><strong>${name}:</strong> ${h(item[key])}</p>`).join("")}
@@ -299,6 +312,7 @@ function outletPage(record, through) {
       <a href="../../" class="text-link">← All outlets</a>
       <h1>${h(name)}</h1><p class="eyebrow">${meta(record)} · ${reviewed(through)}</p>
       <p class="audit">${h(record.audit)}</p>
+      ${sharedSources(record.items, record.sourceCount)}
       <nav class="jump" aria-label="On this page">
         <a href="#liang">Liang items (${liang.length})</a>
         ${comparisons.length ? `<a href="#comparisons">Comparisons (${comparisons.length})</a>` : ""}
@@ -343,6 +357,7 @@ function methodPage(through) {
         <p class="eyebrow">Methodology · ${reviewed(through)}</p>
         <h1>Reading <em>Liang’s Index</em></h1>
         <p class="deck">The index measures observable signs of bias in the Liang news items reviewed here. It does not measure political alignment, intent or an outlet’s overall reliability.</p>
+        <p class="audit"><strong>Research and ratings were AI-assisted.</strong> The ratings are editorial judgments, not a panel consensus.</p>
         <nav class="jump" aria-label="On this page">
           <a href="#index">Scoring</a><a href="#timeline">Case timeline</a><a href="#timing">Timing</a><a href="#context">Comparisons</a><a href="#limits">Limits</a>
         </nav>
@@ -352,7 +367,7 @@ function methodPage(through) {
         <p><strong>Wording.</strong> Does the newsroom itself use loaded language or make an accusation in its own voice? A clearly attributed quote is not the reporter’s assertion.</p>
         <p><strong>Framing.</strong> Do the headline, emphasis or visuals materially mislead about the reporting underneath? Does the story present a disputed claim as settled?</p>
         <p><strong>Treatment of sources.</strong> When a guest or source makes a contested claim, does the reporter or host supply relevant context? A guest’s view alone is not the outlet’s view.</p>
-        <p>For each question, a reviewer records <strong>0</strong> for no concrete issue seen, <strong>1</strong> for a qualified concern or <strong>2</strong> for a clear, documented issue. The reason appears with the item. Missing evidence stays unrated.</p>
+        <p>For each question, <strong>0</strong> means no concrete issue was seen, <strong>1</strong> a qualified concern and <strong>2</strong> a clear, documented issue. The reason appears with the item. Missing evidence stays unrated.</p>
         <h3>From observations to a number</h3>
         <p>Each measure needs ratings on at least ${minimum} distinct, fully reviewed original Liang news reports. Otherwise the outlet shows <strong>Insufficient data</strong>, even when we have individual observations.</p>
         <p>Divide the points on each measure by its number of ratings. Average the three results, multiply by 50 and round once to the nearest whole number. Each measure has the same weight, even if their sample sizes differ. The scale runs from 0 to 100; higher means more concern. A zero does not prove a lack of bias.</p>
@@ -362,7 +377,7 @@ function methodPage(through) {
         <h2>The case timeline</h2>
         <p><strong>${date(events.attack.date)}.</strong> The Brooklyn District Attorney describes an attack on Jacky Jie Cai Liang on the New York subway. ${out(statement, "DA statement")}</p>
         <p><strong>${date(events.death.date)}.</strong> The DA reported Liang’s death and an attempted murder indictment, with further charges to be sought. ${out(statement, "DA statement")}</p>
-        <p><strong>December 12, 2026.</strong> United Chinese Americans announced a national day of remembrance for Liang. This is an organizer’s notice, not an attendance count. ${out("https://www.ucausa.org/national-rally", "Organizer’s notice")}</p>
+        <p><strong>December 10, 2026.</strong> United Chinese Americans announced a national day of remembrance for Liang scheduled for December 12. The notice is not an attendance count. ${out("https://www.ucausa.org/national-rally", "Organizer’s notice")}</p>
         <p><strong>December 14, 2026.</strong> The DA announced an arraignment on murder and other charges in adult court. Charges are allegations, not findings of guilt. These releases do not establish a motive. ${out(charges, "DA release")}</p>
       </section>
       <section class="block" id="timing">
@@ -372,7 +387,7 @@ function methodPage(through) {
       </section>
       <section class="block" id="context">
         <h2>Why these cases differ</h2>
-        <p>We compare coverage within a newsroom, looking for differences as well as counterexamples. Watch for differences in reporting stage, audience, genre, available video and what officials had confirmed.</p>
+        <p>We compare coverage within a newsroom, looking for differences as well as counterexamples. Watch for differences in reporting stage, audience, genre, available video and what officials had confirmed. When a single episode covers both cases, we label its distinct passages and count one source. Only the Liang portion can receive a rating.</p>
         <p><strong>George Floyd and Black Lives Matter.</strong> Floyd was killed on ${date(events.floyd.date)} during an encounter with police. The ${out("https://www.ag.state.mn.us/Office/Communications/2020/05/26_GeorgeFloyd.asp", "Minnesota attorney general’s May 26 statement")} discussed video and police conduct. State power, public footage and subsequent protests make the circumstances distinct.</p>
         <p><strong>Milwaukee, Wisconsin.</strong> ${out("https://www.wpr.org/news/police-respond-milwaukee-islamic-center-shooting-multiple-victims", "Wisconsin Public Radio")} reported that police described the ${date(events.milwaukee.date)} Islamic Dawah Center attack as suspected targeting of Muslims. Reporting that assessment with attribution is different from asserting a motive without evidence.</p>
         <p>On the comparison pages, day gaps start at the Milwaukee attack or Floyd’s death. These are points of reference, not proof that one event deserved more or less coverage.</p>

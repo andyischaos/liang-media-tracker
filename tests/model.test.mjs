@@ -78,6 +78,27 @@ test("invalid dates, repeated sources, bad links and broken comparisons fail the
   assert.throws(() => compile(data([item(1), item(2)], { comparisons: [pair] })), /different case/);
 });
 
+test("separate case passages in one transcript give one source and at most one Liang rating", () => {
+  const shared = { format: "Transcript", date: "2026-12-13", url: "https://example.org/episode" };
+  const liang = item(1, { ...shared, passage: "Subway questions", signals: neutral });
+  const other = item(2, {
+    ...shared, url: `${shared.url}?utm_source=test#opening`, case: "milwaukee",
+    passage: "Opening interview", review: undefined,
+  });
+  const pair = { ids: [liang.id, other.id], analysis: "Same guest.", limit: "Different cases." };
+  const [outlet] = compile(data([other, liang], { comparisons: [pair] }));
+  assert.equal(outlet.sourceCount, 1);
+  assert.equal(outlet.comparisons[0].sourceCount, 1);
+  assert.deepEqual(outlet.comparisons[0].sources, [liang, other]);
+  assert.equal(outlet.index.count, 1);
+  assert.equal(outlet.index.value, null);
+  assert.throws(() => compile(data([liang, { ...other, signals: neutral }])), /comparator/);
+  assert.throws(() => compile(data([liang, other, { ...liang, id: "paper-3", passage: "Follow-up" }])), /repeated source/);
+  for (const extra of [{ passage: undefined }, { passage: " subway questions " }, { date: "2026-12-14" }]) {
+    assert.throws(() => compile(data([liang, { ...other, ...extra }])), /repeated source/);
+  }
+});
+
 test("audience responses require matching evidence and never change scoring or dates", () => {
   const source = item(1, { signals: neutral });
   const input = data([source]);

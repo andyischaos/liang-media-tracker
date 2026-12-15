@@ -1,6 +1,7 @@
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { uniqueSourceCount } from "./model.mjs";
 import { render } from "./pages.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -34,4 +35,4 @@ for (const file of ["style.css", "filters.js", "mark.svg", "press.svg"]) {
   copyFileSync(join(root, "public", file), join(output, file));
 }
 writeFileSync(join(output, "data.json"), JSON.stringify(input, null, 2) + "\n");
-console.log(`${pages.size} pages, ${input.outlets.length} outlets, ${liang.length} Liang items, ${items.length - liang.length} comparator items, ${input.reactions.length} reactions`);
+console.log(`${pages.size} pages, ${input.outlets.length} outlets, ${uniqueSourceCount(items)} unique news sources, ${liang.length} Liang items, ${items.length - liang.length} comparator items, ${input.reactions.length} reactions`);
