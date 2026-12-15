@@ -1,1 +1,33 @@
-# liang-media-tracker
+# Liang’s Media Tracker
+
+An independent, source-linked review of how newsrooms covered the attack on Jacky Jie Cai Liang and his death. It separates what outlets published, when they reported it, how they framed it, and what individual readers said. A missing record is not a finding of silence.
+
+[Suggest a correction](https://github.com/andyischaos/liang-media-tracker/issues/new) with the outlet, date, public source and proposed change. Issues are public. Do not submit private information, minors’ identities or graphic material.
+
+## Run locally
+
+Use Node.js 22 or newer. The build and tests have no package dependencies.
+
+```sh
+node --test
+node scripts/build.mjs
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Open `http://127.0.0.1:8000/liang-media-tracker/`. All records and citations are static HTML. Search, sorting and filters are progressive enhancements; their state is shareable in the URL. The build replaces `dist/liang-media-tracker/` and includes a downloadable `data.json`.
+
+## Update the evidence
+
+`data/edition.json` holds the inclusive review cutoff (`through`, YYYY-MM-DD). Other JSON files under `data/` hold `outlets` or `reactions` arrays. They are public, including fields not shown on screen. Never commit private research notes. Check every publisher link, byline, date, quote attribution and access limitation before publishing. Keep existing IDs stable.
+
+- An outlet has `id`, `name`, `country`, `medium`, `scope`, `audit`, `items`, `comparisons` and optional search `aliases`. Keep national, local affiliate and syndicated work distinct. Record search limits in `audit`.
+- An item has an outlet-prefixed `id`, `case` (`liang`, `milwaukee` or `floyd`), `date`, `title`, `url`, `format`, `access` and `observation`. Use the publisher’s calendar date, and add `time` only with a verified ISO offset. Add `by`, `words`, `voices`, `visuals` and `clip` (`url`, `label`) where supported. Distinguish what was read, heard or viewed. Link to authorized sources rather than copying media.
+- For Liang items, set `review` using the classifications in [the model](scripts/model.mjs). Reserve `full` for complete original news reporting. In `reports`, record `attack` and/or `death` as the dates of the earliest verified versions explicitly reporting each fact. Use the update date if that is the first version that documents it. Omit unverified milestones, not just times. Do not infer a death report from the publication date.
+- Optional `signals` map `wording`, `framing` and `voices` to `[rating, reason]` pairs, for example `[1, "The presenter did not qualify a disputed assertion until the closing exchange."]`. Use 0 for no issue seen, 1 for a qualified concern and 2 for a clear issue. Omit unknowns. Never rate excerpts, paywalls, opinion, duplicates, republished material or social posts. Check for multiple URLs carrying the same work.
+- A comparison lists `ids` from one outlet, including Liang and another case, plus `analysis` and `limit`. Account for different facts, dates and genres. A reaction records `outlet` (ID), `url`, `date`, `platform`, `observation`, `context`, `access` and an optional `coverageUrl` matching a Liang item. Reactions are not representative or scored.
+
+The index requires at least two distinct ratings **per measure**. Average each measure’s ratings, average the three means, multiply by 50 and round once. No timing, volume, missing item, comparison or reaction changes the result. Review the generated methodology page and the per-item reasons alongside the number.
+
+## Publish
+
+Use GitHub Pages with **GitHub Actions** as the source. The **Publish media tracker** workflow runs manually on `main` only, after editorial approval. It tests and validates the records before uploading the static site. Verify the deployed revision, outlet deep links, comparison links and mobile controls at the project path after a release.
