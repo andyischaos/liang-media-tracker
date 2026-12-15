@@ -714,7 +714,7 @@
       "name": "ABC7 New York (WABC)",
       "country": "US",
       "medium": "Television",
-      "audit": "WABC’s local reports are distinct from national ABC News. Where publication fields disagree on the hour, the record shows the New York date they support. Interview notes come from the articles, not timed playback.",
+      "audit": "WABC’s local reports are distinct from national ABC News. Where publication fields disagree on the hour, the record shows the New York date they support. Written reporting is assessed separately from muted video samples. The visual notes identify the specific player or inset checked.",
       "items": [
         {
           "id": "abc7ny-liang-arrest",
@@ -859,12 +859,13 @@
           "title": "National Jacky Liang Day brings rallies, vigils to NYC area, across U.S.",
           "url": "https://abc7ny.com/post/jacky-liang-day-nation-rallies-honor-slain-brooklyn-chef/20151887/",
           "format": "Local news · rally roundup",
-          "access": "Full updated article. Time is first publication, not the later event accounts or the 2:31 clip. No playback.",
+          "access": "Full updated article. Time is first publication, not the later event accounts or the clip. The muted samples come from the main 02:31 report credited to Crystal Cranmore, not the separate unity inset. The ratings concern the written report.",
+          "sampled": true,
           "by": "Marcus Solis (WABC page credit)",
           "observation": "Moves from the Lower Manhattan march to Black–Asian solidarity in Harlem, the family vigil and other cities. The final paragraphs address a disputed allegation about one youth. The origin of each out-of-town passage is not separately labeled.",
           "words": "demanding justice; unity",
-          "voices": "At the National Action Network section, Al Sharpton and Attorney General Letitia James call for solidarity. Demonstrators describe late shifts and immigrant families. They are event speakers, not studio guests.",
-          "visuals": "An inset caption names James, Sharpton and Rep. Grace Meng. The article credits United Chinese Americans for the multi-city figure.",
+          "voices": "In the article, Al Sharpton and Attorney General Letitia James call for solidarity, and demonstrators describe late shifts and immigrant families. On-screen labels identify Sharpton with National Action Network and Susan Zhuang with NYC Council District 43. They are event speakers, not studio guests. Images alone do not establish their words.",
+          "visuals": "00:12: reporter with an ABC7 microphone among marchers. 01:10: Sharpton and 01:20: Zhuang at the same lectern, identified by blue lower thirds. 01:33: a wide crowd shot with Liang signs, a US flag and portrait placards. A separate inset caption names James, Sharpton and Rep. Grace Meng. The article credits United Chinese Americans for the multi-city figure.",
           "signals": {
             "wording": [
               0,
@@ -926,12 +927,13 @@
           "title": "George Floyd Memorial Live Updates: Thousands march across Brooklyn Bridge for George Floyd",
           "url": "https://abc7ny.com/post/thousands-march-across-brooklyn-bridge-for-george-floyd/6230213/",
           "format": "WABC and AP · rolling memorial and march report",
-          "access": "Written report and captions. Page opened June 3 ET; June 4 event and evening update. No video viewed.",
+          "access": "Written report and captions. Page opened June 3 ET; June 4 event and evening update. Muted playback sampled Mike Marza’s 01:55 march inset. The separate 03:15 lead report by Jim Dolan stalled on a seek; none of these times refer to that report.",
+          "sampled": true,
           "by": "WABC; Associated Press contributed",
           "observation": "Covers the bridge crossing and Terrence Floyd's support for protest but not destruction. Reports the mayor being heckled, his response, and a demonstrator's experience. References prior police action at Cadman Plaza.",
           "words": "peaceful protesters — package description; destruction — Terrence Floyd",
-          "voices": "Mike Marza is the reporter credited on the march clip. Terrence Floyd, Bill de Blasio, Jumaane Williams and a Queens marcher appear in the text.",
-          "visuals": "March and brother captions; a separate gallery link uses violence in its title and includes other days. The lead video is listed as 3:15."
+          "voices": "Terrence Floyd, Bill de Blasio, Jumaane Williams and a Queens marcher appear in the text. WABC calls the marchers peaceful in the inset label. The broader broadcast banner does not say the people in these frames were violent.",
+          "visuals": "In the inset, 00:12: split screen with a bridge crowd and studio presenter under a red “Unrest Across America” banner. 00:31: masked interviewee on the bridge. 01:05: another marcher labeled “Demonstrator” under the same banner. A separate gallery mentions violence in its title and covers other days."
         },
         {
           "id": "abc7ny-milwaukee-network",
@@ -954,12 +956,13 @@
           "title": "Deadly mosque attack sparks increased security across New York",
           "url": "https://abc7ny.com/post/new-york-boosts-mosque-security-deadly-shooting/20149330/",
           "format": "Local news · New York response",
-          "access": "Full WABC article, updated Dec 12; clip description only.",
+          "access": "Full WABC article, updated Dec 12. Muted samples of Anthony Carlo’s 03:35 New York response package. No audio or transcript assessment.",
+          "sampled": true,
           "by": "Anthony Carlo",
           "observation": "Same-day report leads on precautionary city, state and Nassau patrols, expressly says no local threat was identified and attributes the anti-Muslim targeting assessment to Milwaukee authorities.",
           "words": "precaution; no known connection",
-          "voices": "Mayor, governor, police agencies and Council speaker precede the Milwaukee account and a brief civil-rights group response.",
-          "visuals": "The station's video description places Carlo in the East Village, not at the Milwaukee scene."
+          "voices": "The article cites the mayor, governor, police agencies and Council speaker before the Milwaukee account and a civil-rights group response. Carlo’s East Village credit is for the report, not the opening Milwaukee images. No position is inferred for the street interviewee.",
+          "visuals": "00:05: WISN-credited Milwaukee exterior with police vehicles, tape and a “Deadly Mosque Shooting” banner. 02:54: a marked patrol vehicle at night. 03:00: a street interviewee and ABC7 microphone, with no name or role visible."
         }
       ],
       "comparisons": [
@@ -1133,10 +1136,12 @@
           "title": "N.Y. State Senate Majority Leader Shelley Mayer | The Point Full Episode 12.12.26",
           "url": "https://www.cbsnews.com/newyork/video/n-y-state-senate-majority-leader-shelley-mayer-the-point-full-episode-12-12-26/",
           "format": "Authorized video · policy interview",
-          "access": "Player date and description plus companion article excerpts, not a full transcript or viewing. Upload Dec 11; episode labeled Dec 12.",
+          "access": "Uploaded Dec 11; episode labeled Dec 12. Muted playback sampled from the 25:48 episode. Captions were disabled. Times identify studio framing only, not the timing of the Liang discussion.",
+          "dateBasis": "upload",
+          "sampled": true,
           "observation": "The companion report identifies this as the interview in which Mayer discusses judicial discretion, age and possible detention extensions. It does not document every question.",
-          "voices": "Host: Marcia Kramer. Guest: state Senate leader Shelley Mayer. Text cue in the companion report: the passage distinguishing bail reform from this case, followed by discretion and support for children.",
-          "visuals": "Runtime 25:48 for the entire episode, not the Liang discussion. No verified in-video timecode.",
+          "voices": "Marcia Kramer hosts state Senate leader Shelley Mayer. The companion article, not these frames, documents Mayer’s remarks about bail reform, discretion and support for children.",
+          "visuals": "00:54: the blue lower third identifies Shelley Mayer as Democratic NYS Senate majority leader beside The Point with Marcia Kramer branding. 02:22: reverse close-up of the interviewer. 03:56: back on the guest. The role label is absent in the latter two samples.",
           "review": "partial"
         },
         {
@@ -1238,7 +1243,7 @@
       "name": "FOX 5 New York (WNYW)",
       "country": "US",
       "medium": "Television",
-      "audit": "Checked FOX 5 NY's police appeal and death story, followed their local video links and verified separate posting times. Guest descriptions alone do not establish what the guest said. For Good Day New York, a dated public rush transcript supplies speaker cues. No Fox News Channel items or unverified video timecodes.",
+      "audit": "FOX 5 New York is a local station, not Fox News Channel. The review distinguishes article and video posting times. Two station interviews have muted playback and caption samples. For Good Day New York a public rush transcript also identifies the speakers. Listings alone do not establish what a guest said.",
       "items": [
         {
           "id": "fox5ny-liang-appeal",
@@ -1297,9 +1302,12 @@
           "title": "12-year-old enters general denial in Brooklyn Family Court for attempted murder in subway attack",
           "url": "https://www.fox5ny.com/video/fmc-wmcwgsielm822f7i",
           "format": "Authorized video · family counsel interview",
-          "access": "Station synopsis and upload metadata only; no transcript or viewing.",
+          "access": "Station listing and muted samples of the 07:25 player with closed captions. Later legal discussion checked by captions only.",
+          "dateBasis": "upload",
+          "sampled": true,
           "observation": "The morning description reports a general denial, then lists juvenile proceedings, emergency visas and the family's expectations. This predates the afternoon death item.",
-          "voices": "Jennifer Wu represents the family; the description supplies her role and topics, not verbatim positions.",
+          "voices": "01:26–01:46: the interviewer asks about relatives’ travel. Family attorney Jennifer Wu says overseas relatives have not yet arrived and discusses federal coordination. At 04:11–04:51 she distinguishes age at the incident from a later birthday and describes community fear of bias, not a finding of motive.",
+          "visuals": "01:46: split screen, with the remote guest in a smaller left pane and a vertical hospital image on the right. The large court-proceedings heading is a player overlay, not a quotation from Wu.",
           "review": "partial",
           "reports": {
             "attack": "2026-12-04"
@@ -1419,16 +1427,22 @@
           "title": "Gov. Kathy Hochul on NYC subway crime, Jacky Liang case, tax hikes, and more | FULL INTERVIEW",
           "url": "https://www.fox5ny.com/video/fmc-odk8ni3kfladvuz8",
           "format": "Authorized video · Good Day New York interview",
-          "access": "Station listing plus the governor's public rush transcript for the Liang discussion; no playback.",
+          "access": "Muted playback samples, on-screen captions and the governor’s rush transcript. Times use FOX’s 12:15 program clock, not the ad-inclusive media counter.",
+          "dateBasis": "upload",
+          "sampled": true,
           "observation": "Opening exchange: Scotto asks whether a planned station has high crime; Hochul distinguishes fare evasion from crime. Bowens then asks about smaller offenses, stronger juvenile penalties and parents. Hochul advocates more officers and discusses possible extensions of detention.",
           "words": "broken windows — Bowens frames a question, not an assertion that the policy works",
-          "voices": "Hosts Dan Bowens and Rosanna Scotto; guest Gov. Kathy Hochul. She links a Bay Area decline to new gates. The exchange moves to the suspects' ages without establishing causation. Scotto does challenge her on sentencing discretion.",
-          "visuals": "Transcript cues: opening subway discussion, 72nd Street question, then Bowens's age and parent questions before the change to Rockefeller Center. No shot or edit claims.",
+          "voices": "Hosts Dan Bowens and Rosanna Scotto interview Gov. Kathy Hochul. Scotto challenges her on sentencing discretion. At 04:14 Bowens raises calls for stronger penalties, not his own recommendation. At 04:37–04:40 Hochul says a judge may renew placement yearly until age 18. This is her account, not a legal determination.",
+          "visuals": "00:18: two hosts at the desk. 00:48: close-up of Hochul with a $350 million fare-gate banner. 02:30: hosts and guest in a wide shot. 04:14: close-up of Bowens. 04:37: close-up of Hochul. The latter two carry the same “On the Record” banner.",
           "review": "partial",
           "links": [
             {
               "label": "Governor’s office: Good Day New York transcript",
               "url": "https://www.governor.ny.gov/news/audio-rush-transcript-governor-hochul-guest-fox-5s-good-day-new-york-2"
+            },
+            {
+              "label": "NY Senate: extensions of placement (§ 355.3)",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
             }
           ]
         },

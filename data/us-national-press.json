@@ -56,8 +56,16 @@
           "title": "Man Dies A Week After Subway Attack, Family Says",
           "url": "https://www.nytimes.com/2026/12/04/nyregion/subway-attack-death.html",
           "format": "Metro news",
-          "access": "Metadata only. Original headline on the Times’ Dec. 4 US-time link card; its short link resolves here. Article returned 403.",
-          "observation": "The initial card attributes the death report to family and identifies Liang in its description. The alert time is not a verified article publication time.",
+          "access": "US original: Dec 4 publisher alert only, not a verified publication hour. The Straits Times published a credited edition in Singapore on Dec 5 and updated it Dec 9. The precise US version at the time of the alert was unavailable.",
+          "by": "Miles G. Cohen (credited edition)",
+          "observation": "The Dec 4 Times alert attributes news of Liang’s death to his family. The signed report in the later edition describes two youths allegedly taking part on the platform and distinguishes a third youth’s alleged role on the train.",
+          "words": "The Straits Times’ AI-generated summary instead attributes the platform attack to three. The host’s summary and headline are not attributed to the Times or scored.",
+          "links": [
+            {
+              "label": "Read the credited Straits Times edition",
+              "url": "https://www.straitstimes.com/world/united-states/chinese-immigrant-who-suffered-severe-head-injuries-after-attack-by-teens-in-brooklyn-subway-dies"
+            }
+          ],
           "review": "partial",
           "reports": {
             "attack": "2026-12-04",
