@@ -30,6 +30,11 @@ export const media = ["Newspaper", "Television", "Radio", "Wire", "Digital", "Ma
 export const scopes = ["US national", "US local", "International"];
 export const discussions = { cross: "Across outlets", program: "Programs", outlet: "Individual outlets" };
 export const platforms = ["Reddit", "X", "YouTube", "Wenxuecity"];
+export const dateBases = {
+  host: "Host copy", pickup: "Wire pickup", indexed: "Indexed edition", update: "Update",
+  preview: "Preview", original: "Original edition", aired: "Broadcast", upload: "Upload",
+  listing: "Program listing", social: "Social post",
+};
 
 export function daysAfter(date, event) {
   return (Date.parse(date) - Date.parse(events[event].date)) / 86_400_000;
@@ -89,9 +94,10 @@ function validateItem(item, outlet, through, urls) {
   check(["liang", "milwaukee", "floyd"].includes(item.case), `${id}: unknown case`);
   const start = events[item.case === "liang" ? "attack" : item.case].date;
   day(date, start, through, id);
+  if (item.dateBasis !== undefined) check(Object.hasOwn(dateBases, item.dateBasis), `${id}: unknown date basis`);
   if (time !== undefined) {
     check(text(time) && time.startsWith(`${date}T`)
-      && /T([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?(Z|[+-]\d\d:[0-5]\d)$/.test(time)
+      && /T([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d+)?)?(Z|[+-]\d\d:[0-5]\d)$/.test(time)
       && Number.isFinite(Date.parse(time)), `${id}: time must match date and include its offset`);
   }
   for (const name of ["by", "words", "voices", "visuals", "passage"]) {
@@ -114,7 +120,7 @@ function validateItem(item, outlet, through, urls) {
   }
   check(Object.hasOwn(reviews, review), `${id}: missing or invalid review basis`);
   for (const [event, reported] of Object.entries(reports ?? {})) {
-    check(["attack", "death"].includes(event) && !["social", "duplicate"].includes(review),
+    check(["attack", "death"].includes(event) && !["social", "duplicate", "opinion"].includes(review),
       `${id}: invalid reporting milestone ${event}`);
     day(reported, date > events[event].date ? date : events[event].date, through, `${id}: ${event}`);
   }
@@ -146,6 +152,8 @@ function earliest(items, event) {
     const date = item.reports?.[event];
     if (date && (!first || date < first.date)) {
       first = { id: item.id, date, days: daysAfter(date, event) };
+      if (date !== item.date) first.basis = "update";
+      else if (item.dateBasis) first.basis = item.dateBasis;
     }
   }
   return first;

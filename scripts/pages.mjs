@@ -1,4 +1,4 @@
-import { compile, daysAfter, dimensions, discussions, events, levels, media, minimum, platforms, reviews, scopes } from "./model.mjs";
+import { compile, dateBases, daysAfter, dimensions, discussions, events, levels, media, minimum, platforms, reviews, scopes } from "./model.mjs";
 
 const repo = "https://github.com/andyischaos/liang-media-tracker";
 const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
@@ -103,7 +103,10 @@ function resultLine(total, unit, note) {
 
 function timing(first, detailed = false) {
   if (!first) return `<span class="missing">Not documented</span>`;
-  const content = `${date(first.date, !detailed)}<small>${lag(first.days)}</small>`;
+  const basis = dateBases[first.basis];
+  const bounded = ["indexed", "update"].includes(first.basis);
+  const label = bounded ? basis : [lag(first.days), basis].filter(Boolean).join(" · ");
+  const content = `${bounded ? "By " : ""}${date(first.date, !detailed)}<small>${label}</small>`;
   return detailed ? `<a href="#${first.id}">${content}</a>` : content;
 }
 
@@ -185,13 +188,15 @@ function caseLabel(item) {
 }
 
 function comparisonDate(item) {
+  if (["indexed", "update"].includes(item.dateBasis)) return `${date(item.date)} · ${dateBases[item.dateBasis]}`;
   const event = item.case === "liang"
     ? ["death", "attack"].find(key => item.reports?.[key] === item.date)
     : item.case;
-  if (!event) return date(item.date);
+  const stamp = [date(item.date), dateBases[item.dateBasis]].filter(Boolean).join(" · ");
+  if (!event) return stamp;
   const basis = { attack: "the attack", death: "Liang’s death", milwaukee: "the attack", floyd: "Floyd’s death" };
   const gap = daysAfter(item.date, event);
-  return `${date(item.date)} · ${gap ? `${count(gap, "day")} after` : "Day of"} ${basis[event]}`;
+  return `${stamp} · ${gap ? `${count(gap, "day")} after` : "Day of"} ${basis[event]}`;
 }
 
 function pairId(record, pair) {
@@ -274,7 +279,7 @@ function source(item) {
   const updates = Object.entries(item.reports ?? {}).filter(([, day]) => day !== item.date);
   return `<article class="source" id="${item.id}">
     <div class="source-heading">${item.case !== "liang" ? `<span class="eyebrow">${h(caseLabel(item))}</span>` : ""}
-      <span>${itemDate(item)}</span> · ${h(item.format)}
+      <span>${itemDate(item)}</span> · ${item.dateBasis ? `${dateBases[item.dateBasis]} · ` : ""}${h(item.format)}
       <a href="#${item.id}" aria-label="Link to notes on ${h(item.title)}">#</a>
     </div>
     <h3>${out(item.url, item.title)}</h3>
@@ -446,8 +451,8 @@ function methodPage(through) {
       <section class="block" id="timing">
         <h2>Two clocks, not one</h2>
         <p>The attack clock starts November 25 and the death clock December 4. We count calendar days to the earliest dated item we could verify that reports each fact, not necessarily the first ever published. A report can cover the attack before Liang was named. It cannot establish coverage of his death unless it explicitly reports it.</p>
-        <p>Dates follow the publisher’s calendar. “Same day” does not mean instant. A precise time appears only with an explicit time zone. For a changing story we use the earliest verified version containing the fact, not an assumed publication time for a later edit. A dated headline can document timing without qualifying for the index.</p>
-        <p>A distributor’s timestamp documents when that copy appeared, not when the originating wire first filed. A translated edition can also appear after the original. Check the access note for each version.</p>
+        <p>“Same day” does not mean instant. A precise time appears only with an explicit time zone. For a changing story we use the earliest verified version containing the fact. “By” marks an indexed edition or update, not a claim about first publication. A dated news headline can document timing without qualifying for the index. Opinion and social posts do not start the clocks.</p>
+        <p>Dates follow the publisher’s calendar unless the record notes a time-zone conversion. A host copy documents when the distributor published it, not when the wire first filed. A wire pickup on another outlet’s page does not count as its staff reporting. Some bilingual editions link to earlier originals; the record distinguishes the two dates.</p>
       </section>
       <section class="block" id="context">
         <h2>Why these cases differ</h2>

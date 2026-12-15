@@ -32,7 +32,7 @@ test("an unnamed early report and a confirmed later update use separate calendar
     item(3, { date: "2026-12-04", reports: { attack: "2026-12-04" } }),
   ])).records;
   assert.deepEqual(outlet.attack, { id: "paper-2", date: "2026-11-26", days: 1 });
-  assert.deepEqual(outlet.death, { id: "paper-2", date: "2026-12-05", days: 1 });
+  assert.deepEqual(outlet.death, { id: "paper-2", date: "2026-12-05", days: 1, basis: "update" });
   assert.equal(compile(data([item(3)])).records[0].death, null);
 });
 

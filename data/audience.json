@@ -9,7 +9,7 @@
     "tmz": { "label": "TMZ", "kind": "outlet" },
     "uk": { "label": "British coverage", "kind": "cross" },
     "germany": { "label": "German coverage", "kind": "cross" },
-    "daily": { "label": "The Daily · The New York Times", "kind": "program" },
+    "daily": { "label": "The Daily · The New York Times", "kind": "program", "outlets": ["nyt"] },
     "consider-this": { "label": "Consider This · NPR", "kind": "program" },
     "daily-show": { "label": "The Daily Show", "kind": "program" },
     "code-switch": { "label": "Code Switch · NPR", "kind": "program" },
