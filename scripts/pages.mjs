@@ -208,6 +208,10 @@ function sharedSources(items, sourceCount) {
     : "";
 }
 
+function citations(links) {
+  return links?.length ? `<div class="citations">${links.map(ref => out(ref.url, ref.label)).join("")}</div>` : "";
+}
+
 function comparison(record, pair, listing = false) {
   const path = listing ? `../${pathFor(record)}` : "";
   const id = pairId(record, pair);
@@ -226,11 +230,14 @@ function comparison(record, pair, listing = false) {
       </section>`).join("")}</div>
     <p><strong>What stands out:</strong> ${h(pair.analysis)}</p>
     <p class="limit"><strong>Limit:</strong> ${h(pair.limit)}</p>
+    ${citations(pair.links)}
   </article>`;
 }
 
 function comparePage(records, through) {
   const pairs = records.flatMap(record => record.comparisons.map(pair => comparison(record, pair, true)));
+  const highlights = records.flatMap(record => record.comparisons.filter(pair => pair.highlight)
+    .map(pair => `<a href="./#${record.id}-${pairId(record, pair)}">${h(pair.highlight)}</a>`));
   return page({
     through, title: "Comparisons", section: "Comparisons", root: "../", interactive: true,
     description: "Read same-outlet comparisons with the Milwaukee mosque attack and the killing of George Floyd and the 2020 Black Lives Matter protests.",
@@ -238,6 +245,7 @@ function comparePage(records, through) {
       <p class="eyebrow">Side by side</p><h1>One outlet, <em>different cases.</em></h1>
       <p class="deck">Compare Liang reporting with coverage of the Milwaukee mosque attack or George Floyd’s killing and the 2020 Black Lives Matter protests. Differences in facts and timing matter. These comparisons do not change the index.</p>
       <a class="text-link" href="../method/#context">Why these cases differ ${arrow}</a>
+      ${highlights.length ? `<nav class="jump" aria-label="Selected comparisons">${highlights.join("")}</nav>` : ""}
     </div>
     <section class="directory compare-list" aria-label="Same-outlet comparisons">
       ${searchForm("comparisons", select("event", "Compare Liang with", [
@@ -278,6 +286,7 @@ function source(item) {
     ${updates.map(([event, day]) => `<p class="note">${events[event].name} documented in an update dated ${date(day)}.</p>`).join("")}
     <p class="access"><strong>${item.review ? reviews[item.review] : "Comparison only"}</strong> · ${h(item.access)}</p>
     ${itemRatings(item)}
+    ${citations(item.links)}
   </article>`;
 }
 
@@ -297,7 +306,7 @@ function response(entry, record) {
     <div class="response-content">
       <div><strong class="eyebrow">Audience response</strong><p>${h(observation)}</p></div>
       <div><strong class="eyebrow">What the sources show</strong><p>${h(context)}</p>
-        ${links.length ? `<div class="citations">${links.map(ref => out(ref.url, ref.label)).join("")}</div>` : ""}
+        ${citations(links)}
       </div>
     </div>
     <p class="access"><strong>Limits:</strong> ${h(access)} ${restrictions[platform] ?? ""}</p>
@@ -363,7 +372,8 @@ function outletPage(record, through) {
     body: `<div class="page-heading">
       <a href="../../" class="text-link">← All outlets</a>
       <h1>${h(name)}</h1><p class="eyebrow">${meta(record)} · ${reviewed(through)}</p>
-      <p class="audit">${h(record.audit)}</p>
+      <p class="audit">${record.desk ? `<strong>${h(record.desk)}.</strong> ` : ""}${h(record.audit)}</p>
+      ${citations(record.links)}
       ${sharedSources(record.items, record.sourceCount)}
       <nav class="jump" aria-label="On this page">
         <a href="#liang">Liang items (${liang.length})</a>
@@ -417,13 +427,14 @@ function methodPage(through) {
       <section class="block" id="index">
         <h2>Three questions per report</h2>
         <p><strong>Wording.</strong> Does the newsroom itself use loaded language or make an accusation in its own voice? A clearly attributed quote is not the reporter’s assertion.</p>
+        <p>Emphatic wording can be factually defensible. A qualified concern about an adjective flags a choice of emphasis, not a falsehood. A direct insult in a reporter’s own voice is stronger evidence.</p>
         <p><strong>Framing.</strong> Do the headline, emphasis or visuals materially mislead about the reporting underneath? Does the story present a disputed claim as settled?</p>
         <p><strong>Treatment of sources.</strong> When a guest or source makes a contested claim, does the reporter or host supply relevant context? A guest’s view alone is not the outlet’s view.</p>
         <p>For each question, <strong>0</strong> means no concrete issue was seen, <strong>1</strong> a qualified concern and <strong>2</strong> a clear, documented issue. The reason appears with the item. Missing evidence stays unrated.</p>
         <h3>From observations to a number</h3>
         <p>Each measure needs ratings on at least ${minimum} distinct, fully reviewed original Liang news reports. Otherwise the outlet shows <strong>Insufficient data</strong>, even when we have individual observations.</p>
         <p>Divide the points on each measure by its number of ratings. Average the three results, multiply by 50 and round once to the nearest whole number. Each measure has the same weight, even if their sample sizes differ. The scale runs from 0 to 100; higher means more concern. A zero does not prove a lack of bias.</p>
-        <p>Only accessible full reporting, complete transcripts or reviewed broadcast segments qualify. Headlines alone, snippets, paywalled items, opinion, reposts, duplicates, social posts and other cases never receive points. We do not score the speed, volume or absence of coverage.</p>
+        <p>Only accessible full reporting, complete transcripts or reviewed broadcast segments qualify. A complete authorized copy can support an assessment of its originating newsroom, not a second rating for the host. Headlines alone, snippets, paywalled items, opinion, reposts, duplicates, social posts and other cases never receive points. We do not score the speed, volume or absence of coverage.</p>
       </section>
       <section class="block" id="timeline">
         <h2>The case timeline</h2>
@@ -436,6 +447,7 @@ function methodPage(through) {
         <h2>Two clocks, not one</h2>
         <p>The attack clock starts November 25 and the death clock December 4. We count calendar days to the earliest dated item we could verify that reports each fact, not necessarily the first ever published. A report can cover the attack before Liang was named. It cannot establish coverage of his death unless it explicitly reports it.</p>
         <p>Dates follow the publisher’s calendar. “Same day” does not mean instant. A precise time appears only with an explicit time zone. For a changing story we use the earliest verified version containing the fact, not an assumed publication time for a later edit. A dated headline can document timing without qualifying for the index.</p>
+        <p>A distributor’s timestamp documents when that copy appeared, not when the originating wire first filed. A translated edition can also appear after the original. Check the access note for each version.</p>
       </section>
       <section class="block" id="context">
         <h2>Why these cases differ</h2>

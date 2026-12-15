@@ -13,11 +13,11 @@
     "consider-this": { "label": "Consider This · NPR", "kind": "program" },
     "daily-show": { "label": "The Daily Show", "kind": "program" },
     "code-switch": { "label": "Code Switch · NPR", "kind": "program" },
-    "post": { "label": "New York Post", "kind": "outlet" },
+    "post": { "label": "New York Post", "kind": "outlet", "outlets": ["nypost"] },
     "meet-the-press": { "label": "Meet the Press · NBC News", "kind": "program" },
     "china": { "label": "Chinese coverage", "kind": "cross" },
     "cbs": { "label": "CBS News · Courthouse caption", "kind": "outlet" },
-    "cbs-ny": { "label": "CBS New York · Subway footage", "kind": "outlet" },
+    "cbs-ny": { "label": "CBS New York · Subway footage", "kind": "outlet", "outlets": ["cbsnewyork"] },
     "inside-edition": { "label": "Inside Edition", "kind": "program" }
   },
   "references": {
@@ -227,7 +227,7 @@
       "url": "https://www.reddit.com/r/Thedaily/comments/1yh3iut/comment/19twcp2dshxxh/",
       "observation": "A reply argued that police involvement and the rapid spread of protests made Floyd’s case a different national story.",
       "context": "The 2020 episode description mentions protests in at least 140 cities. Liang vigils were not confined to New York: KRON covered San Francisco on Dec 5. Nationwide rallies on Dec 12 came later.",
-      "access": "Episode description and reports published both before and after this exchange.",
+      "access": "The comparison includes reporting after this exchange. KRON’s page denied access on a later check.",
       "checks": ["daily-protests", "kron-vigil", "npr-rallies"]
     },
     {

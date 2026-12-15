@@ -20,6 +20,7 @@ export const reviews = {
   paywall: "Paywall",
   opinion: "Opinion or commentary",
   syndicated: "Republished reporting",
+  joint: "Joint reporting · not rated",
   duplicate: "Same reporting",
   social: "Social post",
   unrated: "Not rated",
@@ -72,6 +73,15 @@ function distinctPassage(a, b) {
     && a.passage && b.passage && a.passage.trim().toLowerCase() !== b.passage.trim().toLowerCase();
 }
 
+function validateLinks(links, label) {
+  if (links === undefined) return;
+  check(Array.isArray(links), `${label}: expected a list of supporting links`);
+  for (const source of links) {
+    fields(source, ["label", "url"], label);
+    link(source.url, label);
+  }
+}
+
 function validateItem(item, outlet, through, urls) {
   const { id, date, time, review, reports, signals } = item;
   fields(item, ["id", "date", "title", "url", "format", "access", "observation"], outlet.id);
@@ -97,6 +107,7 @@ function validateItem(item, outlet, through, urls) {
     fields(item.clip, ["label", "url"], id);
     link(item.clip.url, id);
   }
+  validateLinks(item.links, id);
   if (item.case !== "liang") {
     check(!signals && !reports && !review, `${id}: comparator cannot enter Liang review or timing`);
     return;
@@ -206,6 +217,8 @@ export function compile(input) {
     check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) && !ids.has(id), `Invalid or repeated outlet ID: ${id}`);
     ids.add(id);
     check(media.includes(outlet.medium) && scopes.includes(outlet.scope), `${id}: invalid medium or scope`);
+    if (outlet.desk !== undefined) fields(outlet, ["desk"], id);
+    validateLinks(outlet.links, id);
     check(!outlet.aliases || (Array.isArray(outlet.aliases) && outlet.aliases.every(text)), `${id}: invalid aliases`);
     check(Array.isArray(items) && Array.isArray(comparisons), `${id}: missing items or comparisons list`);
     const byId = new Map();
@@ -216,6 +229,7 @@ export function compile(input) {
     }
     const pairs = comparisons.map(pair => {
       fields(pair, ["analysis", "limit"], `${id} comparison`);
+      validateLinks(pair.links, id);
       check(Array.isArray(pair.ids) && new Set(pair.ids).size === pair.ids.length
         && pair.ids.every(key => byId.has(key)), `${id}: invalid comparison references`);
       const sources = pair.ids.map(key => byId.get(key));
