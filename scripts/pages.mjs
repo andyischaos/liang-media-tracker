@@ -3,10 +3,12 @@ import { compile, daysAfter, dimensions, events, levels, media, minimum, reviews
 const repo = "https://github.com/andyischaos/liang-media-tracker";
 const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const longDate = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const editionDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const escapes = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const h = value => String(value).replace(/[&<>"']/g, char => escapes[char]);
 const count = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"}`;
 const date = (iso, short = false) => `<time datetime="${iso}">${(short ? shortDate : longDate).format(Date.parse(iso))}</time>`;
+const reviewed = iso => `Reviewed <time datetime="${iso}">${editionDate.format(Date.parse(iso))}</time>`;
 const lag = days => days === 0 ? "Same day" : `${count(days, "day")} later`;
 const out = (url, label) => `<a href="${h(url)}">${h(label)}<span class="external" aria-hidden="true">↗</span></a>`;
 const arrow = `<span class="arrow" aria-hidden="true">→</span>`;
@@ -45,7 +47,7 @@ function page({ title, description, section, root, through, record, body, intera
   </header>
   <main id="content" class="wrap">${body}</main>
   <footer class="wrap">
-    <div><strong>Liang’s Media Tracker</strong> · Sources through ${date(through)}</div>
+    <div><strong>Liang’s Media Tracker</strong> · ${reviewed(through)}</div>
     <div class="footer-links">
       <a href="${root}data.json">Download data</a>
       ${out(repo, "GitHub")}
@@ -155,7 +157,7 @@ function home(records, through) {
     </section>
     <section aria-label="Coverage directory" class="directory">
       ${filters()}
-      ${resultLine(records.length, "outlet", `Earliest documented · Days from Nov 25 (attack) or Dec 4 (death) · Through ${date(through)}`)}
+      ${resultLine(records.length, "outlet", `Earliest documented · Days from Nov 25 (attack) or Dec 4 (death) · ${reviewed(through)}`)}
       <table>
         <caption class="sr-only">Outlets, first documented reporting dates, item counts and Liang’s Index. Open an outlet for its sources.</caption>
         <thead><tr><th scope="col">Outlet</th><th scope="col">Attack report <small>From Nov 25</small></th>
@@ -172,7 +174,7 @@ function itemDate(item) {
   const { time } = item;
   if (!time) return date(item.date);
   const offset = time.endsWith("Z") ? "" : time.slice(-6);
-  return `<time datetime="${h(time)}">${longDate.format(Date.parse(item.date))} · ${time.slice(11, 16)} UTC${offset}</time>`;
+  return `<time datetime="${h(time)}">${longDate.format(Date.parse(item.date))} · ${time.slice(11, offset ? -6 : -1)} UTC${offset}</time>`;
 }
 
 function caseLabel(item) {
@@ -225,7 +227,7 @@ function comparePage(records, through) {
     </div>
     <section class="directory compare-list" aria-label="Same-outlet comparisons">
       ${filters(true)}
-      ${resultLine(pairs.length, "comparison", `Sources through ${date(through)}`)}
+      ${resultLine(pairs.length, "comparison", reviewed(through))}
       <div id="results">${pairs.join("")}</div>
     </section>`,
   });
@@ -295,7 +297,7 @@ function outletPage(record, through) {
     description: `Reporting timeline, source notes and Liang’s Index evidence for ${name}.`,
     body: `<div class="page-heading">
       <a href="../../" class="text-link">← All outlets</a>
-      <h1>${h(name)}</h1><p class="eyebrow">${meta(record)} · Through ${date(through)}</p>
+      <h1>${h(name)}</h1><p class="eyebrow">${meta(record)} · ${reviewed(through)}</p>
       <p class="audit">${h(record.audit)}</p>
       <nav class="jump" aria-label="On this page">
         <a href="#liang">Liang items (${liang.length})</a>
@@ -338,7 +340,7 @@ function methodPage(through) {
     description: "The dates, editorial judgments, review thresholds and limitations behind Liang’s Media Tracker.",
     body: `<article class="method">
       <div class="page-heading">
-        <p class="eyebrow">Methodology · Sources through ${date(through)}</p>
+        <p class="eyebrow">Methodology · ${reviewed(through)}</p>
         <h1>Reading <em>Liang’s Index</em></h1>
         <p class="deck">The index measures observable signs of bias in the Liang news items reviewed here. It does not measure political alignment, intent or an outlet’s overall reliability.</p>
         <nav class="jump" aria-label="On this page">
@@ -377,7 +379,7 @@ function methodPage(through) {
       </section>
       <section class="block" id="limits">
         <h2>Limits and corrections</h2>
-        <p>This is a selected, dated sample, not a census. News sites change, archives can be incomplete and search results can miss local editions, broadcasts, earlier headlines and corrections. Each record explains what we could check. Absence here does not prove silence.</p>
+        <p>This is a selected sample, not a census. The review date identifies this edition, not a guarantee that we captured every report by the end of that day. News sites change, and searches can miss local editions, broadcasts, earlier headlines and corrections. Each record explains what we could check. Absence here does not prove silence.</p>
         <p>Network, affiliate and wire reporting are distinct. A television newsroom’s article is not proof of airtime. A transcript cannot verify what appeared on screen. We link to publishers rather than embedding footage; external pages can change or contain disturbing material. We note access barriers, not ways around them.</p>
         <p>Audience responses are individual observations, not representative polling or evidence that a criticism is true. Editorial coding involves judgment. Read the linked sources and item-level reasons before comparing small samples.</p>
         <p><a href="${issue()}">Suggest a correction on GitHub ↗</a> with the outlet, date and source. Issues are public. Do not include private information, minors’ identities or graphic footage.</p>

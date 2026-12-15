@@ -18,7 +18,7 @@ Open `http://127.0.0.1:8000/liang-media-tracker/`. All records and citations are
 
 ## Update the evidence
 
-`data/edition.json` holds the inclusive review cutoff (`through`, YYYY-MM-DD). Other JSON files under `data/` hold `outlets` or `reactions` arrays. They are public, including fields not shown on screen. Never commit private research notes. Check every publisher link, byline, date, quote attribution and access limitation before publishing. Keep existing IDs stable.
+`data/edition.json` holds the review date (`through`, YYYY-MM-DD). This bounds the sample, not a claim of end-of-day completeness. Other JSON files under `data/` hold `outlets` or `reactions` arrays. They are public, including fields not shown on screen. Never commit private research notes. Check every publisher link, byline, date, quote attribution and access limitation before publishing. Keep existing IDs stable.
 
 - An outlet has `id`, `name`, `country`, `medium`, `scope`, `audit`, `items`, `comparisons` and optional search `aliases`. Keep national, local affiliate and syndicated work distinct. Record search limits in `audit`.
 - An item has an outlet-prefixed `id`, `case` (`liang`, `milwaukee` or `floyd`), `date`, `title`, `url`, `format`, `access` and `observation`. Use the publisher’s calendar date, and add `time` only with a verified ISO offset. Add `by`, `words`, `voices`, `visuals` and `clip` (`url`, `label`) where supported. Distinguish what was read, heard or viewed. Link to authorized sources rather than copying media.
