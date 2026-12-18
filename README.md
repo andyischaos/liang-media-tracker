@@ -16,7 +16,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 Open `http://127.0.0.1:8000/liang-media-tracker/`. All records and citations are static HTML. Search, sorting and filters are progressive enhancements; their state is shareable in the URL. The source finder searches speakers, programs, headlines and bylines and links directly to original sources and item notes. The build replaces `dist/liang-media-tracker/` and includes a downloadable `data.json`.
 
-The directory’s **Sort by** control works on phones and desktops. Table headings also toggle ascending and descending order. Missing dates and scores always sort last. Flags and text identify the newsroom’s country or territory, not the subject of an article. To add a new country or spelling, extend the newsroom bases in `scripts/model.mjs`.
+The directory’s **Sort by** control works on phones and desktops. Table headings also toggle ascending and descending order. The default is the largest rated samples. `?sort=high` shows the fairest samples first; `?sort=low` shows the most concerns first. Missing dates and grades always sort last. Flags and text identify the newsroom’s country or territory, not the subject of an article. To add a new country or spelling, extend the newsroom bases in `scripts/model.mjs`.
 
 ## Update the evidence
 
@@ -39,7 +39,19 @@ The eight-claim review in `data/claims.json` preserves the original `tweet` URL 
 - Optional `signals` map `wording`, `framing` and `voices` to `[rating, reason]` pairs, for example `[1, "The presenter did not qualify a disputed assertion until the closing exchange."]`. Use 0 for no issue seen, 1 for a qualified concern and 2 for a clear issue. Omit unknowns. Never rate excerpts, paywalls, opinion, duplicates, republished material or social posts. Check for multiple URLs carrying the same work.
 - A comparison lists at least two `ids` from one outlet, plus `analysis` and `limit`. Include Liang and another case by default. Set `kind: "within"` only to contrast distinct Liang pieces; these are counted separately. Account for different facts, dates and genres.
 
-Liang’s Index runs from **1 (least concern) to 10 (most concern)** and requires at least two distinct rated reports per measure. Divide each measure’s points by twice its rating count. Average the three unrounded fractions, multiply by nine, add one and round once to the nearest integer (ties up). Anything below the sample minimum stays unscored. Timing, volume, missing items, comparisons and reactions do not affect the result. Use `review: "automatic"` for unverified automatic transcription alone, with no `signals`. Review the generated methodology page and the per-item reasons alongside the number. The directory defaults to the largest rated samples, not the highest scores.
+## Liang’s Index
+
+Liang’s Index is a **1–10 fairness grade**: 1 means the most concerns and 10 the fairest coverage in the sample. It replaces the former higher-is-more-concern index; the underlying 0–2 report ratings are unchanged. The weights in `scripts/model.mjs` are fixed editorial choices, not calibrated probabilities or a curve.
+
+| Measure | No issue (0) | Qualified (1) | Clear (2) |
+| --- | ---: | ---: | ---: |
+| Wording | 0 | 2 | 6 |
+| Framing | 0 | 3 | 9 |
+| Treatment of sources | 0 | 3 | 9 |
+
+Start at 10. Subtract each measure’s total penalty divided by its own observed rating count. Apply a minimum grade of 1 and round only the final grade to a whole number, with exact halves up. Each measure needs at least two distinct, fully reviewed original reports. Missing observations are omitted, not zeroes. Timing, volume, comparisons, publisher posts and audience reactions do not enter the calculation. Use `review: "automatic"` for unverified automatic transcription alone, with no `signals`.
+
+For example, 4 wording points, 18 framing points and no source concerns across four reports rated on all measures give deductions of 1, 4.5 and 0. The resulting 4.5 rounds to **5/10**. Review the linked evidence and sample sizes under `outlets/<id>/#grade` before interpreting a difference, especially at the two-report minimum.
 
 ## Audience discussions
 

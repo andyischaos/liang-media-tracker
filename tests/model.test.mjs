@@ -49,34 +49,65 @@ test("an unnamed early report and a confirmed later update use separate calendar
   assert.equal(compile(data([item(3)])).records[0].death, null);
 });
 
-test("the lowest index is one, distinct from insufficient reporting", () => {
-  const a = item(1, { signals: neutral });
-  const b = item(2, { signals: neutral });
-  assert.equal(compile(data([])).records[0].index.value, null);
-  assert.equal(compile(data([a])).records[0].index.value, null);
-  assert.equal(compile(data([a, item(2, { signals: { wording: neutral.wording } })])).records[0].index.value, null);
-  assert.equal(compile(data([a, b])).records[0].index.value, 1);
-});
+function grade(...reports) {
+  return compile(data(reports.map((signals, n) => item(n, { signals })))).records[0].index.value;
+}
 
-test("the index reaches ten and rounds ties only after combining the raw measures", () => {
+test("fairness grades range from ten to one, with no grade below the per-measure minimum", () => {
   const clear = { wording: [2, "Loaded."], framing: [2, "Misleading."], voices: [2, "Unchallenged."] };
-  const score = (...signals) => compile(data(signals.map((s, n) => item(n, { signals: s })))).records[0].index.value;
-  assert.equal(score(clear, clear), 10);
-  assert.equal(score(neutral, clear), 6);
-  // 11 of 18 points maps to 6.5; rounding the fraction to two places first would yield 6.
-  assert.equal(score(neutral, clear, { ...clear, wording: [1, "Qualified."] }), 7);
+  assert.equal(grade(), null);
+  assert.equal(grade(neutral), null);
+  assert.equal(grade(neutral, { wording: neutral.wording, framing: neutral.framing }), null);
+  assert.equal(grade(neutral, neutral), 10);
+  assert.equal(grade(clear, clear), 1);
 });
 
-test("dimension means have equal weight; missing observations are not zeroes", () => {
+test("clear concerns cost three times as much and framing and sources weigh more than wording", () => {
+  for (const key of ["wording", "framing", "voices"]) {
+    const qualified = { ...neutral, [key]: [1, "Qualified."] };
+    const clear = { ...neutral, [key]: [2, "Clear."] };
+    assert.equal(grade(qualified, qualified), key === "wording" ? 8 : 7);
+    assert.equal(grade(clear, clear), key === "wording" ? 4 : 1);
+  }
+});
+
+test("recurrence matters, not volume or the grade distribution of other outlets", () => {
+  const issue = { ...neutral, framing: [2, "Unsupported certainty."] };
+  assert.equal(grade(issue, neutral, neutral, neutral), 8);
+  assert.equal(grade(issue, issue, neutral, neutral), 6);
+  assert.equal(grade(issue, neutral), 6);
+  const input = data([item(1, { signals: issue }), item(2, { signals: neutral })]);
+  input.outlets.push({
+    ...input.outlets[0], id: "other", name: "Other outlet",
+    items: [3, 4, 5].map(n => item(n, { id: `other-${n}`, signals: neutral })),
+  });
+  assert.equal(compile(input).records.find(o => o.id === "paper").index.value, 6);
+});
+
+test("exact halves round up only after all average deductions", () => {
+  const q = [1, "Qualified."];
+  const all = { wording: q, framing: q, voices: q };
+  const voice = { ...neutral, voices: q };
+  // 0.25, 0.375 and 1.875 sum to 2.5, but the displayed deductions sum to 2.51.
+  assert.equal(grade(all, voice, voice, voice, voice, neutral, neutral, neutral), 8);
+  const two = { ...all, voices: neutral.voices };
+  // Different counts give 1.6, 2.7 and 1.2; naive floating-point addition loses the tie.
+  assert.equal(grade(all, all, two, two, { ...neutral, framing: q },
+    ...Array(4).fill({ framing: q }), { framing: neutral.framing }), 5);
+});
+
+test("missing measures do not dilute deductions or enter the linked evidence", () => {
   const [outlet] = compile(data([
     item(1, { signals: neutral }),
-    item(2, { signals: { ...neutral, framing: [2, "Definite."], voices: [1, "Mixed."] } }),
-    item(3, { signals: { wording: [2, "Loaded."] } }),
+    item(2, { signals: { ...neutral, framing: [2, "Misleading."] } }),
+    item(3, { signals: { wording: [1, "Emphatic."] } }),
     item(4, { review: "paywall" }),
   ])).records;
-  assert.equal(outlet.index.value, 4);
+  assert.equal(outlet.index.value, 5);
   assert.equal(outlet.index.count, 3);
-  assert.deepEqual(outlet.index.parts.map(part => part.count), [3, 2, 2]);
+  assert.deepEqual(outlet.index.parts.map(p => [p.count, p.clear, p.qualified, p.penalty]),
+    [[3, 0, 1, 2], [2, 1, 0, 9], [2, 0, 0, 0]]);
+  assert.deepEqual(outlet.index.parts[1].reports.map(i => i.id), ["paper-1", "paper-2"]);
 });
 
 test("restricted material, other events and unreasoned codings cannot enter the index", () => {

@@ -6,9 +6,9 @@ export const events = {
 };
 
 export const dimensions = {
-  wording: "Wording",
-  framing: "Framing",
-  voices: "Treatment of sources",
+  wording: { name: "Wording", qualifiedCost: 2, clearCost: 6 },
+  framing: { name: "Framing", qualifiedCost: 3, clearCost: 9 },
+  voices: { name: "Treatment of sources", qualifiedCost: 3, clearCost: 9 },
 };
 
 export const levels = ["No issue observed", "Qualified concern", "Clear concern"];
@@ -183,18 +183,22 @@ function validateItem(item, outlet, through, urls) {
 
 function indexFor(items) {
   const rated = items.filter(item => item.review === "full" && item.signals);
-  const parts = Object.entries(dimensions).map(([key, name]) => {
-    const scores = rated.flatMap(item => item.signals[key] ? [item.signals[key][0]] : []);
-    return { key, name, count: scores.length, points: scores.reduce((a, b) => a + b, 0) };
+  const parts = Object.entries(dimensions).map(([key, { name, qualifiedCost, clearCost }]) => {
+    const reports = rated.filter(item => item.signals[key]);
+    const qualified = reports.filter(item => item.signals[key][0] === 1).length;
+    const clear = reports.filter(item => item.signals[key][0] === 2).length;
+    const penalty = qualified * qualifiedCost + clear * clearCost;
+    return { key, name, reports, count: reports.length, qualified, clear, penalty };
   });
   let value = null;
   if (parts.every(part => part.count >= minimum)) {
     // Keep exact half-point ties intact when the measures have different sample sizes.
     const denominator = parts.reduce((product, part) => product * part.count, 1);
-    const points = parts.reduce((sum, part) => sum + part.points * (denominator / part.count), 0);
-    value = Math.round(1 + (9 * points) / (2 * denominator * parts.length));
+    const penalties = parts.reduce((sum, part) => sum + part.penalty * (denominator / part.count), 0);
+    value = Math.round(Math.max(1, (10 * denominator - penalties) / denominator));
   }
-  return { value, count: rated.length, parts };
+  const atMinimum = value !== null && parts.some(part => part.count === minimum);
+  return { value, count: rated.length, atMinimum, parts };
 }
 
 function earliest(items, event) {

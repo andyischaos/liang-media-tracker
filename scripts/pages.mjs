@@ -4,6 +4,7 @@ const repo = "https://github.com/andyischaos/liang-media-tracker";
 const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const longDate = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 const editionDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const deduction = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 const escapes = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const h = value => String(value).replace(/[&<>"']/g, char => escapes[char]);
 const count = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"}`;
@@ -85,14 +86,14 @@ const columns = [
   { key: "attack", label: "Attack report", note: "From Nov 25", asc: ["attack", "Earliest attack report"], desc: ["attack-desc", "Latest attack report"] },
   { key: "death", label: "Death report", note: "From Dec 4", asc: ["death", "Earliest death report"], desc: ["death-desc", "Latest death report"] },
   { key: "items", label: "Liang items", asc: ["items-asc", "Fewest Liang items"], desc: ["items", "Most Liang items"] },
-  { key: "score", label: "Liang’s Index", asc: ["low", "Lowest index"], desc: ["high", "Highest index"] },
+  { key: "score", label: "Liang’s Index", note: "Higher is fairer", asc: ["low", "Low · most concerns"], desc: ["high", "High · fairest"] },
 ];
 
 function column({ key, label, note, asc, desc }) {
   const title = `${label}${note ? `<small>${note}</small>` : ""}`;
   return `<th scope="col" data-key="${key}" data-asc="${asc[0]}" data-desc="${desc[0]}">
     <span class="sort-static">${title}</span>
-    <button hidden type="button" data-label="${label}"><span>${title}</span><span aria-hidden="true" class="direction">↕</span></button>
+    <button hidden type="button" data-label="${label}${note ? `, ${note}` : ""}"><span>${title}</span><span aria-hidden="true" class="direction">↕</span></button>
   </th>`;
 }
 
@@ -104,7 +105,7 @@ function filters() {
       ${select("medium", "Medium", [["", "All media"], ...choices(media)])}
       ${select("scope", "Scope", [["", "All regions"], ...choices(scopes)])}
       ${select("evidence", "Evidence available", [
-        ["", "All records"], ["liang", "Liang items"], ["rated", "Index available"], ["sparse", "Insufficient data"],
+        ["", "All records"], ["liang", "Liang items"], ["rated", "Grade available"], ["sparse", "Insufficient data"],
         ["cross", "Across cases"], ["within", "Within Liang"], ["social", "Publisher posts"], ["reactions", "Audience reactions"], ["gap", "No Liang item found"],
       ])}</div>
       ${select("sort", "Sort by", [["", "Most rated items"], ...columns.flatMap(col => [col.asc, col.desc])])}`);
@@ -130,11 +131,15 @@ function timing(first, detailed = false) {
 }
 
 function score({ index, liang }) {
-  return `<div class="score">${index.value === null
-    ? `<span class="missing">Insufficient data</span>`
-    : `<strong>${index.value}<span>/10</span></strong>
-       <meter min="1" max="10" value="${index.value}" aria-label="Liang’s Index" aria-valuetext="${index.value} out of 10"></meter>`}
-    <small>${liang.length ? `${index.count} of ${liang.length} rated` : "No Liang items"}</small>
+  const { value } = index;
+  const sample = `<small>${liang.length ? `${index.count} of ${liang.length} rated` : "No Liang items"}</small>`;
+  if (value === null) return `<div class="score"><span class="missing">Insufficient data</span>${sample}</div>`;
+  const band = value <= 3 ? "low" : value >= 8 ? "high" : "mid";
+  return `<div class="score grade-${band}">
+    <strong aria-hidden="true">${value}<span>/10</span></strong>
+    <meter min="1" max="10" optimum="10" value="${value}" aria-label="Liang’s Index"
+      aria-valuetext="${value} out of 10; higher is fairer in this sample"></meter>
+    ${sample}
   </div>`;
 }
 
@@ -171,7 +176,8 @@ function row(record) {
     <td class="amount"><span class="cell-label">Liang items</span><strong>${liang.length}</strong>
       <small>${[record.posts.length && count(record.posts.length, "post"), pairCounts(comparisons)].filter(Boolean).join(" · ")
         || count(record.sourceCount - liang.length, "other source")}</small></td>
-    <td><span class="cell-label">Liang’s Index</span>${score(record)}</td>
+    <td><span class="cell-label">Liang’s Index</span>${score(record)}
+      ${index.atMinimum ? `<small class="minimum">Small sample</small>` : ""}</td>
     <td class="go">${arrow}</td>
   </tr>`;
 }
@@ -181,7 +187,7 @@ function home(records, edition) {
   const rated = records.filter(outlet => outlet.index.value !== null).length;
   return page({
     edition, title: "Who covered Liang?", section: "Coverage", root: "./", interactive: true,
-    description: "Compare coverage of Jacky Jie Cai Liang, check eight claims about media framing, and read the evidence behind Liang’s Index (1–10).",
+    description: "Compare reporting on Jacky Jie Cai Liang and check eight claims about coverage. Liang’s Index grades fairness from 1 to 10. Higher is fairer in the sample.",
     body: `<section class="intro" aria-labelledby="title">
       <div>
         <p class="eyebrow memorial">In memory of Jacky Jie Cai Liang</p>
@@ -191,8 +197,9 @@ function home(records, edition) {
       <img class="illustration" src="press.svg" width="220" height="180" alt="">
       <aside class="primer">
         <h2><mark>Liang’s Index</mark> <span>1–10</span></h2>
-        <p>Higher scores mean more signs of bias in wording, framing and treatment of sources. Timing never counts.</p>
-        <a class="text-link" href="method/">Scoring rules ${arrow}</a>
+        <p><span class="grade-key"><b class="grade-low">1 · More concerns</b><b class="grade-high">10 · Fairer</b></span>
+          We check this sample for bias in wording, framing and use of sources, not speed.</p>
+        <a class="text-link" href="method/#index">Grading rules ${arrow}</a>
       </aside>
     </section>
     ${edition.supplement ? `<aside class="follow-up" aria-label="Latest review">
@@ -202,13 +209,13 @@ function home(records, edition) {
     </aside>` : ""}
     <section aria-label="Coverage directory" class="directory">
       ${filters()}
-      ${resultLine(records.length, "outlet", `<span id="rated">${rated}</span> scored · Earliest found · Nov 25 attack / Dec 4 death`)}
+      ${resultLine(records.length, "outlet", `<span id="rated">${rated}</span> graded · Earliest found · Nov 25 attack / Dec 4 death`)}
       <table>
-        <caption class="sr-only">Outlets, newsroom country or territory, earliest documented reports, item counts and Liang’s Index. Open an outlet for its sources.</caption>
+        <caption class="sr-only">Outlets, country or territory, earliest documented reports, item counts and Liang’s Index. Higher grades mean fairer coverage in the sample. Open an outlet for its evidence.</caption>
         <thead><tr>${columns.map(column).join("")}<th scope="col"><span class="sr-only">Record</span></th></tr></thead>
         <tbody id="results">${records.map(row).join("")}</tbody>
       </table>
-      <p class="footnote">Flags mark the newsroom’s country or territory, not the location of the event. A missing date is not evidence of silence. “Insufficient data” means no score. <a href="method/#timing">Timing rules</a>.</p>
+      <p class="footnote">Grades describe the sample, not the whole outlet. Small samples can change sharply. “Insufficient data” means no grade. Flags mark the newsroom’s country or territory. A missing date is not evidence of silence. <a href="method/#timing">Timing rules</a>.</p>
     </section>`,
   });
 }
@@ -403,12 +410,14 @@ function sourcesPage(records, edition) {
   });
 }
 
-function itemRatings(item) {
+function itemRatings(item, record) {
   if (!item.signals) return "";
+  const reportLink = `<a class="source-return text-link" href="#${item.id}">↑ ${h(record.name)} · ${date(item.date, true)} report</a>`;
   return `<div class="ratings">
-    ${Object.entries(dimensions).map(([key, name]) => {
+    <div class="rating-key">Report concerns · 0–2 <a href="#grade">Liang’s Index ${arrow}</a></div>
+    ${Object.entries(dimensions).map(([key, { name }]) => {
       const rating = item.signals[key];
-      return `<div><strong>${name}</strong>${rating
+      return `<div id="rating-${item.id}-${key}">${reportLink}<strong>${name}</strong>${rating
         ? `<span class="level level-${rating[0]}">${rating[0]} · ${levels[rating[0]]}</span><p>${h(rating[1])}</p>`
         : `<span class="missing">Not rated</span>`}</div>`;
     }).join("")}
@@ -436,7 +445,7 @@ function source(item, record) {
     ${updates.map(([event, day]) => `<p class="note">${events[event].name} documented in an update dated ${date(day)}.</p>`).join("")}
     <p class="access"><strong>${item.review ? reviews[item.review] : "Comparison only"}</strong> · ${h(item.access)}</p>
     ${item.reviewed ? `<p class="note">Follow-up · ${reviewed(item.reviewed)}</p>` : ""}
-    ${itemRatings(item)}
+    ${itemRatings(item, record)}
     ${citations(item.unavailable ? item.links.slice(1) : item.links)}
     ${claims.length || formats.length ? `<div class="citations">
       ${claims.map(claim => `<a href="../../claims/#claim-${claim.number}">Claim ${claim.number}: ${h(claim.topic)} ${arrow}</a>`).join("")}
@@ -503,20 +512,45 @@ function audiencePage(reactions, edition) {
   });
 }
 
+function measure(part, graded) {
+  const { name, key, reports, penalty } = part;
+  if (!part.count) return `<p class="missing">${name} · Not rated</p>`;
+  const evidence = reports.toSorted((a, b) => b.signals[key][0] - a.signals[key][0]);
+  return `<details class="measure">
+    <summary>${name} ${graded ? `<span class="deduction">${penalty ? `−${deduction.format(penalty / part.count)}` : "0"}</span>` : ""}
+      <small>${part.clear} clear · ${part.qualified} qualified · ${part.count} rated</small>
+    </summary>
+    ${graded ? `<p>${count(penalty, "point")} across ${count(part.count, "rating")}.</p>` : ""}
+    <ul>${evidence.map(item => `<li>
+      <small>${date(item.date, true)} · ${levels[item.signals[key][0]]}</small>
+      <a href="#rating-${item.id}-${key}">${h(item.title)}</a>
+    </li>`).join("")}</ul>
+  </details>`;
+}
+
 function scorecard(record) {
-  return `<aside class="scorecard" aria-label="Timing and index">
-    <h2>Earliest documented</h2>
-    <dl>
-      <div><dt>Attack report</dt><dd>${timing(record.attack, true)}</dd></div>
-      <div><dt>Death report</dt><dd>${timing(record.death, true)}</dd></div>
-    </dl>
-    <a class="text-link" href="../../method/#timing">How dates are counted ${arrow}</a>
-    <h2><mark>Liang’s Index</mark> · 1–10</h2>${score(record)}
-    <dl>${record.index.parts.map(part =>
-      `<div><dt>${part.name}</dt><dd>${count(part.count, "rating")}<small>${part.count ? `${part.points} of ${2 * part.count} points` : "Not rated"}</small></dd></div>`).join("")}</dl>
-    <p>${record.index.value === null ? "An index needs at least two rated reports per measure. Unrated material does not count."
-      : "Higher means more signs of bias in this sample, not a judgment about intent or the whole outlet."}</p>
-    <a class="text-link" href="../../method/">Scoring rules ${arrow}</a>
+  const { index } = record;
+  const graded = index.value !== null;
+  return `<aside class="scorecard" aria-label="Fairness grade and timing">
+    <section id="grade">
+      <a class="source-return text-link" href="#top">↑ ${h(record.name)} overview</a>
+      <h2><mark>Liang’s Index</mark> · 1–10</h2>${score(record)}
+      <p>${graded ? "Higher grades mean fairer coverage in this sample, not necessarily overall."
+        : "A grade needs at least two rated reports for each measure. Missing evidence does not count as a zero."}</p>
+      ${index.atMinimum ? `<p class="caution"><strong>Small sample.</strong> ${index.count === minimum ? "Only two reports were rated. Each accounts for half of every average." : "A measure has just two ratings. One report can change the grade sharply."}</p>` : ""}
+      ${index.count ? `<h3>${graded ? "Average deductions from 10" : "Individual ratings only"}</h3>
+        ${index.parts.map(part => measure(part, graded)).join("")}
+        <p class="note">Open a measure for the evidence.${graded ? " We round only the final grade. It cannot fall below 1." : ""}</p>` : ""}
+      <a class="text-link" href="../../method/#index">Grading rules ${arrow}</a>
+    </section>
+    <section>
+      <h2>Earliest documented</h2>
+      <dl>
+        <div><dt>Attack report</dt><dd>${timing(record.attack, true)}</dd></div>
+        <div><dt>Death report</dt><dd>${timing(record.death, true)}</dd></div>
+      </dl>
+      <a class="text-link" href="../../method/#timing">How dates are counted ${arrow}</a>
+    </section>
   </aside>`;
 }
 
@@ -528,7 +562,7 @@ function outletPage(record, edition) {
     : reviewed(updated ? edition.supplement : edition.through);
   return page({
     edition, title: name, section: "Coverage", root: "../../", record,
-    description: `Reporting timeline, source notes and evidence for ${name} on Liang’s 1–10 Index.`,
+    description: `${name} on Liang’s Index: ${record.index.value === null ? "insufficient evidence for a grade" : `${record.index.value}/10 for fairness in the sample`}. See the report ratings, evidence and coverage dates.`,
     body: `<div class="page-heading">
       <a href="../../" class="text-link">← All outlets</a>
       <h1>${h(name)}</h1><p class="eyebrow">${locationLabel(record)} · ${meta(record)} · ${stamp}</p>
@@ -536,6 +570,7 @@ function outletPage(record, edition) {
       ${citations(record.links)}
       ${sharedSources(record.items, record.sourceCount)}
       <nav class="jump" aria-label="On this page">
+        <a href="#grade">${record.index.value === null ? "Why no grade?" : "Grade breakdown"}</a>
         <a href="#liang">Coverage (${reporting.length})</a>
         ${posts.length ? `<a href="#posts">Publisher posts (${posts.length})</a>` : ""}
         ${comparisons.length ? `<a href="#comparisons">Comparisons (${pairCounts(comparisons)})</a>` : ""}
@@ -559,7 +594,7 @@ function outletPage(record, edition) {
         </section>` : ""}
         ${comparisons.length ? `<section id="comparisons" class="block">
           <h2>Side by side</h2>${comparisons.map(pair => comparison(record, pair)).join("")}
-          <p class="note"><a href="../../method/#context">Different facts and reporting conditions</a> limit what comparisons can show. They do not add index points.</p>
+          <p class="note"><a href="../../method/#context">Different facts and reporting conditions</a> limit what comparisons can show. They do not affect the grade.</p>
         </section>` : ""}
         ${other.length ? `<section id="context" class="block">
           <h2>Other cases</h2>${other.map(item => source(item, record)).join("")}
@@ -638,30 +673,37 @@ function methodPage(edition) {
   const charges = "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/";
   return page({
     edition, title: "Methodology", section: "Method", root: "../",
-    description: "How Liang’s Index is calculated on a 1–10 scale, what each rating means, and the limits of the reviewed sample.",
+    description: "How Liang’s Index grades fairness from 1 to 10, why clear and recurring concerns cost more, and what the reporting sample can show.",
     body: `<article class="method">
       <div class="page-heading">
         <p class="eyebrow">Methodology · ${reviewDates(edition)}</p>
         <h1>Reading <em>Liang’s Index</em></h1>
-        <p class="deck">Liang’s Index runs from <strong>1</strong> (fewest signs of bias) to <strong>10</strong> (most) in the news reports reviewed here. It does not measure political alignment, intent or an outlet’s overall reliability.</p>
+        <p class="deck">Liang’s Index is a fairness grade. <strong>1 means the most concerns; 10 is fairest</strong> in the reports reviewed. It does not measure political alignment, intent or an outlet’s overall reliability.</p>
         <p class="audit"><strong>Research and ratings were AI-assisted.</strong> The ratings are editorial judgments, not a panel consensus.</p>
         <nav class="jump" aria-label="On this page">
-          <a href="#index">Scoring</a><a href="#timeline">Case timeline</a><a href="#timing">Timing</a><a href="#context">Comparisons</a><a href="#limits">Limits</a>
+          <a href="#index">Grading</a><a href="#timeline">Case timeline</a><a href="#timing">Timing</a><a href="#context">Comparisons</a><a href="#limits">Limits</a>
         </nav>
       </div>
       <section class="block" id="index">
-        <h2>Three questions per report</h2>
+        <h2>From report concerns to a fairness grade</h2>
+        <p><strong>Scale change.</strong> Higher numbers used to mean more concerns. Higher grades now mean fairer coverage, with steeper deductions for clear concerns. The report ratings have not changed. Old and new numbers are not directly comparable.</p>
+        <p>Each report has up to three <strong>concern ratings, not grades</strong>: 0 means no issue observed, 1 a qualified concern and 2 a clear, documented concern. A 0 costs nothing. An unknown is left out, not treated as a 0.</p>
+        <h3>Three questions per report</h3>
         <p><strong>Wording.</strong> Does the newsroom itself use loaded language or make an accusation in its own voice? A clearly attributed quote is not the reporter’s assertion.</p>
         <p>Emphatic wording can be factually defensible. We treat “brutal” in the newsroom’s own headline or opening as a qualified concern about emphasis, not a falsehood. The same word in an attributed statement is not scored as the reporter’s language. A direct insult by a reporter is stronger evidence.</p>
         <p><strong>Framing.</strong> Do the headline, emphasis or visuals materially mislead about the reporting underneath? Does the story present a disputed claim as settled?</p>
         <p><strong>Treatment of sources.</strong> When a guest or source makes a contested claim, does the reporter or host supply relevant context? A guest’s view alone is not the outlet’s view.</p>
-        <p>For each question, <strong>0</strong> means no concrete issue was seen, <strong>1</strong> a qualified concern and <strong>2</strong> a clear, documented issue. The reason appears with the item. Missing evidence stays unrated.</p>
-        <h3>From observations to a number</h3>
-        <p>Each measure needs ratings on at least ${minimum} distinct, fully reviewed original Liang news reports. Otherwise the outlet shows <strong>Insufficient data</strong>, even when we have individual observations.</p>
-        <p>For each measure, divide its points by the maximum possible points (two per rating). Average those three fractions, multiply by nine and add one. Round only the final result to the nearest whole number, with halves rounded up. Each measure has equal weight even when sample sizes differ.</p>
-        <p>For example, if all three measures earn half their possible points, the index is 5.5 before rounding and displays as <strong>6/10</strong>. A 1 is a low score, not proof of neutrality.</p>
-        <p>Only accessible full reporting, complete transcripts or reviewed broadcast segments qualify. A complete authorized copy can support an assessment of its originating newsroom, not a second rating for the host. Headlines alone, snippets, paywalled items, opinion, reposts, duplicates, social posts and other cases never receive points. We do not score the speed, volume or absence of coverage.</p>
-        <p>The directory starts with the largest rated samples, not the highest scores. Item counts include dated previews, commentary and <a href="../sources/?evidence=social">publisher posts</a>. Source counts refer to distinct links, not independent investigations: multiple outlets may carry the same dispatch.</p>
+        <h3>Fixed penalties per rating</h3>
+        <dl class="weights">${Object.values(dimensions).map(({ name, qualifiedCost, clearCost }) =>
+          `<div><dt>${name}</dt><dd>Qualified: ${qualifiedCost} points · Clear: ${clearCost} points</dd></div>`).join("")}</dl>
+        <p>A clear concern costs three times as much as a qualified one. Misleading framing or unchallenged claims weigh more than word choice. These weights are editorial choices, not statistically calibrated. There is no curve: another outlet’s grades cannot change this one.</p>
+        <p><strong>Start at 10.</strong> For each measure, total its penalties and divide by the number of reports rated on that measure. Subtract the three averages from 10. Keep the result at or above 1 and round only the final grade, with halves rounded up. The averages shown on outlet pages are shortened to two decimal places for display only.</p>
+        <p>The colors are a reading aid: red for 1–3, amber for 4–7 and green for 8–10. They do not affect the calculation.</p>
+        <p class="worked-example"><strong>Example: four reports.</strong> Two qualified wording concerns cost 4 points, averaging 1 per report. Three qualified framing concerns and one clear one cost 18, averaging 4.5. No source concerns were observed in any of the four. Subtracting 1, 4.5 and 0 from 10 leaves 4.5, which rounds to <strong>5/10</strong>.</p>
+        <h3>What counts</h3>
+        <p>Each measure needs at least ${minimum} distinct, fully reviewed original Liang news reports. Otherwise the outlet shows <strong>Insufficient data</strong>. One concern in ten reports costs less than one in two. A single report can move a small sample sharply, and a high grade does not prove neutrality.</p>
+        <p>Only accessible full reporting, complete transcripts or reviewed broadcast segments qualify. A complete authorized copy can support an assessment of its originating newsroom, not a second rating for the host. Headlines alone, snippets, paywalled items, opinion, reposts, duplicates, social posts and other cases never affect the grade. Neither do the speed, volume or absence of coverage.</p>
+        <p>The directory starts with the largest rated samples, not the highest grades. Item counts include dated previews, commentary and <a href="../sources/?evidence=social">publisher posts</a>. Source counts refer to distinct links, not independent investigations: multiple outlets may carry the same dispatch.</p>
         <p>We check a newsroom’s caption separately from the linked article or broadcast. A reply adding context does not change the original caption. An upload timestamp does not establish airtime, and a clip alone cannot establish why a newsroom chose a particular frame.</p>
         <p>The publisher sample covers public accounts on Bluesky, YouTube, X, TikTok and Instagram. We checked account names, publisher links, channel credits and available dates. Some posts show only a day; titles may be descriptive labels. A second post promoting one article is not a second investigation. Limited search access means the sample cannot tell us how often an outlet posted overall.</p>
         <p>Unverified automatic transcripts can help locate a discussion, but cannot support a rating on their own. We distinguish them from publisher transcripts and identify uncertainty in relay captions. The linked titles include translated headlines and descriptive labels for segments, not necessarily the original wording at first publication.</p>
