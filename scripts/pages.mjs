@@ -411,6 +411,8 @@ function itemRatings(item) {
 function source(item, record) {
   const notes = [["words", "Language"], ["voices", "Voices & context"], ["visuals", "Images & video"]];
   const updates = Object.entries(item.reports ?? {}).filter(([, day]) => day !== item.date);
+  const claims = record.claims.filter(claim => claim.related.some(ref => ref.id === item.id));
+  const formats = record.comparisons.filter(pair => pair.kind === "within" && pair.ids.includes(item.id));
   return `<article class="source" id="${item.id}">
     <a class="source-return text-link" href="#top">↑ ${h(record.name)} overview</a>
     <div class="source-heading">${item.case !== "liang" ? `<span class="eyebrow">${h(caseLabel(item))}</span>` : ""}
@@ -429,6 +431,10 @@ function source(item, record) {
     ${item.reviewed ? `<p class="note">Follow-up · ${reviewed(item.reviewed)}</p>` : ""}
     ${itemRatings(item)}
     ${citations(item.unavailable ? item.links.slice(1) : item.links)}
+    ${claims.length || formats.length ? `<div class="citations">
+      ${claims.map(claim => `<a href="../../claims/#claim-${claim.number}">Claim ${claim.number}: ${h(claim.topic)} ${arrow}</a>`).join("")}
+      ${formats.map(pair => `<a href="#${pairId(record, pair)}">Compare formats and voices ${arrow}</a>`).join("")}
+    </div>` : ""}
   </article>`;
 }
 
@@ -528,7 +534,7 @@ function outletPage(record, edition) {
         ${comparisons.length ? `<a href="#comparisons">Comparisons (${pairCounts(comparisons)})</a>` : ""}
         ${other.length ? `<a href="#context">Other cases (${other.length})</a>` : ""}
         ${reactions.length ? `<a href="#audience">Audience (${reactions.length})</a>` : ""}
-        ${record.claims.map(number => `<a href="../../claims/#claim-${number}">Claim ${number} review ${arrow}</a>`).join("")}
+        ${record.claims.map(({ number }) => `<a href="../../claims/#claim-${number}">Claim ${number} review ${arrow}</a>`).join("")}
       </nav>
     </div>
     <div class="record">

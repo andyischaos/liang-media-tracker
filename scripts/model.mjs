@@ -280,7 +280,7 @@ function claimReview({ supplement, tweet, claims }, records, reactions) {
         check(Number.isInteger(ref.comparison) && record.comparisons[ref.comparison - 1]?.ids.includes(ref.id),
           `${label}: invalid comparison for ${ref.id}`);
       }
-      if (!record.claims.includes(claim.number)) record.claims.push(claim.number);
+      if (!record.claims.includes(claim)) record.claims.push(claim);
       return { ...ref, outlet: record.id };
     });
     if (claim.sequence) {

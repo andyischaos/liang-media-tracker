@@ -114,15 +114,22 @@
       "number": 6,
       "topic": "PBS’s question to a guest",
       "claim": "PBS News Hour asked a guest about people using Liang’s case “to fuel anti-black racism.”",
-      "finding": "The phrase appears in Amna Nawaz’s question to Norman Chen on Dec 7. The host supplied the premise, rather than quoting Chen. She had earlier said the motive was unknown.",
-      "context": "Nawaz asked about discrimination and safety before raising division between communities. Chen rejected collective blame. The next question asked about accountability for minors, and he discussed accountability alongside rehabilitation.",
-      "limit": "The transcript documents the sequence. The question does not establish a motive for the attack or the views of all demonstrators.",
+      "finding": "Confirmed. Host Amna Nawaz used the phrase in a Dec 7 question to Norman Chen, CEO of The Asian American Foundation. It was her premise, not his. PBS captions place it at 07:57.8 in the segment and 22:30.9 in the full episode.",
+      "context": "Nawaz first asked about discrimination, safety and changes to Asian Americans’ routines. At 05:35 she said the motive was unknown. She discussed hate-crime figures before raising racial division at 07:41. At 08:04 Chen rejected collective blame and retaliation and cited the family’s appeal for justice. He later supported accountability and rehabilitation.",
+      "limit": "Nawaz referred to some people, not all demonstrators. Her setup included a racial identification we could not verify. The timestamps are for PBS’s own captions, not the YouTube upload. PBS’s social descriptions emphasized justice rather than the question.",
       "links": [
         { "label": "PBS report and transcript", "url": "https://www.pbs.org/newshour/show/beating-death-of-chinese-immigrant-chef-sparks-protests-for-justice-and-safer-nyc-subways" },
-        { "label": "PBS player", "url": "https://player.pbs.org/widget/partnerplayer/3115899979/" }
+        { "label": "PBS player", "url": "https://player.pbs.org/widget/partnerplayer/3115899979/" },
+        { "label": "Segment captions · 07:41–08:04", "url": "https://ga.pbs-video.pbs.org/captions/newshour/59f9a513-1487-41b6-ad53-8421af0f4ae1/captions/jcWWMU_caption_en.vtt" },
+        { "label": "Episode captions · 22:14–22:37", "url": "https://ga.pbs-video.pbs.org/captions/newshour/1dbbb3c1-3b92-4e9b-9019-ec69bb1b77fd/captions/x4CKeX_caption_en.vtt" },
+        { "label": "PBS audio", "url": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/nycsubwaymurder.mp3" },
+        { "label": "PBS News on Bluesky", "url": "https://bsky.app/profile/pbsnews.org/post/3n44u73zyc72q" },
+        { "label": "PBS News Hour on YouTube", "url": "https://www.youtube.com/watch?v=FP-FRZzVeMw" },
+        { "label": "PBS News on TikTok", "url": "https://www.tiktok.com/@pbsnews/video/7717006728058948877" }
       ],
       "related": [
         { "id": "pbs-liang-chen", "label": "Guest and segment notes" },
+        { "id": "pbs-liang-bsky-chen", "label": "Broadcast and social versions", "comparison": 4 },
         { "id": "pbs-liang-chen", "label": "Three PBS interviews", "comparison": 2 }
       ]
     },
@@ -131,15 +138,19 @@
       "topic": "NPR’s podcast title",
       "response": "code-switch-title",
       "claim": "NPR titled a podcast episode “Jacky Liang and the trope of Black on Asian crime.”",
-      "finding": "That is the Dec 11 Code Switch title. Host Gene Demby describes the allegations and condemns the conduct before turning to broader narratives. “Trope” refers to a racial generalization, not a denial of the attack.",
-      "context": "Demby and editor Leah Donnella are NPR colleagues, not opposing interview guests. They discuss grief, safety and punishment. Other voices appear in recorded excerpts.",
-      "limit": "A listener may object to the choice of title or emphasis. The episode is commentary, not a measure of crime patterns or a description of all NPR reporting.",
+      "finding": "Confirmed. NPR’s Dec 11 episode, transcript and podcast feed use that title. NPR Podcasts on YouTube adds the show name. Host Gene Demby condemns the alleged acts before turning to broader narratives. “Trope” refers to a racial generalization, not a denial of the attack.",
+      "context": "Demby and editor Leah Donnella are NPR colleagues. Both note the limits of what had been confirmed about the accused. Around 02:10 Demby rejects defending the acts. Near 19:51 he asks whether examples of solidarity are outliers. Donnella accepts they might be and questions which stories people remember.",
+      "limit": "The title and emphasis are editorial choices. A claim about reported hate crimes at roughly 18:16 has no dataset cited in that exchange. It cannot be generalized to all assaults or this case. Times are approximate matches between podcast audio and NPR’s transcript, not YouTube timecodes.",
       "links": [
         { "label": "Code Switch episode", "url": "https://www.npr.org/2026/12/11/nx-s1-6070827/jacky-liang-and-the-trope-of-black-on-asian-crime" },
-        { "label": "Official NPR transcript", "url": "https://www.npr.org/transcripts/nx-s1-6070827" }
+        { "label": "Official NPR transcript", "url": "https://www.npr.org/transcripts/nx-s1-6070827" },
+        { "label": "NPR podcast feed", "url": "https://feeds.npr.org/510312/podcast.xml" },
+        { "label": "NPR Podcasts on YouTube", "url": "https://www.youtube.com/watch?v=las_kJVoBDc" },
+        { "label": "NPR on hate-crime data limits", "url": "https://www.npr.org/2026/12/14/nx-s1-6070948/recent-fatal-nyc-subway-beating-fuels-debate-over-hate-crime-data" }
       ],
       "related": [
         { "id": "npr-liang-code-switch", "label": "Code Switch notes" },
+        { "id": "npr-liang-youtube-code-switch", "label": "YouTube versus podcast", "comparison": 5 },
         { "id": "npr-liang-wu", "label": "Separate interview with family counsel" }
       ]
     },
