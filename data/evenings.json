@@ -1,0 +1,742 @@
+[
+  {
+    "outlet": "abc",
+    "date": "2026-11-25",
+    "program": "ABC World News Tonight",
+    "result": "pre-incident-slot",
+    "note": "Thanksgiving travel and weather edition. The attack had not happened at the usual Eastern airing; later relays or repeats are not additional editorial days.",
+    "links": [
+      {
+        "label": "KGO · Nov 25 15:30 PST · relay captions",
+        "url": "https://archive.org/details/KGO_20261125_233000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "KGO · Nov 25 17:30 PST · relay captions",
+        "url": "https://archive.org/details/KGO_20261126_013000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "KGO · Nov 26 01:06 PST · next-day replay",
+        "url": "https://archive.org/details/KGO_20261126_090600_ABC_World_News_Tonight_With_David_Muir"
+      }
+    ]
+  },
+  {
+    "outlet": "cbs",
+    "date": "2026-11-25",
+    "program": "CBS Evening News",
+    "result": "pre-incident-slot",
+    "note": "The regular Eastern edition preceded the reported 9:20 p.m. ET incident. KPIX’s later relay and overnight recording do not establish a fresh national edition.",
+    "links": [
+      {
+        "label": "KPIX · Nov 25 18:30 PST · relay captions",
+        "url": "https://archive.org/details/KPIX_20261126_023000_CBS_Evening_News"
+      },
+      {
+        "label": "KPIX · Nov 26 02:40 PST · next-day replay",
+        "url": "https://archive.org/details/KPIX_20261126_104000_CBS_Evening_News"
+      }
+    ]
+  },
+  {
+    "outlet": "nbc",
+    "date": "2026-11-25",
+    "program": "NBC Nightly News",
+    "result": "pre-incident-slot",
+    "note": "Pre-incident regular Eastern edition on delayed parade and holiday travel. Netcast and KNTV captures checked, not counted as a post-incident deadline.",
+    "links": [
+      {
+        "label": "NBC · dated full netcast",
+        "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-nov-25-274207301530"
+      },
+      {
+        "label": "KNTV · Nov 25 16:00 PST · relay captions",
+        "url": "https://archive.org/details/KNTV_20261126_000000_NBC_Nightly_News_With_Tom_Llamas"
+      },
+      {
+        "label": "KNTV · Nov 25 18:30 PST · relay captions",
+        "url": "https://archive.org/details/KNTV_20261126_023000_NBC_Nightly_News_With_Tom_Llamas"
+      },
+      {
+        "label": "KNTV · Nov 26 02:09 PST · next-day replay",
+        "url": "https://archive.org/details/KNTV_20261126_100900_NBC_Nightly_News_With_Tom_Llamas"
+      }
+    ]
+  },
+  {
+    "outlet": "abc",
+    "date": "2026-11-26",
+    "program": "ABC World News Tonight",
+    "result": "no-match-in-available-text",
+    "note": "Thanksgiving storm edition, including subsequent KGO relay text. The Nov 27 overnight entry repeats Thursday’s program.",
+    "links": [
+      {
+        "label": "KGO · Nov 26 15:30 PST · relay captions",
+        "url": "https://archive.org/details/KGO_20261126_233000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "KGO · Nov 26 17:30 PST · relay captions",
+        "url": "https://archive.org/details/KGO_20261127_013000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "KGO · Nov 27 01:06 PST · next-day replay",
+        "url": "https://archive.org/details/KGO_20261127_090600_ABC_World_News_Tonight_With_David_Muir"
+      }
+    ]
+  },
+  {
+    "outlet": "cbs",
+    "date": "2026-11-26",
+    "program": "CBS Evening News",
+    "result": "partial-no-match",
+    "note": "Thanksgiving report. The 6:51 p.m. caption block is blank between an ad and the anchor’s return. Also checked the overnight capture; the gap’s content is unknown.",
+    "links": [
+      {
+        "label": "KPIX · Nov 26 18:30 PST · relay captions",
+        "url": "https://archive.org/details/KPIX_20261127_023000_CBS_Evening_News"
+      },
+      {
+        "label": "KPIX · Nov 27 02:40 PST · next-day replay",
+        "url": "https://archive.org/details/KPIX_20261127_104000_CBS_Evening_News"
+      }
+    ]
+  },
+  {
+    "outlet": "nbc",
+    "date": "2026-11-26",
+    "program": "NBC Nightly News",
+    "result": "no-match-in-available-text",
+    "note": "Thanksgiving storm netcast and the 2:09 a.m. Nov 27 KNTV replay. No separate Thursday-evening KNTV relay was needed to establish the official netcast date.",
+    "links": [
+      {
+        "label": "NBC · dated full netcast",
+        "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-nov-26-274249285587"
+      },
+      {
+        "label": "KNTV · Nov 27 02:09 PST · next-day replay",
+        "url": "https://archive.org/details/KNTV_20261127_100900_NBC_Nightly_News_With_Tom_Llamas"
+      }
+    ]
+  },
+  {
+    "outlet": "abc",
+    "date": "2026-11-27",
+    "program": "ABC World News Tonight",
+    "result": "edition-unverified",
+    "note": "No Friday edition verified. ABC’s November guide and podcast jump from Nov 26 to Nov 29. The KGO entry at 1:06 a.m. Friday is Thursday’s show, not Friday evening.",
+    "links": [
+      {
+        "label": "ABC · official episode guide",
+        "url": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/year-month/2026-11"
+      },
+      {
+        "label": "ABC · World News Tonight audio feed",
+        "url": "https://feeds.megaphone.fm/ESP4140596756"
+      }
+    ]
+  },
+  {
+    "outlet": "cbs",
+    "date": "2026-11-27",
+    "program": "CBS Evening News",
+    "result": "no-match-in-available-text",
+    "note": "National CBS Evening News opening and sign-off identified. The shorter overnight repeat was not counted as a separate day.",
+    "links": [
+      {
+        "label": "KPIX · Nov 27 18:30 PST · relay captions",
+        "url": "https://archive.org/details/KPIX_20261128_023000_CBS_Evening_News"
+      },
+      {
+        "label": "KPIX · Nov 28 02:35 PST · next-day replay",
+        "url": "https://archive.org/details/KPIX_20261128_103500_CBS_Evening_News"
+      }
+    ]
+  },
+  {
+    "outlet": "nbc",
+    "date": "2026-11-27",
+    "program": "NBC Nightly News",
+    "result": "no-match-in-available-text",
+    "note": "Friday netcast and relay captions checked. The reference to a platform concerns a cloud service, not a station.",
+    "links": [
+      {
+        "label": "NBC · dated full netcast",
+        "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-nov-27-274288709625"
+      },
+      {
+        "label": "KNTV · Nov 27 15:30 PST · relay captions",
+        "url": "https://archive.org/details/KNTV_20261127_233000_NBC_Nightly_News_With_Tom_Llamas"
+      },
+      {
+        "label": "KNTV · Nov 28 02:09 PST · next-day replay",
+        "url": "https://archive.org/details/KNTV_20261128_100900_NBC_Nightly_News_With_Tom_Llamas"
+      }
+    ]
+  },
+  {
+    "outlet": "abc",
+    "date": "2026-11-28",
+    "program": "ABC World News Tonight",
+    "result": "edition-unverified",
+    "note": "No Saturday edition found in the dated ABC guide, audio feed or KGO national listings. Search of the official channel did not substantiate another edition. This is not evidence of a missed story.",
+    "links": [
+      {
+        "label": "ABC · official episode guide",
+        "url": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/year-month/2026-11"
+      },
+      {
+        "label": "ABC · World News Tonight audio feed",
+        "url": "https://feeds.megaphone.fm/ESP4140596756"
+      }
+    ]
+  },
+  {
+    "outlet": "cbs",
+    "date": "2026-11-28",
+    "program": "CBS Weekend News",
+    "result": "partial-no-match",
+    "note": "Jericka Duncan’s Saturday program, including the delayed parade. Caption blocks at 5:44, 5:45, 5:50, 5:51 and 5:55 p.m. are blank. Only the accessible text was checked.",
+    "links": [
+      {
+        "label": "KPIX · Nov 28 17:30 PST · relay captions",
+        "url": "https://archive.org/details/KPIX_20261129_013000_CBS_Evening_News"
+      }
+    ]
+  },
+  {
+    "outlet": "nbc",
+    "date": "2026-11-28",
+    "program": "NBC Nightly News",
+    "result": "partial-no-match",
+    "note": "Official Saturday netcast reviewed where captioned. Cues jump from 06:49 to 08:50 between holiday travel and the parade. The KNTV slot labeled Nightly News actually contains the parade. No claim about the missing interval.",
+    "links": [
+      {
+        "label": "NBC · dated full netcast",
+        "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-nov-28-274308677690"
+      },
+      {
+        "label": "KNTV · Nov 28 15:30 PST · mislabeled slot, excluded",
+        "url": "https://archive.org/details/KNTV_20261128_233000_NBC_Nightly_News_With_Tom_Llamas"
+      }
+    ]
+  },
+  {
+    "outlet": "abc",
+    "date": "2026-11-29",
+    "program": "ABC World News Tonight",
+    "result": "no-match-in-available-text",
+    "note": "Sunday return-travel edition. Checked both afternoon and evening KGO captures. An early Monday slot is not a second Sunday newscast.",
+    "links": [
+      {
+        "label": "KGO · Nov 29 15:30 PST · relay captions",
+        "url": "https://archive.org/details/KGO_20261129_233000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "KGO · Nov 29 17:30 PST · relay captions",
+        "url": "https://archive.org/details/KGO_20261130_013000_ABC_World_News_Tonight_With_David_Muir"
+      }
+    ]
+  },
+  {
+    "outlet": "cbs",
+    "date": "2026-11-29",
+    "program": "CBS Weekend News",
+    "result": "no-match-in-available-text",
+    "note": "Sunday opening and closing identify CBS Weekend News despite the generic archive label. No matching national item found in the available captions.",
+    "links": [
+      {
+        "label": "KPIX · Nov 29 17:30 PST · relay captions",
+        "url": "https://archive.org/details/KPIX_20261130_013000_CBS_Evening_News"
+      }
+    ]
+  },
+  {
+    "outlet": "nbc",
+    "date": "2026-11-29",
+    "program": "NBC Nightly News",
+    "result": "partial-no-match",
+    "note": "Hallie Jackson’s Sunday edition. Netcast cue gap 10:42–11:08; the KNTV relay was checked separately.",
+    "links": [
+      {
+        "label": "NBC · dated full netcast",
+        "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-nov-29-274325061661"
+      },
+      {
+        "label": "KNTV · Nov 29 15:30 PST · relay captions",
+        "url": "https://archive.org/details/KNTV_20261129_233000_NBC_Nightly_News_With_Tom_Llamas"
+      }
+    ]
+  },
+  {
+    "outlet": "abc",
+    "date": "2026-11-30",
+    "program": "ABC World News Tonight",
+    "result": "no-match-in-available-text",
+    "note": "The 3:30 p.m. relay ends at 3:59; checked the later relay and overnight replay as well.",
+    "links": [
+      {
+        "label": "KGO · Nov 30 15:30 PST · relay captions",
+        "url": "https://archive.org/details/KGO_20261130_233000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "KGO · Nov 30 17:30 PST · relay captions",
+        "url": "https://archive.org/details/KGO_20261201_013000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "KGO · Dec 01 01:06 PST · next-day replay",
+        "url": "https://archive.org/details/KGO_20261201_090600_ABC_World_News_Tonight_With_David_Muir"
+      }
+    ]
+  },
+  {
+    "outlet": "cbs",
+    "date": "2026-11-30",
+    "program": "CBS Evening News",
+    "result": "no-match-in-available-text",
+    "note": "Monday national broadcast and overnight repeat checked. Local news at the boundaries excluded.",
+    "links": [
+      {
+        "label": "KPIX · Nov 30 18:30 PST · relay captions",
+        "url": "https://archive.org/details/KPIX_20261201_023000_CBS_Evening_News"
+      },
+      {
+        "label": "KPIX · Dec 01 02:40 PST · next-day replay",
+        "url": "https://archive.org/details/KPIX_20261201_104000_CBS_Evening_News"
+      }
+    ]
+  },
+  {
+    "outlet": "nbc",
+    "date": "2026-11-30",
+    "program": "NBC Nightly News",
+    "result": "partial-no-match",
+    "note": "Netcast cue gap 12:15–13:44; also checked KNTV captures. Brian Cheung’s Brooklyn sign-off is for a consumer-spending story.",
+    "links": [
+      {
+        "label": "NBC · dated full netcast",
+        "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-nov-30-274406469519"
+      },
+      {
+        "label": "KNTV · Nov 30 16:00 PST · relay captions",
+        "url": "https://archive.org/details/KNTV_20261201_000000_NBC_Nightly_News_With_Tom_Llamas"
+      },
+      {
+        "label": "KNTV · Nov 30 18:30 PST · relay captions",
+        "url": "https://archive.org/details/KNTV_20261201_023000_NBC_Nightly_News_With_Tom_Llamas"
+      },
+      {
+        "label": "KNTV · Dec 01 02:09 PST · next-day replay",
+        "url": "https://archive.org/details/KNTV_20261201_100900_NBC_Nightly_News_With_Tom_Llamas"
+      }
+    ]
+  },
+  {
+    "outlet": "abc",
+    "date": "2026-12-01",
+    "program": "ABC World News Tonight",
+    "result": "no-match-in-available-text",
+    "note": "World News Tonight national captions checked. ABC News separately posted a 1:39 YouTube Short about the assault at 8:10 p.m. ET.",
+    "links": [
+      {
+        "label": "KGO · Dec 01 15:30 PST · relay captions",
+        "url": "https://archive.org/details/KGO_20261201_233000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "KGO · Dec 01 17:30 PST · relay captions",
+        "url": "https://archive.org/details/KGO_20261202_013000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "KGO · Dec 02 01:06 PST · next-day replay",
+        "url": "https://archive.org/details/KGO_20261202_090600_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "Separate ABC News Short",
+        "url": "https://www.youtube.com/shorts/yzylYfnLrvo"
+      }
+    ]
+  },
+  {
+    "outlet": "cbs",
+    "date": "2026-12-01",
+    "program": "CBS Evening News",
+    "result": "no-match-in-available-text",
+    "note": "Tuesday national program and overnight repeat checked. The sparse 6:55 p.m. block occurs in an advertisement sequence.",
+    "links": [
+      {
+        "label": "KPIX · Dec 01 18:30 PST · relay captions",
+        "url": "https://archive.org/details/KPIX_20261202_023000_CBS_Evening_News"
+      },
+      {
+        "label": "KPIX · Dec 02 02:40 PST · next-day replay",
+        "url": "https://archive.org/details/KPIX_20261202_104000_CBS_Evening_News"
+      }
+    ]
+  },
+  {
+    "outlet": "nbc",
+    "date": "2026-12-01",
+    "program": "NBC Nightly News",
+    "result": "no-match-in-available-text",
+    "note": "Official netcast and national relay captions checked. No matching segment identified.",
+    "links": [
+      {
+        "label": "NBC · dated full netcast",
+        "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-dec-1-274478662000"
+      },
+      {
+        "label": "KNTV · Dec 01 16:00 PST · relay captions",
+        "url": "https://archive.org/details/KNTV_20261202_000000_NBC_Nightly_News_With_Tom_Llamas"
+      },
+      {
+        "label": "KNTV · Dec 01 18:30 PST · relay captions",
+        "url": "https://archive.org/details/KNTV_20261202_023000_NBC_Nightly_News_With_Tom_Llamas"
+      },
+      {
+        "label": "KNTV · Dec 02 02:09 PST · next-day replay",
+        "url": "https://archive.org/details/KNTV_20261202_100900_NBC_Nightly_News_With_Tom_Llamas"
+      }
+    ]
+  },
+  {
+    "outlet": "abc",
+    "date": "2026-12-02",
+    "program": "ABC World News Tonight",
+    "result": "no-match-in-available-text",
+    "note": "National World News Tonight relay and rerun checked. ABC’s article on the chef on life support is web coverage, not an evening appearance.",
+    "links": [
+      {
+        "label": "KGO · Dec 02 15:30 PST · relay captions",
+        "url": "https://archive.org/details/KGO_20261202_233000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "KGO · Dec 02 17:30 PST · relay captions",
+        "url": "https://archive.org/details/KGO_20261203_013000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "KGO · Dec 03 01:06 PST · next-day replay",
+        "url": "https://archive.org/details/KGO_20261203_090600_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "Separate ABC News article",
+        "url": "https://abcnews.com/US/chef-life-support-after-allegedly-beaten-teen-12/story?id=138604240"
+      }
+    ]
+  },
+  {
+    "outlet": "cbs",
+    "date": "2026-12-02",
+    "program": "CBS Evening News",
+    "result": "no-match-in-available-text",
+    "note": "CBS Evening News and overnight relay captions checked. No matching national segment identified.",
+    "links": [
+      {
+        "label": "KPIX · Dec 02 18:30 PST · relay captions",
+        "url": "https://archive.org/details/KPIX_20261203_023000_CBS_Evening_News"
+      },
+      {
+        "label": "KPIX · Dec 03 02:40 PST · next-day replay",
+        "url": "https://archive.org/details/KPIX_20261203_104000_CBS_Evening_News"
+      }
+    ]
+  },
+  {
+    "outlet": "nbc",
+    "date": "2026-12-02",
+    "program": "NBC Nightly News",
+    "result": "partial-no-match",
+    "note": "The first KNTV track degrades into test text. Checked the later relay, replay and official Wednesday netcast instead of relying on that track.",
+    "links": [
+      {
+        "label": "NBC · dated full netcast",
+        "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-dec-2-274558021878"
+      },
+      {
+        "label": "KNTV · Dec 02 16:00 PST · incomplete track",
+        "url": "https://archive.org/details/KNTV_20261203_000000_NBC_Nightly_News_With_Tom_Llamas"
+      },
+      {
+        "label": "KNTV · Dec 02 18:30 PST · relay captions",
+        "url": "https://archive.org/details/KNTV_20261203_023000_NBC_Nightly_News_With_Tom_Llamas"
+      },
+      {
+        "label": "KNTV · Dec 03 02:09 PST · next-day replay",
+        "url": "https://archive.org/details/KNTV_20261203_100900_NBC_Nightly_News_With_Tom_Llamas"
+      }
+    ]
+  },
+  {
+    "outlet": "abc",
+    "date": "2026-12-03",
+    "program": "ABC World News Tonight",
+    "result": "no-match-in-available-text",
+    "note": "National World News Tonight captures including the later relay and overnight replay checked. No qualifying report identified.",
+    "links": [
+      {
+        "label": "KGO · Dec 03 15:30 PST · relay captions",
+        "url": "https://archive.org/details/KGO_20261203_233000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "KGO · Dec 03 17:30 PST · relay captions",
+        "url": "https://archive.org/details/KGO_20261204_013000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "KGO · Dec 04 01:06 PST · next-day replay",
+        "url": "https://archive.org/details/KGO_20261204_090600_ABC_World_News_Tonight_With_David_Muir"
+      }
+    ]
+  },
+  {
+    "outlet": "cbs",
+    "date": "2026-12-03",
+    "program": "CBS Evening News",
+    "result": "no-match-in-available-text",
+    "note": "National program and repeat checked. A surname resembling a variant of Liang belongs to CBS correspondent Weijia Jiang.",
+    "links": [
+      {
+        "label": "KPIX · Dec 03 18:30 PST · relay captions",
+        "url": "https://archive.org/details/KPIX_20261204_023000_CBS_Evening_News"
+      },
+      {
+        "label": "KPIX · Dec 04 02:40 PST · next-day replay",
+        "url": "https://archive.org/details/KPIX_20261204_104000_CBS_Evening_News"
+      }
+    ]
+  },
+  {
+    "outlet": "nbc",
+    "date": "2026-12-03",
+    "program": "NBC Nightly News",
+    "result": "no-match-in-available-text",
+    "note": "Official netcast and relay captions checked. The beating story at about 16:03 concerns a different adult in New Jersey.",
+    "links": [
+      {
+        "label": "NBC · dated full netcast",
+        "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-dec-3-274627141721"
+      },
+      {
+        "label": "KNTV · Dec 03 16:00 PST · relay captions",
+        "url": "https://archive.org/details/KNTV_20261204_000000_NBC_Nightly_News_With_Tom_Llamas"
+      },
+      {
+        "label": "KNTV · Dec 03 18:30 PST · relay captions",
+        "url": "https://archive.org/details/KNTV_20261204_023000_NBC_Nightly_News_With_Tom_Llamas"
+      },
+      {
+        "label": "KNTV · Dec 04 02:09 PST · next-day replay",
+        "url": "https://archive.org/details/KNTV_20261204_100900_NBC_Nightly_News_With_Tom_Llamas"
+      }
+    ]
+  },
+  {
+    "outlet": "abc",
+    "date": "2026-12-04",
+    "program": "ABC World News Tonight",
+    "result": "first-located",
+    "note": "Friday full broadcast at 09:53; NewsBusters gives 6:39:48 p.m. ET. KGO’s first caption track cuts off near the opening, and its 9 p.m. listing carries football. The 1:06 a.m. Dec 5 replay confirms Muir and Katersky at 1:18–1:20.",
+    "links": [
+      {
+        "label": "KGO · Dec 04 15:30 PST · incomplete track",
+        "url": "https://archive.org/details/KGO_20261204_233000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "KGO · Dec 04 21:00 PST · mislabeled slot, excluded",
+        "url": "https://archive.org/details/KGO_20261205_050000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "KGO · Dec 05 01:06 PST · next-day replay",
+        "url": "https://archive.org/details/KGO_20261205_090600_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "ABC · full episode, 09:53",
+        "url": "https://www.youtube.com/watch?v=AHT0jQDH8nM"
+      },
+      {
+        "label": "NewsBusters · time and transcript",
+        "url": "https://www.newsbusters.org/blogs/nb/nicholas-spinnato/2026/12/04/abc-only-evening-newscast-finally-cover-deadly-nyc-subway"
+      }
+    ]
+  },
+  {
+    "outlet": "cbs",
+    "date": "2026-12-04",
+    "program": "CBS Evening News",
+    "result": "no-match-in-available-text",
+    "note": "The Friday 3:30 p.m. Pacific feed includes the MetLife proposal cited by NewsBusters, not a located Liang item. The separate CBS News web data report carries an 8:45 p.m. ET timestamp.",
+    "links": [
+      {
+        "label": "KPIX · Dec 04 15:30 PST · relay captions",
+        "url": "https://archive.org/details/KPIX_20261204_233000_CBS_Evening_News"
+      },
+      {
+        "label": "KPIX · Dec 05 02:35 PST · next-day replay",
+        "url": "https://archive.org/details/KPIX_20261205_103500_CBS_Evening_News"
+      },
+      {
+        "label": "Separate CBS News article",
+        "url": "https://www.cbsnews.com/news/fatal-subway-attack-highlights-surge-nyc-felony-assaults/"
+      },
+      {
+        "label": "NewsBusters · alternate stories",
+        "url": "https://www.newsbusters.org/blogs/nb/nicholas-spinnato/2026/12/04/abc-only-evening-newscast-finally-cover-deadly-nyc-subway"
+      }
+    ]
+  },
+  {
+    "outlet": "nbc",
+    "date": "2026-12-04",
+    "program": "NBC Nightly News",
+    "result": "no-match-in-available-text",
+    "note": "The official Friday netcast includes the sinkhole cited by NewsBusters. The Dec 4 Steven Romo clip is labeled NBC News NOW, not Nightly News; its posting time alone does not establish an air time.",
+    "links": [
+      {
+        "label": "NBC · dated full netcast",
+        "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-dec-4-274697797714"
+      },
+      {
+        "label": "KNTV · Dec 04 16:00 PST · relay captions",
+        "url": "https://archive.org/details/KNTV_20261205_000000_NBC_Nightly_News_With_Tom_Llamas"
+      },
+      {
+        "label": "KNTV · Dec 04 18:30 PST · relay captions",
+        "url": "https://archive.org/details/KNTV_20261205_023000_NBC_Nightly_News_With_Tom_Llamas"
+      },
+      {
+        "label": "KNTV · Dec 05 02:09 PST · next-day replay",
+        "url": "https://archive.org/details/KNTV_20261205_100900_NBC_Nightly_News_With_Tom_Llamas"
+      },
+      {
+        "label": "NBC News NOW · separate clip",
+        "url": "https://www.nbcnews.com/now/video/three-juveniles-charged-in-nyc-subway-attack-274690117895"
+      }
+    ]
+  },
+  {
+    "outlet": "abc",
+    "date": "2026-12-05",
+    "program": "ABC World News Tonight",
+    "result": "edition-unverified",
+    "note": "No Saturday World News Tonight edition verified. ABC’s December guide and podcast go from Dec 4 to Dec 6; the Friday replay and Saturday Good Morning America are not Saturday evening reports.",
+    "links": [
+      {
+        "label": "ABC · official episode guide",
+        "url": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/year-month/2026-12"
+      },
+      {
+        "label": "ABC · World News Tonight audio feed",
+        "url": "https://feeds.megaphone.fm/ESP4140596756"
+      },
+      {
+        "label": "Morning program only",
+        "url": "https://archive.org/details/KGO_20261205_150000_Good_Morning_America"
+      }
+    ]
+  },
+  {
+    "outlet": "cbs",
+    "date": "2026-12-05",
+    "program": "CBS Weekend News",
+    "result": "first-located",
+    "note": "KPIX filename uses Dec 6 UTC. On Dec 5 local time, the introduction identifies CBS Weekend News with Jericka Duncan at 5:32; Katrina Kaufman’s report at 5:34–5:36 follows the teaser at 5:31. Captions render the surname “Laing.” A later 5:46 gap does not affect this passage.",
+    "links": [
+      {
+        "label": "KPIX · Dec 05 17:30 PST · relay captions",
+        "url": "https://archive.org/details/KPIX_20261206_013000_CBS_Evening_News"
+      },
+      {
+        "label": "CBS News Videos · Dec 5 episode listing",
+        "url": "https://www.yahoo.com/news/videos/12-5-cbs-weekend-news-233000977.html"
+      },
+      {
+        "label": "NewsBusters · Saturday date",
+        "url": "https://www.newsbusters.org/blogs/nb/siena-do/2026/12/07/lead-abc-cbs-mornings-shows-cover-nbc-ducks-outrage-over-brutal-nyc"
+      }
+    ]
+  },
+  {
+    "outlet": "nbc",
+    "date": "2026-12-05",
+    "program": "NBC Nightly News",
+    "result": "no-match-in-available-text",
+    "note": "José Díaz-Balart’s Saturday edition verified through sign-off. The “Jackie” hit is a toy expert. NBC’s national YouTube channel separately posted material matching a local report; this is not Nightly News.",
+    "links": [
+      {
+        "label": "NBC · dated full netcast",
+        "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-dec-5-274726469727"
+      },
+      {
+        "label": "KNTV · Dec 05 17:30 PST · relay captions",
+        "url": "https://archive.org/details/KNTV_20261206_013000_NBC_Nightly_News_With_Tom_Llamas"
+      },
+      {
+        "label": "NBC News · full episode on YouTube",
+        "url": "https://www.youtube.com/watch?v=d1w5o8mBGDU"
+      },
+      {
+        "label": "Separate NBC News Short",
+        "url": "https://www.youtube.com/shorts/Mx8XzPOCqtA"
+      }
+    ]
+  },
+  {
+    "outlet": "abc",
+    "date": "2026-12-06",
+    "program": "ABC World News Tonight",
+    "result": "follow-up",
+    "note": "Linsey Davis and Reena Roy cover the demonstrations, commute and separate court paths. ABC’s full episode gives 14:24. See also 5:44–5:46 p.m. PST on KGO.",
+    "links": [
+      {
+        "label": "KGO · Dec 06 15:30 PST · relay captions",
+        "url": "https://archive.org/details/KGO_20261206_233000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "KGO · Dec 06 17:30 PST · relay captions",
+        "url": "https://archive.org/details/KGO_20261207_013000_ABC_World_News_Tonight_With_David_Muir"
+      },
+      {
+        "label": "ABC · full episode, 14:24",
+        "url": "https://www.youtube.com/watch?v=dq_ke72z72s"
+      },
+      {
+        "label": "ABC · individual clip",
+        "url": "https://abcnews.com/video/138710975/"
+      }
+    ]
+  },
+  {
+    "outlet": "cbs",
+    "date": "2026-12-06",
+    "program": "CBS Weekend News",
+    "result": "follow-up",
+    "note": "A different story: Shanelle Kaul, about 5:39–5:41 p.m., on the nationwide response. The CBS player also carries a Dec 6 timestamp. Blank blocks at 5:45–5:46, 5:51–5:52 and 5:55–5:56 occur later.",
+    "links": [
+      {
+        "label": "KPIX · Dec 06 17:30 PST · relay captions",
+        "url": "https://archive.org/details/KPIX_20261207_013000_CBS_Evening_News"
+      },
+      {
+        "label": "CBS · separate Sunday player transcript",
+        "url": "https://www.cbsnews.com/video/thousands-march-chinese-immigrant-beaten-death-subway/"
+      }
+    ]
+  },
+  {
+    "outlet": "nbc",
+    "date": "2026-12-06",
+    "program": "NBC Nightly News",
+    "result": "first-located",
+    "note": "Sunday KNTV relay: teaser at 3:31, Hallie Jackson and Valerie Castro at 3:43–3:45 p.m. NBC’s netcast has an abrupt transition at 12:18 and later gap 13:44–15:53. The relay supplies the continuous Liang passage. The YouTube description is not a transcript.",
+    "links": [
+      {
+        "label": "NBC · dated full netcast",
+        "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-dec-6-274752069558"
+      },
+      {
+        "label": "KNTV · Dec 06 15:30 PST · relay captions",
+        "url": "https://archive.org/details/KNTV_20261206_233000_NBC_Nightly_News_With_Tom_Llamas"
+      },
+      {
+        "label": "NBC News · full episode on YouTube",
+        "url": "https://www.youtube.com/watch?v=5ojWi-2G6MY"
+      }
+    ]
+  }
+]

@@ -135,6 +135,34 @@ test("a dated claim review stays in original order and links only to documented 
   assert.throws(() => compile(input), /unknown source ID/);
 });
 
+test("evening checks distinguish an unverified edition after a report from a duplicate or a false first", () => {
+  const networks = ["abc", "cbs", "nbc"];
+  const evidence = networks.map((id, n) => item(n, {
+    id: `${id}-report`, date: `2026-12-0${4 + n}`, dateBasis: "aired",
+  }));
+  const input = {
+    through: "2026-12-15", supplement: "2026-12-17", tweet: "https://example.org/reader",
+    outlets: networks.map((id, n) => data([evidence[n]], { id }).outlets[0]),
+    claims: Array.from({ length: 8 }, (_, n) => ({
+      number: n + 1, topic: "Shows", claim: "Timing.", finding: "Limited.", context: "Relay.", limit: "Gaps.",
+      links: [{ label: "Show", url: evidence[0].url }], related: [{ id: evidence[0].id, label: "Coverage" }],
+    })),
+    eveningMatrix: Array.from({ length: 12 }, (_, d) => networks.map((outlet, n) => {
+      const date = new Date(Date.UTC(2026, 10, 25 + d)).toISOString().slice(0, 10);
+      return {
+        date, outlet, program: "News", note: "Caption check.",
+        result: date === evidence[n].date ? "first-located" : "edition-unverified",
+        links: [{ label: "Program", url: evidence[n].url }],
+      };
+    })).flat(),
+  };
+  assert.equal(compile(input).claims[2].evenings.filter(row => row.result === "first-located").length, 3);
+  const [first] = input.eveningMatrix;
+  assert.throws(() => compile({ ...input, eveningMatrix: [first, first, ...input.eveningMatrix.slice(2)] }), /per day/);
+  first.result = "first-located";
+  assert.throws(() => compile(input), /unmatched/);
+});
+
 test("a publisher upload or X status cannot reappear with a different share URL", () => {
   for (const [platform, first, second] of [
     ["X", "https://x.com/paper/status/123", "https://twitter.com/paper/status/123/video/1?s=20"],

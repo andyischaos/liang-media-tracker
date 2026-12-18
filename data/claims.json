@@ -58,19 +58,39 @@
       "number": 3,
       "topic": "Evening news timing",
       "claim": "A Media Research Center analysis says the ABC, CBS and NBC evening newscasts did not cover the attack before Liang died on Dec 4.",
-      "finding": "NewsBusters identifies ABC’s World News Tonight on Dec 4 as the first major network newscast in its account. Our Dec 4 ABC record supports that example. It does not establish a shared start date for all three networks.",
-      "context": "An ABC News YouTube Short was posted Dec 1, and a national web article followed Dec 2. Those are evidence of earlier reporting in other formats, not earlier appearances on an evening newscast.",
-      "limit": "We have not established a complete broadcast archive for each network and edition. An unsuccessful search is not proof a report never aired.",
+      "finding": "Consistent with the national evening editions we located, but not proof of complete absence. Only ABC’s earliest documented evening report was on Dec 4. CBS followed Dec 5 and NBC Dec 6.",
+      "sequence": [
+        {
+          "label": "Dec 4 · ABC World News Tonight · 9 days after the attack",
+          "note": "David Muir and Aaron Katersky report the death and arrests. The segment starts at 09:53 in ABC’s upload. The overnight KGO replay is the Friday edition.",
+          "url": "https://www.youtube.com/watch?v=AHT0jQDH8nM&t=593s"
+        },
+        {
+          "label": "Dec 5 · CBS Weekend News · 10 days after",
+          "note": "Jericka Duncan introduces Katrina Kaufman’s report at about 5:34–5:36 p.m. Pacific on KPIX. The archive filename uses Dec 6 UTC. Shanelle Kaul’s Sunday report is separate.",
+          "url": "https://archive.org/details/KPIX_20261206_013000_CBS_Evening_News"
+        },
+        {
+          "label": "Dec 6 · NBC Nightly News · 11 days after",
+          "note": "Hallie Jackson introduces Valerie Castro’s report at about 3:43–3:45 p.m. Pacific on KNTV. The relay fills a gap in NBC’s online captions.",
+          "url": "https://archive.org/details/KNTV_20261206_233000_NBC_Nightly_News_With_Tom_Llamas"
+        }
+      ],
+      "context": "NewsBusters noted the Saturday CBS report on Dec 7. Its Dec 8 assertion that only ABC had covered the case conflicts with both weekend broadcasts. A Dec 16 excerpt gives the three dates above but calls NBC’s interval 12 days. Eleven calendar days elapsed; counting both endpoints gives 12.",
+      "limit": "Three ABC evening editions could not be verified, and some CBS and NBC captions have gaps. A Dec 1 ABC Short, Dec 2 ABC article and Dec 4 NBC News NOW upload and CBS web report are not national evening newscasts. Timing does not establish editorial intent.",
       "links": [
-        { "label": "NewsBusters review, Dec 7", "url": "https://www.newsbusters.org/blogs/nb/siena-do/2026/12/07/lead-abc-cbs-mornings-shows-cover-nbc-ducks-outrage-over-brutal-nyc" },
-        { "label": "ABC evening episode, Dec 4", "url": "https://www.youtube.com/watch?v=AHT0jQDH8nM" },
-        { "label": "ABC News Short, Dec 1", "url": "https://www.youtube.com/shorts/yzylYfnLrvo" },
-        { "label": "ABC web article, Dec 2", "url": "https://abcnews.com/US/chef-life-support-after-allegedly-beaten-teen-12/story?id=138604240" }
+        { "label": "NewsBusters · Dec 4", "url": "https://www.newsbusters.org/blogs/nb/nicholas-spinnato/2026/12/04/abc-only-evening-newscast-finally-cover-deadly-nyc-subway" },
+        { "label": "Dec 7 · CBS Saturday report", "url": "https://www.newsbusters.org/blogs/nb/siena-do/2026/12/07/lead-abc-cbs-mornings-shows-cover-nbc-ducks-outrage-over-brutal-nyc" },
+        { "label": "Dec 8 · conflicting assertion", "url": "https://www.newsbusters.org/blogs/nb/luke-mallery/2026/12/08/david-bozell-oconnor-co-jacky-liangs-murder-and-media-bias" },
+        { "label": "Dec 16 · Houck’s three dates", "url": "https://www.newsbusters.org/blogs/nb/nb-staff/2026/12/16/editors-pick-houck-pens-daily-wire-column-cbss-embarrassing-jacky" },
+        { "label": "Daily Wire column · public introduction", "url": "https://www.dailywire.com/news/how-network-news-botched-the-jacky-liang-case" },
+        { "label": "Brooklyn DA · incident time", "url": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/" }
       ],
       "related": [
         { "id": "abc-wnt-death", "label": "ABC · Dec 4" },
-        { "id": "cbs-march", "label": "CBS · Dec 6" },
-        { "id": "nbc-nightly-march", "label": "NBC · Dec 12" }
+        { "id": "cbs-weekend-first", "label": "CBS · Dec 5" },
+        { "id": "nbc-nightly-first", "label": "NBC · Dec 6" },
+        { "id": "cnn-one-world-lee", "label": "Esther Lee on coverage delays" }
       ]
     },
     {
@@ -97,11 +117,12 @@
       "topic": "Vox’s political argument",
       "claim": "A Vox story about Liang said Donald Trump “deserves that blame” for anti-Asian hostility.",
       "finding": "Those words are Caitlin Dewey’s judgment about broader hostility in the Dec 7 Today, Explained newsletter. She does not say Trump caused the attack on Liang. The line is absent from the headline, subheading and verified Bluesky post.",
-      "context": "After discussing the case and the absence of a hate-crime charge, Dewey turns to pandemic and campaign rhetoric. She cites research on reported incidents across counties, then notes the longer history of anti-Asian prejudice.",
+      "context": "On Dec 8 the Media Research Center went further, saying Vox blamed Trump for Liang’s death. In the newsletter, Dewey notes the lack of hate-crime charges, then shifts to pandemic and campaign rhetoric. She cites research on reported incidents across counties and discusses the longer history of anti-Asian prejudice.",
       "limit": "Population-level research does not establish a motive in this case. The change in emphasis is observable in the newsletter; a single social post cannot establish what appeared on every platform.",
       "links": [
         { "label": "Vox newsletter · Go a little deeper", "url": "https://www.vox.com/today-explained-newsletter/513154/jacky-liang-death" },
         { "label": "Vox’s Bluesky post", "url": "https://bsky.app/profile/vox.com/post/3n44ebfgiyr2z" },
+        { "label": "MRC’s interpretation on X", "url": "https://x.com/theMRC/status/2130308369911001278" },
         { "label": "NBER study abstract and journal citation", "url": "https://www.nber.org/papers/w30588" },
         { "label": "Earlier Vox interview with Janelle Wong", "url": "https://www.vox.com/identities/2020/4/21/21221007/anti-asian-racism-coronavirus-xenophobia" }
       ],
@@ -159,13 +180,18 @@
       "topic": "ABC’s wording on X",
       "response": "abc-wording",
       "claim": "ABC said Liang “succumbed to injuries” in a post that critics called too soft.",
-      "finding": "The Dec 4 post says “succumbed to his injuries.” That same sentence also says “viciously assaulted.” The omission of “his” in the reader’s version is minor; omitting the second phrase changes the impression of the alert.",
-      "context": "The current linked article uses “declared dead” and describes the allegations. The evening broadcast also used emphatic language. They are three different presentations of the same news.",
-      "limit": "Whether the phrasing was too soft is a judgment. The article was updated, so its current wording does not show exactly what readers saw when the alert went out.",
+      "finding": "The criticism is documented. ABC’s 3:33 p.m. ET post on Dec 4 said “succumbed to his injuries.” The same sentence also said “viciously assaulted” and attributed the death update to the DA. The caption named neither Liang nor the suspects.",
+      "context": "The linked article now says “declared dead,” names Liang, attributes allegations to police and explains why the minors were not named. At 09:53 in the World News Tonight upload, David Muir reports three arrests and Aaron Katersky distinguishes two alleged platform participants. The DA announced plans to seek a murder charge, not a conviction.",
+      "limit": "Two replies questioned the wording and missing detail. They are not a poll. Fox’s critique itself distinguishes the post from the article. The article shows 5:27 p.m. ET and a Dec 8 revision; we cannot reconstruct the earlier card or page. “Soft” is an interpretation, not evidence of intent.",
       "links": [
         { "label": "Original ABC alert", "url": "https://x.com/ABC/status/2128950918351646866" },
         { "label": "ABC News article", "url": "https://abcnews.com/US/chef-assaulted-new-york-city-subway-platform-dies/story?id=138670549" },
-        { "label": "World News Tonight episode", "url": "https://www.youtube.com/watch?v=AHT0jQDH8nM" }
+        { "label": "World News Tonight · 09:53", "url": "https://www.youtube.com/watch?v=AHT0jQDH8nM&t=593s" },
+        { "label": "KGO replay captions", "url": "https://archive.org/details/KGO_20261205_090600_ABC_World_News_Tonight_With_David_Muir" },
+        { "label": "Brooklyn DA · Dec 4 statement", "url": "https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/" },
+        { "label": "Reply on wording", "url": "https://x.com/MilenaAmit/status/2128962532627124393" },
+        { "label": "Reply on omitted details", "url": "https://x.com/trafridrod/status/2128986569411547170" },
+        { "label": "Fox News on the criticism", "url": "https://www.foxnews.com/media/abc-news-draws-backlash-reporting-chinese-chef-succumbed-injuries-after-subway-beating" }
       ],
       "related": [
         { "id": "abc-post", "label": "ABC’s social caption" },

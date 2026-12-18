@@ -5,7 +5,7 @@
       "name": "CNN",
       "country": "US",
       "medium": "Television",
-      "audit": "Searched Nov 25–Dec 15 CNN daily transcript headings (including unnamed chef, subway and Brooklyn variants), November/December US article and video indexes and selected shows. No earlier match in those headings before Dec 5; web story dated Dec 4. A heading search misses briefs. Reviewed domestic programs, not CNN affiliates; transcript times are navigation cues, not measured airtime. Two cases can share a broadcast.",
+      "audit": "Searched Nov 25–Dec 15 CNN daily transcript headings (including unnamed chef, subway and Brooklyn variants), November/December US article and video indexes and selected shows. No earlier match in those headings before Dec 5; web story dated Dec 4. A heading search misses briefs. Includes One World on CNN International but not local affiliates; transcript times are navigation cues, not measured airtime. Two cases can share a broadcast.",
       "items": [
         {
           "id": "cnn-death",
@@ -500,6 +500,293 @@
           "voices": "Minneapolis council member Alondra Cano seeks further charges and a change of prosecutor. She distinguishes demonstrators hurt by police from those damaging homes and immigrant-owned businesses.",
           "visuals": "A Gov. Tim Walz clip and curfew update lead into the interview.",
           "dateBasis": "aired"
+        },
+        {
+          "id": "cnn-social-bridge",
+          "case": "liang",
+          "date": "2026-12-05",
+          "time": "2026-12-05T18:18:00-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Thousands march across Brooklyn Bridge for victim of NYC Subway attack",
+          "url": "https://www.youtube.com/shorts/psEiMd8_1KY",
+          "format": "Short · 1:04",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "CNN · Mark Morales",
+          "observation": "The caption focuses on protesters crossing the bridge a day after Liang died. The live Newsroom exchange also covers what police then said about motive and the distinction between current and proposed charges.",
+          "visuals": "In the broadcast transcript Morales asks the camera operator to pan the crowd, then introduces a pre-march interview. The request is not proof of the Short’s shot sequence.",
+          "links": [
+            {
+              "label": "CNN Newsroom · Dec 5, around [14:10:02]",
+              "url": "https://transcripts.cnn.com/show/cnr/date/2026-12-05/segment/02"
+            },
+            {
+              "label": "CNN · updated account of the march",
+              "url": "https://www.cnn.com/2026/12/04/us/new-york-chef-dies-after-subway-attack"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "cnn-social-death",
+          "case": "liang",
+          "date": "2026-12-05",
+          "time": "2026-12-05T23:01:02.242-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "CNN on Bluesky: chef’s death, public reaction and arrests",
+          "url": "https://bsky.app/profile/cnn.com/post/3n3xwo6xpox23",
+          "format": "Link post",
+          "access": "Publisher text and article. Bluesky records Dec 6 at 04:01 UTC, still Dec 5 in New York. This is not the article’s publication time.",
+          "by": "CNN",
+          "observation": "CNN’s post attributes the death to family and authorities and gives the number in custody. The linked Dec 4 story, updated Dec 5, includes family details, uncertainty about motive, different procedural positions and a correction to Liang’s name.",
+          "words": "The post says “brutal beating” and “widespread outrage.” The longer story also puts increases in transit crime alongside a longer historical comparison.",
+          "links": [
+            {
+              "label": "CNN · linked original story and correction",
+              "url": "https://www.cnn.com/2026/12/04/us/new-york-chef-dies-after-subway-attack"
+            },
+            {
+              "label": "CNN · separate Dec 5 live report",
+              "url": "https://transcripts.cnn.com/show/cnr/date/2026-12-05/segment/02"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky"
+        },
+        {
+          "id": "cnn-one-world-lee",
+          "case": "liang",
+          "date": "2026-12-07",
+          "review": "full",
+          "dateBasis": "aired",
+          "reports": {
+            "attack": "2026-12-07",
+            "death": "2026-12-07"
+          },
+          "title": "One World: Esther Lee on the march, George Floyd and the pace of coverage",
+          "url": "https://transcripts.cnn.com/show/ow/date/2026-12-07/segment/01",
+          "format": "Aired news interview",
+          "access": "CNN transcript of Dec 7’s 11 a.m. ET hour. See [11:40:00], the audio interruption before [11:45:00] and the resumed exchange near [11:55:00]. Dialogue reviewed, no playback.",
+          "by": "Zain Asher with Mark Morales",
+          "observation": "Asher asks about underreporting, invokes the 2020 reckoning after George Floyd’s killing and asks why change takes a tragedy. Advocate and educator Esther Lee rejects a Black-versus-Asian choice and says major outlets were late. Asher agrees coverage could improve, then asks about the rise in anti-Asian hostility.",
+          "words": "Asher says the media “could absolutely do better.” The comparison concerns public attention, not equivalent circumstances or proof of motive.",
+          "voices": "Lee is an invited advocate and survivor of a separate subway attack. She favors investigating bias. Morales earlier plays family attorney Jennifer Wu’s uncertainty about motive and gives investigators’ position. Neither is Lee’s co-panelist.",
+          "visuals": "CNN’s transcript records the loss of the audio connection, an unrelated feature and Lee’s return. It does not establish how the online video handles the interruption.",
+          "signals": {
+            "wording": [
+              1,
+              "Asher describes the attack as “chilling” and speaks of a “racial element” in her own setup, later noting no such classification."
+            ],
+            "framing": [
+              1,
+              "Asher twice describes Liang waiting for a train. The DA’s later timeline and ABC’s Dec 2-dated report place him aboard before the platform encounter."
+            ],
+            "voices": [
+              1,
+              "Asher gives the caveat on motive but agrees with the coverage criticism without identifying pre-death reporting by larger outlets such as ABC and Fox."
+            ]
+          },
+          "links": [
+            {
+              "label": "CNN · matching interview upload, 1:15 and 5:49",
+              "url": "https://www.youtube.com/watch?v=bfpTcq-SQf4"
+            },
+            {
+              "label": "CNN · same-day follow-up on evidence, The Lead",
+              "url": "https://transcripts.cnn.com/show/cg/date/2026-12-07/segment/01"
+            },
+            {
+              "label": "ABC · Dec 1 national Short",
+              "url": "https://www.youtube.com/shorts/yzylYfnLrvo"
+            },
+            {
+              "label": "ABC · Dec 2 national article",
+              "url": "https://abcnews.com/US/chef-life-support-after-allegedly-beaten-teen-12/story?id=138604240"
+            },
+            {
+              "label": "Fox News · Dec 1 national article",
+              "url": "https://www.foxnews.com/us/michael-ruiz-chef-coma-thanksgiving-eve-attack-young-suspects-12-17-arrested"
+            },
+            {
+              "label": "DA · timeline aboard the train",
+              "url": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/"
+            }
+          ],
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "cnn-social-reactions",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T09:55:53-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Celebrities and politicians speak out after fatal NYC subway attack",
+          "url": "https://www.youtube.com/shorts/WTnGBDyeUao",
+          "format": "Short · 1:38",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "CNN",
+          "observation": "The post singles out actor Daniel Dae Kim’s intervention and explicitly notes the lack of hate-crime charges. In the day’s One World interview, the anchor discusses celebrity attention after the guest criticizes the pace of coverage.",
+          "voices": "Kim is identified as a public voice in the caption, not as a guest. The description does not establish which statements were played.",
+          "links": [
+            {
+              "label": "CNN · One World, Dec 7; Esther Lee interview",
+              "url": "https://transcripts.cnn.com/show/ow/date/2026-12-07/segment/01"
+            },
+            {
+              "label": "CNN · The Lead, organizer questioned about evidence",
+              "url": "https://transcripts.cnn.com/show/cg/date/2026-12-07/segment/01"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "cnn-social-post-video",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T12:40:32-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Video shows moments before deadly attack on Brooklyn chef",
+          "url": "https://www.youtube.com/shorts/1niwlCzbZ0E",
+          "format": "Short · 0:30",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "CNN",
+          "observation": "The 30-second description identifies the source as the New York Post and the endpoint as Liang leaving the car, followed by two boys. CNN’s later court reporting uses additional recordings; the two releases are not interchangeable.",
+          "visuals": "CNN says it blurred three faces. Its editor’s note attributes earlier audio bleeping and a red circle to the supplied recording. Those are disclosed edits, not independently observed frames.",
+          "links": [
+            {
+              "label": "CNN · Dec 7, The Source; warning and attribution",
+              "url": "https://transcripts.cnn.com/show/skc/date/2026-12-07/segment/01"
+            },
+            {
+              "label": "CNN · Dec 14, court evidence in AC360",
+              "url": "https://transcripts.cnn.com/show/acd/date/2026-12-14/segment/01"
+            },
+            {
+              "label": "CNN · later account of the recordings and claims",
+              "url": "https://www.cnn.com/2026/12/16/us/charges-three-suspects-jacky-liang-hnk"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "cnn-social-lee",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T15:54:54-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "17-year-old charged with murder of NYC immigrant chef",
+          "url": "https://www.youtube.com/watch?v=bfpTcq-SQf4",
+          "format": "Video · 9:31",
+          "access": "Official title, description and upload metadata; no YouTube playback. Chapter labels checked against the corresponding One World discussion, not a second interview.",
+          "by": "CNN",
+          "observation": "A murder-charge headline fronts a 9:31 upload. The chapter list turns from the train recording at 0:19 to Esther Lee at 1:15 and the host’s question about what wakes society up at 5:49. The program transcript makes the George Floyd comparison explicit.",
+          "voices": "Lee argues for coalition rather than competing racial causes and criticizes coverage delays. Asher agrees that journalists could improve and asks about the wider trend.",
+          "links": [
+            {
+              "label": "CNN · One World, full host and guest exchange",
+              "url": "https://transcripts.cnn.com/show/ow/date/2026-12-07/segment/01"
+            },
+            {
+              "label": "CNN · separate Dec 7 Short on earlier footage",
+              "url": "https://www.youtube.com/shorts/1niwlCzbZ0E"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube",
+          "clip": {
+            "url": "https://www.youtube.com/watch?v=bfpTcq-SQf4&t=349s",
+            "label": "CNN chapter: the host’s question at 05:49"
+          }
+        },
+        {
+          "id": "cnn-social-legal",
+          "case": "liang",
+          "date": "2026-12-15",
+          "time": "2026-12-15T09:59:35-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Legal experts react to new video of deadly NYC subway beating",
+          "url": "https://www.youtube.com/watch?v=fYDI4py7j6U",
+          "format": "Video · 19:21",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "CNN",
+          "observation": "CNN presents this as legal experts reacting to new video. Its chapter list combines Randi Kaye’s account (0:32), analyst Joey Jackson (5:18), a former judge and defense lawyer (8:50), then a former judge and former mayor (14:02). It is not one uninterrupted panel.",
+          "voices": "On AC360, John Berman asks what defense remains. Former judge Jill Konviser cautions against prejudging; attorney Jeremy Saland raises intent. These descriptions apply to the broadcast, not every chapter.",
+          "visuals": "Kaye distinguishes station footage from a car view and another angle slowed by the DA. The chapter labels alone do not establish how much of each recording CNN posted.",
+          "links": [
+            {
+              "label": "CNN · John Berman and Kaye on AC360, Dec 14 [20:31:23]",
+              "url": "https://transcripts.cnn.com/show/acd/date/2026-12-14/segment/01"
+            },
+            {
+              "label": "CNN · written explanation of the contested accounts",
+              "url": "https://www.cnn.com/2026/12/16/us/charges-three-suspects-jacky-liang-hnk"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "cnn-social-roles",
+          "case": "liang",
+          "date": "2026-12-16",
+          "time": "2026-12-16T06:23:02.645-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "CNN on Bluesky: what each youth is accused of doing",
+          "url": "https://bsky.app/profile/cnn.com/post/3n4rtzrerx42d",
+          "format": "Link post",
+          "access": "Post and resolved CNN article, originally Dec 16 and revised Dec 17 ET. The earlier article version was not independently archived.",
+          "by": "CNN",
+          "observation": "The Dec 16 post emphasizes the sequence and individual allegations. Its link now leads with a Dec 17 release ruling but still explains that the in-car recording lacks sound, distinguishes the platform recording and describes the different counts.",
+          "voices": "The article contrasts the older defendant’s lawyer disputing responsibility for the fatal injury with the DA’s argument that two acted together. Neither account is a verdict.",
+          "links": [
+            {
+              "label": "CNN · same article updated for the ruling",
+              "url": "https://www.cnn.com/2026/12/16/us/charges-three-suspects-jacky-liang-hnk"
+            },
+            {
+              "label": "CNN · broadcast coverage of the footage",
+              "url": "https://transcripts.cnn.com/show/acd/date/2026-12-14/segment/01"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky"
+        },
+        {
+          "id": "cnn-social-release",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T17:00:54.640-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "CNN on Bluesky: conditional release while Family Court case continues",
+          "url": "https://bsky.app/profile/cnn.com/post/3n4vi5bs7kq2f",
+          "format": "Link post",
+          "access": "Public original post, timestamp and linked article; no embedded media reviewed.",
+          "by": "CNN",
+          "observation": "This is a new caption linking to the same evolving article as CNN’s Dec 16 post. The Dec 17 text leads on release to the mother while proceedings continue. The longer report details monitoring, schooling and restrictions on contacting witnesses.",
+          "voices": "The report gives the prosecution’s allegation of instigation and counsel’s dispute about involvement on the platform. Two posts, one article.",
+          "links": [
+            {
+              "label": "CNN · linked updated report",
+              "url": "https://www.cnn.com/2026/12/16/us/charges-three-suspects-jacky-liang-hnk"
+            },
+            {
+              "label": "CNN · previous day’s post",
+              "url": "https://bsky.app/profile/cnn.com/post/3n4rtzrerx42d"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky",
+          "change": "update"
         }
       ],
       "comparisons": [
@@ -539,6 +826,25 @@
           "analysis": "A former judge argues for an exceptional waiver, a youth advocate argues for rehabilitation, and a later legal panel stresses due process. Cooper’s leading question does not describe every CNN interview. The adult-court ruling is confirmed only in the later report.",
           "limit": "Different anchors, guests and dates, not a single balanced panel or a sample of all programs.",
           "kind": "within"
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "cnn-one-world-lee",
+            "cnn-social-lee",
+            "cnn-lead"
+          ],
+          "analysis": "One World directly asks about underreporting and invokes the 2020 response to George Floyd’s death. Its YouTube title foregrounds a charge instead. Later, The Lead asks a council member to distinguish community concerns from the DA’s assessment of the evidence.",
+          "limit": "Esther Lee’s criticism concerns visibility and timing. Neither the interview nor the upload measures newsroom output. ABC and Fox had already published reports before Liang died."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "cnn-social-roles",
+            "cnn-social-release"
+          ],
+          "analysis": "Two Bluesky posts point to one changing article. The Dec 16 caption describes the sequence and different allegations. The next day’s caption leads with a release ruling, as does the updated page.",
+          "limit": "The posts preserve different angles but cannot reconstruct the full article as first published."
         }
       ],
       "scope": "US national",
@@ -553,7 +859,7 @@
       "name": "CBS News",
       "country": "US",
       "medium": "Television",
-      "audit": "Checked both November sitemap parts, December national story/video indexes, the latest feed and CBS-owned YouTube shows, including unnamed Brooklyn subway and attempted-murder terms. Earlier November hits were CBS New York, not network broadcasts. Used player transcripts and show credits; national clips without an identified broadcast are labeled separately. Historical CBS This Morning preceded CBS Mornings.",
+      "audit": "Checked both November sitemap parts, December national story/video indexes, the latest feed and CBS-owned YouTube shows, including unnamed Brooklyn subway and attempted-murder terms. Earlier November hits were CBS New York, not network broadcasts. Used player transcripts and show credits; national clips without an identified broadcast are labeled separately. Historical CBS This Morning preceded CBS Mornings. The follow-up verifies the Dec 5 CBS Weekend News report separately from the Dec 6 report and national web posting.",
       "items": [
         {
           "id": "cbs-data",
@@ -963,7 +1269,7 @@
           "url": "https://www.cbsnews.com/video/strong-reactions-follow-newly-released-surveillance-video-of-jacky-liangs-subway-attack/",
           "format": "Aired news report and interview",
           "access": "CBS video page and full player transcript; no playback. Time is the posted clip timestamp.",
-          "observation": "In the 5:57 piece, a court report precedes a studio discussion. O’Donnell interrupts an explanation of age rules to ask again what the new video actually changes.",
+          "observation": "In the 5:57 CBS Mornings report, Shanelle Kaul describes an apparent gesture by a relative before a woman in the crowd shouted. That order differs from the impression left by the previous day’s X caption, which omitted the gesture. The report precedes studio analysis; Norah O’Donnell asks what the new evidence changes.",
           "time": "2026-12-15T07:09:00-05:00",
           "by": "Gayle King, Norah O’Donnell, Nate Burleson and Shanelle Kaul",
           "words": "The anchor introduction doubles down on “horrific” and adds “disgusting and shocking.” The discussion treats the defense’s interpretation as blaming the victim.",
@@ -988,7 +1294,22 @@
             "attack": "2026-12-15",
             "death": "2026-12-15"
           },
-          "dateBasis": "upload"
+          "dateBasis": "upload",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "CBS Mornings · related YouTube upload",
+              "url": "https://www.youtube.com/watch?v=u1VvdiRzeug"
+            },
+            {
+              "label": "Original CBS News caption",
+              "url": "https://x.com/CBSNews/status/2132555149424111647"
+            },
+            {
+              "label": "Separate CBS News editor’s note",
+              "url": "https://x.com/CBSNews/status/2132674894030901395"
+            }
+          ]
         },
         {
           "id": "cbs-mil-first",
@@ -1085,6 +1406,225 @@
           "voices": "The reporter attributes a statement about the Louisville shooting to the city. Taylor’s family is represented in the package, not as guests on Floyd’s case.",
           "visuals": "A chant and a reference to a newly released emergency call appear in the transcript.",
           "dateBasis": "upload"
+        },
+        {
+          "id": "cbs-weekend-first",
+          "case": "liang",
+          "date": "2026-12-05",
+          "review": "full",
+          "dateBasis": "aired",
+          "reports": {
+            "attack": "2026-12-05",
+            "death": "2026-12-05"
+          },
+          "title": "CBS Weekend News: Brooklyn Bridge march and the subway death",
+          "url": "https://archive.org/details/KPIX_20261206_013000_CBS_Evening_News",
+          "format": "Aired national weekend report",
+          "access": "Saturday Dec 5 program identified in KPIX relay captions: teaser 5:31, show ID 5:32, full Liang item 5:34–5:36 p.m. PST. No playback. UTC archive filename starts Dec 6.",
+          "by": "Jericka Duncan and Katrina Kaufman",
+          "observation": "Duncan introduces the march one day after Liang’s death. Kaufman separates the two alleged pursuers from the third youth, gives the investigation’s status and cites an 88% rise in reported subway felony assaults since 2019.",
+          "words": "Duncan’s introduction attributes the beating to “three young people.” Kaufman attributes the pursuit and beating to two boys and reports an assault charge for the girl.",
+          "voices": "Kaufman asks a marcher about fear, then says a hate-crime investigation was not underway at that point. The mayor’s written response is quoted; neither is an invited guest.",
+          "visuals": "A narrated video reference precedes the bridge protest. The source is a continuous caption passage, not an independent frame review.",
+          "signals": {
+            "wording": [
+              1,
+              "Kaufman describes the attack as “vicious” in her own introduction, not as a quotation."
+            ],
+            "framing": [
+              1,
+              "The anchor groups all three as having beaten Liang. The package narrows that allegation to two and gives a different charge for the third."
+            ],
+            "voices": [
+              0,
+              "The marcher’s fear is kept distinct from the stated investigative status; no finding about motive is attributed to the marcher."
+            ]
+          },
+          "links": [
+            {
+              "label": "CBS News Videos · syndicated episode listing",
+              "url": "https://www.yahoo.com/news/videos/12-5-cbs-weekend-news-233000977.html"
+            },
+            {
+              "label": "CBS analysis · baseline and other crime measures",
+              "url": "https://www.cbsnews.com/news/fatal-subway-attack-highlights-surge-nyc-felony-assaults/"
+            },
+            {
+              "label": "CBS · distinct Sunday report by Shanelle Kaul",
+              "url": "https://www.cbsnews.com/video/thousands-march-chinese-immigrant-beaten-death-subway/"
+            },
+            {
+              "label": "ABC · Dec 4 account of the separate roles",
+              "url": "https://abcnews.com/US/chef-assaulted-new-york-city-subway-platform-dies/story?id=138670549"
+            }
+          ],
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "cbs-social-sunday",
+          "case": "liang",
+          "date": "2026-12-06",
+          "time": "2026-12-06T21:06:39-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Nationwide outrage after Chinese immigrant beaten to death in New York",
+          "url": "https://www.youtube.com/watch?v=v-RGfczxuhc",
+          "format": "Video · 2:07",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "CBS Evening News · Shanelle Kaul",
+          "observation": "The channel title emphasizes national outrage; CBS’s own player headline emphasizes the march. Both descriptions say this was not being investigated as a hate crime. This is Kaul’s Sunday story, not Kaufman’s Saturday report.",
+          "voices": "The longer report includes Daniel Cho describing a different assault and Asian American Foundation CEO Norman Chen discussing changed behavior, not studio guests or witnesses to this attack.",
+          "links": [
+            {
+              "label": "CBS · Sunday player and transcript",
+              "url": "https://www.cbsnews.com/video/thousands-march-chinese-immigrant-beaten-death-subway/"
+            },
+            {
+              "label": "Sunday evening relay · 5:39–5:41 p.m. PST",
+              "url": "https://archive.org/details/KPIX_20261207_013000_CBS_Evening_News"
+            },
+            {
+              "label": "Saturday · different correspondent",
+              "url": "https://archive.org/details/KPIX_20261206_013000_CBS_Evening_News"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "cbs-social-mornings-march",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T12:10:34-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Protests break out after Asian man dies from brutal subway beating in NYC",
+          "url": "https://www.youtube.com/watch?v=Q2AxM5sWVAA",
+          "format": "Video · 2:43",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "CBS Mornings · Shanelle Kaul",
+          "observation": "The description says three teenagers beat Liang. The package distinguishes two boys arrested on attempted-murder counts from the girl facing assault charges; one was 12 at the time. It also gives his cousin’s memories of their work.",
+          "words": "The description’s “three teenagers” and the report’s more specific ages and roles should not be treated as equivalent.",
+          "voices": "Organizer Susan Zhuang calls for a hate-crime inquiry. The mayor and Daniel Dae Kim appear through statements, not an invited debate.",
+          "links": [
+            {
+              "label": "CBS Mornings · player transcript",
+              "url": "https://www.cbsnews.com/video/protests-break-out-after-asian-man-dies-from-brutal-subway-beating-in-nyc/"
+            },
+            {
+              "label": "Earlier CBS Saturday report",
+              "url": "https://archive.org/details/KPIX_20261206_013000_CBS_Evening_News"
+            },
+            {
+              "label": "Brooklyn DA · train and platform sequence",
+              "url": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "cbs-social-chu",
+          "case": "liang",
+          "date": "2026-12-08",
+          "time": "2026-12-08T11:21:16-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Asian New Yorkers “disgusted and outraged” by murder of Jie Cai “Jacky” Liang, community leader says",
+          "url": "https://www.youtube.com/watch?v=hYcj9uHq_zw",
+          "format": "Video · 8:12",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "CBS News",
+          "observation": "The YouTube title highlights “disgusted and outraged,” attributed to a community leader. CBS’s player headline emphasizes anguish and safety. Chu uses the quoted words in her opening answer; they are not polling results.",
+          "voices": "Asian Wave Alliance president Yiatin Chu is the invited guest. The interviewer asks about unequal attention from media and politicians, then about policy changes and the mayor’s response. The transcript does not identify the interviewer.",
+          "links": [
+            {
+              "label": "CBS News · matching 8:12 interview and transcript",
+              "url": "https://www.cbsnews.com/video/jie-cai-jacky-liang-case-provokes-anguish-safety-concerns-for-asian-americans-in-nyc/"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "cbs-social-polisi",
+          "case": "liang",
+          "date": "2026-12-15",
+          "time": "2026-12-15T08:42:01-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Strong reactions follow newly released surveillance video of Jacky Liang's subway attack",
+          "url": "https://www.youtube.com/watch?v=u1VvdiRzeug",
+          "format": "Video · 5:57",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "CBS Mornings",
+          "observation": "The upload title emphasizes strong reactions. In CBS’s own player transcript of the program, Shanelle Kaul describes an apparent gesture before the shouting. She then discusses the hearing; Caroline Polisi joins the studio analysis. The YouTube edit was not independently verified.",
+          "voices": "Caroline Polisi is the legal analyst, not a lawyer for a party. Norah O’Donnell redirects her from age rules to the video’s significance; Gayle King raises possible law changes.",
+          "words": "In the broadcast introduction, “horrific” is repeated by the hosts, not quoted from the lawyer.",
+          "links": [
+            {
+              "label": "CBS Mornings · matching 5:57 report and discussion",
+              "url": "https://www.cbsnews.com/video/strong-reactions-follow-newly-released-surveillance-video-of-jacky-liangs-subway-attack/"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "cbs-social-release",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T16:20:03.156-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "CBS News on Bluesky: judge orders release during the case",
+          "url": "https://bsky.app/profile/cbsnews.com/post/3n4vfu6wipr2f",
+          "format": "Link post",
+          "access": "Post text, redirect and updated local article. This is national distribution of local reporting; no video review.",
+          "by": "CBS News",
+          "observation": "The national account says the girl was charged “in connection with” the killing. Its link goes to CBS New York. Christina Fan and Jennifer Bisram report supervised release, home schooling and misdemeanor charges; release did not end the case.",
+          "links": [
+            {
+              "label": "Linked article · CBS New York, not a national newscast",
+              "url": "https://www.cbsnews.com/newyork/news/jacky-liang-murder-parole-court-hearing-teen-charged/"
+            },
+            {
+              "label": "Separate national CBS News video listing",
+              "url": "https://www.cbsnews.com/video/why-the-15-year-old-girl-accused-in-jacky-liangs-killing-was-released-from-custody/"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky"
+        },
+        {
+          "id": "cbs-social-release-video",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T19:59:44-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Why the 15-year-old girl accused in Jacky Liang's killing was released from custody",
+          "url": "https://www.youtube.com/watch?v=pBsS1PsI3ko",
+          "format": "Video · 3:31",
+          "access": "Official title, description and upload metadata; no YouTube playback. No dialogue verified for this cut. The CBS player also lists 3:31; its post time differs from YouTube’s.",
+          "by": "CBS News · Shanelle Kaul",
+          "observation": "The title calls the girl “accused in” the killing. The description more precisely says charged in connection with it. CBS New York’s fuller account lists attempted assault, menacing and theft of services, not murder.",
+          "links": [
+            {
+              "label": "CBS News · Kaul’s 3:31 report listing",
+              "url": "https://www.cbsnews.com/video/why-the-15-year-old-girl-accused-in-jacky-liangs-killing-was-released-from-custody/"
+            },
+            {
+              "label": "CBS New York · separate local article",
+              "url": "https://www.cbsnews.com/newyork/news/jacky-liang-murder-parole-court-hearing-teen-charged/"
+            },
+            {
+              "label": "National account’s link to local reporting",
+              "url": "https://bsky.app/profile/cbsnews.com/post/3n4vfu6wipr2f"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
         }
       ],
       "comparisons": [
@@ -1124,6 +1664,26 @@
               "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
             }
           ]
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "cbs-weekend-first",
+            "cbs-march",
+            "cbs-social-sunday"
+          ],
+          "analysis": "Kaufman’s Saturday report covers the Brooklyn march and transit crime. Kaul’s separate Sunday report starts with San Francisco. Sunday’s YouTube title emphasizes outrage, while the player headline emphasizes the march.",
+          "limit": "These are two distinct television reports. The Sunday upload is not a third report or evidence of Saturday’s airtime."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "cbs-social-mornings-march",
+            "cbs-morning",
+            "cbs-charges"
+          ],
+          "analysis": "The social description groups three teenagers together. The morning package distinguishes the allegations, and the next day’s report addresses different court tracks. The description is less precise than the reporting it promotes.",
+          "limit": "A description is not a transcript. An arrest, charge and finding of responsibility are different things."
         }
       ],
       "scope": "US national",
@@ -1137,7 +1697,7 @@
       "name": "NBC News",
       "country": "US",
       "medium": "Television",
-      "audit": "Searched November and December NBC News video and story indexes for unnamed and named reports, NBC News NOW, Nightly News full episodes, Meet the Press transcripts, and official YouTube listings. Excluded the Dec 4 NBC New York byline and its separate WNBC video. Standalone captions sometimes cut off, so used full netcasts where available. The same episode can contain both cases.",
+      "audit": "Searched November and December NBC News video and story indexes for unnamed and named reports, NBC News NOW, Nightly News full episodes, Meet the Press transcripts, and official YouTube listings. Excluded the Dec 4 NBC New York byline and its separate WNBC video. Standalone captions sometimes cut off, so used full netcasts where available. The same episode can contain both cases. A Dec 6 KNTV relay supplies the national evening report missing from parts of NBC’s netcast captions.",
       "items": [
         {
           "id": "nbc-early",
@@ -1538,6 +2098,316 @@
           "voices": "Atlanta Mayor Bottoms distinguishes largely peaceful protest from damage, citing organizers’ impressions rather than establishing affiliation. DC Mayor Bowser argues the president should calm tensions.",
           "visuals": "The opening pairs protester and political sound bites before dispatches and interviews.",
           "dateBasis": "aired"
+        },
+        {
+          "id": "nbc-social-death",
+          "case": "liang",
+          "date": "2026-12-05",
+          "time": "2026-12-05T18:51:58-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Brooklyn chef dies after NYC subway attack",
+          "url": "https://www.youtube.com/shorts/Mx8XzPOCqtA",
+          "format": "Short · 1:13",
+          "access": "Official title, description and upload metadata; no YouTube playback. National upload of material from a local report. NBC’s corresponding Short and longer local transcript share the opening and interviews. Not a Nightly News airing.",
+          "by": "NBC News",
+          "observation": "The national channel says a Brooklyn chef died after an attack. The matching 1:13 NBC Short transcript includes a call for more patrols and a transit official questioning parents. The longer NBC New York report also covers the DA’s plans and the march.",
+          "voices": "Council member Susan Zhuang and MTA chair Janno Lieber are quoted in the reporting, not national studio guests.",
+          "links": [
+            {
+              "label": "NBC · 1:13 vertical video and transcript",
+              "url": "https://www.nbcnews.com/video/shorts/brooklyn-chef-dies-after-nyc-subway-attack-274723397544"
+            },
+            {
+              "label": "NBC · credits the longer report to Checkey Beckford, NBC New York",
+              "url": "https://www.nbcnews.com/video/man-who-was-attacked-on-new-york-city-subway-has-died-from-his-injuries-274700357930"
+            },
+            {
+              "label": "Dec 5 Nightly News · different program",
+              "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-dec-5-274726469727"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "nbc-nightly-first",
+          "case": "liang",
+          "date": "2026-12-06",
+          "review": "full",
+          "dateBasis": "aired",
+          "reports": {
+            "attack": "2026-12-06",
+            "death": "2026-12-06"
+          },
+          "title": "NBC Nightly News: calls for justice and a separate Bronx subway death",
+          "url": "https://archive.org/details/KNTV_20261206_233000_NBC_Nightly_News_With_Tom_Llamas",
+          "format": "Aired national weekend report",
+          "access": "Full Liang passage in the Sunday KNTV relay: tease 3:31, report 3:43–3:45 p.m. PST. The NBC netcast captions jump from another story to the end of this report. No independent playback or reliable YouTube chapter.",
+          "by": "Hallie Jackson and Valerie Castro",
+          "observation": "Jackson warns viewers before the report. Castro covers the bridge march and Liang’s commute, then a separate Bronx death and transit homicide figures. She distinguishes the DA’s request for a charge upgrade in Liang’s case from the other investigation.",
+          "words": "Jackson calls the attack “horrifying.” Castro calls it “horrific” and then “sickening.”",
+          "voices": "A relative and marchers are heard in the package. Castro quotes actor Daniel Dae Kim’s public safety question and Mayor Zohran Mamdani’s earlier written response, not a live exchange.",
+          "visuals": "Castro credits a Post recording, then separately identifies Bronx surveillance. The program sign-off names Jackson despite the archive’s Tom Llamas series label.",
+          "signals": {
+            "wording": [
+              1,
+              "Jackson and Castro repeatedly add their own emotional adjectives to the description of the assault."
+            ],
+            "framing": [
+              0,
+              "The narration identifies the Bronx death as a second case and the statistic as transit homicides, not all subway crime."
+            ],
+            "voices": [
+              0,
+              "Kim’s question and the mayor’s earlier statement are identified as posts; fear is not presented as a determination of motive."
+            ]
+          },
+          "links": [
+            {
+              "label": "NBC News · Dec 6 full netcast",
+              "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-dec-6-274752069558"
+            },
+            {
+              "label": "NBC News · Dec 6 full episode on YouTube",
+              "url": "https://www.youtube.com/watch?v=5ojWi-2G6MY"
+            },
+            {
+              "label": "NBC News NOW · separate Dec 4 posting",
+              "url": "https://www.nbcnews.com/now/video/three-juveniles-charged-in-nyc-subway-attack-274690117895"
+            },
+            {
+              "label": "NBC and AP · bridge march and video limitations",
+              "url": "https://www.nbcnews.com/news/us-news/outrage-chef-liang-jie-cai-subway-beating-rcna613093"
+            }
+          ],
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "nbc-social-bridge",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T08:50:13.948-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "NBC News on Bluesky: outrage and the Brooklyn Bridge march",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n43i2ohhqe2q",
+          "format": "Link post",
+          "access": "Public original post, timestamp and linked article; no embedded media reviewed.",
+          "by": "NBC News",
+          "observation": "The caption closely follows the linked lead: mounting outrage and thousands marching. The NBC/AP article adds a call for a hate-crime inquiry and the cousin’s rejection of revenge. It says the lead-up was unclear and describes a gap in the Post recording.",
+          "visuals": "The article describes the recording going black and resuming blurred. This is reporting about that recording, not a review of the linked footage.",
+          "links": [
+            {
+              "label": "Linked NBC/AP story · Marlene Lenthang and AP",
+              "url": "https://www.nbcnews.com/news/us-news/outrage-chef-liang-jie-cai-subway-beating-rcna613093"
+            },
+            {
+              "label": "Nightly News · separate Dec 6 package",
+              "url": "https://archive.org/details/KNTV_20261206_233000_NBC_Nightly_News_With_Tom_Llamas"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky"
+        },
+        {
+          "id": "nbc-social-court-voices",
+          "case": "liang",
+          "date": "2026-12-08",
+          "time": "2026-12-08T15:20:08.641-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "NBC News on Bluesky: court appearance and a call for justice",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n46ocqyk5j2f",
+          "format": "Video post",
+          "access": "Original post and public 1:31 stream. Sampled on-screen text every six seconds, checked against the NBC Short transcript; not continuous viewing or full audio review.",
+          "by": "NBC News",
+          "observation": "The post describes court appearances and a crowd. The opening overlay instead stresses protesters feeling unsafe. NBC’s corresponding vertical transcript includes a call for adult charges, concern about safety and a request for action from the mayor.",
+          "visuals": "Around 0:03 a safety headline accompanies the chant. Sampled frames around 1:03 and 1:21 carry NBC NEW YORK credit; around 1:15 the caption says “We feel unsafe.” National distribution, not an original national evening segment.",
+          "voices": "These are field voices. In a separate national report, Hallie Jackson questions correspondent Sam Brock about patrols and travel, not the protesters about their claims.",
+          "links": [
+            {
+              "label": "NBC · corresponding 1:30 Short, transcript",
+              "url": "https://www.nbcnews.com/video/shorts/protesters-chant-justice-for-jacky-at-n-y-courthouse-274876997744"
+            },
+            {
+              "label": "NBC · longer exchange on patrols and family travel",
+              "url": "https://www.nbcnews.com/video/nypd-deploying-100-more-officers-to-the-subway-after-deadly-attack-on-jacky-liang-274914885859"
+            },
+            {
+              "label": "NBC News NOW · charging context",
+              "url": "https://www.nbcnews.com/now/video/charges-against-teens-accused-in-subway-attack-of-nyc-chef-upgraded-to-murder-274829381585"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky",
+          "sampled": true
+        },
+        {
+          "id": "nbc-social-mayor",
+          "case": "liang",
+          "date": "2026-12-13",
+          "time": "2026-12-13T09:09:44-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Mamdani on Jacky Liang: Violence against Asian Americans is ‘conversation that is far overdue’",
+          "url": "https://www.youtube.com/watch?v=0U1UYep38t4",
+          "format": "Video · 4:25",
+          "access": "Official title, description and upload metadata; no YouTube playback. YouTube lists 4:25 and NBC’s shorter player 4:05. Same interview; exact differences unverified.",
+          "by": "NBC News · Meet the Press",
+          "observation": "The YouTube headline highlights the mayor’s call for a long-overdue conversation about anti-Asian violence. The description restores his caveat about evidence in this case. The web recap leads with that caveat instead.",
+          "voices": "After asking about the Milwaukee mosque shooting, Kristen Welker asks guest Mayor Zohran Mamdani whether Liang was targeted for being Asian, then whether the penalty should be harsher. He says specific bias evidence is lacking so far and notes placement can be extended.",
+          "links": [
+            {
+              "label": "NBC · complete Dec 13 Meet the Press transcript",
+              "url": "https://www.nbcnews.com/meet-the-press/transcripts/meet-press-december-13-2026-rcna614234"
+            },
+            {
+              "label": "NBC · same-title 4:05 excerpt",
+              "url": "https://www.nbcnews.com/meet-the-press/video/mamdani-on-jacky-liang-violence-against-asian-americans-is-conversation-that-is-far-overdue-275189829682"
+            },
+            {
+              "label": "NBC · Alexandra Marquez’s recap",
+              "url": "https://www.nbcnews.com/politics/politics-news/nyc-mayor-zohran-mamdani-no-evidence-subway-attack-hate-crime-liang-rcna614241"
+            },
+            {
+              "label": "NY Family Court Act · extensions",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "nbc-social-vigil",
+          "case": "liang",
+          "date": "2026-12-13",
+          "time": "2026-12-13T11:17:34-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Jacky Liang’s family arrives for subway vigil",
+          "url": "https://www.youtube.com/shorts/WnXIlorb-ng",
+          "format": "Short · 0:38",
+          "access": "Official title, description and upload metadata; no YouTube playback. NBC’s corresponding text is too fragmentary to identify speakers or infer dialogue. No assumption that the two edits are identical.",
+          "by": "NBC News",
+          "observation": "The 38-second post focuses on the family’s arrival. The previous evening’s national report places the vigil after protesters’ calls, the separate charges and a defense objection. The family is also part of a longer account of nationwide demonstrations.",
+          "links": [
+            {
+              "label": "NBC · same-title 38-second post",
+              "url": "https://www.nbcnews.com/video/shorts/jacky-liang-s-family-arrives-for-subway-vigil-275192389996"
+            },
+            {
+              "label": "Nightly News · Dec 12, vigil around 08:55",
+              "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-dec-12-275179589741"
+            },
+            {
+              "label": "NBC · Dec 12 national march story",
+              "url": "https://www.nbcnews.com/news/us-news/thousands-march-liang-jie-cai-chef-brooklyn-subway-beating-rcna614198"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "nbc-social-march-quote",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T09:20:06.546-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "NBC News on Bluesky: “I could be Jacky”",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n4n4yk6oyj2q",
+          "format": "Link post",
+          "access": "Public original post, timestamp and linked article; no embedded media reviewed.",
+          "by": "NBC News",
+          "observation": "The Dec 14 post opens in the first person without naming the speaker. The linked Dec 12 article identifies New York marcher Adina Zhang, who describes fearing her commute and explicitly rejects pitting two minority communities against one another.",
+          "voices": "Zhang is a participant, not an invited analyst. The story separately notes that no hate-crime charge had been filed and reports a request for an inquiry.",
+          "links": [
+            {
+              "label": "Linked NBC story · Matt Lavietes, Dec 12",
+              "url": "https://www.nbcnews.com/news/us-news/thousands-march-liang-jie-cai-chef-brooklyn-subway-beating-rcna614198"
+            },
+            {
+              "label": "Dec 12 national broadcast",
+              "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-dec-12-275179589741"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky"
+        },
+        {
+          "id": "nbc-social-footage",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T20:48:56-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "New video released of deadly New York subway attack",
+          "url": "https://www.youtube.com/shorts/lWJ65Ab-hbc",
+          "format": "Short · 2:28",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "NBC News",
+          "observation": "The title and description only announce new video. The matching NBC vertical transcript gives a chronology, includes the defense argument and ends with a qualified impression of the defendant’s expression. The same observation occurs in Nightly News.",
+          "words": "“Almost looked like” marks a reporter’s perception, not evidence of intent or remorse.",
+          "visuals": "The NBC Short transcript explicitly identifies a slowed excerpt. In the longer netcast see 03:54 for the slow-motion cue and 05:39 for the expression. Playback speed and exact YouTube cuts were not independently checked.",
+          "links": [
+            {
+              "label": "NBC · same-title 2:28 vertical transcript",
+              "url": "https://www.nbcnews.com/video/shorts/new-video-released-of-deadly-new-york-subway-attack-275275845773"
+            },
+            {
+              "label": "Dec 14 Nightly News · Sam Brock’s report",
+              "url": "https://www.nbcnews.com/nightly-news-netcast/video/nbc-nightly-news-full-episode-dec-14-275278917675"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "nbc-social-gates",
+          "case": "liang",
+          "date": "2026-12-15",
+          "time": "2026-12-15T11:00:30.743-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "NBC News on Bluesky: $350 million for subway security",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n4pt2ynmq32h",
+          "format": "Link post",
+          "access": "Public original post, timestamp and linked article; no embedded media reviewed.",
+          "by": "NBC News",
+          "observation": "The post links spending and safety fears after Liang’s death. David K. Li’s article specifies modern fare gates at 200 stations by the end of 2029, not $350 million for a new police deployment.",
+          "voices": "The article attributes the fare-evasion rationale to officials and reports the governor’s reservations about additional federal personnel. Temporal proximity alone does not show what caused the appropriation.",
+          "links": [
+            {
+              "label": "Linked NBC report · fare gates and deployment debate",
+              "url": "https://www.nbcnews.com/news/us-news/gov-kathy-hochul-boosts-subway-security-concerns-nyc-violence-rcna614709"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky"
+        },
+        {
+          "id": "nbc-social-release",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T16:18:58.448-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "NBC News on Bluesky: judge orders release to mother",
+          "url": "https://bsky.app/profile/nbcnews.com/post/3n4vfscdtsh2d",
+          "format": "Link post",
+          "access": "Public original post, timestamp and linked article; no embedded media reviewed.",
+          "by": "NBC News",
+          "observation": "The post says the girl was charged in connection with the case and names the court-ordered destination. Shayna Jacobs’ article specifies misdemeanors, supervised release and monitoring, and says she is not accused of directly participating in the fatal beating.",
+          "voices": "The longer report sets the allegation that she escalated the encounter against the defense position that she stayed in the car. The judge’s release decision is not an acquittal.",
+          "links": [
+            {
+              "label": "Linked NBC article · Shayna Jacobs, updated Dec 17",
+              "url": "https://www.nbcnews.com/news/us-news/15-year-old-suspect-jacky-liangs-fatal-beating-released-rcna615170"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky"
         }
       ],
       "comparisons": [
@@ -1569,6 +2439,26 @@
           ],
           "analysis": "Both Nightly News reports flag an additional camera perspective and include a response about responsibility. For Liang there is a competing defense account and a question about demeanor; in Minneapolis the reporter notes no defense response and asks residents if one arrest was enough.",
           "limit": "A venue ruling for a minor differs from an initial charge against an officer amid ongoing unrest."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "nbc-early",
+            "nbc-social-death",
+            "nbc-nightly-first"
+          ],
+          "analysis": "The Dec 4 NBC News NOW upload still described hospitalization. A Dec 5 national YouTube Short carried material from local reporting. The Dec 6 edition of Nightly News reports the death and march.",
+          "limit": "These are separate channels. An upload date cannot determine when the original report was broadcast, or establish that a national evening show aired it."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "nbc-social-mayor",
+            "nbc-mtp-story",
+            "nbc-mtp"
+          ],
+          "analysis": "The YouTube title highlights a wider conversation on anti-Asian violence. Its description restores a qualification that the web headline leads with: the mayor said evidence of bias had not emerged. The transcript contains both points.",
+          "limit": "One interview, not three appearances. The shorter NBC player and YouTube version have different lengths."
         }
       ],
       "scope": "US national",
@@ -2146,6 +3036,139 @@
           "by": "Vandana Rambaran and Bradford Betz; AP contributed",
           "words": "“Homicide” is the reported medical classification, not by itself a verdict against an individual.",
           "voices": "The article attributes the independent account to family counsel and discloses the examiner’s Fox contributor role. FOX 9 is credited for the county finding."
+        },
+        {
+          "id": "fox-news-social-parenting",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T17:45:30-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Jacky Liang family attorney calls out 'NO ACCOUNTABILITY' parenting",
+          "url": "https://www.youtube.com/shorts/-halQWWp_P4",
+          "format": "Short · 1:19",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "Fox News · The Story with Martha MacCallum",
+          "observation": "One of two differently titled Shorts from the same Jennifer Wu appearance leads with parenting. Fox’s 6:04 upload leads with sentencing. In the broadcast, Martha MacCallum plays a parent’s remarks and asks for Wu’s reaction, then turns to the evidence for a hate-crime charge.",
+          "voices": "Wu, counsel for Liang’s family, criticizes the response from a parent. Around 12:08 p.m. PST she acknowledges she has not seen all the evidence and distinguishes community perceptions from proof of animus.",
+          "words": "The title’s “NO ACCOUNTABILITY” is a guest’s criticism, not a court finding or a second interview.",
+          "links": [
+            {
+              "label": "The Story · Dec 7, 12:04–12:09 p.m. PST",
+              "url": "https://archive.org/details/FOXNEWSW_20261207_200000_The_Story_With_Martha_MacCallum"
+            },
+            {
+              "label": "Fox News · longer interview upload",
+              "url": "https://www.youtube.com/watch?v=ob7ayUMWIRo"
+            },
+            {
+              "label": "Fox · parenting cut",
+              "url": "https://www.foxnews.com/video/6409397500112"
+            },
+            {
+              "label": "Fox · longer web cut",
+              "url": "https://www.foxnews.com/video/6409396010112"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "fox-news-social-accountability",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T20:45:07-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "‘ABSOLUTE OUTRAGE’: Attorney slams lack of accountability in fatal NYC subway attack",
+          "url": "https://www.youtube.com/shorts/tQoabkUWHTY",
+          "format": "Short · 0:34",
+          "access": "Official title, description and upload metadata; no YouTube playback. The two posting pages and the broadcast transcript establish the different headlines and wider context, not the exact in/out points.",
+          "by": "Fox News · The Story with Martha MacCallum",
+          "observation": "The second title foregrounds Wu’s “ABSOLUTE OUTRAGE.” In the longer exchange MacCallum initially presents 18 months as the limit, then asks about detention beyond that period. Wu acknowledges a possible extension and distinguishes the initial term.",
+          "voices": "Wu advocates for the family. The possibility of an extension is not a prediction of the outcome.",
+          "links": [
+            {
+              "label": "The Story · exchange around 12:04–12:05 p.m. PST",
+              "url": "https://archive.org/details/FOXNEWSW_20261207_200000_The_Story_With_Martha_MacCallum"
+            },
+            {
+              "label": "Fox · short web cut",
+              "url": "https://www.foxnews.com/video/6409400429112"
+            },
+            {
+              "label": "Fox News · 6:04 interview upload",
+              "url": "https://www.youtube.com/watch?v=ob7ayUMWIRo"
+            },
+            {
+              "label": "NY Family Court Act · court petition for extension",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "fox-news-social-unity",
+          "case": "liang",
+          "date": "2026-12-13",
+          "time": "2026-12-13T11:00:34-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "JUSTICE FOR JACKY: Thousands rally for victim of fatal NYC subway attack",
+          "url": "https://www.youtube.com/shorts/Vwn2ZeZLwKE",
+          "format": "Short · 1:02",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "Fox News · Fox & Friends Weekend",
+          "observation": "A counterexample to the two accountability headlines: this Short’s description highlights nationwide turnout and a family call for unity. The same edition’s longer interview also asks why the mayor did not appear at a rally.",
+          "voices": "In the interview, family attorney Jennifer Wu notes a private meeting and assistance from the mayor’s office and separates safety from party affiliation. She is not identified as a guest in the Short’s description.",
+          "links": [
+            {
+              "label": "Fox · co-host discussion listing",
+              "url": "https://www.foxnews.com/video/6409651761112"
+            },
+            {
+              "label": "Fox · separate longer Wu interview",
+              "url": "https://www.foxnews.com/video/6409650677112"
+            },
+            {
+              "label": "Fox & Friends Weekend · Dec 13, interview 4:29–4:35 a.m. PST",
+              "url": "https://archive.org/details/FOXNEWSW_20261213_110000_Fox__Friends_Weekend"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "fox-news-social-footage",
+          "case": "liang",
+          "date": "2026-12-15",
+          "time": "2026-12-15T06:30:24-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "WATCH: Teen suspects seen harassing Jacky Liang before fatal beating",
+          "url": "https://www.youtube.com/shorts/02xj8IytMPw",
+          "format": "Short · 0:56",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "Fox News",
+          "observation": "The Short title says suspects are “seen harassing” Liang; the Fox video page and Bonny Chu’s Dec 14 article headline say the video “appears to show” harassment. The article’s opening then describes taunting more definitively and attributes the source to prosecutors.",
+          "visuals": "The article narrates an approach, retreat and return. This comparison concerns the public captions and headlines, not identically timed cuts or what any suspect intended.",
+          "links": [
+            {
+              "label": "Fox · corresponding web video listing",
+              "url": "https://www.foxnews.com/video/6409730367112"
+            },
+            {
+              "label": "Fox News Digital · Dec 14, Bonny Chu",
+              "url": "https://www.foxnews.com/us/newly-released-subway-video-appears-show-teens-harass-surround-jacky-liang-fatal-beating"
+            },
+            {
+              "label": "DA · account of the confrontation",
+              "url": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
         }
       ],
       "comparisons": [
@@ -2183,6 +3206,16 @@
           ],
           "analysis": "Both death reports use family or community voices. Ruiz explicitly says authorities had not identified a motive; the Milwaukee headline quotes police targeting language backed in the text by the chief’s account of a swastika.",
           "limit": "The Milwaukee text includes next-day updates. A difference in the official evidence available is a substantive alternative explanation for different language."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "fox-news-social-parenting",
+            "fox-news-social-accountability",
+            "fox-news-social-unity"
+          ],
+          "analysis": "Two Dec 7 Shorts from one lawyer’s appearance emphasize parenting and outrage respectively. The later rally Short stresses unity, a counterexample to a single emphasis on punishment.",
+          "limit": "This compares social titles and descriptions, not the duration of each issue on air. The Dec 13 account covers a different occasion."
         }
       ],
       "scope": "US national",
@@ -2211,7 +3244,8 @@
           "time": "2026-12-01T20:10:01-05:00",
           "by": "ABC News",
           "review": "social",
-          "dateBasis": "social"
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         },
         {
           "id": "abc-early",
@@ -2266,7 +3300,8 @@
               "label": "Linked ABC News report",
               "url": "https://abcnews.com/US/chef-assaulted-new-york-city-subway-platform-dies/story?id=138670549"
             }
-          ]
+          ],
+          "reviewed": "2026-12-17"
         },
         {
           "id": "abc-death",
@@ -2300,7 +3335,8 @@
           "reports": {
             "attack": "2026-12-04",
             "death": "2026-12-04"
-          }
+          },
+          "reviewed": "2026-12-17"
         },
         {
           "id": "abc-wnt-death",
@@ -2344,7 +3380,8 @@
               "label": "ABC News article on the charges",
               "url": "https://abcnews.com/US/chef-assaulted-new-york-city-subway-platform-dies/story?id=138670549"
             }
-          ]
+          ],
+          "reviewed": "2026-12-17"
         },
         {
           "id": "abc-gma-first",
@@ -2944,6 +3981,109 @@
           "voices": "The younger brother advocates change without damage; the minister urges continued protest without looting. They are identified as live guests.",
           "visuals": "The direct exchange follows a taped family memory and a correspondent’s update on the investigation.",
           "dateBasis": "aired"
+        },
+        {
+          "id": "abc-gma-x-march",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T07:19:58-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Good Morning America on X: marches after the subway beating",
+          "url": "https://x.com/GMA/status/2129913810253234499",
+          "format": "Video post",
+          "access": "Full post and embedded-video listing; Dec 7 GMA relay captions at 7:15–7:17 a.m. PST. X video not played.",
+          "by": "Good Morning America · Aaron Katersky",
+          "observation": "The post leads with nationwide marches and a “brutal beating” on a train. The report names Liang, notes his job and family, and separates the train confrontation from the alleged platform assault by two youths.",
+          "voices": "Katersky is the correspondent, not a guest. The report gives the prosecutor’s view that Liang was protecting himself and the plan to seek a murder indictment.",
+          "visuals": "The transcript moves from chants in several cities to the Post recording. The two matching channel uploads are not counted as separate interviews.",
+          "links": [
+            {
+              "label": "ABC · segment page",
+              "url": "https://abcnews.com/video/138718611/"
+            },
+            {
+              "label": "GMA · Dec 7 broadcast captions",
+              "url": "https://archive.org/details/KGO_20261207_150000_Good_Morning_America"
+            },
+            {
+              "label": "GMA · 1:50 channel upload",
+              "url": "https://www.youtube.com/watch?v=J9TKtO391M8"
+            },
+            {
+              "label": "ABC News · same title and runtime",
+              "url": "https://www.youtube.com/watch?v=xTrTOrGmGWE"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "X"
+        },
+        {
+          "id": "abc-social-two-charges",
+          "case": "liang",
+          "date": "2026-12-08",
+          "time": "2026-12-08T09:53:48-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "2 of 3 alleged subway attackers in Jacky Liang case facing upgraded murder charges",
+          "url": "https://www.youtube.com/watch?v=5T3FjBhK5eU",
+          "format": "Video · 1:50",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "ABC News",
+          "observation": "The Dec 8 headline specifies two of three. ABC’s Dec 7 Aidala Short description had said three faced murder charges, although the full Prime listing said two. The written sentencing explainer distinguishes the third person’s lesser counts.",
+          "voices": "Aaron Katersky explains the charges. The earlier description is not evidence that guest Arthur Aidala misstated them on air.",
+          "words": "The two Dec 8 channel versions agree on the count. The discrepancy is in publisher copy, not a verified correction or a finding of guilt.",
+          "links": [
+            {
+              "label": "GMA channel · companion version, also 1:50",
+              "url": "https://www.youtube.com/watch?v=7G2ZBjS69ww"
+            },
+            {
+              "label": "Dec 7 Aidala excerpt · description",
+              "url": "https://www.youtube.com/watch?v=Ak7gE2dFEF0"
+            },
+            {
+              "label": "Dec 7 full ABC News Live Prime · description",
+              "url": "https://www.youtube.com/watch?v=-rpZKquD45w"
+            },
+            {
+              "label": "ABC · separate charging paths",
+              "url": "https://abcnews.com/US/2-charged-murder-nyc-subway-beating-chef-jacky/story?id=138783448"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "abc-social-plea",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T13:21:43-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "17-year-old charged in NYC subway beating death pleads not guilty",
+          "url": "https://www.youtube.com/shorts/uDDuwGU7YAg",
+          "format": "Short · 2:36",
+          "access": "Official title, description and upload metadata; no YouTube playback. The comparison is to the longer reports, not a claim about what the Short cut out.",
+          "by": "ABC News",
+          "observation": "The title and caption lead with the oldest defendant’s not-guilty plea. The article adds the disputed accounts of responsibility. World News Tonight instead leads with the newly released video and returns to the plea at the end.",
+          "visuals": "Muir recalls a defense argument before Matt Rivers narrates the approach, pause and renewed encounter in the train car.",
+          "links": [
+            {
+              "label": "ABC · updated court reporting",
+              "url": "https://abcnews.com/US/teen-suspects-brooklyn-chef-subway-killing-due-back/story?id=138873399"
+            },
+            {
+              "label": "World News Tonight · Dec 14, chapter 02:37",
+              "url": "https://www.youtube.com/watch?v=5WkU0FMaTbU"
+            },
+            {
+              "label": "Dec 14 broadcast captions",
+              "url": "https://archive.org/details/KGO_20261215_013000_ABC_World_News_Tonight_With_David_Muir"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
         }
       ],
       "comparisons": [
@@ -3008,6 +4148,16 @@
           "limit": "A short alert, an updated article and an edited television report have different space and timing constraints. The currently linked text does not establish the exact wording online when the post went out.",
           "kind": "within",
           "highlight": "ABC: alert, article and broadcast"
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "abc-social-plea",
+            "abc-plea",
+            "abc-wnt-video"
+          ],
+          "analysis": "The Short opens with the plea. The article also reports competing accounts of individual responsibility. The evening program introduces the court video first and returns to the not-guilty plea at the end.",
+          "limit": "The sequence is documented by national broadcast captions, not inferred from the Short. The article was updated on Dec 15."
         }
       ],
       "scope": "US national",
@@ -3417,6 +4567,37 @@
           "words": "Williams applies the phrase “depraved indifference” to what he sees; that is his observation.",
           "voices": "Former federal prosecutor Maya Wiley distinguishes outrage from proof of a plan and explains why intent can be hard to establish.",
           "dateBasis": "aired"
+        },
+        {
+          "id": "ms-now-social-adult-court",
+          "case": "liang",
+          "date": "2026-12-15",
+          "time": "2026-12-15T09:46:08-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "ALERT: 17-Year-Old in NYC subway killing to be tried as ADULT",
+          "url": "https://www.youtube.com/watch?v=6kjS96Ld-hc",
+          "format": "Video · 4:26",
+          "access": "Official title, description and upload metadata; no YouTube playback. Compared with matching program captions. The opinion panel is not an additional court report.",
+          "by": "MS NOW · Morning Joe",
+          "observation": "The headline stresses “ADULT.” The description also gives the plea, qualifies the younger defendant’s possible term as “initial” and notes the lack of a hate-crime classification. In the Morning Joe discussion, the prospect of release in 18 months prompts an emphatic objection.",
+          "voices": "A panelist calls the prospect “insane.” The discussion turns to patrols and wider crime trends. Analyst Claire McCaskill is asked about community fear. The transcript does not justify assigning that adjective to her.",
+          "links": [
+            {
+              "label": "MS NOW · Morning Joe clip",
+              "url": "https://www.ms.now/morning-joe/watch/alert-17-year-old-in-nyc-subway-killing-to-be-tried-as-adult-2524043844001"
+            },
+            {
+              "label": "Morning Joe · Dec 15, 3:20–3:26 a.m. PST",
+              "url": "https://archive.org/details/MSNOW_20261215_110000_Morning_Joe"
+            },
+            {
+              "label": "NY Family Court Act · extensions",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
         }
       ],
       "comparisons": [
@@ -3456,6 +4637,15 @@
           ],
           "analysis": "The indictment brief raises the possibility of bias without the DA’s evidence assessment; the later field feature supplies that assessment and a family lawyer’s distinction between fear and proof. The Milwaukee story headlines a political theory but closes with an explicit caution about attribution.",
           "limit": "These are different newsroom formats and dates. The mayor’s Milwaukee view was drawn from NBC rather than an MS NOW booking."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "ms-now-social-adult-court",
+            "ms-now-joe-court"
+          ],
+          "analysis": "The upload headline foregrounds adult court. Its description mentions the not-guilty plea and qualifies a possible juvenile placement as initial. The studio exchange emphasizes the prospect of early release.",
+          "limit": "The web description and the program captions document different parts of the presentation. The panel is commentary, not a finding about a future sentence."
         }
       ],
       "scope": "US national",
@@ -4088,6 +5278,103 @@
           "words": "“Acted together” is the prosecutor’s contention. The text also addresses potential victim-blaming.",
           "voices": "The story juxtaposes Neal Katyal, defense counsel and family lawyer Ben Crump with lawyers not involved in the case, including Kelly Keegan on prejudice. These are not confirmed TV bookings.",
           "visuals": "Captioned material includes a courtroom sketch and demonstrators outside."
+        },
+        {
+          "id": "newsnation-social-reduced",
+          "case": "liang",
+          "date": "2026-12-10",
+          "time": "2026-12-10T16:30:09-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Charges reduced for 15-year-old suspect in Jacky Liang attack",
+          "url": "https://www.youtube.com/shorts/NVze_2UBgQs",
+          "format": "Short · 0:56",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "NewsNation",
+          "observation": "The Short title says the charges were reduced. Its description distinguishes alleged instigation from participating in the attack itself. The later hearing preview calls all three assailants in the body while specifying misdemeanor charges for the girl in its lead.",
+          "words": "The comparison concerns the wording about roles, not a finding about participation. The preview predates the judge’s release ruling.",
+          "links": [
+            {
+              "label": "NewsNation · Dec 17 morning preview",
+              "url": "https://www.newsnationnow.com/crime/teenagers-accused-of-beating-jacky-liang-back-in-court-thursday/"
+            },
+            {
+              "label": "NewsNation · separate Dec 14 court account",
+              "url": "https://www.newsnationnow.com/us-news/northeast/jie-cai-jacky-liang-subway-new-york-teens/"
+            },
+            {
+              "label": "NBC · competing accounts of the alleged role",
+              "url": "https://www.nbcnews.com/news/us-news/15-year-old-suspect-jacky-liangs-fatal-beating-released-rcna615170"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "newsnation-social-release",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T18:30:08-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Teen girl involved in Jacky Liang beating to be released on parole: Judge",
+          "url": "https://www.youtube.com/watch?v=4Eapb7kf1FI",
+          "format": "Video · 3:35",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "NewsNation",
+          "observation": "The title uses “parole” and calls the teen involved. The description specifies release to her mother under restrictions, home schooling and misdemeanor charges. The morning web preview had said a judge could allow her home.",
+          "words": "The judge used parole language for release during Family Court proceedings. This was not release following a murder conviction.",
+          "links": [
+            {
+              "label": "NewsNation · Dec 17 morning preview",
+              "url": "https://www.newsnationnow.com/crime/teenagers-accused-of-beating-jacky-liang-back-in-court-thursday/"
+            },
+            {
+              "label": "NewsNation · Dec 10 role distinction",
+              "url": "https://www.youtube.com/shorts/NVze_2UBgQs"
+            },
+            {
+              "label": "NBC · judge’s wording and disputed allegations",
+              "url": "https://www.nbcnews.com/news/us-news/15-year-old-suspect-jacky-liangs-fatal-beating-released-rcna615170"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "newsnation-social-zhuang",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T20:13:24-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Jacky Liang's death was a 'hate crime,' Chinese-American NYC councilwoman says",
+          "url": "https://www.youtube.com/watch?v=65HhNuK9PBE",
+          "format": "Video · 4:57",
+          "access": "Official title, description and upload metadata; no YouTube playback. Official interview listing and YouTube text. The Dec 17 dialogue and follow-up were not available for verification.",
+          "by": "NewsNation · Elizabeth Vargas Reports",
+          "observation": "The Dec 17 headline attributes a hate-crime characterization to a council member; the description emphasizes sentencing reform. Compare the same show’s earlier question-form title for family attorney Aileen Huang and its recap saying evidence had not emerged at that time.",
+          "voices": "NYC Council Member Susan Zhuang is the invited guest. The headline is attributed to her, not a legal finding. Huang spoke earlier and represented the family; these were not opposing guests in one debate.",
+          "links": [
+            {
+              "label": "NewsNation · matching Zhuang segment page",
+              "url": "https://www.newsnationnow.com/video/jacky-liangs-death-was-a-hate-crime-chinese-american-nyc-councilwoman-says/12475233/"
+            },
+            {
+              "label": "NewsNation · Huang interview title",
+              "url": "https://www.youtube.com/watch?v=mjZYma7nBkw"
+            },
+            {
+              "label": "NewsNation · Dec 8 recap",
+              "url": "https://www.newsnationnow.com/crime/chef-jacky-liang-nyc-subway-hate-crime/"
+            },
+            {
+              "label": "CNN · Dec 7, Zhuang questioned on motive",
+              "url": "https://transcripts.cnn.com/show/cg/date/2026-12-07/segment/01"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
         }
       ],
       "comparisons": [
@@ -4134,6 +5421,16 @@
           ],
           "analysis": "NewsNation’s Dec 11 CUOMO description opens with Milwaukee and a former police chief. The episode title instead features the Liang-related patrol question, with two guests taking different positions. Order and promotional emphasis point in different directions.",
           "limit": "Official summaries only. They cannot show which speaker was challenged or whether a particular piece of footage was omitted."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "newsnation-social-zhuang",
+            "newsnation-vargas-huang",
+            "newsnation-motive"
+          ],
+          "analysis": "The new headline attributes a characterization of the attack to a council member. An earlier interview was promoted as a question. NewsNation’s written recap of that earlier interview emphasized what the family lawyer said had not been established.",
+          "limit": "The guests have different roles. The Dec 17 title is not evidence of the host’s exact questions or the guest’s full explanation."
         }
       ],
       "scope": "US national",
@@ -4593,6 +5890,60 @@
               "url": "https://archive.org/details/KSTS_20200529_013000_Noticias_Telemundo"
             }
           ]
+        },
+        {
+          "id": "telemundo-social-charges",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T19:22:59-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Imputan a dos jóvenes por el asesinato a golpes del chef chino en Nueva York | Noticias Telemundo",
+          "url": "https://www.youtube.com/watch?v=SSiHl9woIqw",
+          "format": "Video · 1:54",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "Noticias Telemundo",
+          "observation": "The Spanish title puts two youths facing homicide charges first. The accompanying text mentions the medical examiner and demonstrators. The network’s written report leads on the older youth’s indictment and widens to fears in immigrant communities and separate incidents.",
+          "words": "“Imputan a dos jóvenes” reports charges against two young people, not convictions. The headline does not say all three faced murder counts.",
+          "links": [
+            {
+              "label": "Noticias Telemundo · Dec 7 national article",
+              "url": "https://www.telemundo.com/noticias/noticias-telemundo/crimen-y-violencia/jie-cai-liang-metro-ny-adolescentes-acusacion-homicidio-rcna613382"
+            },
+            {
+              "label": "Brooklyn DA · details of the adult indictment",
+              "url": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "telemundo-social-protests",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T20:03:00-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Se intensifican las protestas por el asesinato del chef chino en Nueva York | Noticias Telemundo",
+          "url": "https://www.youtube.com/watch?v=ueEwt50r5mQ",
+          "format": "Video · 2:28",
+          "access": "Official title, description and upload metadata; no YouTube playback. Compared with the national program carried by KSTS, not a local bulletin. The exact edit was not checked.",
+          "by": "Noticias Telemundo",
+          "observation": "The title leads with growing protests. The description adds adult court and names Philadelphia and Los Angeles. The national newscast leads with the ruling, reports the not-guilty plea, distinguishes the juvenile proceedings and includes a family appeal for unity.",
+          "words": "The channel title’s “se intensifican” stresses escalation. In the newscast, responsibility for starting the encounter is attributed to prosecutors.",
+          "links": [
+            {
+              "label": "Noticias Telemundo · official report",
+              "url": "https://www.telemundo.com/noticias/edicion-noticias-telemundo/justicia/video/las-protestas-por-el-asesinato-del-chef-chino-se-intensifican-mientras-avanza-el-proceso-judicial-tmvo13254654"
+            },
+            {
+              "label": "National broadcast on KSTS · 6:41–6:43 p.m. PST",
+              "url": "https://archive.org/details/KSTS_20261215_023000_Noticias_Telemundo"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
         }
       ],
       "comparisons": [
@@ -4614,6 +5965,15 @@
           ],
           "analysis": "The Saturday relay places the Alston and Liang briefs back to back and publishes a 25-second cut of each. One attributes targeting evidence to investigators; the other reports protest goals. Sunday’s Liang update cites the mayor on the unresolved motive.",
           "limit": "Equal posted durations do not establish equal total coverage. The Sunday interview excerpt is reused from NBC."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "telemundo-social-protests",
+            "telemundo-court"
+          ],
+          "analysis": "The YouTube title leads on protests. The national program leads instead with the court ruling, then reports the not-guilty plea, different court tracks and the family’s call for unity.",
+          "limit": "The television account is supported by Spanish relay captions. The social description does not establish an identical edit."
         }
       ],
       "scope": "US national",
@@ -4995,6 +6355,64 @@
           "voices": "A business owner describes losses and recalls employing both men in different roles. It is a field interview, not a panel.",
           "visuals": "The report moves from the complaint and video to the burned precinct and business owner’s account.",
           "dateBasis": "aired"
+        },
+        {
+          "id": "univision-social-courts",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T21:25:23-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "El Asesinato de Jacky Liang en el Metro de Nueva York",
+          "url": "https://www.youtube.com/shorts/2xno7L1bE8U",
+          "format": "Short · 1:25",
+          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "by": "N+ UNIVISION",
+          "observation": "The caption lists three arrests but separates the older youth’s possible adult proceedings from two Family Court cases. The longer national reconstruction distinguishes the train confrontation from the platform pursuit and includes a denial and the separate lesser charges.",
+          "words": "The title calls this an “asesinato” (murder); the description uses “podría” (could) for possible adult prison time.",
+          "links": [
+            {
+              "label": "N+ Univision · Dec 7 reconstruction",
+              "url": "https://www.univision.com/noticias/estados-unidos/un-viaje-en-metro-que-termino-en-tragedia-los-segundos-fatales-del-ataque-al-chef-jacky-jie-cai-liang-en-brooklyn"
+            },
+            {
+              "label": "N+ Univision · Dec 8 age and court explainer",
+              "url": "https://www.univision.com/noticias/justicia/el-peso-de-la-edad-para-ser-juzgado-en-ny-asi-sera-el-proceso-contra-acusados-del-asesinato-del-chef-jacky-liang"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
+        },
+        {
+          "id": "univision-social-lawyer",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T14:13:07-05:00",
+          "review": "social",
+          "dateBasis": "social",
+          "title": "Asesinato de chef en el metro de Nueva York: ¿Qué condenas enfrentan los tres adolescentes?",
+          "url": "https://www.youtube.com/watch?v=Le0Loo2BhpQ",
+          "format": "Video · 9:10",
+          "access": "Official title, description and upload metadata; no YouTube playback. Compared with the publisher’s automated Spanish interview transcript. Question topics are approximate; no verbatim dialogue attributed from that transcript.",
+          "by": "N+ UNIVISION",
+          "observation": "The question in the headline concerns possible sentences. The Spanish description specifies a not-guilty plea and an initial detention limit. The corresponding longer interview also discusses proof of motive, placement review and parental liability.",
+          "voices": "Suri Jiménez is the invited attorney and former prosecutor. The important qualification “máximo inicial” is visible in the publisher’s description, not just inferred from the interview.",
+          "links": [
+            {
+              "label": "N+ Univision · Suri Jiménez interview",
+              "url": "https://www.univision.com/noticias/asesinato-de-chef-en-el-metro-de-ny-mismo-caso-diferentes-penas-a-los-adolescentes-implicados-video"
+            },
+            {
+              "label": "National evening news · separate report, 6:35–6:37 p.m. PST",
+              "url": "https://archive.org/details/KDTV_20261215_023000_Noticiero_N_Univision"
+            },
+            {
+              "label": "NY Family Court Act · extensions",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "YouTube"
         }
       ],
       "comparisons": [
@@ -5034,6 +6452,16 @@
               "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
             }
           ]
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "univision-social-lawyer",
+            "univision-lawyer",
+            "univision-plea"
+          ],
+          "analysis": "The YouTube description includes a not-guilty plea and describes an initial detention limit. The automated text of the longer legal interview suggests the extension process was discussed. The shorter evening account omits that qualification.",
+          "limit": "The YouTube description does not verify the interview dialogue. The automated text is unscored, and the evening report is assessed against the law, not against an automatic transcription."
         }
       ],
       "scope": "US national",

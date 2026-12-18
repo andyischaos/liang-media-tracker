@@ -568,6 +568,24 @@ function outletPage(record, edition) {
   });
 }
 
+function eveningLog(rows) {
+  const dates = Object.groupBy(rows, row => row.date);
+  return `<details class="evening-log">
+    <summary>Evening news log · ${rows.length} network checks, Nov 25–Dec 6</summary>
+    <p>Each date is the New York program date. The Nov 25 attack occurred around 9:20 p.m. Eastern, after the usual Eastern news slot. Relay times below are Pacific. A delayed feed or overnight replay is not another edition.</p>
+    <p>We searched available captions and listings for name variants, unnamed riders, the station, the D train, a chef and related descriptions. We checked nearby passages for false matches. “No match” means no report was located in available text. Gaps and unverified editions remain unknown.</p>
+    ${Object.entries(dates).map(([day, checks]) => `
+      <details class="night">
+        <summary>${date(day, true)}<span>${checks.map(row => `<span class="outcome ${row.result}">${row.outlet.toUpperCase()} · ${row.label}</span>`).join("")}</span></summary>
+        ${checks.map(row => `<section class="network-check">
+          <h3>${h(row.program)} · ${row.label}</h3>
+          <p>${h(row.note)}</p>
+          ${citations(row.links)}
+        </section>`).join("")}
+      </details>`).join("")}
+  </details>`;
+}
+
 function claimsPage(claims, edition, tweet) {
   return page({
     edition, title: "Eight claims checked", section: "Claims", root: "../",
@@ -595,6 +613,7 @@ function claimsPage(claims, edition, tweet) {
             <li>${out(step.url, step.label)}<p>${h(step.note)}</p></li>`).join("")}</ol>` : ""}
           <p>${h(claim.context)}</p>
           <p class="limit"><strong>What remains uncertain:</strong> ${h(claim.limit)}</p>
+          ${claim.evenings ? eveningLog(claim.evenings) : ""}
           ${citations(claim.links)}
           <div class="claim-notes"><strong>Tracker notes</strong>
             ${claim.related.map(ref => `<a href="${ref.comparison ? `../compare/#${ref.outlet}-comparison-${ref.comparison}` : `../outlets/${ref.outlet}/#${ref.id}`}">${h(ref.label)} ${arrow}</a>`).join("")}

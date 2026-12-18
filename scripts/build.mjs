@@ -10,10 +10,10 @@ const output = join(root, "dist", "liang-media-tracker");
 const read = file => JSON.parse(readFileSync(join(data, file), "utf8"));
 const { subjects, references, reactions } = read("audience.json");
 const edition = read("edition.json");
-const review = edition.supplement ? read("claims.json") : {};
+const review = edition.supplement ? { ...read("claims.json"), eveningMatrix: read("evenings.json") } : {};
 const input = { ...edition, ...review, outlets: [], subjects, references, reactions };
 for (const name of readdirSync(data).sort()) {
-  if (!name.endsWith(".json") || ["edition.json", "audience.json", "claims.json"].includes(name)) continue;
+  if (!name.endsWith(".json") || ["edition.json", "audience.json", "claims.json", "evenings.json"].includes(name)) continue;
   const packet = read(name);
   if (!Array.isArray(packet.outlets)) throw new Error(`${name}: expected an outlets array`);
   input.outlets.push(...packet.outlets);

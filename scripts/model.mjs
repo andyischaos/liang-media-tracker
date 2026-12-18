@@ -255,7 +255,45 @@ function audienceFor({ through, reactions = [], subjects = {}, references = {} }
   return entries;
 }
 
-function claimReview({ supplement, tweet, claims }, records, reactions) {
+const outcomes = {
+  "pre-incident-slot": "Before attack",
+  "no-match-in-available-text": "No match",
+  "partial-no-match": "Caption gap",
+  "edition-unverified": "Unverified",
+  "first-located": "First found",
+  "follow-up": "Follow-up",
+};
+
+function eveningReview(matrix, records) {
+  const networks = ["abc", "cbs", "nbc"];
+  const last = "2026-12-06";
+  const days = daysAfter(last, "attack") + 1;
+  check(Array.isArray(matrix) && matrix.length === days * networks.length, "Incomplete national evening review");
+  const first = new Set();
+  const checked = matrix.map((entry, index) => {
+    const { outlet, date, result, links } = entry;
+    const label = `Evening review ${index + 1}`;
+    fields(entry, ["program", "note", "result"], label);
+    day(date, events.attack.date, last, label);
+    check(outlet === networks[index % networks.length] && daysAfter(date, "attack") === Math.floor(index / networks.length),
+      `${label}: expected one ABC, CBS and NBC row per day in order`);
+    check(Object.hasOwn(outcomes, result) && !entry.signals && !entry.reports, `${label}: invalid status or rating`);
+    validateLinks(links, label);
+    check(links?.length, `${label}: missing evidence`);
+    if (result === "first-located") {
+      const match = records.find(r => r.id === outlet)?.liang.find(item =>
+        item.dateBasis === "aired" && item.date === date && links.some(ref => ref.url === item.url));
+      check(match && !first.has(outlet), `${label}: unmatched or repeated first broadcast`);
+      first.add(outlet);
+    }
+    if (result === "follow-up") check(first.has(outlet), `${label}: follow-up before the first located broadcast`);
+    return { ...entry, label: outcomes[result] };
+  });
+  check(first.size === networks.length, "Missing first evening report");
+  return checked;
+}
+
+function claimReview({ supplement, tweet, claims, eveningMatrix }, records, reactions) {
   if (!supplement && !tweet && !claims) return [];
   check(supplement && text(tweet) && Array.isArray(claims) && claims.length === 8,
     "The follow-up requires the original post, review date and all eight claims");
@@ -295,7 +333,8 @@ function claimReview({ supplement, tweet, claims }, records, reactions) {
       check(response, `${label}: unknown audience response`);
       response.claim = claim.number;
     }
-    return { ...claim, related };
+    const evenings = claim.number === 3 && eveningMatrix !== undefined ? eveningReview(eveningMatrix, records) : null;
+    return { ...claim, related, evenings };
   });
 }
 

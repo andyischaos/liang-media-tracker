@@ -322,6 +322,19 @@ footer { margin-top: 3.3rem; border-top: 4px double var(--ink); justify-content:
 .claim-notes { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1rem; margin-top: .9rem; font-size: .9rem; }
 .claim-notes a { text-decoration: none; }
 .claim-notes a:hover { text-decoration: underline; }
+.evening-log { margin: 1rem 0; border-block: 1px solid var(--line); }
+.evening-log summary { font-weight: 650; cursor: pointer; padding: .8rem 0; }
+.evening-log > summary { color: var(--red); }
+.evening-log > p { font-size: .94rem; margin: 0 0 1rem; }
+.night { border-top: 1px solid var(--line); }
+.night summary { font-size: .9rem; }
+.night summary > span { display: inline-flex; flex-wrap: wrap; gap: .4rem; margin-left: .65rem; }
+.outcome { padding: .15rem .35rem; font-size: .8rem; background: #eeece4; }
+.outcome.first-located, .outcome.follow-up { background: var(--yellow); }
+.outcome.partial-no-match, .outcome.edition-unverified { color: #85141c; background: #ffe1db; }
+.network-check { padding: .85rem 1rem; background: var(--white); border-top: 1px solid var(--line); }
+.network-check h3 { font-size: 1.2rem; }
+.network-check p { margin-top: .4rem; font-size: .94rem; }
 
 @media (min-width: 861px) and (min-height: 800px) {
   .scorecard { position: sticky; top: 1.25rem; }
@@ -411,6 +424,7 @@ footer { margin-top: 3.3rem; border-top: 4px double var(--ink); justify-content:
   .claim h2 { font-size: 1.7rem; }
   .claim .assertion { font-size: 1.1rem; }
   .finding, .sequence li { padding: .65rem .75rem; }
+  .night summary > span { display: flex; margin: .4rem 0 0; }
   .text-link { font-size: .86rem; }
   #filters, .compare-list #filters { grid-template-columns: minmax(0, 1fr) auto; padding-top: .95rem; }
   .search { grid-column: 1; }
