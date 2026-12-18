@@ -728,6 +728,7 @@
         },
         {
           "id": "ap-liang-community",
+          "change": "correction",
           "case": "liang",
           "date": "2026-12-08",
           "time": "2026-12-08T16:32:51-05:00",
@@ -763,6 +764,7 @@
         },
         {
           "id": "ap-liang-patrols",
+          "change": "correction",
           "case": "liang",
           "date": "2026-12-08",
           "time": "2026-12-08T19:23:27-05:00",
@@ -949,6 +951,7 @@
         },
         {
           "id": "ap-liang-plea",
+          "change": "update",
           "case": "liang",
           "date": "2026-12-14",
           "title": "A 17-year-old charged in Brooklyn subway killing should be tried as an adult, judge says",
@@ -3549,6 +3552,638 @@
         "Philly Inquirer"
       ],
       "scope": "US local"
+    },
+    {
+      "id": "nymag",
+      "name": "New York Magazine",
+      "country": "US",
+      "medium": "Magazine",
+      "scope": "US national",
+      "audit": "The sample includes Intelligencer, The Cut and Grub Street, with the section marked on each item. Dec 7 is the earliest verified page here. Bluesky times are post-creation times. A second indexed Bluesky lead was not readable and is not counted. The deleted X post is documented through contemporaneous reporting and the magazine’s own explanation. Neither the column nor the posts are scored.",
+      "items": [
+        {
+          "id": "nymag-liang-explainer",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T16:11:04-05:00",
+          "title": "Everything We Know About the Horrifying Subway Murder of Liang Jie Cai",
+          "url": "https://nymag.com/intelligencer/article/subway-murder-of-liang-jie-cai-what-we-know-suspects-charges-aftermath.html",
+          "format": "Intelligencer · news explainer",
+          "access": "Full first-party explainer drawing on multiple credited reports.",
+          "by": "Chas Danner",
+          "observation": "Separate sections cover Liang’s life, the different allegations, community fears, transit crime and family travel. The text differentiates demands at rallies from investigators’ assessment of evidence.",
+          "words": "“Horrifying” is in the headline. “So far” qualifies the section on motive evidence.",
+          "voices": "Cousin Jiming Wu, DA Eric Gonzalez, marchers interviewed by Gothamist, and Mayor Zohran Mamdani. Reproduces AP’s caveat about the recording’s incomplete start.",
+          "visuals": "A Getty photograph of a march leads the article. AP’s description of footage is not an independent video reconstruction.",
+          "review": "full",
+          "signals": {
+            "wording": [
+              1,
+              "“Horrifying” in the headline and “terrifying” in the introduction add the writer’s evaluations."
+            ],
+            "framing": [
+              0,
+              "The report distinguishes the allegations, the initial juvenile placement and the possibility of extensions."
+            ],
+            "voices": [
+              0,
+              "The account separates concerns expressed by marchers from prosecutors’ stated evidentiary limits."
+            ]
+          },
+          "links": [
+            {
+              "label": "Magazine’s Bluesky promotion",
+              "url": "https://bsky.app/profile/nymag.com/post/3n44bhm6nsf2q"
+            },
+            {
+              "label": "NY Senate: extensions of placement (§ 355.3)",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-07",
+            "death": "2026-12-07"
+          }
+        },
+        {
+          "id": "nymag-liang-explainer-bluesky",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T16:24:50-05:00",
+          "title": "“The city is still reeling …”",
+          "url": "https://bsky.app/profile/nymag.com/post/3n44bhm6nsf2q",
+          "format": "explainer promotion",
+          "access": "Public New York Magazine post and attached article card.",
+          "by": "New York Magazine",
+          "observation": "Names Liang and describes his occupation and origin. The social caption combines a clinical expression for death with a stronger description of the attack; the linked explainer gives the procedural and evidentiary caveats.",
+          "words": "“Succumbed to his injuries” and “brutally beaten” appear in the same sentence.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Chas Danner’s explainer",
+              "url": "https://nymag.com/intelligencer/article/subway-murder-of-liang-jie-cai-what-we-know-suspects-charges-aftermath.html"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky",
+          "dateBasis": "social"
+        },
+        {
+          "id": "nymag-liang-liu",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T17:47:20-05:00",
+          "title": "New Yorkers ‘Need to Feel Protected’ in Wake of Subway Killing, Lawmaker Says",
+          "url": "https://nymag.com/intelligencer/article/new-yorkers-need-to-feel-protected-after-subway-killing.html",
+          "format": "Intelligencer · reported interview",
+          "access": "Full public article. The page is dated Dec. 7 and includes subsequent Tuesday developments. The displayed time does not date every paragraph.",
+          "by": "Nia Prater",
+          "observation": "State Senator John Liu describes feeling overlooked and argues for more transit staff. Prater distinguishes a request for a federal inquiry from the DA’s assessment. The later Cheney-Rice column cites this interview.",
+          "words": "“We feel invisible” is Liu’s assessment; “gruesome and senseless” is the reporter’s.",
+          "voices": "John Liu interviewed directly, DA Eric Gonzalez, Rep. Nicole Malliotakis and Mamdani’s public statement.",
+          "visuals": "The story references footage obtained by the New York Post. No independent playback was used.",
+          "review": "full",
+          "signals": {
+            "wording": [
+              1,
+              "“Gruesome and senseless” appears in narration, apart from Liu’s own description."
+            ],
+            "framing": [
+              0,
+              "The lawmaker’s request is clearly labeled as his position, and the report explains that a juvenile placement could be extended."
+            ],
+            "voices": [
+              0,
+              "The call for a bias investigation appears beside the DA’s explanation of why he was not then pursuing such charges."
+            ]
+          },
+          "links": [
+            {
+              "label": "Magazine’s Bluesky promotion",
+              "url": "https://bsky.app/profile/nymag.com/post/3n44gidzseb2k"
+            },
+            {
+              "label": "NY Senate: extensions of placement (§ 355.3)",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-07",
+            "death": "2026-12-07"
+          }
+        },
+        {
+          "id": "nymag-liang-liu-bluesky",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T17:54:44-05:00",
+          "title": "“Calls for accountability, increased policing, and federal intervention”",
+          "url": "https://bsky.app/profile/nymag.com/post/3n44gidzseb2k",
+          "format": "interview promotion",
+          "access": "Public New York Magazine post and attached article card.",
+          "by": "New York Magazine",
+          "observation": "The caption lists policy demands. The card instead foregrounds the need to feel protected. The article distinguishes Liu’s requests, a representative’s letter and the president’s separate offer.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Nia Prater’s interview with John Liu",
+              "url": "https://nymag.com/intelligencer/article/new-yorkers-need-to-feel-protected-after-subway-killing.html"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky",
+          "dateBasis": "social"
+        },
+        {
+          "id": "nymag-liang-cheney-rice",
+          "case": "liang",
+          "date": "2026-12-09",
+          "time": "2026-12-09T10:45:51-05:00",
+          "title": "The Many Tragedies of Jacky Liang’s Killing",
+          "url": "https://nymag.com/intelligencer/article/jacky-liangs-killing-policing-response.html",
+          "format": "Intelligencer · The System · signed column",
+          "access": "Full public column, including the disputed sentence. The magazine’s Dec. 10 X statement links back to this page.",
+          "by": "Zak Cheney-Rice",
+          "observation": "Cheney-Rice acknowledges anti-Asian discrimination and public anger, compares the response with cases that inspired Black Lives Matter, then argues against treating harsher penalties as a solution. The hierarchy phrase is part of his argument about divisions between groups, not an official finding about motive.",
+          "words": "The phrase “groups lower in the racial hierarchy” appears near the end, followed by “cynically pitted against them.” It is not the headline.",
+          "voices": "Cites John Liu’s earlier interview, Eric Gonzalez’s concerns about accountability and public commentary the columnist disputes. He also makes appearance-based assumptions not verified here.",
+          "visuals": "The lead photograph shows flowers at Fort Hamilton Parkway, not the incident.",
+          "review": "opinion",
+          "links": [
+            {
+              "label": "Magazine’s Dec. 10 statement about its removed tweet",
+              "url": "https://x.com/NYMag/status/2131139227127623974"
+            },
+            {
+              "label": "Separate readable Bluesky summary",
+              "url": "https://bsky.app/profile/nymag.com/post/3n4bbaf5f6m2u"
+            },
+            {
+              "label": "Earlier reporting quoted in the column",
+              "url": "https://nymag.com/intelligencer/article/new-yorkers-need-to-feel-protected-after-subway-killing.html"
+            }
+          ],
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "nymag-liang-deleted-x",
+          "case": "liang",
+          "date": "2026-12-09",
+          "title": "“Groups lower in the racial hierarchy”",
+          "url": "https://x.com/NYMag/status/2130694462397677799",
+          "format": "Column promotion",
+          "access": "Deleted; original returns 404. Date from the X status ID preserved in public quote posts. Wording documented by The Independent, not recovered from a live post.",
+          "by": "New York Magazine",
+          "observation": "The excerpt moved a disputed sentence from the penultimate paragraph into the promotion. It retained the idea of groups being pitted against one another but not the surrounding argument about juvenile sentencing. The magazine later acknowledged insufficient context.",
+          "words": "The Independent attributes the hierarchy phrase to the post. The same words remain in the column.",
+          "visuals": "The original post’s presentation and image could not be independently checked.",
+          "review": "social",
+          "links": [
+            {
+              "label": "The Independent quotes the post",
+              "url": "https://www.independent.co.uk/news/world/americas/us-politics/new-york-magazine-jacky-liang-racial-hierarchy-b3101294.html"
+            },
+            {
+              "label": "New York’s own explanation",
+              "url": "https://x.com/NYMag/status/2131139227127623974"
+            },
+            {
+              "label": "Original column",
+              "url": "https://nymag.com/intelligencer/article/jacky-liangs-killing-policing-response.html"
+            },
+            {
+              "label": "Dec. 9 public quote post pointing to the missing status",
+              "url": "https://x.com/Tyler_A_Harper/status/2130858782502658148"
+            },
+            {
+              "label": "Dec. 10 public quote post pointing to the same status",
+              "url": "https://x.com/jeremyoharris/status/2131091387915686322"
+            },
+            {
+              "label": "Additional quote post corroborating the address",
+              "url": "https://x.com/bungarsargon/status/2131040215594602537"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "X",
+          "dateBasis": "social",
+          "change": "removal",
+          "unavailable": "Removed from X"
+        },
+        {
+          "id": "nymag-liang-column-bluesky",
+          "case": "liang",
+          "date": "2026-12-09",
+          "time": "2026-12-09T16:04:06-05:00",
+          "title": "“More policing and harsher criminal sentencing”",
+          "url": "https://bsky.app/profile/nymag.com/post/3n4bbaf5f6m2u",
+          "format": "column promotion",
+          "access": "Public New York Magazine post and attached article card. Separate from the deleted X promotion and posted before the X removal notice.",
+          "by": "New York Magazine",
+          "observation": "This version credits Cheney-Rice and summarizes his prediction about policy effects and Asian marginalization. It does not use the hierarchy phrase. It is not labeled a correction or replacement.",
+          "words": "“Will likely” marks a prediction; “writes Zak Cheney-Rice” identifies whose view it is.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Linked column",
+              "url": "https://nymag.com/intelligencer/article/jacky-liangs-killing-policing-response.html"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky",
+          "dateBasis": "social"
+        },
+        {
+          "id": "nymag-liang-cut",
+          "case": "liang",
+          "date": "2026-12-10",
+          "time": "2026-12-10T09:07:51-05:00",
+          "title": "What We Know About the Jacky Liang Murder Suspects",
+          "url": "https://www.thecut.com/article/what-we-know-about-jacky-liang-murder-suspects.html",
+          "format": "The Cut · news explainer",
+          "access": "Full public updated article. Structured first-publication date Dec. 10, confirmed by a same-day New York post; revised Dec. 14.",
+          "by": "Olivia Craighead, The Cut",
+          "observation": "Outlines the different court routes, gives substantial space to a family friend’s explanation of one youth’s circumstances and adds the Dec. 14 plea and ruling. The interview came from CBS, not The Cut.",
+          "words": "“Shockingly violent” is narration. A separate subheading quotes the family friend.",
+          "voices": "Eric Gonzalez, a family friend via CBS, Donald Trump, court reporting via ABC7 and Justice Craig Walker’s reasoning via NBC.",
+          "visuals": "A protest photograph illustrates the explainer. The account of courtroom footage is credited to other reporting.",
+          "review": "full",
+          "signals": {
+            "wording": [
+              1,
+              "“Shockingly” adds an evaluation in the writer’s voice to the opening summary."
+            ],
+            "framing": [
+              0,
+              "The revised text distinguishes what the youths face, the not-guilty plea and the possibility of a placement extension."
+            ],
+            "voices": [
+              1,
+              "A friend’s explanation of a youth’s emotional state receives a dedicated subsection. It is attributed but not corroborated as a cause of the incident."
+            ]
+          },
+          "links": [
+            {
+              "label": "New York’s Dec. 10 social card, before the update",
+              "url": "https://bsky.app/profile/nymag.com/post/3n4d2lrniy52r"
+            },
+            {
+              "label": "NY Senate: extensions of placement (§ 355.3)",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-10",
+            "death": "2026-12-10"
+          },
+          "change": "update"
+        },
+        {
+          "id": "nymag-liang-cut-bluesky",
+          "case": "liang",
+          "date": "2026-12-10",
+          "time": "2026-12-10T09:10:32-05:00",
+          "title": "“Have been arrested in connection to the killing”",
+          "url": "https://bsky.app/profile/nymag.com/post/3n4d2lrniy52r",
+          "format": "The Cut promotion",
+          "access": "Public New York Magazine post and article card dated Dec. 10. The linked explainer was later revised.",
+          "by": "New York Magazine",
+          "observation": "The caption foregrounds arrests, ages and Liang’s immigrant background. It does not mention the family friend or the later plea. The court update occurred four days after this post.",
+          "review": "social",
+          "links": [
+            {
+              "label": "The Cut’s updated explainer",
+              "url": "https://www.thecut.com/article/what-we-know-about-jacky-liang-murder-suspects.html"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky",
+          "dateBasis": "social"
+        },
+        {
+          "id": "nymag-liang-grub-street",
+          "case": "liang",
+          "date": "2026-12-10",
+          "title": "‘It’s Not Feasible for Me to Even Think About Taking an Uber’",
+          "url": "https://www.grubstreet.com/article/restaurant-workers-late-night-subway-commutes.html",
+          "format": "Grub Street · reported feature",
+          "access": "Full first-party feature. Date verified; page timestamps disagree slightly on the minute.",
+          "by": "Adam Reiner, Grub Street",
+          "observation": "Uses Liang’s commute to ask why restaurant workers cannot always pay for another way home. Interviewees discuss cost, fear and discrimination. Reiner identifies his own service-industry experience and distinguishes citywide from transit trends.",
+          "words": "The headline quotes a worker’s financial constraint. “On edge” is the publication’s summary in the subheading.",
+          "voices": "Restaurant workers and owners, a chef and a cookbook author describe different experiences. The story also cites NYPD figures and Vital City.",
+          "review": "full",
+          "signals": {
+            "wording": [
+              0,
+              "The headline is an attributed worker’s account of cost. The author explicitly identifies his own perspective."
+            ],
+            "framing": [
+              1,
+              "The author generalizes from late shifts to increased vulnerability. The statistics presented concern the whole system, not risk by occupation or shift."
+            ],
+            "voices": [
+              0,
+              "The interviews illustrate personal experience, and the story includes evidence of low risk per ride rather than treating anxiety as a crime rate."
+            ]
+          },
+          "links": [
+            {
+              "label": "Magazine’s social summary",
+              "url": "https://bsky.app/profile/nymag.com/post/3n4djnzdp5s2f"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-10",
+            "death": "2026-12-10"
+          }
+        },
+        {
+          "id": "nymag-liang-grub-street-bluesky",
+          "case": "liang",
+          "date": "2026-12-10",
+          "time": "2026-12-10T13:40:13-05:00",
+          "title": "“Long, late subway commutes are the norm for restaurant workers”",
+          "url": "https://bsky.app/profile/nymag.com/post/3n4djnzdp5s2f",
+          "format": "Grub Street promotion",
+          "access": "Public New York Magazine post and article card.",
+          "by": "New York Magazine",
+          "observation": "The post names Liang and stresses commuter risk. The linked headline instead quotes a worker about cost. The article explores both and supplies transit statistics absent from the short caption.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Grub Street’s worker interviews",
+              "url": "https://www.grubstreet.com/article/restaurant-workers-late-night-subway-commutes.html"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky",
+          "dateBasis": "social"
+        },
+        {
+          "id": "nymag-liang-removal-x",
+          "case": "liang",
+          "date": "2026-12-10",
+          "time": "2026-12-10T16:29:21-05:00",
+          "title": "“An earlier tweet promoting the story lacked sufficient context”",
+          "url": "https://x.com/NYMag/status/2131139227127623974",
+          "format": "Publisher statement",
+          "access": "Public New York Magazine statement and timestamp. Its shortened article link resolves to the Dec. 9 column.",
+          "by": "New York Magazine",
+          "observation": "The magazine confirms removing a tweet, stands by the column’s discussion of racial dynamics and punishment of minors, and points readers back to it. There is no announced withdrawal of the column.",
+          "words": "“Lacked sufficient context” is the publisher’s reason. The post neither reproduces the deleted wording nor specifies when it was removed.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Column linked by the clarification",
+              "url": "https://nymag.com/intelligencer/article/jacky-liangs-killing-policing-response.html"
+            },
+            {
+              "label": "Contemporaneous reporting and a magazine spokesperson’s answer",
+              "url": "https://www.foxnews.com/media/ny-magazines-racial-hierarchy-rhetoric-draws-backlash-wake-fatal-nyc-subway-beating"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "X",
+          "dateBasis": "social",
+          "change": "clarification"
+        },
+        {
+          "id": "nymag-liang-mayor",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T16:32:58-05:00",
+          "title": "Mamdani’s Bind When Pressed on Justice for Jacky",
+          "url": "https://nymag.com/intelligencer/article/mamdanis-bind-when-pressed-on-justice-for-jacky.html",
+          "format": "Intelligencer · political news",
+          "access": "Full first-party report and visible media attribution. Referenced clips not independently played.",
+          "by": "Nia Prater",
+          "observation": "Contrasts pressure for tougher action with the mayor’s explanation of state law. Reports the not-guilty plea and separates the investigation’s current position on motive from residents’ wider concerns.",
+          "words": "“Bind” describes a political constraint. The mayor’s quoted “at this time” qualifies the discussion of motive.",
+          "voices": "Mamdani’s press conference and Meet the Press appearance, DA Eric Gonzalez, criticism from Markwayne Mullin and Donald Trump.",
+          "visuals": "A Dec. 14 rally photo leads. An embedded TMZ post credits Meet the Press; this was not a separate New York interview.",
+          "review": "full",
+          "signals": {
+            "wording": [
+              0,
+              "“Bind” is explained through specific questions and statutory limits; the sharper criticism is attributed."
+            ],
+            "framing": [
+              0,
+              "The story separates the forum decision from guilt and notes that an initial placement may be extended."
+            ],
+            "voices": [
+              0,
+              "Criticism and the mayor’s answer appear together. The report distinguishes the DA’s current evidence assessment from public demands."
+            ]
+          },
+          "links": [
+            {
+              "label": "Magazine’s Bluesky capsule",
+              "url": "https://bsky.app/profile/nymag.com/post/3n4nvld7sl32k"
+            },
+            {
+              "label": "NY Senate: extensions of placement (§ 355.3)",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-14",
+            "death": "2026-12-14"
+          }
+        },
+        {
+          "id": "nymag-liang-mayor-bluesky",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T16:40:05-05:00",
+          "title": "“Prosecuted to the fullest extent of the law”",
+          "url": "https://bsky.app/profile/nymag.com/post/3n4nvld7sl32k",
+          "format": "political news promotion",
+          "access": "Public New York Magazine post and linked headline.",
+          "by": "New York Magazine",
+          "observation": "The caption highlights the mayor’s promise. The card headline emphasizes political pressure, and the text explains why the city and district attorney handle different proceedings.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Dec. 14 article",
+              "url": "https://nymag.com/intelligencer/article/mamdanis-bind-when-pressed-on-justice-for-jacky.html"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky",
+          "dateBasis": "social"
+        },
+        {
+          "id": "nymag-liang-fare-gates",
+          "case": "liang",
+          "date": "2026-12-15",
+          "time": "2026-12-15T16:28:00-05:00",
+          "title": "Jacky Liang Killing Puts Spotlight on Fare Evasion",
+          "url": "https://nymag.com/intelligencer/article/jacky-liang-killing-puts-spotlight-on-fare-evasion.html",
+          "format": "Intelligencer · policy news",
+          "access": "Full public article and photo caption.",
+          "by": "Nia Prater",
+          "observation": "Reports the governor’s rationale for expanding a pre-existing project. A researcher questions how much the proposal can prevent incidents, distinguishing a feeling of safety from evidence of prevention.",
+          "words": "“Very much a motivating factor” is Governor Kathy Hochul’s account of the policy decision.",
+          "voices": "Hochul, prosecutor Robert Schwartz, Council Speaker Julie Menin, the Manhattan Institute and John Jay College researcher Jeffrey Butts.",
+          "visuals": "The caption identifies Hochul and transit official Janno Lieber at a press conference.",
+          "review": "full",
+          "signals": {
+            "wording": [
+              1,
+              "“Brutal” in the opening is the reporter’s evaluation, separate from the governor’s quoted language."
+            ],
+            "framing": [
+              0,
+              "The report distinguishes expansion of an existing plan from proof that it would have prevented this incident."
+            ],
+            "voices": [
+              0,
+              "The piece gives supporters’ rationale and a researcher’s specific objections to claims of effectiveness."
+            ]
+          },
+          "links": [
+            {
+              "label": "Magazine’s announcement-focused Bluesky post",
+              "url": "https://bsky.app/profile/nymag.com/post/3n4qg2xfdj72a"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-15",
+            "death": "2026-12-15"
+          }
+        },
+        {
+          "id": "nymag-liang-fare-gates-bluesky",
+          "case": "liang",
+          "date": "2026-12-15",
+          "time": "2026-12-15T16:40:29-05:00",
+          "title": "“Governor Kathy Hochul announced plans to invest $350 million”",
+          "url": "https://bsky.app/profile/nymag.com/post/3n4qg2xfdj72a",
+          "format": "policy news promotion",
+          "access": "Public New York Magazine post and attached article card.",
+          "by": "New York Magazine",
+          "observation": "The short post gives the spending figure and scale of the expansion. The article adds the researcher’s reservations. The post does not claim that the policy would have prevented Liang’s death.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Dec. 15 policy story",
+              "url": "https://nymag.com/intelligencer/article/jacky-liang-killing-puts-spotlight-on-fare-evasion.html"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky",
+          "dateBasis": "social"
+        }
+      ],
+      "comparisons": [
+        {
+          "kind": "within",
+          "ids": [
+            "nymag-liang-deleted-x",
+            "nymag-liang-column-bluesky",
+            "nymag-liang-cheney-rice",
+            "nymag-liang-removal-x"
+          ],
+          "analysis": "The X promotion emphasized a line about a racial hierarchy. The Bluesky caption named the writer and described his prediction about sentencing policy. The column discusses the phrase in a longer argument about discrimination; the magazine’s statement removed a promotion, not the column.",
+          "limit": "The removed text is documented by The Independent. The exact deletion time is unknown. The Bluesky post was not labeled as a correction or a replacement."
+        }
+      ],
+      "aliases": [
+        "NYMag",
+        "Intelligencer",
+        "The Cut",
+        "Grub Street"
+      ]
+    },
+    {
+      "id": "vox",
+      "name": "Vox",
+      "country": "US",
+      "medium": "Digital",
+      "scope": "US national",
+      "audit": "Checked the site and Today, Explained newsletter archives, publisher sharing text and domain-verified @vox.com Bluesky feed through Dec. 17. The column-like argument is part of a signed newsletter, not a separate news report or podcast appearance. No matching first-party X or Instagram post was verified. The embedded study’s public abstract and publication record were checked via NBER.",
+      "items": [
+        {
+          "id": "vox-liang-newsletter",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T17:10:00-05:00",
+          "title": "The subway killing that shocked America",
+          "url": "https://www.vox.com/today-explained-newsletter/513154/jacky-liang-death",
+          "format": "Today, Explained · signed newsletter with analysis",
+          "access": "Full first-party newsletter and archive entry. The publisher’s original and modified timestamps match. Treated as commentary for review, not labeled an institutional editorial.",
+          "by": "Caitlin Dewey",
+          "observation": "The opening reports the protests and charges, including that no hate-crime charge had been filed. Under “Go a little deeper,” Dewey assigns Trump blame for broader anti-Asian hostility, cites research on earlier reported incidents and notes a longer history of exclusion. She does not attribute Liang’s death to Trump.",
+          "words": "“He deserves that blame” is Dewey’s judgment, not a prosecutor’s statement or the study’s wording. The subheading is categorical about the youths’ conduct; the body describes proceedings still in progress.",
+          "voices": "Dewey draws on the DA’s earlier position, a study by Andy Cao, Jason Lindo and Jiee Zhong, an earlier Vox interview with Janelle Wong, and advocate Amy Lee via AsAmNews.",
+          "visuals": "A Ryan Murphy/Getty photograph shows the Dec. 5 Brooklyn Bridge march. Neither the headline nor the sharing description mentions Trump.",
+          "review": "opinion",
+          "links": [
+            {
+              "label": "Vox’s Dec. 7 Bluesky promotion",
+              "url": "https://bsky.app/profile/vox.com/post/3n44ebfgiyr2z"
+            },
+            {
+              "label": "Vox’s dated newsletter archive",
+              "url": "https://www.vox.com/archives/today-explained-newsletter/2026/12/1"
+            },
+            {
+              "label": "Study abstract and 2023 journal citation",
+              "url": "https://www.nber.org/papers/w30588"
+            },
+            {
+              "label": "Vox’s interview with Janelle Wong on the history of prejudice",
+              "url": "https://www.vox.com/identities/2020/4/21/21221007/anti-asian-racism-coronavirus-xenophobia"
+            }
+          ],
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "vox-liang-bluesky",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T17:15:01-05:00",
+          "title": "“Protesters are demanding justice.”",
+          "url": "https://bsky.app/profile/vox.com/post/3n44ebfgiyr2z",
+          "format": "newsletter promotion",
+          "access": "Public Vox post and card. Time is the platform record’s creation time; the public page timestamp is three seconds later.",
+          "by": "Vox",
+          "observation": "About five minutes after publication, Vox repeated the subheading about Liang’s commute, the ages of two youths and the demand for justice. It used categorical wording rather than the body’s charging context. Neither the post nor the card makes the political argument.",
+          "words": "“Protesters are demanding justice” is the closing sentence. The card carries the same headline as the newsletter.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Linked newsletter with Dewey’s argument",
+              "url": "https://www.vox.com/today-explained-newsletter/513154/jacky-liang-death"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "platform": "Bluesky",
+          "dateBasis": "social"
+        }
+      ],
+      "comparisons": [
+        {
+          "kind": "within",
+          "ids": [
+            "vox-liang-bluesky",
+            "vox-liang-newsletter"
+          ],
+          "analysis": "The Bluesky caption foregrounds the commute and demands for justice. In the signed newsletter, Dewey moves from the pending case to a broader argument about political rhetoric. The statement assigning blame appears in that later section, not in the social post.",
+          "limit": "A short promotional post is not a summary of every argument. The cited research concerns reported incidents across counties, not the motive for this attack."
+        }
+      ],
+      "aliases": [
+        "Today, Explained"
+      ]
     }
   ]
 }

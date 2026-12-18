@@ -25,6 +25,19 @@ const neutral = {
   wording: [0, "Descriptive."], framing: [0, "Allegations attributed."], voices: [0, "Claims qualified."],
 };
 
+test("country aliases share a newsroom label and flag, without folding territories together", () => {
+  const base = country => {
+    const [outlet] = compile(data([], { country })).records;
+    return [outlet.country, outlet.flag];
+  };
+  assert.deepEqual(base("US"), base("United States"));
+  assert.deepEqual(base("UK"), base("United Kingdom"));
+  assert.deepEqual(base("Hong Kong, China"), base("Hong Kong"));
+  assert.notDeepEqual(base("Hong Kong"), base("China"));
+  assert.notDeepEqual(base("Taiwan"), base("China"));
+  assert.throws(() => base("Unmapped"), /newsroom base/);
+});
+
 test("an unnamed early report and a confirmed later update use separate calendar clocks", () => {
   const [outlet] = compile(data([
     item(1, { date: "2026-12-06", reports: { attack: "2026-12-06", death: "2026-12-06" } }),
@@ -36,13 +49,22 @@ test("an unnamed early report and a confirmed later update use separate calendar
   assert.equal(compile(data([item(3)])).records[0].death, null);
 });
 
-test("zero is a result, not an alias for sparse reporting", () => {
+test("the lowest index is one, distinct from insufficient reporting", () => {
   const a = item(1, { signals: neutral });
   const b = item(2, { signals: neutral });
   assert.equal(compile(data([])).records[0].index.value, null);
   assert.equal(compile(data([a])).records[0].index.value, null);
   assert.equal(compile(data([a, item(2, { signals: { wording: neutral.wording } })])).records[0].index.value, null);
-  assert.equal(compile(data([a, b])).records[0].index.value, 0);
+  assert.equal(compile(data([a, b])).records[0].index.value, 1);
+});
+
+test("the index reaches ten and rounds ties only after combining the raw measures", () => {
+  const clear = { wording: [2, "Loaded."], framing: [2, "Misleading."], voices: [2, "Unchallenged."] };
+  const score = (...signals) => compile(data(signals.map((s, n) => item(n, { signals: s })))).records[0].index.value;
+  assert.equal(score(clear, clear), 10);
+  assert.equal(score(neutral, clear), 6);
+  // 11 of 18 points maps to 6.5; rounding the fraction to two places first would yield 6.
+  assert.equal(score(neutral, clear, { ...clear, wording: [1, "Qualified."] }), 7);
 });
 
 test("dimension means have equal weight; missing observations are not zeroes", () => {
@@ -52,14 +74,15 @@ test("dimension means have equal weight; missing observations are not zeroes", (
     item(3, { signals: { wording: [2, "Loaded."] } }),
     item(4, { review: "paywall" }),
   ])).records;
-  assert.equal(outlet.index.value, 36);
+  assert.equal(outlet.index.value, 4);
   assert.equal(outlet.index.count, 3);
   assert.deepEqual(outlet.index.parts.map(part => part.count), [3, 2, 2]);
 });
 
 test("restricted material, other events and unreasoned codings cannot enter the index", () => {
   for (const review of ["paywall", "opinion", "partial", "syndicated", "joint", "duplicate", "social", "automatic", "unrated"]) {
-    assert.throws(() => compile(data([item(1, { review, signals: neutral })])), /fully reviewed/);
+    const extra = review === "social" ? { dateBasis: "social", platform: "X" } : {};
+    assert.throws(() => compile(data([item(1, { review, signals: neutral, ...extra })])), /fully reviewed/);
   }
   assert.throws(() => compile(data([item(1, { case: "floyd", signals: neutral })])), /comparator/);
   for (const signals of [{ wording: [1, " "] }, { voices: [3, "No."] }, { delay: [1, "Late."] }]) {
@@ -79,7 +102,7 @@ test("invalid dates, repeated sources, bad links and broken comparisons fail the
 });
 
 test("an explicitly within-Liang comparison includes social context without adding a rating or starting a clock", () => {
-  const post = item(1, { review: "social", dateBasis: "social" });
+  const post = item(1, { review: "social", dateBasis: "social", platform: "X" });
   const report = item(2, { date: "2026-12-05", reports: { death: "2026-12-05" }, signals: neutral });
   const pair = { kind: "within", ids: [post.id, report.id], analysis: "Two formats.", limit: "Different times." };
   const [outlet] = compile(data([post, report], { comparisons: [pair] })).records;
@@ -89,6 +112,38 @@ test("an explicitly within-Liang comparison includes social context without addi
   assert.throws(() => compile(data([post, item(2, { case: "floyd", review: undefined })], { comparisons: [pair] })), /Liang only/);
   assert.throws(() => compile(data([post], { comparisons: [{ ...pair, ids: [post.id] }] })), /references/);
   assert.throws(() => compile(data([{ ...post, reports: { death: post.date } }])), /milestone/);
+});
+
+test("a dated claim review stays in original order and links only to documented items", () => {
+  const post = item(1, {
+    date: "2026-12-16", review: "social", dateBasis: "social", platform: "X", reviewed: "2026-12-17",
+  });
+  const claims = Array.from({ length: 8 }, (_, n) => ({
+    number: n + 1, topic: "Coverage", claim: "Claim.", finding: "Finding.", context: "Evidence.", limit: "Limit.",
+    links: [{ label: "Publisher", url: post.url }], related: [{ id: post.id, label: "Source notes" }],
+  }));
+  const input = { ...data([post]), supplement: "2026-12-17", tweet: "https://example.org/reader", claims };
+  const result = compile(input);
+  assert.equal(result.claims[0].related[0].outlet, "paper");
+  assert.equal(result.records[0].index.value, null);
+  assert.equal(result.records[0].attack, null);
+  assert.throws(() => compile({ ...input, claims: claims.slice(1) }), /all eight/);
+  assert.throws(() => compile({ ...input, claims: [...claims].reverse() }), /original order/);
+  assert.throws(() => compile({ ...input, ...data([{ ...post, reviewed: undefined }]) }), /out-of-range/);
+  assert.throws(() => compile({ ...input, ...data([{ ...post, unavailable: "Removed" }]) }), /accessible source/);
+  claims[0].related[0].id = "missing";
+  assert.throws(() => compile(input), /unknown source ID/);
+});
+
+test("a publisher upload or X status cannot reappear with a different share URL", () => {
+  for (const [platform, first, second] of [
+    ["X", "https://x.com/paper/status/123", "https://twitter.com/paper/status/123/video/1?s=20"],
+    ["YouTube", "https://www.youtube.com/shorts/unique", "https://youtu.be/unique?si=shared"],
+  ]) {
+    const post = item(1, { url: first, review: "social", dateBasis: "social", platform });
+    assert.throws(() => compile(data([post, item(2, { url: second, signals: neutral })])), /repeated source/);
+    assert.throws(() => compile(data([{ ...post, review: "full", signals: neutral }])), /social review/);
+  }
 });
 
 test("separate case passages in one transcript give one source and at most one Liang rating", () => {

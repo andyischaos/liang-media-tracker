@@ -2061,6 +2061,7 @@
       "items": [
         {
           "id": "global-news-liang-life-support",
+          "change": "correction",
           "case": "liang",
           "date": "2026-12-03",
           "time": "2026-12-03T15:44:47-05:00",
@@ -2100,6 +2101,7 @@
         },
         {
           "id": "global-news-liang-case",
+          "change": "correction",
           "case": "liang",
           "date": "2026-12-07",
           "time": "2026-12-07T12:01:02-05:00",
@@ -2388,7 +2390,7 @@
           "access": "Headline, byline, date and related interview label only. Body not available in readable form.",
           "by": "Rachel Gilmore",
           "observation": "The headline attributes its assessment to the Canadian prime minister, addressing Canada after US protests.",
-          "dateBasis": "listing"
+          "dateBasis": "preview"
         }
       ],
       "comparisons": [
@@ -3162,6 +3164,7 @@
         },
         {
           "id": "guardian-liang-patrols",
+          "change": "correction",
           "case": "liang",
           "date": "2026-12-08",
           "time": "2026-12-08T12:32-05:00",
@@ -3253,6 +3256,7 @@
         },
         {
           "id": "guardian-liang-stateside",
+          "material": "audio",
           "case": "liang",
           "date": "2026-12-10",
           "time": "2026-12-10T06:00:27-05:00",
@@ -3388,6 +3392,7 @@
         },
         {
           "id": "guardian-liang-politics",
+          "change": "correction",
           "case": "liang",
           "date": "2026-12-11",
           "time": "2026-12-11T07:00-05:00",
@@ -3659,6 +3664,7 @@
         },
         {
           "id": "guardian-milwaukee-stateside",
+          "material": "audio",
           "case": "milwaukee",
           "date": "2026-12-15",
           "time": "2026-12-15T06:00:07-05:00",
@@ -3891,6 +3897,7 @@
         },
         {
           "id": "bbc-liang-march",
+          "change": "correction",
           "case": "liang",
           "date": "2026-12-06",
           "time": "2026-12-06T16:45:33.070Z",
@@ -4350,6 +4357,7 @@
         },
         {
           "id": "bbc-liang-global-story",
+          "material": "audio",
           "case": "liang",
           "date": "2026-12-11",
           "time": "2026-12-11T10:00:00Z",
@@ -4601,6 +4609,7 @@
       "items": [
         {
           "id": "npr-liang-power",
+          "material": "audio",
           "case": "liang",
           "date": "2026-12-07",
           "time": "2026-12-07T17:01:14-05:00",
@@ -4635,6 +4644,7 @@
         },
         {
           "id": "npr-liang-outcry",
+          "material": "audio",
           "case": "liang",
           "date": "2026-12-07",
           "time": "2026-12-07T17:12:38-05:00",
@@ -4676,6 +4686,7 @@
         },
         {
           "id": "npr-liang-youth-interview",
+          "material": "audio",
           "case": "liang",
           "date": "2026-12-08",
           "time": "2026-12-08T04:45:46-05:00",
@@ -4710,6 +4721,7 @@
         },
         {
           "id": "npr-liang-charges",
+          "material": "audio",
           "case": "liang",
           "date": "2026-12-08",
           "time": "2026-12-08T04:45:50-05:00",
@@ -4771,6 +4783,7 @@
         },
         {
           "id": "npr-liang-wu",
+          "material": "audio",
           "case": "liang",
           "date": "2026-12-08",
           "time": "2026-12-08T16:10-05:00",
@@ -4805,6 +4818,7 @@
         },
         {
           "id": "npr-liang-code-switch",
+          "material": "audio",
           "case": "liang",
           "date": "2026-12-11",
           "time": "2026-12-11T03:00-05:00",
@@ -4828,6 +4842,7 @@
         },
         {
           "id": "npr-liang-wnyc-community",
+          "material": "audio",
           "case": "liang",
           "date": "2026-12-11",
           "time": "2026-12-11T17:05-05:00",
@@ -4869,6 +4884,7 @@
         },
         {
           "id": "npr-liang-rallies",
+          "material": "audio",
           "case": "liang",
           "date": "2026-12-12",
           "time": "2026-12-12T13:21-05:00",
@@ -4910,6 +4926,7 @@
         },
         {
           "id": "npr-liang-florido",
+          "material": "audio",
           "case": "liang",
           "date": "2026-12-13",
           "time": "2026-12-13T17:01-05:00",
@@ -4951,6 +4968,7 @@
         },
         {
           "id": "npr-liang-data",
+          "material": "audio",
           "case": "liang",
           "date": "2026-12-14",
           "time": "2026-12-14T04:05-05:00",
@@ -4986,6 +5004,7 @@
         },
         {
           "id": "npr-liang-arraignment",
+          "material": "audio",
           "case": "liang",
           "date": "2026-12-15",
           "time": "2026-12-15T04:11-05:00",
@@ -5027,6 +5046,7 @@
         },
         {
           "id": "npr-floyd-investigation",
+          "material": "audio",
           "case": "floyd",
           "date": "2020-05-26",
           "time": "2020-05-26T16:16-04:00",
@@ -5042,6 +5062,7 @@
         },
         {
           "id": "npr-floyd-protests",
+          "material": "audio",
           "case": "floyd",
           "date": "2020-05-27",
           "time": "2020-05-27T16:08-04:00",
@@ -5065,8 +5086,7 @@
           "access": "Full NPR text.",
           "by": "Leah Donnella",
           "observation": "Uses the Floyd protests to question reliance on police to handle social problems, with a Minneapolis protest photograph.",
-          "voices": "Author Alex Vitale argues for alternatives. Donnella asks him how he would answer people concerned about murder and burglary and what would change next.",
-          "dateBasis": "program"
+          "voices": "Author Alex Vitale argues for alternatives. Donnella asks him how he would answer people concerned about murder and burglary and what would change next."
         },
         {
           "id": "npr-milwaukee-target",
@@ -5080,11 +5100,11 @@
           "by": "Juliana Kim and Ava Berger",
           "observation": "The same-day article attributes “targeted” to police chief Jeffrey Norman's stated belief, distinguishes unconfirmed online material and reports the mayor's reaction.",
           "voices": "CAIR research director Corey Saylor describes community resolve; he does not supply the official targeting assessment.",
-          "visuals": "Getty caption describes police outside the Islamic Dawah Center.",
-          "dateBasis": "program"
+          "visuals": "Getty caption describes police outside the Islamic Dawah Center."
         },
         {
           "id": "npr-milwaukee-community",
+          "material": "audio",
           "case": "milwaukee",
           "date": "2026-12-12",
           "time": "2026-12-12T17:28-05:00",
@@ -5099,6 +5119,7 @@
         },
         {
           "id": "npr-milwaukee-family",
+          "material": "audio",
           "case": "milwaukee",
           "date": "2026-12-14",
           "time": "2026-12-14T04:16-05:00",

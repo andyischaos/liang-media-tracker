@@ -29,8 +29,24 @@ export const reviews = {
 
 export const media = ["Newspaper", "Television", "Radio", "Wire", "Digital", "Magazine"];
 export const scopes = ["US national", "US local", "International"];
+const bases = [
+  ["United States", "🇺🇸", "US", "USA"],
+  ["United Kingdom", "🇬🇧", "UK", "GB"],
+  ["Canada", "🇨🇦", "CA"],
+  ["China", "🇨🇳", "CN"],
+  ["Hong Kong", "🇭🇰", "Hong Kong, China", "HK"],
+  ["Taiwan", "🇹🇼", "TW"],
+  ["Singapore", "🇸🇬", "SG"],
+  ["Qatar", "🇶🇦", "QA"],
+  ["Philippines", "🇵🇭", "PH"],
+];
+const countries = new Map(bases.flatMap(([country, flag, ...aliases]) =>
+  [country, ...aliases].map(alias => [alias, { country, flag }])));
 export const discussions = { cross: "Across outlets", program: "Programs", outlet: "Individual outlets" };
 export const platforms = ["Reddit", "X", "YouTube", "Wenxuecity"];
+export const changes = {
+  update: "Update", correction: "Correction", clarification: "Clarification", removal: "Removal reported",
+};
 export const dateBases = {
   host: "Host copy", pickup: "Wire pickup", indexed: "Indexed edition", update: "Update",
   preview: "Preview", original: "Original edition", aired: "Broadcast", upload: "Upload",
@@ -63,11 +79,20 @@ function link(value, label) {
   check(text(value) && /^https:\/\//.test(value) && !/\s/.test(value), `${label}: invalid HTTPS URL ${value}`);
   const url = new URL(value);
   check(!url.username && !url.password, `${label}: unexpected credentials`);
+  const host = url.hostname.replace(/^www\./, "");
+  const status = url.pathname.match(/\/status(?:es)?\/(\d+)(?:\/|$)/);
+  if (status && /^(?:mobile\.)?(?:twitter|x)\.com$/.test(host)) return `x.com/status/${status[1]}`;
+  if (["youtube.com", "m.youtube.com", "youtu.be"].includes(host)) {
+    const id = host === "youtu.be" ? url.pathname.split("/")[1]
+      : url.searchParams.get("v") ?? url.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)?.[1];
+    const comment = url.searchParams.get("lc");
+    if (id) return `youtube.com/${id}${comment ? `?lc=${comment}` : ""}`;
+  }
   for (const key of [...url.searchParams.keys()]) {
     if (/^(utm_.+|fbclid|gclid)$/i.test(key)) url.searchParams.delete(key);
   }
   url.searchParams.sort();
-  return url.hostname.replace(/^www\./, "") + url.pathname.replace(/\/$/, "") + url.search;
+  return host + url.pathname.replace(/\/$/, "") + url.search;
 }
 
 export function uniqueSourceCount(items) {
@@ -95,6 +120,9 @@ function validateItem(item, outlet, through, urls) {
   check(["liang", "milwaukee", "floyd"].includes(item.case), `${id}: unknown case`);
   const start = events[item.case === "liang" ? "attack" : item.case].date;
   day(date, start, through, id);
+  if (item.material !== undefined) {
+    check(["article", "audio", "tv"].includes(item.material) && review !== "social", `${id}: invalid source material`);
+  }
   if (item.dateBasis !== undefined) check(Object.hasOwn(dateBases, item.dateBasis), `${id}: unknown date basis`);
   if (time !== undefined) {
     check(text(time) && time.startsWith(`${date}T`)
@@ -116,6 +144,15 @@ function validateItem(item, outlet, through, urls) {
     link(item.clip.url, id);
   }
   validateLinks(item.links, id);
+  if (item.change !== undefined) check(Object.hasOwn(changes, item.change), `${id}: unknown update type`);
+  if (item.unavailable !== undefined) {
+    check(text(item.unavailable) && item.links?.length && item.links[0].url !== item.url && !signals,
+      `${id}: unavailable originals need an accessible source and cannot be scored`);
+  }
+  if (review === "social" || item.dateBasis === "social") {
+    check(review === "social" && item.dateBasis === "social", `${id}: publisher posts need the social review and date basis`);
+    fields(item, ["platform"], id);
+  }
   if (item.case !== "liang") {
     check(!signals && !reports && !review, `${id}: comparator cannot enter Liang review or timing`);
     return;
@@ -141,10 +178,13 @@ function indexFor(items) {
     const scores = rated.flatMap(item => item.signals[key] ? [item.signals[key][0]] : []);
     return { key, name, count: scores.length, points: scores.reduce((a, b) => a + b, 0) };
   });
-  const sufficient = parts.every(part => part.count >= minimum);
-  const value = sufficient
-    ? Math.round(50 * parts.reduce((sum, part) => sum + part.points / part.count, 0) / parts.length)
-    : null;
+  let value = null;
+  if (parts.every(part => part.count >= minimum)) {
+    // Keep exact half-point ties intact when the measures have different sample sizes.
+    const denominator = parts.reduce((product, part) => product * part.count, 1);
+    const points = parts.reduce((sum, part) => sum + part.points * (denominator / part.count), 0);
+    value = Math.round(1 + (9 * points) / (2 * denominator * parts.length));
+  }
   return { value, count: rated.length, parts };
 }
 
@@ -215,11 +255,57 @@ function audienceFor({ through, reactions = [], subjects = {}, references = {} }
   return entries;
 }
 
+function claimReview({ supplement, tweet, claims }, records, reactions) {
+  if (!supplement && !tweet && !claims) return [];
+  check(supplement && text(tweet) && Array.isArray(claims) && claims.length === 8,
+    "The follow-up requires the original post, review date and all eight claims");
+  link(tweet, "Reader post");
+  const byId = new Map();
+  for (const record of records) {
+    for (const item of record.items) byId.set(item.id, record);
+  }
+  return claims.map((claim, index) => {
+    const label = `Claim ${index + 1}`;
+    check(claim.number === index + 1, `${label}: keep the original order`);
+    check(!claim.signals && !claim.reports, `${label}: claims cannot be rated or timed as news`);
+    fields(claim, ["topic", "claim", "finding", "context", "limit"], label);
+    validateLinks(claim.links, label);
+    check(claim.links?.length && claim.links.some(source => source.url !== tweet), `${label}: independent links required`);
+    check(Array.isArray(claim.related) && claim.related.length, `${label}: missing related notes`);
+    const related = claim.related.map(ref => {
+      fields(ref, ["id", "label"], label);
+      const record = byId.get(ref.id);
+      check(record, `${label}: unknown source ID ${ref.id}`);
+      if (ref.comparison !== undefined) {
+        check(Number.isInteger(ref.comparison) && record.comparisons[ref.comparison - 1]?.ids.includes(ref.id),
+          `${label}: invalid comparison for ${ref.id}`);
+      }
+      if (!record.claims.includes(claim.number)) record.claims.push(claim.number);
+      return { ...ref, outlet: record.id };
+    });
+    if (claim.sequence) {
+      check(Array.isArray(claim.sequence), `${label}: expected an ordered sequence`);
+      for (const step of claim.sequence) {
+        fields(step, ["label", "note", "url"], label);
+        link(step.url, label);
+      }
+    }
+    if (claim.response) {
+      const response = reactions.find(entry => entry.id === claim.response);
+      check(response, `${label}: unknown audience response`);
+      response.claim = claim.number;
+    }
+    return { ...claim, related };
+  });
+}
+
 export function compile(input) {
-  const { through, outlets } = input;
+  const { through, supplement, outlets } = input;
   day(through, events.attack.date, "9999-12-31", "Review cutoff");
+  if (supplement !== undefined) day(supplement, through, "9999-12-31", "Follow-up review");
   check(Array.isArray(outlets) && outlets.length, "No outlets to publish");
   const ids = new Set();
+  const itemIds = new Set();
   const urls = new Map();
   const records = outlets.map(outlet => {
     const { id, items, comparisons } = outlet;
@@ -227,14 +313,18 @@ export function compile(input) {
     check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) && !ids.has(id), `Invalid or repeated outlet ID: ${id}`);
     ids.add(id);
     check(media.includes(outlet.medium) && scopes.includes(outlet.scope), `${id}: invalid medium or scope`);
+    const base = countries.get(outlet.country);
+    check(base, `${id}: unknown newsroom base ${outlet.country}`);
     if (outlet.desk !== undefined) fields(outlet, ["desk"], id);
     validateLinks(outlet.links, id);
     check(!outlet.aliases || (Array.isArray(outlet.aliases) && outlet.aliases.every(text)), `${id}: invalid aliases`);
     check(Array.isArray(items) && Array.isArray(comparisons), `${id}: missing items or comparisons list`);
     const byId = new Map();
     for (const item of items) {
-      validateItem(item, outlet, through, urls);
-      check(!byId.has(item.id), `Repeated item ID: ${item.id}`);
+      if (item.reviewed !== undefined) day(item.reviewed, through, supplement ?? through, item.id);
+      validateItem(item, outlet, item.reviewed ?? through, urls);
+      check(!itemIds.has(item.id), `Repeated item ID: ${item.id}`);
+      itemIds.add(item.id);
       byId.set(item.id, item);
     }
     const pairs = comparisons.map(pair => {
@@ -255,14 +345,17 @@ export function compile(input) {
     const sorted = [...items].sort((a, b) => a.date.localeCompare(b.date));
     const liang = sorted.filter(item => item.case === "liang");
     return {
-      ...outlet, items: sorted, comparisons: pairs, liang, sourceCount: uniqueSourceCount(sorted),
+      ...outlet, ...base, items: sorted, comparisons: pairs, liang, sourceCount: uniqueSourceCount(sorted),
+      posts: liang.filter(item => item.review === "social"),
       other: sorted.filter(item => item.case !== "liang"),
       index: indexFor(liang),
       attack: earliest(liang, "attack"),
       death: earliest(liang, "death"),
       reactions: [],
+      claims: [],
     };
   });
   records.sort((a, b) => b.index.count - a.index.count || a.name.localeCompare(b.name, "en"));
-  return { records, reactions: audienceFor(input, records, urls) };
+  const reactions = audienceFor(input, records, urls);
+  return { records, reactions, claims: claimReview(input, records, reactions) };
 }

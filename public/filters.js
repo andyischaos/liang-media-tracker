@@ -1,12 +1,16 @@
 const form = document.getElementById("filters");
 const results = document.getElementById("results");
 const total = document.getElementById("total");
+const rated = document.getElementById("rated");
 const clear = document.querySelector("button[form=filters]");
 const refine = form.querySelector(".refine");
 const empty = document.getElementById("no-results");
 const rows = Array.from(results.children);
 const finder = document.getElementById("find-sources");
 const examples = document.querySelector(".search-examples");
+const postOptions = form.querySelector(".post-options");
+const sortControl = form.elements.namedItem("sort");
+const headers = [...document.querySelectorAll("thead th[data-key]")];
 const url = new URL(location.href);
 const normalize = value => value.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
 const names = new Map(rows.map(row => [row, normalize(row.dataset.name ?? row.textContent)]));
@@ -18,19 +22,51 @@ for (const control of form.querySelectorAll("[name]")) {
   }
 }
 
-function compare(a, b, sort) {
-  if (sort === "name") return a.dataset.name.localeCompare(b.dataset.name, "en");
-  if (sort === "items") return b.dataset.items - a.dataset.items;
-  const key = sort === "high" || sort === "low" ? "score" : sort;
+function compare(a, b, key, direction) {
   const left = a.dataset[key];
   const right = b.dataset[key];
   if (!left || !right) return Number(!left) - Number(!right);
-  if (key === "score") return sort === "high" ? right - left : left - right;
-  return left.localeCompare(right);
+  const order = key === "score" || key === "items" ? left - right : left.localeCompare(right, "en");
+  return order * direction || a.dataset.outlet.localeCompare(b.dataset.outlet, "en");
 }
 
-let previousSort = "";
+function sortRows(sort) {
+  let sorted = rows;
+  for (const header of headers) {
+    const { key, asc, desc } = header.dataset;
+    const button = header.querySelector("button");
+    const active = sort === asc || sort === desc;
+    const ascending = sort === asc;
+    if (active) {
+      header.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+      sorted = [...rows].sort((a, b) => compare(a, b, key, ascending ? 1 : -1));
+    } else {
+      header.removeAttribute("aria-sort");
+    }
+    const nextAsc = active ? !ascending : key !== "items" && key !== "score";
+    button.dataset.next = nextAsc ? asc : desc;
+    button.setAttribute("aria-label", `${button.dataset.label}: sort ${nextAsc ? "ascending" : "descending"}`);
+    button.querySelector(".direction").textContent = active ? (ascending ? "↑" : "↓") : "↕";
+  }
+  results.append(...sorted);
+}
+
+for (const header of headers) {
+  const button = header.querySelector("button");
+  button.hidden = false;
+  header.classList.add("sortable");
+  button.addEventListener("click", () => {
+    sortControl.value = button.dataset.next;
+    update();
+  });
+}
+
+let previousSort;
 function update() {
+  if (postOptions) {
+    postOptions.hidden = form.elements.evidence.value !== "social";
+    if (postOptions.hidden) form.elements.platform.value = "";
+  }
   const values = Object.fromEntries(new FormData(form));
   const search = normalize(values.q);
   const sort = values.sort ?? "";
@@ -46,15 +82,16 @@ function update() {
       || (values.event && !data.event.split(" ").includes(values.event));
     if (!row.hidden) matches++;
   }
-  if (previousSort !== sort) {
-    results.append(...(sort ? [...rows].sort((a, b) => compare(a, b, sort)) : rows));
+  if (sortControl && previousSort !== sort) {
+    sortRows(sort);
     previousSort = sort;
   }
   total.textContent = `${matches === rows.length ? matches : `${matches} of ${rows.length}`} ${total.dataset.unit}${rows.length === 1 ? "" : "s"}`;
+  if (rated) rated.textContent = rows.filter(row => !row.hidden && row.dataset.score !== "").length;
   if (finder) finder.href = values.q ? `sources/?${new URLSearchParams({ q: values.q })}` : "sources/";
   clear.hidden = !Object.values(values).some(Boolean);
   if (refine) {
-    const active = [values.medium, values.scope, values.evidence, sort].filter(Boolean).length;
+    const active = [values.medium, values.scope, values.evidence].filter(Boolean).length;
     refine.querySelector("span").textContent = active ? `(${active})` : "";
   }
   empty.hidden = matches > 0;
@@ -68,6 +105,10 @@ function update() {
 }
 
 form.addEventListener("input", update);
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  update();
+});
 refine?.addEventListener("click", () => {
   refine.setAttribute("aria-expanded", refine.getAttribute("aria-expanded") !== "true");
 });

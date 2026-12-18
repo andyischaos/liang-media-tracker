@@ -9,6 +9,7 @@
       "items": [
         {
           "id": "cnn-death",
+          "change": "correction",
           "case": "liang",
           "date": "2026-12-04",
           "title": "12-year-old among three juveniles charged after Brooklyn chef dies from brutal subway attack",
@@ -862,6 +863,7 @@
         },
         {
           "id": "cbs-mangual",
+          "material": "audio",
           "case": "liang",
           "date": "2026-12-14",
           "title": "Great Question: The NYC Subway Is Getting More Dangerous. Why?",
@@ -1159,6 +1161,7 @@
         },
         {
           "id": "nbc-bridge",
+          "change": "correction",
           "case": "liang",
           "date": "2026-12-06",
           "title": "Outrage grows over death of Brooklyn chef following subway attack",
@@ -2197,6 +2200,7 @@
       "items": [
         {
           "id": "abc-short",
+          "platform": "YouTube",
           "case": "liang",
           "date": "2026-12-01",
           "title": "Teen arrested in New York City subway attack that left chef on life support",
@@ -2244,6 +2248,7 @@
         },
         {
           "id": "abc-post",
+          "platform": "X",
           "case": "liang",
           "date": "2026-12-04",
           "title": "ABC News breaking post on the Brooklyn chef’s death",
