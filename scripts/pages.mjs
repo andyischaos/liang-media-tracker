@@ -277,13 +277,13 @@ function comparison(record, pair, listing = false) {
     ${sharedSources(pair.sources, pair.sourceCount)}
     <div class="sides">${pair.sources.map(item => `
       <section>
-        <span class="eyebrow">${h(within ? item.format : caseLabel(item))}</span>
+        <span class="eyebrow">${h(within ? formatLabel(item) : caseLabel(item))}</span>
         <small>${comparisonDate(item)}</small>
         <h3>${itemHeading(item)}</h3>
         ${unavailableNotice(item)}
         ${passage(item)}
         <p>${h(item.words ?? item.observation)}</p>
-        <a class="text-link" href="${path}#${item.id}">${within ? "" : h(item.format) + " · "}Review notes ${arrow}</a>
+        <a class="text-link" href="${path}#${item.id}">${within ? "" : h(formatLabel(item)) + " · "}Review notes ${arrow}</a>
       </section>`).join("")}</div>
     <p><strong>What stands out:</strong> ${h(pair.analysis)}</p>
     <p class="limit"><strong>Limit:</strong> ${h(pair.limit)}</p>
@@ -347,7 +347,8 @@ function sourceResult(record, item) {
       <p class="byline">${h([formatLabel(item), item.by].filter(Boolean).join(" · "))}</p>
       ${unavailableNotice(item)}
       <p>${h(kind === "social" ? item.observation : item.voices ?? item.observation)}</p>
-      ${kind === "social" && item.words ? `<p class="post-words"><strong>Wording:</strong> ${h(item.words)}</p>` : ""}
+      ${kind === "social" && item.words ? `<p class="post-note"><strong>Wording:</strong> ${h(item.words)}</p>` : ""}
+      ${kind === "social" && item.voices ? `<p class="post-note"><strong>Voices:</strong> ${h(item.voices)}</p>` : ""}
       <div class="citations">
         <a href="${notes}">Read source notes ${arrow}</a>
         ${item.unavailable ? "" : out(item.url, "Open original")}
@@ -363,6 +364,8 @@ function sourcesPage(records, edition) {
   const unique = records.reduce((n, record) => n + record.sourceCount, 0);
   const posts = records.flatMap(record => record.posts);
   const networks = [...new Set(posts.map(post => post.platform))].sort();
+  const publishers = records.filter(record => record.posts.length).length;
+  const highlights = items.filter(({ item }) => item.review === "social" && item.highlight);
   const options = select("event", "Case", [
     ["", "All cases"], ["liang", "Jacky Liang"], ["milwaukee", "Milwaukee"], ["floyd", "George Floyd / BLM"],
   ]) + select("medium", "Outlet medium", [["", "All outlet types"], ...media.map(name => [name, name])])
@@ -372,17 +375,21 @@ function sourcesPage(records, edition) {
       ["program", "Shows & clips"], ["sampled", "Video samples"], ["voices", "Speaker notes"], ["rated", "Rated reports"],
     ]) + `<div class="post-options" hidden>${select("platform", "Publisher platform", [
       ["", "All platforms"], ...networks.map(name => [name, name]),
-    ])}<p>Posts by newsrooms are separate from <a href="../audience/">audience responses</a>. Neither affects the index or starts a reporting clock.</p></div>`;
+    ])}<p>${count(publishers, "newsroom")} · Publisher posts are separate from <a href="../audience/">audience responses</a>. Neither affects ratings or reporting dates.</p>
+    ${highlights.length ? `<nav aria-label="Selected publisher examples" class="citations">
+      <strong>Examples:</strong>
+      ${highlights.map(({ record, item }) => `<a href="../${pathFor(record)}#${item.id}">${h(item.highlight)}</a>`).join("")}
+    </nav>` : ""}</div>`;
   return page({
     edition, title: "Source finder", section: "Sources", root: "../", interactive: true,
     description: "Search source notes by guest, presenter, show, article or outlet. Open the original or go directly to a segment’s context.",
     body: `<div class="page-heading">
       <p class="eyebrow">Source finder · ${reviewDates(edition)}</p>
       <h1>Guests, clips <em>&amp; reports.</em></h1>
-      <p class="deck">Search by guest, show, headline or outlet. The notes identify what was read or watched. External links may contain disturbing material.</p>
+      <p class="deck">Search by guest, show, headline or outlet. Notes distinguish descriptions from verified speech and images. External material may be disturbing.</p>
       <nav class="jump search-examples" aria-label="Example searches" hidden>
         <a class="post-link" href="?evidence=social">Publisher posts (${posts.length})</a>
-        <a href="?q=Susan+Zhuang&amp;evidence=program">Susan Zhuang</a>
+        <a href="?q=Susan+Zhuang">Susan Zhuang</a>
         <a href="?q=Meet+the+Press&amp;evidence=program">Meet the Press</a>
         <a href="?q=The+Lead&amp;medium=Television&amp;evidence=program">The Lead</a>
         <a href="?evidence=sampled">Video frame samples</a>
@@ -656,6 +663,7 @@ function methodPage(edition) {
         <p>Only accessible full reporting, complete transcripts or reviewed broadcast segments qualify. A complete authorized copy can support an assessment of its originating newsroom, not a second rating for the host. Headlines alone, snippets, paywalled items, opinion, reposts, duplicates, social posts and other cases never receive points. We do not score the speed, volume or absence of coverage.</p>
         <p>The directory starts with the largest rated samples, not the highest scores. Item counts include dated previews, commentary and <a href="../sources/?evidence=social">publisher posts</a>. Source counts refer to distinct links, not independent investigations: multiple outlets may carry the same dispatch.</p>
         <p>We check a newsroom’s caption separately from the linked article or broadcast. A reply adding context does not change the original caption. An upload timestamp does not establish airtime, and a clip alone cannot establish why a newsroom chose a particular frame.</p>
+        <p>The publisher sample covers public accounts on Bluesky, YouTube, X, TikTok and Instagram. We checked account names, publisher links, channel credits and available dates. Some posts show only a day; titles may be descriptive labels. A second post promoting one article is not a second investigation. Limited search access means the sample cannot tell us how often an outlet posted overall.</p>
         <p>Unverified automatic transcripts can help locate a discussion, but cannot support a rating on their own. We distinguish them from publisher transcripts and identify uncertainty in relay captions. The linked titles include translated headlines and descriptive labels for segments, not necessarily the original wording at first publication.</p>
       </section>
       <section class="block" id="timeline">

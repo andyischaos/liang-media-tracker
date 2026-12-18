@@ -548,6 +548,109 @@
           "voices": "Leila Ali, Orlando DeWalt, former mayor Betsy Hodges, political scientist Lawrence Jacobs, Gus Cole and educator Bodunrin Banwo.",
           "visuals": "Photographs are captioned as volunteers cleaning up after protests, not scenes of Floyd’s death.",
           "dateBasis": "original"
+        },
+        {
+          "id": "nyt-liang-social-death",
+          "case": "liang",
+          "date": "2026-12-04",
+          "time": "2026-12-04T21:40:03-05:00",
+          "title": "Death alert: a police attribution above a family-attributed headline",
+          "url": "https://bsky.app/profile/nytimes.com/post/3n3vboinrkl2i",
+          "format": "Link card",
+          "access": "Post and card read. US page returned 403; compared the signed Times report in The Straits Times, not the host’s automated summary.",
+          "by": "The New York Times",
+          "observation": "The alert cites police and groups three youths together. The card headline credits the family and the summary names Liang. The later credited text distinguishes two alleged platform attackers from a third youth’s alleged involvement on the train.",
+          "review": "social",
+          "links": [
+            {
+              "label": "US report",
+              "url": "https://www.nytimes.com/2026/12/04/nyregion/subway-attack-death.html"
+            },
+            {
+              "label": "Credited Times text in The Straits Times",
+              "url": "https://www.straitstimes.com/world/united-states/chinese-immigrant-who-suffered-severe-head-injuries-after-attack-by-teens-in-brooklyn-subway-dies"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "nyt-liang-social-bridge-bluesky",
+          "case": "liang",
+          "date": "2026-12-06",
+          "time": "2026-12-06T11:11:16-05:00",
+          "title": "Brooklyn to City Hall: the march as a tribute",
+          "url": "https://bsky.app/profile/nytimes.com/post/3n3z7hxzpns2h",
+          "format": "Native video",
+          "access": "Post text, video attachment and destination checked. Read the Times’ bilingual edition, not the video.",
+          "by": "The New York Times",
+          "observation": "The caption identifies Liang as a Chinese immigrant and chef and says marchers gathered to honor him. The linked explainer also covers charges and what the DA said about evidence of motive. The caption does not assign a motive.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Times explainer",
+              "url": "https://cn.nytimes.com/usa/20261207/brooklyn-subway-attack-what-we-know/dual/"
+            },
+            {
+              "label": "Same-day YouTube Short",
+              "url": "https://www.youtube.com/shorts/t0JIzvzZ4ao"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "nyt-liang-social-bridge-tiktok",
+          "case": "liang",
+          "date": "2026-12-06",
+          "title": "City Hall march: the same account on TikTok",
+          "url": "https://www.tiktok.com/@nytimes/video/7716189004068031758",
+          "format": "69-second post",
+          "access": "Verified creator row, 12-6 label, location, caption and duration. No comparison of frames or sound.",
+          "by": "The New York Times",
+          "observation": "The caption repeats the Bluesky account of Saturday’s march, Friday’s death and the police attribution. The displayed location is New York City Hall. Neighborhood and city hashtags replace the explicit invitation to read the explainer.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Times Bluesky caption",
+              "url": "https://bsky.app/profile/nytimes.com/post/3n3z7hxzpns2h"
+            },
+            {
+              "label": "Times explainer",
+              "url": "https://cn.nytimes.com/usa/20261207/brooklyn-subway-attack-what-we-know/dual/"
+            }
+          ],
+          "platform": "TikTok",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "nyt-liang-social-bridge-short",
+          "case": "liang",
+          "date": "2026-12-06",
+          "time": "2026-12-06T15:45:10-05:00",
+          "title": "Bridge march: YouTube adds a description of the crowd",
+          "url": "https://www.youtube.com/shorts/t0JIzvzZ4ao",
+          "format": "Short · 69 seconds",
+          "access": "Verified channel, publication metadata, title, description and article destination. No playback assessment.",
+          "by": "The New York Times",
+          "observation": "The title calls the crowd large without giving a count. The description repeats the TikTok caption’s tribute and biography and links to the same explainer as Bluesky. Matching text and durations do not establish identical edits.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Times TikTok caption",
+              "url": "https://www.tiktok.com/@nytimes/video/7716189004068031758"
+            },
+            {
+              "label": "Times explainer",
+              "url": "https://cn.nytimes.com/usa/20261207/brooklyn-subway-attack-what-we-know/dual/"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
       "comparisons": [
@@ -595,6 +698,17 @@
           ],
           "analysis": "Both appeared five days after the respective deaths and scrutinized a leader’s response. The Mamdani story attributes criticism of delay to participants and gives his explanation. The Trump analysis uses the author’s own fire metaphors while quoting the president, critics and defenders.",
           "limit": "The first reports on a specific city meeting; the second analyzes a president’s conduct across several crises. More interpretive language in an analysis does not by itself establish a partisan standard in straight news."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "nyt-liang-social-bridge-bluesky",
+            "nyt-liang-social-bridge-tiktok",
+            "nyt-liang-social-bridge-short",
+            "nyt-liang-explainer"
+          ],
+          "analysis": "The Times presented the march as a tribute across Bluesky, TikTok and YouTube. The YouTube title adds a description of crowd size, not a count. The linked explainer also covers charges and the DA’s limits on the available evidence.",
+          "limit": "Matching captions and running times do not show that the videos are identical. A short promotion cannot convey every part of the explainer."
         }
       ],
       "aliases": [
@@ -1074,6 +1188,183 @@
           "words": "“Peaceful push” and “more often festive than tense” are the reporters’ description of these demonstrations.",
           "voices": "Roderick Sweeney describes the turnout near the Golden Gate Bridge; Atlanta business owner Leah Aforkor Quaye describes joining for the first time.",
           "visuals": "Scenes range from Washington dance and refreshment stops to the Brooklyn and Golden Gate bridges."
+        },
+        {
+          "id": "ap-liang-social-death",
+          "case": "liang",
+          "date": "2026-12-05",
+          "time": "2026-12-05T09:00:34-05:00",
+          "title": "Death notice foregrounds occupation and immigration",
+          "url": "https://bsky.app/profile/apnews.com/post/3n3whpe2hcn26",
+          "format": "Link card",
+          "access": "AP post and card read; complete AP dispatch read via ABC News.",
+          "by": "Associated Press",
+          "observation": "The sentence identifies a Chinese immigrant chef and the timing of the assault. The card adds the youngest child’s age without specifying a murder count. The wire distinguishes the indictment for attempted murder from the DA’s plan to seek an upgrade.",
+          "review": "social",
+          "links": [
+            {
+              "label": "AP via ABC News",
+              "url": "https://abcnews.com/US/wireStory/chinese-immigrant-chef-dies-after-nyc-subway-attack-138685919"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "ap-liang-social-indictment",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T14:21:51-05:00",
+          "title": "Murder indictment: one defendant specified",
+          "url": "https://bsky.app/profile/apnews.com/post/3n442low7hk25",
+          "format": "Link card",
+          "access": "AP post and card read; compared a later AP update carried by NY1.",
+          "by": "Associated Press",
+          "observation": "Both caption and card specify the 17-year-old; the preview attributes the news to a prosecutor. The longer dispatch separates legal routes for the youths and also covers China’s protest. It is a later version, not a simultaneous snapshot.",
+          "review": "social",
+          "links": [
+            {
+              "label": "AP via NY1",
+              "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/07/a-fatal-new-york-subway-beating-sparks-a-protest-from-china"
+            },
+            {
+              "label": "Earlier AP notice",
+              "url": "https://bsky.app/profile/apnews.com/post/3n3whpe2hcn26"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "ap-liang-social-community",
+          "case": "liang",
+          "date": "2026-12-09",
+          "time": "2026-12-09T11:16:43-05:00",
+          "title": "Community fears: pairing a separate salon assault with the marches",
+          "url": "https://bsky.app/profile/apnews.com/post/3n4ar6ibawd2p",
+          "format": "Native video",
+          "access": "AP video post text read, not footage. Compared the corrected AP text via WSLS.",
+          "by": "Associated Press",
+          "observation": "The caption pairs a separate salon incident with the marches and says motive remained under investigation. The AP article explains that the salon owner and Jacky Liang were unrelated and adds crime data.",
+          "review": "social",
+          "links": [
+            {
+              "label": "AP via WSLS",
+              "url": "https://www.wsls.com/news/world/2026/12/08/asian-communities-from-us-to-china-remain-rattled-by-deadly-attack-on-chinese-chef-in-ny-subway/"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "ap-liang-social-family-video",
+          "case": "liang",
+          "date": "2026-12-09",
+          "time": "2026-12-09T16:46:19-05:00",
+          "title": "Family interview: grief in the title, safety in the description",
+          "url": "https://www.youtube.com/watch?v=lTPcqTDii2A",
+          "format": "Video · 48 seconds",
+          "access": "Verified channel, upload metadata and description. No playback assessment.",
+          "by": "Associated Press",
+          "observation": "The title spotlights the cousin’s difficulty accepting the loss. The description adds a safety appeal from family counsel. AP’s written interview also develops the cousins’ plan to open a restaurant.",
+          "voices": "Liang’s cousin and family attorney Jennifer H. Wu are separate sources; the safety statement is attributed to the attorney.",
+          "review": "social",
+          "links": [
+            {
+              "label": "AP interview via ABC News",
+              "url": "https://abcnews.com/US/wireStory/cousin-chinese-chef-killed-new-york-family-struggling-138801887"
+            },
+            {
+              "label": "AP’s next-day Short",
+              "url": "https://www.youtube.com/shorts/KhnLGrVUDaw"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "ap-liang-social-family-short",
+          "case": "liang",
+          "date": "2026-12-10",
+          "time": "2026-12-10T11:18:03-05:00",
+          "title": "Cousin’s account of why Liang came to America",
+          "url": "https://www.youtube.com/shorts/KhnLGrVUDaw",
+          "format": "Short · 54 seconds",
+          "access": "Verified channel, title, description and duration; no transcript or footage assessed.",
+          "by": "Associated Press",
+          "observation": "The Short’s description attributes the American dream theme to cousin Wu Jiming, matching AP’s written opening. Unlike the prior upload’s description, it does not introduce the lawyer. This is a difference in promotion, not verified speaking time.",
+          "review": "social",
+          "links": [
+            {
+              "label": "AP interview via ABC News",
+              "url": "https://abcnews.com/US/wireStory/cousin-chinese-chef-killed-new-york-family-struggling-138801887"
+            },
+            {
+              "label": "AP’s 48-second upload",
+              "url": "https://www.youtube.com/watch?v=lTPcqTDii2A"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "ap-liang-social-adult-court",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T12:13:45-05:00",
+          "title": "Adult-court ruling: prosecution quotation versus later plea coverage",
+          "url": "https://bsky.app/profile/apnews.com/post/3n4ngp2s7oz2b",
+          "format": "Link card",
+          "access": "AP post and card read; compared the 6:24 p.m. AP update via WSLS, later than this post.",
+          "by": "Associated Press",
+          "observation": "The post attributes “primary antagonist” to a prosecutor, not the judge. The card names the ruling. The later report includes the not-guilty plea in paragraph two and a defense challenge to the prosecution’s account. The decision concerned venue, not guilt.",
+          "review": "social",
+          "links": [
+            {
+              "label": "AP via WSLS",
+              "url": "https://www.wsls.com/news/2026/12/14/a-17-year-old-faces-arraignment-on-murder-charges-in-chinese-immigrants-nyc-subway-beating-death/"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "ap-liang-social-release",
+          "highlight": "AP · which court?",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T16:31:45-05:00",
+          "title": "Release alert misidentifies Brooklyn Family Court as federal",
+          "url": "https://bsky.app/profile/apnews.com/post/3n4vgj6gm2s2d",
+          "format": "Breaking-news card",
+          "access": "Direct AP post and card read. AP destination returned 403; read Philip Marcelo’s Dec 17 AP dispatch via PBS and the local Gothamist report.",
+          "by": "Associated Press",
+          "observation": "The Dec 17 alert says “federal judge.” The attached headline says only “judge.” AP’s dispatch published by PBS and Gothamist’s local report both identify Brooklyn Family Court. The court allowed supervised release pending proceedings, not dismissal.",
+          "words": "The erroneous jurisdiction is in the post text, not the attached headline. No direct AP reply was visible in the checked thread; that does not rule out an update elsewhere.",
+          "review": "social",
+          "links": [
+            {
+              "label": "AP’s Dec 17 wire text via PBS",
+              "url": "https://www.pbs.org/newshour/nation/judge-releases-15-year-old-girl-arrested-after-nyc-subway-beating-that-killed-liang-jiecai"
+            },
+            {
+              "label": "Gothamist’s local court report",
+              "url": "https://gothamist.com/news/judge-releases-girl-city-says-instigated-liang-jiecais-fatal-beating-to-home-confinement"
+            },
+            {
+              "label": "Gothamist’s Family Court caption",
+              "url": "https://bsky.app/profile/gothamist.com/post/3n4vhtlwras2v"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
       "comparisons": [
@@ -1118,6 +1409,16 @@
           ],
           "analysis": "All three personalize loss through relatives: a shared restaurant plan, a brother holding a family together, and memories of cooking and dancing. The Floyd service also makes policy proposals central; the Liang interview instead directly tests the cousin’s interpretation against the DA’s stated evidence.",
           "limit": "A family interview, a mosque’s public gathering and a televised memorial with elected speakers offer different opportunities for policy discussion. The selected reports do not quantify overall attention to the three families."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "ap-liang-social-family-video",
+            "ap-liang-social-family-short",
+            "ap-liang-family"
+          ],
+          "analysis": "AP’s first upload emphasizes the cousin’s grief and a safety appeal. The Short selects why Liang moved to the US. The written story develops the family’s plans for a restaurant.",
+          "limit": "These are related versions of the family interview. The descriptions do not establish who spoke for longer or which scenes appeared."
         }
       ],
       "aliases": [
@@ -1355,6 +1656,142 @@
           "voices": "Marchers Delonno Carroll and Michael Drummond, Judge R. Brooke Jackson and Governor Andrew Cuomo.",
           "visuals": "The text distinguishes a Reuters photographer’s observations from eyewitness video cited as background.",
           "dateBasis": "host"
+        },
+        {
+          "id": "reuters-liang-social-charges",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T21:20:16-05:00",
+          "title": "Charges and China’s response in a single headline",
+          "url": "https://bsky.app/profile/reuters.com/post/3n44rxv6jw52y",
+          "format": "Link card",
+          "access": "Post and card read; Reuters copy checked in The Straits Times.",
+          "by": "Reuters",
+          "observation": "Both the caption and headline pair the New York charges with China’s protest. The card summary also mentions the weekend demonstration and rider safety. The dispatch goes further into the separate charges and the policing debate.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Reuters via The Straits Times",
+              "url": "https://www.straitstimes.com/world/united-states/new-york-city-teens-charged-with-murder-on-subway-china-protests-killing"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "reuters-liang-social-riders-tiktok",
+          "case": "liang",
+          "date": "2026-12-08",
+          "title": "Fort Hamilton Parkway commuters on safety",
+          "url": "https://www.tiktok.com/@reuters/video/7716826157122850079",
+          "format": "44-second post",
+          "access": "Verified creator, 12-8 label, caption and duration on the public player. No shot or sound review.",
+          "by": "Reuters",
+          "observation": "The TikTok caption names the station, the D train and Liang’s occupation. It attributes safety concerns to commuters, as does the YouTube Short. It does not present their reactions as a measured citywide trend.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Reuters commuter Short",
+              "url": "https://www.youtube.com/shorts/qm3CqsybfcA"
+            },
+            {
+              "label": "Earlier 91-second video",
+              "url": "https://www.youtube.com/watch?v=9-x9_7pcgzw"
+            }
+          ],
+          "platform": "TikTok",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "reuters-liang-social-riders-short",
+          "case": "liang",
+          "date": "2026-12-08",
+          "time": "2026-12-08T02:07:29-05:00",
+          "title": "Rider safety rather than diplomacy in a shorter station post",
+          "url": "https://www.youtube.com/shorts/qm3CqsybfcA",
+          "format": "Short · 44 seconds",
+          "access": "Verified channel, title, duration, description and story link; no comparison of footage.",
+          "by": "Reuters",
+          "observation": "The Short retains the earlier 91-second upload’s rider-safety emphasis. Its description says commuters voiced concerns, whereas the earlier upload also described anger. Its read-more link leads to the broader charges and diplomacy story.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Earlier upload",
+              "url": "https://www.youtube.com/watch?v=9-x9_7pcgzw"
+            },
+            {
+              "label": "Linked dispatch via The Straits Times",
+              "url": "https://www.straitstimes.com/world/united-states/new-york-city-teens-charged-with-murder-on-subway-china-protests-killing"
+            },
+            {
+              "label": "Reuters vigil Short",
+              "url": "https://www.youtube.com/shorts/f7g01hGqqMQ"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "reuters-liang-social-vigil",
+          "case": "liang",
+          "date": "2026-12-08",
+          "time": "2026-12-08T03:08:49-05:00",
+          "title": "A Fort Lee vigil shares the commuter Short’s article link",
+          "url": "https://www.youtube.com/shorts/f7g01hGqqMQ",
+          "format": "Short · 44 seconds",
+          "access": "Verified channel, upload metadata, description and article link. No footage assessed.",
+          "by": "Reuters",
+          "observation": "About an hour after the Brooklyn commuter post, Reuters used the same article link for a different event. This caption locates mourners in Fort Lee, New Jersey, and emphasizes remembrance rather than rider security.",
+          "visuals": "The description mentions candles, flowers and photographs. These are publisher descriptions, not observed shots.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Same-length commuter Short",
+              "url": "https://www.youtube.com/shorts/qm3CqsybfcA"
+            },
+            {
+              "label": "Shared dispatch via The Straits Times",
+              "url": "https://www.straitstimes.com/world/united-states/new-york-city-teens-charged-with-murder-on-subway-china-protests-killing"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "reuters-liang-social-mayor",
+          "highlight": "Reuters · a qualification retained",
+          "case": "liang",
+          "date": "2026-12-13",
+          "time": "2026-12-13T13:40:09-05:00",
+          "title": "Mayor’s NBC interview: the evidence qualification survives in the card",
+          "url": "https://bsky.app/profile/reuters.com/post/3n4l32nypl427",
+          "format": "Interview report card",
+          "access": "Post and preview read against Reuters text via The Straits Times and NBC’s transcript.",
+          "by": "Reuters",
+          "observation": "The post leads on discussion of anti-Asian violence. Its preview, like the wire lead, also says the mayor saw no evidence of hate motivation in this attack. Both points appear in the NBC exchange.",
+          "voices": "NBC’s Kristen Welker asked Mayor Zohran Mamdani about targeting. Reuters reported their exchange; it did not conduct a second interview.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Reuters via The Straits Times",
+              "url": "https://www.straitstimes.com/world/united-states/liang-killing-spurs-talk-on-anti-asian-violence-nyc-mayor-tells-nbc"
+            },
+            {
+              "label": "NBC transcript",
+              "url": "https://www.nbcnews.com/meet-the-press/transcripts/meet-press-december-13-2026-rcna614234"
+            },
+            {
+              "label": "New York Post’s card on the same answer",
+              "url": "https://bsky.app/profile/nypost.com/post/3n4kohjxfrp2y"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
       "comparisons": [
@@ -1374,6 +1811,21 @@
           ],
           "analysis": "The Reuters Floyd field report quotes marchers directly and links their demands to policy changes. The Liang court reports mention the bridge march and later chants, but allocate most of the text to legal proceedings, officials and political debate. Both identify slogans as demonstrators’ speech.",
           "limit": "These different assignments explain much of the difference in who speaks. No comparable Reuters text devoted exclusively to the Liang march was verified, and the rider video was not scored."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "reuters-liang-social-mayor",
+            "reuters-liang-interview"
+          ],
+          "analysis": "The short post highlights a broader discussion of violence against Asian Americans. Its preview and the credited report both keep the mayor’s qualification about the state of evidence in this attack.",
+          "limit": "The original exchange was on NBC. A caption and wire story repeating it are not two independent interviews.",
+          "links": [
+            {
+              "label": "Original Meet the Press exchange",
+              "url": "https://www.nbcnews.com/meet-the-press/transcripts/meet-press-december-13-2026-rcna614234"
+            }
+          ]
         }
       ],
       "scope": "International"
@@ -1719,6 +2171,146 @@
           "format": "Protest news",
           "access": "Indexed page title and dated URL only; 402. Longer display headings may differ.",
           "observation": "The page title names Floyd and locates the gathering in Washington. The contents, speaker order and images were not assessed."
+        },
+        {
+          "id": "usa-today-liang-social-bridge-card",
+          "case": "liang",
+          "date": "2026-12-06",
+          "time": "2026-12-06T10:30:23-05:00",
+          "title": "Bridge march: tribute and accountability",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n3z56ufiif2x",
+          "format": "Link card",
+          "access": "Post, card and destination checked. USA TODAY returned 402; Anthony Thompson’s credited version was accessible on AOL.",
+          "by": "USA TODAY",
+          "observation": "The caption and card describe the march as a tribute and demand for accountability, matching the article opening. Neither says all three youths faced murder charges. The article also quotes the family opposing retaliation.",
+          "review": "social",
+          "links": [
+            {
+              "label": "USA TODAY via AOL",
+              "url": "https://www.aol.com/articles/chef-dies-nyc-subway-attack-001317000.html"
+            },
+            {
+              "label": "Same story promoted on YouTube",
+              "url": "https://www.youtube.com/watch?v=ULY58EkGjZ8"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "usa-today-liang-social-bridge-video",
+          "highlight": "USA TODAY · charge count",
+          "case": "liang",
+          "date": "2026-12-06",
+          "time": "2026-12-06T14:00:37-05:00",
+          "title": "March video: the headline overstates the charges",
+          "url": "https://www.youtube.com/watch?v=ULY58EkGjZ8",
+          "format": "Video · 58 seconds",
+          "access": "Verified channel, title, description and article destination. Read the USA TODAY text on AOL and the DA’s statement. No playback assessment.",
+          "by": "USA TODAY",
+          "observation": "The YouTube title says “three juveniles charged with murder.” The linked report describes attempted murder charges against two and a third arrest. On Dec 4 the DA said he would seek an upgrade. USA TODAY reported a new indictment for one teen on Dec 7.",
+          "voices": "The description discusses the march, crediting The Guardian for flags and signs. It does not substantiate the title’s claim. The posting date is not an edit history.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Linked article via AOL",
+              "url": "https://www.aol.com/articles/chef-dies-nyc-subway-attack-001317000.html"
+            },
+            {
+              "label": "Brooklyn DA’s Dec 4 statement",
+              "url": "https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/"
+            },
+            {
+              "label": "Dec 7 report",
+              "url": "https://www.aol.com/articles/teen-facing-murder-charge-connection-202217000.html"
+            },
+            {
+              "label": "Same article on Bluesky",
+              "url": "https://bsky.app/profile/usatoday.com/post/3n3z56ufiif2x"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "usa-today-liang-social-bridge-tiktok",
+          "case": "liang",
+          "date": "2026-12-07",
+          "title": "Bridge march on TikTok: the demand for justice",
+          "url": "https://www.tiktok.com/@usatoday/video/7716587308727749919",
+          "format": "56-second post",
+          "access": "Verified creator, 12-7 label, displayed caption and duration. No assessment of video text, edits or audio.",
+          "by": "USA TODAY",
+          "observation": "The visible caption names Liang, his occupation and age, and marchers’ demand for justice. Like the Bluesky card, it makes no claim about the number of murder charges. It concerns the same march, not necessarily the same edit.",
+          "review": "social",
+          "links": [
+            {
+              "label": "USA TODAY via AOL",
+              "url": "https://www.aol.com/articles/chef-dies-nyc-subway-attack-001317000.html"
+            },
+            {
+              "label": "YouTube title on the march",
+              "url": "https://www.youtube.com/watch?v=ULY58EkGjZ8"
+            }
+          ],
+          "platform": "TikTok",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "usa-today-liang-social-indictment",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T15:32:19-05:00",
+          "title": "Indictment alert refers to one teen",
+          "url": "https://bsky.app/profile/usatoday.com/post/3n446jph7cc2x",
+          "format": "Breaking-news card",
+          "access": "Post and preview read alongside the credited USA TODAY update on AOL.",
+          "by": "USA TODAY",
+          "observation": "The alert says a teen was charged; the card specifies murder. The report identifies the 17-year-old and explains the grand jury’s change from attempted murder. This narrower update does not label itself a correction to the YouTube title.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Dec 7 report",
+              "url": "https://www.aol.com/articles/teen-facing-murder-charge-connection-202217000.html"
+            },
+            {
+              "label": "Earlier YouTube upload",
+              "url": "https://www.youtube.com/watch?v=ULY58EkGjZ8"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17",
+          "change": "update"
+        },
+        {
+          "id": "usa-today-liang-social-live",
+          "case": "liang",
+          "date": "2026-12-12",
+          "time": "2026-12-12T13:49:56-05:00",
+          "title": "Remembrance livestream retains the earlier charge summary",
+          "url": "https://www.youtube.com/watch?v=CGrMTDroAnM",
+          "format": "Archived livestream",
+          "access": "Verified channel, broadcast metadata and description only. Time is stream start; it ended at 4:40 p.m. ET. No review of the full broadcast.",
+          "by": "USA TODAY",
+          "observation": "The title identifies a protest in Liang’s memory. The description still gives the two initial attempted-murder charges and hospitalization. It omits the Dec 7 indictment already reported by USA TODAY. That difference concerns the description, not the live commentary.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Initial charges",
+              "url": "https://www.usatoday.com/story/news/crime/2026/12/02/youths-charged-in-nyc-subway-beating/93057853007/"
+            },
+            {
+              "label": "Subsequent indictment",
+              "url": "https://www.aol.com/articles/teen-facing-murder-charge-connection-202217000.html"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
       "comparisons": [
@@ -1748,6 +2340,28 @@
           ],
           "analysis": "A Liang charge headline appears before his death, followed by a march story one day after his death. The Floyd dismissal headline is dated the day after his death; the Washington march item is from June 6. The selected Floyd page titles name him; the Liang headlines use ages or profession. The accessible march report names Liang in paragraph two.",
           "limit": "This is a date and title comparison only. Page titles and syndicated display headlines can differ. Neither a first report nor any difference in body treatment can be established for the restricted items."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "usa-today-liang-social-bridge-video",
+            "usa-today-liang-social-bridge-card",
+            "usa-today-liang-social-bridge-tiktok",
+            "usa-today-liang-march"
+          ],
+          "analysis": "The Dec 6 YouTube title says three juveniles faced murder charges. USA TODAY’s linked article described attempted murder charges against two and a third arrest. Neither the Bluesky post nor the TikTok caption makes the same claim. The Dec 7 report on a new indictment identifies one teen.",
+          "limit": "These are the titles and descriptions available during review. The upload date does not establish a title’s edit history. The later report was not labeled a correction to the video.",
+          "highlight": "USA TODAY: charges across formats",
+          "links": [
+            {
+              "label": "Brooklyn DA · Dec 4 charging statement",
+              "url": "https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/"
+            },
+            {
+              "label": "USA TODAY · Dec 7 court update via AOL",
+              "url": "https://www.aol.com/articles/teen-facing-murder-charge-connection-202217000.html"
+            }
+          ]
         }
       ],
       "aliases": [
@@ -1873,6 +2487,85 @@
           "access": "Indexed page title only; the dated gallery link timed out. May 29 is the original URL date, not a date assigned to every photograph.",
           "observation": "The gallery title names Floyd and national protest activity. It does not establish how any scene was captioned or how images were ordered.",
           "dateBasis": "indexed"
+        },
+        {
+          "id": "washington-post-liang-social-bridge",
+          "case": "liang",
+          "date": "2026-12-06",
+          "time": "2026-12-06T14:45:37-05:00",
+          "title": "March Short emphasizes turnout and the demand for justice",
+          "url": "https://www.youtube.com/shorts/B-hJ_AbN-HA",
+          "format": "Short · 57 seconds",
+          "access": "Verified channel and post description. The Post’s Dec 5 read-more page timed out; compared the AP dispatch at WSLS. Footage not assessed.",
+          "by": "The Washington Post",
+          "observation": "The title says thousands marched for justice. The description’s sequence of politicians, community leaders, the bridge and Liang’s commute closely parallels AP’s opening. That overlap does not establish who filmed the Short or independently verify turnout.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Post’s linked Dec 5 page",
+              "url": "https://www.washingtonpost.com/national/2026/12/05/new-york-subway-attack-charges-death/2d3d4fd6-f077-11f1-9a60-dca748881cec_story.html"
+            },
+            {
+              "label": "Comparison: AP via WSLS",
+              "url": "https://www.wsls.com/news/national/2026/12/05/new-yorkers-march-across-brooklyn-bridge-to-honor-chinese-chef-killed-on-subway/"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "washington-post-liang-social-rallies",
+          "case": "liang",
+          "date": "2026-12-12",
+          "time": "2026-12-12T18:15:01-05:00",
+          "title": "Worldwide rallies: the caption supplies a crowd estimate",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n4izx7ywyd2z",
+          "format": "Link card",
+          "access": "Direct caption and publisher card only; could not retrieve article body.",
+          "by": "The Washington Post",
+          "observation": "The caption says “tens of thousands” across the US and abroad, not in New York alone. The card headline emphasizes geography and the preview names Europe and Asia. The post does not show the counting method; the estimate was not independently verified.",
+          "review": "social",
+          "links": [
+            {
+              "label": "World report",
+              "url": "https://www.washingtonpost.com/world/2026/12/12/rallies-worldwide-honor-jacky-liang-chinese-chef-who-was-killed-ny-subway/"
+            },
+            {
+              "label": "Fundraising image post 15 minutes later",
+              "url": "https://bsky.app/profile/washingtonpost.com/post/3n4j2s35a7l2i"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "washington-post-liang-social-fund",
+          "case": "liang",
+          "date": "2026-12-12",
+          "time": "2026-12-12T18:30:02-05:00",
+          "title": "Fundraiser caption and memorial image use different details",
+          "url": "https://bsky.app/profile/washingtonpost.com/post/3n4j2s35a7l2i",
+          "format": "Image post",
+          "access": "Post, full embedded alt text and destination checked. Article timed out; comparison limited to the published headline and social text.",
+          "by": "The Washington Post",
+          "observation": "The caption attributes the year’s largest campaign and a top-ten historical ranking to GoFundMe. The $12 million milestone appears in the article headline and described image overlay, not the caption’s prose.",
+          "visuals": "Publisher alt text describes a portrait banner reading “REST IN POWER,” flowers, candles and the fundraising overlay. This is an alt-text observation, not an independent image review.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Fundraiser headline",
+              "url": "https://www.washingtonpost.com/nation/2026/12/12/fundraiser-jacky-liangs-family-surpasses-12m-breaking-2026-records/"
+            },
+            {
+              "label": "Earlier worldwide-rallies card",
+              "url": "https://bsky.app/profile/washingtonpost.com/post/3n4izx7ywyd2z"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
       "comparisons": [
@@ -1904,7 +2597,7 @@
       "name": "The Wall Street Journal",
       "country": "US",
       "medium": "Newspaper",
-      "audit": "Only indexed headlines and version dates were available for US News, Law and Opinion. The pages restricted access. These dates may reflect updates, not initial publication. They do not establish delay, the balance of sources or the tone of the full articles.",
+      "audit": "For US News, Law and Opinion articles we could verify only indexed headlines and version dates. These dates may reflect updates, not initial publication. A Dec 7 Bluesky post predates the Dec 8 indexed edition. We could not assess the balance of sources or the tone of the full articles.",
       "items": [
         {
           "id": "wsj-liang-indictment",
@@ -2015,6 +2708,54 @@
           "access": "Indexed title and date only; article returned 403.",
           "observation": "The headline combines the spread of demonstrations with a criminal charge, naming Floyd.",
           "dateBasis": "indexed"
+        },
+        {
+          "id": "wsj-liang-social-indictment",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T16:38:11-05:00",
+          "title": "Journal indictment caption predates the indexed article date",
+          "url": "https://bsky.app/profile/wsj.com/post/3n44c7ilolw2d",
+          "format": "Image post",
+          "access": "Direct caption and resolved article URL. Article returned 403; indexed headline only. No image alt text.",
+          "by": "The Wall Street Journal",
+          "observation": "The post credits Brooklyn DA Eric Gonzalez and specifies one 17-year-old, matching the indictment headline. The Dec 7 post links to the article indexed Dec 8. It establishes an earlier public social mention, not a first article publication time.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Indictment headline",
+              "url": "https://www.wsj.com/us-news/grand-jury-indicts-17-year-old-on-murder-charge-in-subway-beating-death-81266db1"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "wsj-liang-social-security",
+          "case": "liang",
+          "date": "2026-12-08",
+          "time": "2026-12-08T18:51:39-05:00",
+          "title": "A security-focused introduction to a general explainer",
+          "url": "https://bsky.app/profile/wsj.com/post/3n47252sr2a2k",
+          "format": "Image post",
+          "access": "Caption and resolved article URL. Article returned 403; no image alt text or frame assessment.",
+          "by": "The Wall Street Journal",
+          "observation": "The caption names Liang, cites law enforcement and stresses calls for better subway security. The linked headline is a general explainer, indexed later on Dec 14. The earlier image post led with a grand jury decision instead.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Explainer",
+              "url": "https://www.wsj.com/us-news/what-we-know-about-the-fatal-new-york-subway-attack-9b5c503d"
+            },
+            {
+              "label": "Previous indictment post",
+              "url": "https://bsky.app/profile/wsj.com/post/3n44c7ilolw2d"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
       "comparisons": [
@@ -2033,6 +2774,15 @@
           ],
           "analysis": "Both indexed headlines identify the setting without asserting a motive. One is an explainer, the other an incident update.",
           "limit": "Only headline scope is comparable. Both indexed timestamps may reflect updates, so an elapsed-time comparison would be misleading."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "wsj-liang-social-indictment",
+            "wsj-liang-indictment"
+          ],
+          "analysis": "The Journal’s Dec 7 post and the article heading both specify an indictment of one teen. The post predates the Dec 8 indexed edition.",
+          "limit": "The article body was restricted. The post establishes when the account mentioned the case, not the first publication date of the article."
         }
       ],
       "aliases": [
@@ -3365,9 +4115,45 @@
             "death": "2026-12-14"
           },
           "dateBasis": "host"
+        },
+        {
+          "id": "la-times-liang-social-preview",
+          "case": "liang",
+          "date": "2026-12-11",
+          "time": "2026-12-11T15:51:10-05:00",
+          "title": "Los Angeles City Hall rally: an advance notice, not a turnout report",
+          "url": "https://bsky.app/profile/latimes.com/post/3n4gbh3vsxl2j",
+          "format": "Event preview card",
+          "access": "Direct posts and matching destination checked; read Jack Flemming’s Los Angeles Times text via AOL. The identical later promotion is linked, not counted separately.",
+          "by": "Los Angeles Times",
+          "observation": "Both cards repeat the headline and Saturday’s 11 a.m. City Hall plan. The article adds organizer and national context. The repeat was 10:12 p.m. Friday Pacific time, although already Saturday in New York. Neither reports an observed crowd.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Los Angeles Times via AOL",
+              "url": "https://www.aol.com/articles/l-rally-planned-immigrant-chef-203044000.html"
+            },
+            {
+              "label": "Same caption and article later Dec 11 Pacific time",
+              "url": "https://bsky.app/profile/latimes.com/post/3n4has2i5za2m"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
-      "comparisons": [],
+      "comparisons": [
+        {
+          "kind": "within",
+          "ids": [
+            "la-times-liang-social-preview",
+            "la-times-liang-preview"
+          ],
+          "analysis": "Both the promotion and the article announce the Saturday rally and the same planned start time. The article adds the organizer’s account and national context.",
+          "limit": "An advance notice cannot verify turnout. A later repeated caption links to the same story and is not counted twice."
+        }
+      ],
       "aliases": [
         "LA Times"
       ],
@@ -3545,9 +4331,42 @@
             "attack": "2026-12-12",
             "death": "2026-12-12"
           }
+        },
+        {
+          "id": "philadelphia-inquirer-liang-social-march",
+          "case": "liang",
+          "date": "2026-12-13",
+          "time": "2026-12-13T09:03:16-05:00",
+          "title": "Philadelphia march: a local headline and a national caption",
+          "url": "https://bsky.app/profile/inquirer.com/post/3n4klln5gst2f",
+          "format": "Link card",
+          "access": "Direct caption and card checked against the Dec 12 Inquirer article and lead photo caption.",
+          "by": "The Philadelphia Inquirer",
+          "observation": "The caption closely follows the article’s subheading on a nationwide day of action and renewed discussion of anti-Asian hate. The card names Philadelphia’s community. The article connects local history and protest demands and explicitly says motive remains unclear.",
+          "visuals": "The article photo caption identifies a Chinatown crowd. The social card’s thumbnail was not independently assessed.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Local reporting",
+              "url": "https://www.inquirer.com/news/philadelphia/philadelphia-liang-jiecai-jacky-march-chinatown-city-hall-20261212.html"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
-      "comparisons": [],
+      "comparisons": [
+        {
+          "kind": "within",
+          "ids": [
+            "philadelphia-inquirer-liang-social-march",
+            "philadelphia-inquirer-liang-march"
+          ],
+          "analysis": "The card and the article both foreground the local community’s participation in a national day of action. The full article adds local history, differing demands and a qualification about motive.",
+          "limit": "Only the post and reporting were compared. Neither establishes the motives of everyone who attended."
+        }
+      ],
       "aliases": [
         "Philly Inquirer"
       ],

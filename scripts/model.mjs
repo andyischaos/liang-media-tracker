@@ -88,6 +88,15 @@ function link(value, label) {
     const comment = url.searchParams.get("lc");
     if (id) return `youtube.com/${id}${comment ? `?lc=${comment}` : ""}`;
   }
+  if (host === "instagram.com") {
+    const post = url.pathname.match(/^\/(?:p|reels?)\/([^/]+)/);
+    if (post) return `instagram.com/p/${post[1]}`;
+  }
+  if (host === "tiktok.com") {
+    const video = url.pathname.match(/^\/@[^/]+\/video\/(\d+)/);
+    if (video) return `tiktok.com/video/${video[1]}`;
+  }
+  if (host === "bsky.app" && /^\/profile\/[^/]+\/post\/[^/]+\/?$/.test(url.pathname)) url.search = "";
   for (const key of [...url.searchParams.keys()]) {
     if (/^(utm_.+|fbclid|gclid)$/i.test(key)) url.searchParams.delete(key);
   }

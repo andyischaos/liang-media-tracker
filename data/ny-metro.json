@@ -424,6 +424,93 @@
           "words": "silence — mayor; seven days — Wong",
           "voices": "Wong spoke to the Post; Mamdani spoke on NBC. Zhuang addresses the subsequent closed-door apology.",
           "visuals": "Captions identify an NBC appearance, police outside the mosque and a Liang video still. The footage was not watched."
+        },
+        {
+          "id": "nypost-liang-social-appeal",
+          "case": "liang",
+          "date": "2026-11-26",
+          "time": "2026-11-26T16:20:50-05:00",
+          "title": "Unnamed rider: the noise account and a loaded label",
+          "url": "https://bsky.app/profile/nypost.com/post/3n3am4dnklb2q",
+          "format": "Link card",
+          "access": "Domain handle confirmed through Bluesky identity resolution and the direct Post destination; no platform badge. Post, card and article text checked.",
+          "by": "New York Post",
+          "observation": "The caption and card repeat “goons” and the police account that a rider asked for quiet. The web headline does likewise. The Daily News’s same-day card offers a more tentative police-source account of an exchange. Neither establishes why it happened.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Initial report",
+              "url": "https://nypost.com/2026/11/26/us-news/nyc-subway-rider-clings-to-life-after-goons-attack-him-for-asking-for-quiet-cops/"
+            },
+            {
+              "label": "Same-day Daily News post",
+              "url": "https://bsky.app/profile/nydailynews.com/post/3n3at4gjqoh2m"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "nypost-liang-social-mayor-card",
+          "case": "liang",
+          "date": "2026-12-13",
+          "time": "2026-12-13T09:54:43-05:00",
+          "title": "Mayor interview: a categorical headline and a partial qualification",
+          "url": "https://bsky.app/profile/nypost.com/post/3n4kohjxfrp2y",
+          "format": "Interview report card",
+          "access": "Domain-confirmed handle, no platform badge. Read caption, card, Post article and NBC transcript.",
+          "by": "New York Post",
+          "observation": "The post repeats the headline’s “was not a hate crime” and a fragment about absent evidence. Asked by NBC about targeting, the mayor qualified his answer with “at this time.” The Post article includes that wording and notes the DA had not ruled out a charge.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Article",
+              "url": "https://nypost.com/2026/12/13/us-news/mamdani-says-jacky-liangs-nyc-subway-killing-was-not-a-hate-crime/"
+            },
+            {
+              "label": "NBC transcript",
+              "url": "https://www.nbcnews.com/meet-the-press/transcripts/meet-press-december-13-2026-rcna614234"
+            },
+            {
+              "label": "Post’s next-day YouTube description",
+              "url": "https://www.youtube.com/shorts/mlpErKvhhS4"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "nypost-liang-social-mayor-short",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T09:36:29-05:00",
+          "title": "YouTube description restores the mayor’s time qualifier",
+          "url": "https://www.youtube.com/shorts/mlpErKvhhS4",
+          "format": "Short · 33 seconds",
+          "access": "Verified channel, publication time and description; compared the NBC transcript, not the edit or sound.",
+          "by": "New York Post",
+          "observation": "The title repeats the categorical paraphrase. The description quotes the time-limited answer and the mayor’s broader concern about anti-Asian harassment. Both qualifications are easier to find here than in the Bluesky caption.",
+          "voices": "Mayor Mamdani speaking to NBC’s Meet the Press, not a Post interview.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Article",
+              "url": "https://nypost.com/2026/12/13/us-news/mamdani-says-jacky-liangs-nyc-subway-killing-was-not-a-hate-crime/"
+            },
+            {
+              "label": "NBC transcript",
+              "url": "https://www.nbcnews.com/meet-the-press/transcripts/meet-press-december-13-2026-rcna614234"
+            },
+            {
+              "label": "Post’s Bluesky headline",
+              "url": "https://bsky.app/profile/nypost.com/post/3n4kohjxfrp2y"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
       "comparisons": [
@@ -470,6 +557,26 @@
           "analysis": "The Post itself raised a double-standard claim. Its Dec 5 report quotes a Dec 4 condolence; Dec 13 coverage dates an earlier social post to Dec 2. The same NBC interview is presented once as a categorical rejection of bias and later with the mayor's evidence-so-far qualifier beside Milwaukee police's targeting assessment.",
           "limit": "The seven days are counted from the Nov 25 assault, not Dec 4. A politician's response is not the outlet's first report. Neither the first contact nor perceptions across an entire community are independently established by these stories.",
           "highlight": "The Post: one interview, two framings"
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "nypost-liang-social-mayor-card",
+            "nypost-liang-social-mayor-short",
+            "nypost-liang-evidence"
+          ],
+          "analysis": "The Bluesky card and the YouTube title repeat a categorical paraphrase. The Short’s description and the article body include the mayor’s time-limited answer. The distinction is between ruling something out and reporting what evidence was available.",
+          "limit": "The Short’s description was checked, not its edit. The mayor made the remarks on NBC, not in another Post interview.",
+          "links": [
+            {
+              "label": "The original NBC transcript",
+              "url": "https://www.nbcnews.com/meet-the-press/transcripts/meet-press-december-13-2026-rcna614234"
+            },
+            {
+              "label": "Reuters’s preview of the same exchange",
+              "url": "https://bsky.app/profile/reuters.com/post/3n4l32nypl427"
+            }
+          ]
         }
       ],
       "desk": "Newspaper and digital",
@@ -682,6 +789,111 @@
           "by": "Steve Megargee, Scott Bauer and Alanna Durkin Richer (AP)",
           "observation": "Attributes targeting to police and describes AP's check of a circulating video. This is a separate wire account from the bylined New York patrol story.",
           "visuals": "AP photo caption identifies emergency personnel outside the center on Dec 11; no footage viewed."
+        },
+        {
+          "id": "nydailynews-liang-social-appeal",
+          "case": "liang",
+          "date": "2026-11-26",
+          "time": "2026-11-26T18:26:08-05:00",
+          "title": "Unnamed rider: an explicitly tentative police account",
+          "url": "https://bsky.app/profile/nydailynews.com/post/3n3at4gjqoh2m",
+          "format": "Link card",
+          "access": "Verified post and article preview, not the full article.",
+          "by": "New York Daily News",
+          "observation": "The headline and caption describe a man in critical condition. The card keeps the police source’s “may have” before “exchanged words,” as does the accessible article preview. It does not assert that a request for quiet triggered the encounter.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Initial report",
+              "url": "https://www.nydailynews.com/2026/11/26/man-beaten-into-critical-condition-on-brooklyn-subway-train-by-two-young-men/"
+            },
+            {
+              "label": "New York Post’s same-day account",
+              "url": "https://bsky.app/profile/nypost.com/post/3n3am4dnklb2q"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "nydailynews-liang-social-parent",
+          "case": "liang",
+          "date": "2026-12-03",
+          "time": "2026-12-03T18:55:27-05:00",
+          "title": "A parent’s objection while Liang remained on life support",
+          "url": "https://bsky.app/profile/nydailynews.com/post/3n3shzc2tlm26",
+          "format": "Interview card",
+          "access": "Verified caption, card and publisher preview only. Full article not assessed.",
+          "by": "New York Daily News",
+          "observation": "As in the headline, the caption attributes “traumatized” to the accused girl’s mother. The card adds the mother’s request for an apology and notes Liang’s condition. This is an attributed parental claim, not a clinical finding.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Parent interview",
+              "url": "https://www.nydailynews.com/2026/12/03/mother-of-15-year-old-girl-arrested-in-beating-of-subway-rider-on-life-support-says-daughter-is-traumatized/"
+            },
+            {
+              "label": "Next-day family-focused alert",
+              "url": "https://bsky.app/profile/nydailynews.com/post/3n3un56ze2r2k"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "nydailynews-liang-social-death-card",
+          "case": "liang",
+          "date": "2026-12-04",
+          "time": "2026-12-04T15:32:26-05:00",
+          "title": "Death announcement leads with Liang’s work and family",
+          "url": "https://bsky.app/profile/nydailynews.com/post/3n3un56ze2r2k",
+          "format": "Link card",
+          "access": "Post, card and publisher preview read. The full article was unavailable.",
+          "by": "New York Daily News",
+          "observation": "The caption describes an immigrant chef working for his family and says the crime angered the city. The preview names relatives he supported. The headline singles out the youngest accused, whereas the caption groups the youths.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Death report",
+              "url": "https://www.nydailynews.com/2026/12/04/hard-working-immigrant-beaten-12-year-old-brooklyn-subway-attack-dies-jie-cai-liang-china/"
+            },
+            {
+              "label": "Evening image post for the same story",
+              "url": "https://bsky.app/profile/nydailynews.com/post/3n3vbmyhbwi2a"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "nydailynews-liang-social-death-image",
+          "case": "liang",
+          "date": "2026-12-04",
+          "time": "2026-12-04T21:39:11-05:00",
+          "title": "The same death story returns with an all-caps judgment",
+          "url": "https://bsky.app/profile/nydailynews.com/post/3n3vbmyhbwi2a",
+          "format": "Image post",
+          "access": "Verified caption and same article destination; publisher preview only. Attached image has no alt text.",
+          "by": "New York Daily News",
+          "observation": "The evening caption opens “HEARTLESS CRUELTY, TRAGIC END” and groups three youths together. The afternoon caption instead led with the family’s hopes. The earlier card was already emotive, so this is a change in prominence, not a new report.",
+          "visuals": "Capitalization is in the post text. No claim about typography or subjects in the image itself.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Afternoon card",
+              "url": "https://bsky.app/profile/nydailynews.com/post/3n3un56ze2r2k"
+            },
+            {
+              "label": "Shared death report",
+              "url": "https://www.nydailynews.com/2026/12/04/hard-working-immigrant-beaten-12-year-old-brooklyn-subway-attack-dies-jie-cai-liang-china/"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
       "comparisons": [
@@ -700,6 +912,15 @@
           ],
           "analysis": "Both local NYPD headlines share a bylined reporter and use dated New York patrol photos. The subway headline adds horrific; the mosque headline is procedural. The visible summaries point respectively to march pressure and police caution.",
           "limit": "Headline, caption and preview comparison only. Neither full body was visible. These clocks follow decisions about local deployments, not the first crime report."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "nydailynews-liang-social-appeal",
+            "nydailynews-liang-appeal"
+          ],
+          "analysis": "The social preview and the public opening both use tentative language for an early police account of a possible exchange. Neither claims a particular remark triggered the incident.",
+          "limit": "Only the publisher preview was available. It does not establish the tone of the full story."
         }
       ],
       "desk": "Newspaper and digital",
@@ -963,6 +1184,159 @@
           "words": "precaution; no known connection",
           "voices": "The article cites the mayor, governor, police agencies and Council speaker before the Milwaukee account and a civil-rights group response. Carlo’s East Village credit is for the report, not the opening Milwaukee images. No position is inferred for the street interviewee.",
           "visuals": "00:05: WISN-credited Milwaukee exterior with police vehicles, tape and a “Deadly Mosque Shooting” banner. 02:54: a marked patrol vehicle at night. 03:00: a street interviewee and ABC7 microphone, with no name or role visible."
+        },
+        {
+          "id": "abc7ny-liang-social-second-arrest",
+          "case": "liang",
+          "date": "2026-12-01",
+          "time": "2026-12-01T16:20:29-05:00",
+          "title": "Second arrest and the hospitalized chef’s condition",
+          "url": "https://www.youtube.com/shorts/O1zzisCJdmk",
+          "format": "Short · 105 seconds",
+          "access": "Verified WABC channel, title and description; read the linked station report. No footage assessed.",
+          "by": "Eyewitness News ABC7NY",
+          "observation": "The title pairs the arrest with the chef’s life support. The description emphasizes prognosis. The linked WABC article adds the attempted-murder and assault charges and the cousin’s recollection that Liang was studying for citizenship.",
+          "review": "social",
+          "links": [
+            {
+              "label": "WABC’s linked Dec 1 article",
+              "url": "https://abc7ny.com/post/teen-arrested-brooklyn-subway-attack-jie-cai-liang/20106773/"
+            },
+            {
+              "label": "Earlier arrest",
+              "url": "https://abc7ny.com/post/nypd-seeks-suspect-train-attack-fort-hamilton-parkway/20095900/"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "abc7ny-liang-social-da",
+          "case": "liang",
+          "date": "2026-12-04",
+          "time": "2026-12-04T18:39:08-05:00",
+          "title": "Death-day upload leads with what the DA intends to do",
+          "url": "https://www.youtube.com/watch?v=Jf1Q1ISRLmI",
+          "format": "Video · 3:10",
+          "access": "Verified upload metadata and the linked WABC story. The upload and website player were not assumed to be identical.",
+          "by": "Eyewitness News ABC7NY",
+          "observation": "The article headline announces Liang’s death. The YouTube title instead promotes an exclusive about the DA’s plan “to seek” murder charges. That prospective wording agrees with the grand-jury step described in the article and DA statement.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Station report",
+              "url": "https://abc7ny.com/story/brooklyn-chef-jacky-jie-cai-liang-dies-vicious-subway-attack-da-says/20118635/"
+            },
+            {
+              "label": "Brooklyn DA’s Dec 4 statement",
+              "url": "https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "abc7ny-liang-social-bridge",
+          "case": "liang",
+          "date": "2026-12-05",
+          "title": "TikTok: remembrance and a call for safer streets and subways",
+          "url": "https://www.tiktok.com/@abc7ny/video/7715976146424171789",
+          "format": "2:48",
+          "access": "Public creator row with verification badge, 12-5 label, caption and player duration. No footage comparison.",
+          "by": "ABC7NY",
+          "observation": "The caption groups elected officials, community leaders and residents around remembrance and safety. The station article foregrounds the cousin’s appeal for love and justice and includes his opposition to revenge. The caption does not quote him.",
+          "review": "social",
+          "links": [
+            {
+              "label": "WABC march article",
+              "url": "https://abc7ny.com/post/brooklyn-march-subway-violence-follows-death-jacky-jie-cai-liang/20121248/"
+            }
+          ],
+          "platform": "TikTok",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "abc7ny-liang-social-harlem",
+          "case": "liang",
+          "date": "2026-12-12",
+          "time": "2026-12-12T18:16:18-05:00",
+          "title": "Harlem rally upload names three public figures",
+          "url": "https://www.youtube.com/watch?v=HI-Hj96uAXs",
+          "format": "Video · 2:34",
+          "access": "Verified channel, title, description and WABC’s updated rally text. No YouTube playback assessment.",
+          "by": "Eyewitness News ABC7NY",
+          "observation": "The headline selects the Harlem unity rally from a broader web roundup of marches and vigils. The description names the speakers and still describes a family vigil as scheduled. A later Short singles out the cousin at a vigil.",
+          "voices": "The Rev. Al Sharpton, Rep. Grace Meng and New York Attorney General Letitia James are described as rally participants, not studio guests.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Station roundup",
+              "url": "https://abc7ny.com/post/jacky-liang-day-nation-rallies-honor-slain-brooklyn-chef/20151887/"
+            },
+            {
+              "label": "Later vigil Short",
+              "url": "https://www.youtube.com/shorts/A1LMKlLKuW8"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "abc7ny-liang-social-vigil",
+          "case": "liang",
+          "date": "2026-12-12",
+          "time": "2026-12-12T20:31:21-05:00",
+          "title": "Vigil Short centers the cousin rather than officials",
+          "url": "https://www.youtube.com/shorts/A1LMKlLKuW8",
+          "format": "Short · 18 seconds",
+          "access": "Verified channel, title and description. The public player did not yield usable caption text; no speech or image interpretation.",
+          "by": "Eyewitness News ABC7NY",
+          "observation": "The title and description identify Liang’s cousin as a speaker remembering him. They do not quote his remarks. The earlier Harlem upload and this Short concern different gatherings in the same day’s reporting, not competing edits of one speech.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Earlier Harlem upload",
+              "url": "https://www.youtube.com/watch?v=HI-Hj96uAXs"
+            },
+            {
+              "label": "Station roundup",
+              "url": "https://abc7ny.com/post/jacky-liang-day-nation-rallies-honor-slain-brooklyn-chef/20151887/"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "abc7ny-liang-social-release",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T17:26:09-05:00",
+          "title": "Court upload specifies custody, article specifies conditions",
+          "url": "https://www.youtube.com/watch?v=PrSTwQ-MKeI",
+          "format": "Video · 2:18",
+          "access": "Verified WABC upload, description and linked article. No footage assessed.",
+          "by": "Eyewitness News ABC7NY",
+          "observation": "The title specifies release to the mother and the description says a Brooklyn judge ruled. The station article adds misdemeanor charges, Family Court, monitoring and a pending hearing. The upload does not describe a dismissal.",
+          "voices": "CeFaan Kim is identified as the reporter. The written account also includes the city’s objection and counsel’s argument for release.",
+          "review": "social",
+          "links": [
+            {
+              "label": "WABC’s Dec 17 ruling report",
+              "url": "https://abc7ny.com/post/jacky-liang-subway-beating-15-year-old-suspect-returns-brooklyn-court-thursday/20171256/"
+            },
+            {
+              "label": "News 12’s same-day description",
+              "url": "https://www.youtube.com/watch?v=KU-2YiQomgA"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
       "comparisons": [
@@ -989,6 +1363,15 @@
           ],
           "analysis": "Two WABC reports on New York police deployment. The Dec 14 transit hearing pits board criticism against the NYPD's explanation and gives offense trends. The Dec 11 mosque response stacks agency announcements and repeatedly qualifies the patrols as precautionary, without claiming a local plot.",
           "limit": "A scheduled oversight hearing ten days after Liang died generated adversarial testimony. A same-day precautionary announcement about an out-of-state shooting did not offer the same setting."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "abc7ny-liang-social-da",
+            "abc7ny-liang-death"
+          ],
+          "analysis": "The upload highlights a prosecutor’s plan to seek an upgraded charge. The article headline reports Liang’s death. Both versions distinguish a proposed next step from a completed indictment.",
+          "limit": "The YouTube title and description were checked. The player on the station page need not have the same edit."
         }
       ],
       "desk": "Local television and digital",
@@ -1569,6 +1952,140 @@
           "words": "targeted; What we don't know",
           "voices": "Executive director Husein Yatabarry in a statement, not a live guest. The event account credits police and sister station FOX 6.",
           "visuals": "An exterior scene caption identifies police near the Milwaukee center on Dec 11."
+        },
+        {
+          "id": "fox5ny-liang-social-defense",
+          "case": "liang",
+          "date": "2026-12-03",
+          "time": "2026-12-03T15:30:51-05:00",
+          "title": "A criminal defense analyst on trying youths as adults",
+          "url": "https://www.youtube.com/watch?v=crej9ej1Ps0",
+          "format": "Newsroom Live interview, 8:24",
+          "access": "Verified FOX 5 channel and description. No visible transcript in the checked player; not a review of the exchange.",
+          "by": "FOX 5 New York",
+          "observation": "The headline attributes opposition to adult trials to a defense attorney. The description identifies a legal analyst and calls the discussion a procedural explanation. A separate same-day station listing books a retired detective; it does not specify his recommendation.",
+          "voices": "Mills is identified as a defense attorney and law professor, not as counsel of record for an accused youth. David Sarni is the separate retired detective guest.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Later legal-analysis Short",
+              "url": "https://www.youtube.com/shorts/ujKerUd5N3k"
+            },
+            {
+              "label": "Separate detective segment",
+              "url": "https://www.fox5ny.com/video/fmc-pojpoz703nkymghz"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "fox5ny-liang-social-defense-short",
+          "case": "liang",
+          "date": "2026-12-03",
+          "time": "2026-12-03T16:15:09-05:00",
+          "title": "Short adds the guest’s distinction between conduct and prosecution",
+          "url": "https://www.youtube.com/shorts/ujKerUd5N3k",
+          "format": "Short · 86 seconds",
+          "access": "Verified channel, title and description. No usable player transcript. The two listings spell the guest’s first name differently.",
+          "by": "FOX 5 New York",
+          "observation": "Both titles attribute opposition to adult trials to a defense attorney. The Short’s description also says Mills called the alleged actions wrong while seeing “no benefit” in adult prosecution. That distinction is absent from the earlier description.",
+          "voices": "The view is attributed to Mills, not FOX 5. The post text alone cannot establish how the presenter challenged it.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Same-day 8:24 interview listing",
+              "url": "https://www.youtube.com/watch?v=crej9ej1Ps0"
+            },
+            {
+              "label": "Different perspective: family counsel",
+              "url": "https://www.fox5ny.com/video/fmc-wmcwgsielm822f7i"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "fox5ny-liang-social-counsel",
+          "case": "liang",
+          "date": "2026-12-04",
+          "time": "2026-12-04T10:46:12-05:00",
+          "title": "Family lawyer in the YouTube title, court plea on the station site",
+          "url": "https://www.youtube.com/watch?v=KDlT455dMhI",
+          "format": "Interview, 7:26",
+          "access": "Upload listing and station synopsis checked. Earlier caption observations belong to the station player only, not this upload.",
+          "by": "FOX 5 New York",
+          "observation": "The station page leads with a general denial in Family Court. YouTube leads with the family lawyer and juvenile prosecution. Both descriptions give the denial, Liang’s hospitalization and efforts to secure emergency visas. Both precede the death announcement.",
+          "voices": "Jennifer Wu represents Liang’s family, not a defendant. She is not the defense analyst in the Dec 3 Short.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Station interview",
+              "url": "https://www.fox5ny.com/video/fmc-wmcwgsielm822f7i"
+            },
+            {
+              "label": "Later death announcement",
+              "url": "https://www.youtube.com/shorts/1k_6mqBf51Y"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "fox5ny-liang-social-death",
+          "case": "liang",
+          "date": "2026-12-04",
+          "time": "2026-12-04T19:15:58-05:00",
+          "title": "Family-attributed death announcement",
+          "url": "https://www.youtube.com/shorts/1k_6mqBf51Y",
+          "format": "Short · 26 seconds",
+          "access": "Verified channel, title and description compared to the full FOX 5 written report. No Short playback assessment.",
+          "by": "FOX 5 New York",
+          "observation": "The title and description both credit the family with confirming the death. The description names Liang; the article adds the family’s organ donation decision. Unlike WABC’s prosecutor-focused title, this alert makes no statement about charge upgrades.",
+          "review": "social",
+          "links": [
+            {
+              "label": "FOX 5 article",
+              "url": "https://www.fox5ny.com/news/victim-brooklyn-subway-beating-died-from-injuries"
+            },
+            {
+              "label": "WABC’s same-day DA upload",
+              "url": "https://www.youtube.com/watch?v=Jf1Q1ISRLmI"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "fox5ny-liang-social-detention",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T10:38:30-05:00",
+          "title": "Flight risk as a question for a legal analyst before the hearing",
+          "url": "https://www.youtube.com/watch?v=NyCfJiDJi-Y",
+          "format": "Newsroom Live interview, 16:32",
+          "access": "Verified title, description and publisher time. Compared a later court report, not the interview audio.",
+          "by": "FOX 5 New York",
+          "observation": "The title highlights flight risk. The description says the hearing is still pending in Brooklyn Family Court and defense counsel is seeking release. The afternoon decision allowed supervised release. The morning topic is not a judicial finding.",
+          "voices": "Alexander Wentworth-Ping is introduced as a former federal prosecutor and guest analyst, not the prosecutor or judge in this case.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Later WABC report on the decision",
+              "url": "https://abc7ny.com/post/jacky-liang-subway-beating-15-year-old-suspect-returns-brooklyn-court-thursday/20171256/"
+            },
+            {
+              "label": "Gothamist’s local court account",
+              "url": "https://gothamist.com/news/judge-releases-girl-city-says-instigated-liang-jiecais-fatal-beating-to-home-confinement"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
       "comparisons": [
@@ -1596,6 +2113,16 @@
           ],
           "analysis": "The station's evening upload descriptions lead on justice and transit safety in the 2026 march and defiance of a curfew in 2020. Both describe thousands marching.",
           "limit": "Descriptions only. The curfew is a material fact in one event, not a neutral control for the other. No guest or shot-selection assessment."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "fox5ny-liang-social-defense",
+            "fox5ny-liang-social-defense-short",
+            "fox5ny-liang-sarni"
+          ],
+          "analysis": "Both YouTube titles attribute opposition to adult trials to a defense attorney. The Short’s description adds his condemnation of the alleged conduct. The station also lists an interview with a retired detective that day.",
+          "limit": "The detective’s views cannot be inferred from the booking. The two lawyer uploads describe one appearance."
         }
       ],
       "desk": "Local television and digital",
@@ -1824,6 +2351,28 @@
           "observation": "The headline count includes the suspected shooter. The lead attributes a targeted attack assessment to police. Later sections cover the volunteer, community grief and earlier nationwide threats, with no established link to those threats.",
           "voices": "Police chief, Islamic Society representatives, a congregant and public officials.",
           "visuals": "The text describes AP's own time and location checks; no independent verification of video here."
+        },
+        {
+          "id": "pix11-liang-social-charges",
+          "case": "liang",
+          "date": "2026-12-08",
+          "time": "2026-12-08T04:46:31-05:00",
+          "title": "Charge update specifies two accused youths",
+          "url": "https://www.youtube.com/watch?v=etFL9HWm0XA",
+          "format": "Video · 2:33",
+          "access": "Verified channel, title and description; compared the station’s corrected Dec 7 article. No footage assessed.",
+          "by": "PIX11 News",
+          "observation": "The upload says two teenagers face upgraded charges but does not name the charge in its title. The web headline names murder but gives no number. The article body distinguishes the two upgraded cases from the third youth’s different allegations.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Station article",
+              "url": "https://pix11.com/news/crime/teen-charged-with-murder-in-connection-with-jacky-liangs-death/"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
       "comparisons": [
@@ -1843,6 +2392,15 @@
           ],
           "analysis": "AP-to-AP on PIX11: the Liang headline pairs occupation with an accused child's age; the Milwaukee headline counts casualties, with police assessment in the lead. Both go on to personalize the victims. The latter details AP's recording checks; the former references circulating video without the same detail.",
           "limit": "The Milwaukee page started on the shooting day and was updated overnight; the Liang dispatch followed a separate local death report. These are wire products, not two independent newsroom judgments."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "pix11-liang-social-charges",
+            "pix11-liang-court"
+          ],
+          "analysis": "The upload headline specifies two youths without naming the upgraded charge. The web headline names the charge but does not give a number. The article differentiates the third person’s alleged role.",
+          "limit": "The comparison concerns headlines and the reviewed text, not the complete television bulletin. Access to the article varied on repeat checks."
         }
       ],
       "desk": "Local television and digital",
@@ -2093,6 +2651,32 @@
           "by": "Jenna Rae Gaertner and News 12 Staff",
           "observation": "Reports an unsubstantiated local threat and county officials meeting Muslim leaders. One of two local dates is Dec 9, before Milwaukee, so the article's broad after wording cannot establish a sequence for both or a connection.",
           "voices": "Nassau police, Muslims of Long Island founder Raza Dastgir and the county executive's statement."
+        },
+        {
+          "id": "news12brooklyn-liang-social-release",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T17:05:18-05:00",
+          "title": "Regional News 12 title adds growing outrage to the release decision",
+          "url": "https://www.youtube.com/watch?v=KU-2YiQomgA",
+          "format": "Regional News 12 video, 2:03",
+          "access": "Verified regional channel and upload description; read the Brooklyn edition’s AP text. Not a Brooklyn-only account or an assumed AP video.",
+          "by": "News 12",
+          "observation": "The title says “outrage grows.” The caption cites protesters and specifies monitoring and supervision but offers no measure of growth. The Brooklyn edition’s wire account details permitted outings and distinguishes the misdemeanor allegations from participation in the fatal beating.",
+          "review": "social",
+          "links": [
+            {
+              "label": "News 12 Brooklyn’s AP release report",
+              "url": "https://brooklyn.news12.com/2026/12/17/judge-releases-15-year-old-girl-arrested-in-death-of-jacky-liang/2A3TdKHSwqEXIK2Ywv60aV"
+            },
+            {
+              "label": "WABC’s custody-focused title",
+              "url": "https://www.youtube.com/watch?v=PrSTwQ-MKeI"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
       "comparisons": [
@@ -2438,7 +3022,7 @@
       "name": "Gothamist",
       "country": "US",
       "medium": "Digital",
-      "audit": "Searched by station, Thanksgiving, chef, age and name; followed an earlier link back to Dec 4. Checked June 2020 Cadman Plaza coverage. Milwaukee mosque and patrol terms returned unrelated items, not a verified local Dec 11–15 report. WNYC shares this newsroom; its audio is not a second independent reporting organization.",
+      "audit": "Searches by station, Thanksgiving, chef, age and name first led to the Dec 4 death report. A follow-up found a Dec 1 article through a Bluesky post. The article’s own date establishes the earlier attack coverage. Checked June 2020 Cadman Plaza coverage but found no verified local Milwaukee report for Dec 11–15. WNYC shares this newsroom; its audio is not independent corroboration.",
       "items": [
         {
           "id": "gothamist-liang-death",
@@ -2673,6 +3257,194 @@
           "observation": "The 2:57 p.m. memorial entry emphasizes booing of the mayor despite an organizer's request. A bridge update refers to a peaceful crossing. The running page headline concerns a later Bronx event, not the memorial.",
           "voices": "The minister, Chirlane McCray and crowd reactions feature in the memorial entry. Other entries include the mayor's account of curfew enforcement.",
           "visuals": "Gretchen Robinette's captioned memorial photograph and links labeled as crossing videos. Entry time, not a verified first-post clock."
+        },
+        {
+          "id": "gothamist-liang-social-second-arrest",
+          "case": "liang",
+          "date": "2026-12-01",
+          "time": "2026-12-01T11:23:00-05:00",
+          "title": "Second arrest reported before the death",
+          "url": "https://bsky.app/profile/gothamist.com/post/3n3mnsgmoxs2u",
+          "format": "Link card",
+          "access": "Verified caption, preview and bylined Gothamist article.",
+          "by": "Gothamist / WNYC newsroom",
+          "observation": "The post cites the NYPD, identifies a 17-year-old arrest and says the rider was on life support. The preview adds the earlier arrest. The article specifies attempted murder and assault and says another person’s role was unclear.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Dec 1 Gothamist report by Brittany Kriegstein",
+              "url": "https://gothamist.com/news/17-year-old-arrested-in-brooklyn-subway-attack-that-left-a-man-on-life-support-nypd-says"
+            },
+            {
+              "label": "Later death report",
+              "url": "https://gothamist.com/news/immigrant-chef-brutally-beaten-by-teens-on-subway-platform-has-died-officials-said"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "gothamist-liang-social-death",
+          "case": "liang",
+          "date": "2026-12-04",
+          "time": "2026-12-04T16:06:00-05:00",
+          "title": "Officials confirm the death; the card identifies Liang",
+          "url": "https://bsky.app/profile/gothamist.com/post/3n3uoz7lqle2u",
+          "format": "Link card",
+          "access": "Verified post and card; compared full updated report, including its name clarification.",
+          "by": "Gothamist / WNYC newsroom",
+          "observation": "The post follows the web headline’s emphasis on an immigrant chef and official confirmation. The preview supplies a name and age. The article identifies the confirming sources and notes the march was already being organized before Liang died.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Death report",
+              "url": "https://gothamist.com/news/immigrant-chef-brutally-beaten-by-teens-on-subway-platform-has-died-officials-said"
+            },
+            {
+              "label": "Dec 1 social bulletin",
+              "url": "https://bsky.app/profile/gothamist.com/post/3n3mnsgmoxs2u"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "gothamist-liang-social-safety-card",
+          "case": "liang",
+          "date": "2026-12-09",
+          "time": "2026-12-09T06:04:00-05:00",
+          "title": "Subway violence: the link card uses a pandemic baseline",
+          "url": "https://bsky.app/profile/gothamist.com/post/3n4a7pehtq32u",
+          "format": "Link card",
+          "access": "Direct post, card and article text checked.",
+          "by": "Gothamist / WNYC newsroom",
+          "observation": "The caption repeats the article headline. The preview groups murders and felony assaults in a comparison since 2020. The article gives different benchmarks: murders versus the same period last year and assaults over a longer period.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Safety analysis",
+              "url": "https://gothamist.com/news/fatal-attack-on-immigrant-chef-revives-concerns-around-rise-in-nyc-subway-violence"
+            },
+            {
+              "label": "Later image post on the same article",
+              "url": "https://bsky.app/profile/gothamist.com/post/3n4appx5azk2k"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "gothamist-liang-social-safety-image",
+          "case": "liang",
+          "date": "2026-12-09",
+          "time": "2026-12-09T10:50:41-05:00",
+          "title": "The image caption switches to this year’s direction of travel",
+          "url": "https://bsky.app/profile/gothamist.com/post/3n4appx5azk2k",
+          "format": "Image post",
+          "access": "Caption, article destination and full text checked. No image alt text; no inference about its contents.",
+          "by": "Gothamist / WNYC newsroom",
+          "observation": "The caption selects the article’s “troubling rise” and “wrong direction” wording. The full report adds 10 murders versus four, 4.5 million weekday riders and officials’ account of low overall major crime. The phrases are in the article, not newly added for social.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Safety analysis",
+              "url": "https://gothamist.com/news/fatal-attack-on-immigrant-chef-revives-concerns-around-rise-in-nyc-subway-violence"
+            },
+            {
+              "label": "Earlier link card",
+              "url": "https://bsky.app/profile/gothamist.com/post/3n4a7pehtq32u"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "gothamist-liang-social-release-card",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T16:26:00-05:00",
+          "title": "Release card retains the city’s allegation; the updated headline does not",
+          "url": "https://bsky.app/profile/gothamist.com/post/3n4vg6wkkb724",
+          "format": "Link card",
+          "access": "Checked direct post and article published 4:20 p.m., modified 5:55 p.m. ET. No original web headline snapshot.",
+          "by": "Gothamist / WNYC newsroom",
+          "observation": "The post attributes alleged instigation to the city and specifies home confinement; the preview says misdemeanor charges. The later web headline leads with supervised release. The body still reports the city’s allegation and the defense position. Version timing may explain the difference.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Charles Lane’s Dec 17 report",
+              "url": "https://gothamist.com/news/judge-releases-girl-city-says-instigated-liang-jiecais-fatal-beating-to-home-confinement"
+            },
+            {
+              "label": "Same-story image caption",
+              "url": "https://bsky.app/profile/gothamist.com/post/3n4vhtlwras2v"
+            },
+            {
+              "label": "Earlier custody status",
+              "url": "https://gothamist.com/news/brooklyn-judge-rules-17-year-old-charged-in-liang-killing-will-stay-in-adult-court"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "gothamist-liang-social-release-image",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T16:55:28-05:00",
+          "title": "Release image post names Brooklyn Family Court",
+          "url": "https://bsky.app/profile/gothamist.com/post/3n4vhtlwras2v",
+          "format": "Image post",
+          "access": "Caption and same article destination confirmed. No image alt text or independent image interpretation.",
+          "by": "Gothamist / WNYC newsroom",
+          "observation": "This caption closely follows the article opening: Brooklyn Family Court, a return to Connecticut and a continuing case. It drops the earlier card’s allegation of instigation and does not repeat the supervision details. It identifies the court correctly where AP’s alert did not.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Gothamist release article",
+              "url": "https://gothamist.com/news/judge-releases-girl-city-says-instigated-liang-jiecais-fatal-beating-to-home-confinement"
+            },
+            {
+              "label": "Earlier Gothamist card",
+              "url": "https://bsky.app/profile/gothamist.com/post/3n4vg6wkkb724"
+            },
+            {
+              "label": "AP’s release alert",
+              "url": "https://bsky.app/profile/apnews.com/post/3n4vgj6gm2s2d"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "gothamist-liang-second-arrest",
+          "case": "liang",
+          "date": "2026-12-01",
+          "time": "2026-12-01T16:16:48.307Z",
+          "title": "17-year-old arrested in Brooklyn subway attack that left a man on life support, NYPD says",
+          "url": "https://gothamist.com/news/17-year-old-arrested-in-brooklyn-subway-attack-that-left-a-man-on-life-support-nypd-says",
+          "format": "Local news · second arrest",
+          "by": "Brittany Kriegstein",
+          "access": "Public report dated Dec 1, 11:16 a.m. New York time. Verified as a timing source during the targeted post review, not added to the original rating sample.",
+          "observation": "The headline refers to an unnamed rider. The body identifies Liang through his family, dates the incident to Nov 25 and reports a second arrest while he was hospitalized. The role of another person was still unclear.",
+          "voices": "Police provide the allegations and charges. The article attributes the medical and family account to Liang’s cousin.",
+          "reports": {
+            "attack": "2026-12-01"
+          },
+          "review": "unrated",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Gothamist’s separate Bluesky posting",
+              "url": "https://bsky.app/profile/gothamist.com/post/3n3mnsgmoxs2u"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -2684,6 +3456,26 @@
           ],
           "analysis": "In both sets of Brooklyn reporting, named participants describe safety and justice in their own terms. The Liang dispatch leads with family remembrance and Mandarin interviews. The June 3 account attributes escalation to police after a largely peaceful day. The next day's 2:57 p.m. entry at the very same plaza emphasizes the mayor's reception.",
           "limit": "Separate a daytime memorial from the prior night's enforcement and from the Bronx headline of a rolling blog. A curfew confrontation was not reported at the Liang march; these are not interchangeable event conditions."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "gothamist-liang-social-safety-card",
+            "gothamist-liang-social-safety-image",
+            "gothamist-liang-safety"
+          ],
+          "analysis": "The link preview compresses different time windows into a short comparison. An image caption selects alarmed language that is also in the article. The report supplies the actual periods and adds context on ridership and major crime.",
+          "limit": "Citywide rates, transit assaults and transit homicides use different denominators. A brief caption cannot be used to estimate individual risk."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "gothamist-liang-second-arrest",
+            "gothamist-liang-social-second-arrest",
+            "gothamist-liang-death"
+          ],
+          "analysis": "The Dec 1 headline and post describe a rider on life support. The article body identifies Liang and distinguishes the two arrests from an unresolved question about a third person. A later article confirms his death.",
+          "limit": "The written report predates the social post by about six minutes. The article’s timestamp, not the social post, establishes the earlier reporting date."
         }
       ],
       "desk": "Local digital news · New York Public Radio",
@@ -2987,6 +3779,68 @@
           "observation": "The day-after account leads with leaders' tributes to David Alston. It distinguishes calls for a terrorism designation from the existing assessment, covers a continuing food pantry and notes one clash during otherwise respectful demonstrations.",
           "voices": "Former center director Will Perry, injured congregant Antonio McGee, Alston's brother, the imam and board president.",
           "visuals": "AP captions show volunteers setting up the food pantry and people consoling one another."
+        },
+        {
+          "id": "ny1-liang-social-youth",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T19:52:42-05:00",
+          "title": "Inside City Hall excerpt promotes youth-violence prevention",
+          "url": "https://www.youtube.com/shorts/0ri9XiIyOe4",
+          "format": "Short · 36 seconds",
+          "access": "NY1 channel ID and joint credit confirmed on Spectrum News’s featured and collaborations lists, not by badge. Public title and description only; CC unavailable.",
+          "by": "NY1 with Spectrum News",
+          "observation": "The Short promotes the mayor’s account of a push to address youth violence after Liang’s death. The full program listing includes repeat offending, subway safety and Rikers Island. The description does not specify a program or demonstrate its effect.",
+          "voices": "NY1 political anchor Errol Louis interviewed Mayor Zohran Mamdani. This is a local interview, separate from NBC’s Dec 13 appearance.",
+          "review": "social",
+          "links": [
+            {
+              "label": "NY1’s Dec 17 Inside City Hall page",
+              "url": "https://ny1.com/nyc/all-boroughs/inside-city-hall/2026/12/17/mayor-mamdani-weighs-in-on-recidivism-jacky-liang-case-and-rikers-island"
+            },
+            {
+              "label": "NY1’s Dec 17 program replay",
+              "url": "https://www.youtube.com/watch?v=p0RHwzDkOEc"
+            },
+            {
+              "label": "Next NY1 Short on the family",
+              "url": "https://www.youtube.com/shorts/rE16kmFncj0"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "ny1-liang-social-family",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T19:58:34-05:00",
+          "title": "Inside City Hall excerpt shifts to the family’s requests",
+          "url": "https://www.youtube.com/shorts/rE16kmFncj0",
+          "format": "Short · 59 seconds",
+          "access": "NY1 owner ID and Spectrum News co-credit checked via the channel linked by NY1. Title and description only; no usable public captions.",
+          "by": "NY1 with Spectrum News",
+          "observation": "Six minutes after the policy Short, this caption highlights a promise to pursue three requests. It does not list them. The guest describes what Liang’s cousin asked him; this is not a separate statement by the family.",
+          "voices": "Mayor Mamdani speaking to host Errol Louis. The promise is attributed to the mayor, not presented as completed action.",
+          "review": "social",
+          "links": [
+            {
+              "label": "NY1’s Dec 17 Inside City Hall page",
+              "url": "https://ny1.com/nyc/all-boroughs/inside-city-hall/2026/12/17/mayor-mamdani-weighs-in-on-recidivism-jacky-liang-case-and-rikers-island"
+            },
+            {
+              "label": "NY1’s longer interview listing",
+              "url": "https://www.youtube.com/watch?v=p0RHwzDkOEc"
+            },
+            {
+              "label": "Earlier policy Short",
+              "url": "https://www.youtube.com/shorts/0ri9XiIyOe4"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
       "comparisons": [
@@ -3076,6 +3930,55 @@
           "observation": "Two marchers describe an encounter with police. The report notes what the available recording did not capture, quotes the mayor's initial criticism and changed assessment, and notes pending reviews.",
           "voices": "Protesters Devin Khan and Hazkel Brown, mayor, NYPD and civilian review board.",
           "visuals": "A participant-supplied image and a separately captioned multi-day protest gallery."
+        },
+        {
+          "id": "thecity-liang-social-call",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T15:00:53-05:00",
+          "title": "FAQ NYC promotion: competing accounts of a phone call",
+          "url": "https://bsky.app/profile/thecityreporter.nyc/post/3n444rilrdt26",
+          "format": "Podcast promotion",
+          "access": "Post and episode page including the featured quotation, not the audio.",
+          "by": "The City Reporter",
+          "observation": "The post echoes the episode title’s focus on different accounts from Trump and Mamdani. The episode page also highlights inequity in access to visas. The card does not say either official appeared on the show.",
+          "voices": "Katie Honan, Christina Greer and Harry Siegel are identified as hosts. The page’s excerpt does not name its speaker.",
+          "review": "social",
+          "links": [
+            {
+              "label": "FAQ NYC episode",
+              "url": "https://www.thecityreporter.nyc/2026/12/07/jacky-liang-jie-cai-subway-murder-trump-mamdani-faqnyc-podcast/"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "thecity-liang-social-trains",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T17:00:35-05:00",
+          "title": "FAQ NYC promotion asks why the case is still leading the news",
+          "url": "https://bsky.app/profile/thecityreporter.nyc/post/3n4nwpyzlr62j",
+          "format": "Podcast promotion",
+          "access": "Post, card and linked episode listing read; audio not reviewed.",
+          "by": "The City Reporter",
+          "observation": "The caption repeats the listing’s question about sustained coverage. The card title also mentions shelters, while the page’s pull quote questions whose late-night transit experience counts. The caption does not give the hosts’ answers.",
+          "review": "social",
+          "links": [
+            {
+              "label": "FAQ NYC episode",
+              "url": "https://www.thecityreporter.nyc/2026/12/14/jacky-liang-90-sands-faqnyc-podcast/"
+            },
+            {
+              "label": "Previous week’s political framing",
+              "url": "https://bsky.app/profile/thecityreporter.nyc/post/3n444rilrdt26"
+            }
+          ],
+          "platform": "Bluesky",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
       "comparisons": [],
@@ -3811,6 +4714,86 @@
           "observation": "Leads with precautionary New York patrols, the lack of a known city threat and the mayor's statement. Later clarifies that the two deaths include the suspect.",
           "words": "審慎起見 — as a precaution",
           "voices": "Police and the mayor's public message as reported by the Daily News."
+        },
+        {
+          "id": "singtaousa-liang-social-mural",
+          "case": "liang",
+          "date": "2026-12-11",
+          "time": "2026-12-11T23:21:31-05:00",
+          "title": "New York mural: a student thanks the artist for making Liang visible",
+          "url": "https://www.youtube.com/watch?v=eHzZCuNEt2Q",
+          "format": "Chinese-language report, 2:10",
+          "access": "Verified US Sing Tao TV channel. Chinese title and description compared with Sing Tao USA’s article and separate AP photo caption. English label is a paraphrase.",
+          "by": "Sing Tao TV / 星電視",
+          "observation": "The YouTube title emphasizes a student’s thanks to artist Andre Trenier. The print headline describes a passerby’s embrace; both accounts connect the portrait to the student’s experience of feeling unseen. The separate AP caption describes the mural attracting passersby.",
+          "visuals": "The artist’s bilingual design identifying Liang as son, husband, father and chef is described in the post and article. This is not a reading of the video frames.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Sing Tao USA’s Dec 11 mural article",
+              "url": "https://www.singtaousa.com/2026/12/11/news/usa/andre-trenier-paints-liang-jie-cai/"
+            },
+            {
+              "label": "Dec 12 photo caption crediting AP’s Heather Khalifa",
+              "url": "https://www.singtaousa.com/2026/12/12/news/usa/andre-trenier-portrait-nyc/"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "singtaousa-liang-social-chicago",
+          "case": "liang",
+          "date": "2026-12-12",
+          "time": "2026-12-12T19:43:02-05:00",
+          "title": "Chicago’s Federal Plaza memorial through a violin tribute",
+          "url": "https://www.youtube.com/shorts/xLDF3njITm8",
+          "format": "Short · Chinese-language post, 35 seconds",
+          "access": "Verified US channel and Chinese-language text; no audio or shot review. English label is a paraphrase.",
+          "by": "Sing Tao TV / 星電視",
+          "observation": "The Chicago caption names violinist Liu Yang and two pieces performed in memory of Liang. The later national upload stresses accountability and legal changes. The locations and events differ; this is not evidence a performance was cut from that report.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Same-day national roundup",
+              "url": "https://www.youtube.com/watch?v=O_6CWeFFu7c"
+            },
+            {
+              "label": "New York march coverage",
+              "url": "https://www.singtaousa.com/2026/12/13/news/usa/manhattan-rally-city-hall/"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "id": "singtaousa-liang-social-rallies",
+          "case": "liang",
+          "date": "2026-12-12",
+          "time": "2026-12-12T21:31:01-05:00",
+          "title": "National rally roundup spans New York, Boston and San Francisco",
+          "url": "https://www.youtube.com/watch?v=O_6CWeFFu7c",
+          "format": "Chinese-language roundup, 3:40",
+          "access": "Verified US channel, Chinese title, description and reporter credits. Compared Sing Tao USA’s Dec 13 New York text. No playback assessment.",
+          "by": "Sing Tao TV / 星電視",
+          "observation": "The social title claims over 100 cities participated. The description connects mourning with legal reform and transit safety. The paper’s Manhattan report instead attributes an estimate of 10,000–20,000 marchers to organizers. These are different units and neither is an independently verified count.",
+          "voices": "The description credits Sing Tao reporters across the US and identifies Liang’s cousin, community volunteers and public officials as participants.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Manhattan report",
+              "url": "https://www.singtaousa.com/2026/12/13/news/usa/manhattan-rally-city-hall/"
+            },
+            {
+              "label": "Chicago violin tribute",
+              "url": "https://www.youtube.com/shorts/xLDF3njITm8"
+            }
+          ],
+          "platform": "YouTube",
+          "dateBasis": "social",
+          "reviewed": "2026-12-17"
         }
       ],
       "comparisons": [

@@ -163,10 +163,13 @@ test("evening checks distinguish an unverified edition after a report from a dup
   assert.throws(() => compile(input), /unmatched/);
 });
 
-test("a publisher upload or X status cannot reappear with a different share URL", () => {
+test("a publisher post cannot reappear with a different share URL", () => {
   for (const [platform, first, second] of [
     ["X", "https://x.com/paper/status/123", "https://twitter.com/paper/status/123/video/1?s=20"],
     ["YouTube", "https://www.youtube.com/shorts/unique", "https://youtu.be/unique?si=shared"],
+    ["Instagram", "https://www.instagram.com/reel/abc/", "https://instagram.com/p/abc/?igsh=test"],
+    ["TikTok", "https://www.tiktok.com/@paper/video/123", "https://www.tiktok.com/@paper/video/123?_t=share"],
+    ["Bluesky", "https://bsky.app/profile/paper.org/post/abc", "https://bsky.app/profile/paper.org/post/abc?ref=share"],
   ]) {
     const post = item(1, { url: first, review: "social", dateBasis: "social", platform });
     assert.throws(() => compile(data([post, item(2, { url: second, signals: neutral })])), /repeated source/);
