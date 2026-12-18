@@ -6,33 +6,54 @@
       "topic": "CBS’s courthouse video",
       "response": "cbs-caption",
       "claim": "CBS News said a woman “went after” relatives of the accused without showing the gesture that preceded the shouting.",
-      "finding": "The initial caption left out the gesture. CBS News supplied that context in a separate editor’s note nearly eight hours later. This documents missing context, not deliberate cropping.",
+      "finding": "The original Dec 14 caption left out the preceding gesture. CBS added it in a separate reply 7 hours, 55 minutes and 49 seconds later. That omission is documented. Deliberate cropping is not.",
       "sequence": [
         {
           "label": "Dec 14, 2:15 p.m. ET · CBS News on X",
-          "note": "“Went after” positions the woman as initiating the exchange. The caption does not explicitly say she made physical contact.",
+          "note": "The tight doorway shot loses the person on the left around 00:09.5. The gesture is not discernible in the sampled frames. “Went after” can suggest initiation, but the caption does not allege physical contact.",
           "url": "https://x.com/CBSNews/status/2132555149424111647"
         },
         {
-          "label": "Another account · NBC New York",
-          "note": "NBC New York reports that a relative made a middle-finger gesture toward the crowd before a woman shouted back.",
-          "url": "https://www.nbcnewyork.com/news/local/jacky-liang-beating-suspects-court-monday/6584572/"
+          "label": "Dec 14, 6:00 p.m. ET · NBC New York’s wider angle",
+          "note": "A hand rises near the elevators around 00:02, before a woman steps into view. The hand area is blurred. The caption identifies a middle-finger gesture. The closer view at about 00:12 is a replay.",
+          "url": "https://www.instagram.com/reel/Dg8lbV6BPI5/"
         },
         {
           "label": "Dec 14, 10:11 p.m. ET · CBS editor’s note",
-          "note": "CBS said additional reporting established the preceding gesture, which it said was outside the frame of its video.",
+          "note": "CBS said the gesture toward a woman preceded the exchange and occurred outside its frame. The note was a reply, not a rewritten caption. The original wording remained visible on Dec 17.",
           "url": "https://x.com/CBSNews/status/2132674894030901395"
+        },
+        {
+          "label": "Dec 15 · CBS Mornings and CBS Morning News",
+          "note": "The shared report puts an apparent gesture before shouting. That passage begins around 02:16 in the longer YouTube upload and 02:14 in the shorter one. Neither program describes this as a retraction.",
+          "url": "https://www.cbsnews.com/video/strong-reactions-follow-newly-released-surveillance-video-of-jacky-liangs-subway-attack/"
+        },
+        {
+          "label": "Dec 16 · CBS News PR",
+          "note": "CBS said a local reporter had no role in the social post and was not in the hallway. That statement addresses attribution, not video editing.",
+          "url": "https://x.com/CBSNewsPress/status/2133253837414650330"
         }
       ],
-      "context": "The national account’s X caption, the separate clarification and CBS New York’s written court report are different publications. A reader-added Community Note is not CBS’s editor’s note.",
-      "limit": "The available accounts do not establish what the camera originally captured or whether an editor intentionally omitted anything.",
+      "context": "The Dec 15 reader post was a text reply, posted after CBS’s clarification. Its parent shared a commentator’s edited split screen. A circle highlights the lower view near 00:08, but the two views’ synchronization is unverified. NBC New York and amNewYork support the sequence. Reader-added notes are separate from CBS’s reply.",
+      "limit": "amNewYork could not tell whether the gesture was directed at reporters or supporters. Fox News cited an unnamed source at CBS who said the camera was zoomed in. Without the original recording or an edit history, the framing cannot establish a deliberate crop or intent.",
       "links": [
-        { "label": "CBS New York court report", "url": "https://www.cbsnews.com/news/jacky-liang-nyc-subway-attack-teen-suspects-court/" },
-        { "label": "IBTimes UK: the framing dispute", "url": "https://www.ibtimes.co.uk/cbs-footage-jacky-liang-courthouse-clash-context-1838753" }
+        { "label": "Reader’s text reply", "url": "https://x.com/antonruizenor/status/2133027525076922575" },
+        { "label": "Parent post", "url": "https://x.com/garrytan/status/2133008288535216335" },
+        { "label": "Commentator’s split screen · 00:08", "url": "https://x.com/ginamilan_/status/2132591423459652038" },
+        { "label": "NBC New York’s account", "url": "https://www.nbcnewyork.com/news/local/jacky-liang-beating-suspects-court-monday/6584572/" },
+        { "label": "amNewYork’s on-scene report", "url": "https://www.amny.com/new-york/jacky-liang-murder-teen-suspect-charged-adult/" },
+        { "label": "CBS Morning News · streaming report", "url": "https://www.cbsnews.com/video/video-jacky-liang-moments-before-deadly-subway-attack/" },
+        { "label": "Longer upload · 02:16", "url": "https://www.youtube.com/watch?v=u1VvdiRzeug&t=136s" },
+        { "label": "Shorter upload · 02:14", "url": "https://www.youtube.com/watch?v=_c47tWj3wUk&t=134s" },
+        { "label": "Fox News on camera framing", "url": "https://www.foxnews.com/media/cbs-news-adds-editors-note-omitting-liang-murder-suspect-family-member-flipping-off-crowd" }
       ],
       "related": [
-        { "id": "nbcnewyork-liang-court", "label": "NBC New York’s account" },
-        { "id": "cbs-evening-court", "label": "CBS Evening News on the hearing" }
+        { "id": "cbs-liang-court-x-video", "label": "Original caption and footage" },
+        { "id": "nbcnewyork-liang-hallway-instagram", "label": "Wider angle" },
+        { "id": "cbs-liang-court-x-note", "label": "Editor’s note" },
+        { "id": "cbs-polisi", "label": "Compare the CBS versions", "comparison": 6 },
+        { "id": "cbsnewyork-liang-court-canonical", "label": "Separate local court story" },
+        { "id": "cbs-social-polisi", "label": "Sampled hallway frames" }
       ]
     },
     {

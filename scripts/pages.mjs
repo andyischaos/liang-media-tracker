@@ -385,7 +385,7 @@ function sourcesPage(records, edition) {
         <a href="?q=Susan+Zhuang&amp;evidence=program">Susan Zhuang</a>
         <a href="?q=Meet+the+Press&amp;evidence=program">Meet the Press</a>
         <a href="?q=The+Lead&amp;medium=Television&amp;evidence=program">The Lead</a>
-        <a href="?evidence=sampled">Muted video samples</a>
+        <a href="?evidence=sampled">Video frame samples</a>
       </nav>
     </div>
     <section class="directory source-list" aria-label="Source directory">
@@ -416,7 +416,7 @@ function source(item, record) {
   return `<article class="source" id="${item.id}">
     <a class="source-return text-link" href="#top">↑ ${h(record.name)} overview</a>
     <div class="source-heading">${item.case !== "liang" ? `<span class="eyebrow">${h(caseLabel(item))}</span>` : ""}
-      <span>${itemDate(item)}</span> · ${item.dateBasis && item.review !== "social" ? `${dateBases[item.dateBasis]} · ` : ""}${h(formatLabel(item))}${item.sampled ? " · Muted video sample" : ""}
+      <span>${itemDate(item)}</span> · ${item.dateBasis && item.review !== "social" ? `${dateBases[item.dateBasis]} · ` : ""}${h(formatLabel(item))}${item.sampled ? " · Sampled frames" : ""}
       <a href="#${item.id}" aria-label="Link to notes on ${h(item.title)}">#</a>
     </div>
     <h3>${itemHeading(item)}</h3>
@@ -684,7 +684,7 @@ function methodPage(edition) {
         ${edition.supplement ? `<p>We reviewed the original sample on ${date(edition.through)}. On ${date(edition.supplement)}, we checked <a href="../claims/">eight specific claims</a>, selected publisher posts and related reporting. We did not repeat the entire search. Review dates are not publication dates.</p>` : ""}
         <p>ABC News, ABS-CBN News and NPR are separate organizations. No current outlet matching “NBR” was confirmed. If it refers to <em>Nightly Business Report</em>, ${out("https://www.sopbs.org/announcements/nbr-says-goodnight/", "Southern Oregon PBS")} dates its final episode to December 2019.</p>
         <p>Network, affiliate and wire reporting are distinct. A website story or video upload is not proof of airtime. A broadcast date identifies the program edition. A relay clock, chapter marker or clip offset helps locate a passage; it is not a measure of airtime. <a href="../sources/">Search guests and programs</a> for the source notes.</p>
-        <p>A transcript cannot verify what appeared on screen. Where we checked selected frames, the notes identify the specific muted video sample and distinguish visible labels from captioned speech. We link rather than embedding footage; external pages can change or contain disturbing material.</p>
+        <p>A transcript cannot verify what appeared on screen. Where we checked selected frames, the notes identify the video and distinguish visual cues from captioned speech. We link rather than embedding footage; external pages can change or contain disturbing material.</p>
         <p><a href="../audience/">Audience responses</a> are selected examples and follow-ups, not independent votes or evidence that a criticism is true. Editorial coding involves judgment. Read the linked sources and item-level reasons before comparing small samples.</p>
         <p><a href="${issue()}">Suggest a correction on GitHub ↗</a> with the outlet, date and source. Issues are public. Do not include private information, minors’ identities or graphic footage.</p>
       </section>

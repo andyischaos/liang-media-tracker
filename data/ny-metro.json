@@ -1003,7 +1003,7 @@
       "name": "CBS News New York (WCBS-TV)",
       "country": "US",
       "medium": "Television",
-      "audit": "These are WCBS-TV’s local reports, not national CBS News. Original publication and later updates can differ. The Point interview and its companion article document one appearance, rated only from the written report.",
+      "audit": "These are WCBS-TV’s local reports, not national CBS News. Original publication and later updates can differ. The Point interview and its companion article document one appearance, rated only from the written report. The Dec 14 court report is counted once under the local newsroom, even though it also appears on the national site. The web byline does not identify who wrote a national social caption.",
       "items": [
         {
           "id": "cbsnewyork-liang-arrest",
@@ -1212,6 +1212,61 @@
           "observation": "An early same-day local station listing uses a provisional death count and the institution's location. No motive or guest is specified in the synopsis.",
           "voices": "Andrew Ramos is credited as CBS News New York reporter.",
           "visuals": "2:03 full listed runtime. No scene or interview timing inferred."
+        },
+        {
+          "id": "cbsnewyork-liang-court-canonical",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T07:03:00-05:00",
+          "title": "CBS New York: Not-guilty plea and Brooklyn court proceedings",
+          "url": "https://www.cbsnews.com/newyork/news/jacky-liang-nyc-subway-attack-teen-suspects-court/",
+          "format": "Local web report · WCBS-TV, also carried on CBS News",
+          "access": "CBS’s national link points to this local article. Both paths carried the same text. The page was first posted at 7:03 a.m. and updated at 11:24 p.m. ET. Individual additions cannot be timed from the initial posting.",
+          "by": "CBS New York",
+          "observation": "The updated article covers the plea, legal arguments and differing views outside court. It does not describe the hallway exchange, repeat ‘went after’ or carry the editor’s note. The two web addresses are one report.",
+          "voices": "The web story quotes prosecutors, defense and family counsel, demonstrators with differing views and a former prosecutor. The web byline does not identify the social editor.",
+          "review": "partial",
+          "links": [
+            {
+              "label": "Same text · national path linked on X",
+              "url": "https://www.cbsnews.com/news/jacky-liang-nyc-subway-attack-teen-suspects-court/"
+            },
+            {
+              "label": "WCBS · local video linked on the article",
+              "url": "https://www.cbsnews.com/newyork/video/video-shows-jacky-liangs-final-moments-on-nyc-subway-before-deadly-attack/"
+            },
+            {
+              "label": "National correspondent Q&A · Dec 14",
+              "url": "https://www.cbsnews.com/video/latest-on-court-proceedings-in-fatal-nyc-subway-beating-of-1/"
+            },
+            {
+              "label": "CBS Evening News · Dec 14",
+              "url": "https://www.cbsnews.com/video/new-nyc-subway-video-shows-moments-before-jacky-liangs-beating-death/"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "change": "update"
+        },
+        {
+          "id": "cbsnewyork-liang-court-video-local",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T23:09:00-05:00",
+          "title": "CBS New York: Local court video attached to the web report",
+          "url": "https://www.cbsnews.com/newyork/video/video-shows-jacky-liangs-final-moments-on-nyc-subway-before-deadly-attack/",
+          "format": "Local station video listing · 2:32",
+          "access": "Checked the listing, its link from the article and upload metadata. No usable transcript on this page; no inference about unreviewed visuals. The separate local 8:14 YouTube package had a public transcript.",
+          "by": "CBS New York",
+          "observation": "This listing describes the court venue and charges, not the X exchange. The separate 8:14 station transcript mentions protesters outside court at 0:26 but does not describe the gesture. The Dec 14 national correspondent Q&A and evening report transcripts also lack that sequence. This does not establish what appeared in every frame or newscast.",
+          "review": "partial",
+          "links": [
+            {
+              "label": "WCBS · separate 8:14 YouTube report, posted at 10:22 p.m. ET",
+              "url": "https://www.youtube.com/watch?v=y76rZxBBnF4"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "dateBasis": "upload"
         }
       ],
       "comparisons": [
@@ -1231,6 +1286,15 @@
           ],
           "analysis": "The same station and reporter posted packages the day of each death announcement or shooting. Liang's 3:05 listing foregrounds renewed safety concerns; Milwaukee's 2:03 listing leads on a provisional toll and location.",
           "limit": "Only listing language and uploaded durations were checked. One is a local follow-up, the other a breaking out-of-state event. No inference about guest treatment, actual airtime or visual emphasis."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "cbsnewyork-liang-court-canonical",
+            "cbsnewyork-liang-court-video-local"
+          ],
+          "analysis": "The local article leads with the plea and distinguishes allegations. Its attached video listing emphasizes the court decision. Neither text describes the national X post’s hallway exchange.",
+          "limit": "The page links to video, but its listing cannot establish what appeared in every frame. The national distribution URL is not a separate article."
         }
       ],
       "desk": "Local television and digital",
@@ -2300,6 +2364,38 @@
           "access": "Title, runtime and metadata only; no transcript or playback.",
           "observation": "This is a national/international listing on WNBC with an NBC Chicago canonical URL. It is not evidence of an additional local broadcast or interview.",
           "visuals": "2:38 runtime in upload metadata."
+        },
+        {
+          "id": "nbcnewyork-liang-hallway-instagram",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T18:00:44-05:00",
+          "title": "NBC New York on Instagram: A wider view of the courthouse exchange",
+          "url": "https://www.instagram.com/reel/Dg8lbV6BPI5/",
+          "format": "Station social video · Instagram Reel, about 25 seconds",
+          "access": "Opened NBC New York’s public reel linked from its court report. Checked the caption, displayed timestamp and sampled frames. The text identifies the gesture; blurring limits what can be read from the hands.",
+          "by": "NBC New York",
+          "observation": "The caption expressly puts the gesture before the shouting and describes its direction as toward reporters and onlookers. It was posted after the original CBS caption but before the CBS clarification. The station’s rolling article also reports that order; its early publication time is not the reel’s time.",
+          "visuals": "The opening uses two stacked views. Around 0:01.5–0:02 a hand rises near the elevators, with the hand area blurred. Around 0:03–0:04 a woman steps into view near the barrier; by 0:05–0:07 officers intervene. A closer replay shows the hand movement again around 0:12, not a second gesture.",
+          "review": "social",
+          "links": [
+            {
+              "label": "NBC New York · AP and station report embedding this reel",
+              "url": "https://www.nbcnewyork.com/news/local/jacky-liang-beating-suspects-court-monday/6584572/"
+            },
+            {
+              "label": "amNewYork · uncertainty over the intended target",
+              "url": "https://www.amny.com/new-york/jacky-liang-murder-teen-suspect-charged-adult/"
+            },
+            {
+              "label": "Additional public hallway view · hand movement near 0:18, officers at 0:21–0:23",
+              "url": "https://www.youtube.com/shorts/vhKJKQ3l_7M"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "dateBasis": "social",
+          "platform": "Instagram",
+          "sampled": true
         }
       ],
       "comparisons": [
@@ -2319,6 +2415,15 @@
           ],
           "analysis": "Both New York site death reports went live the respective afternoon. The Liang page emphasizes family and legal consequences, while the Milwaukee page leads with the count and an investigation in progress, later adding witnesses and community reaction.",
           "limit": "Only the first is locally bylined. Despite its local URL, the Milwaukee article is NBC Chicago copy; coverage on the same website does not establish the same editors or broadcast decisions."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "nbcnewyork-liang-hallway-instagram",
+            "nbcnewyork-liang-court"
+          ],
+          "analysis": "Both the Instagram caption and the updated article put the gesture before the shouting. The reel’s closer replay shows the same movement again, not evidence of another gesture.",
+          "limit": "The web article was updated later. Its original publication hour does not tell us when the hallway detail appeared. The intended recipient remains uncertain."
         }
       ],
       "desk": "Local television and digital",

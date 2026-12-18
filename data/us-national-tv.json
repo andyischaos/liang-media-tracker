@@ -859,7 +859,7 @@
       "name": "CBS News",
       "country": "US",
       "medium": "Television",
-      "audit": "Checked both November sitemap parts, December national story/video indexes, the latest feed and CBS-owned YouTube shows, including unnamed Brooklyn subway and attempted-murder terms. Earlier November hits were CBS New York, not network broadcasts. Used player transcripts and show credits; national clips without an identified broadcast are labeled separately. Historical CBS This Morning preceded CBS Mornings. The follow-up verifies the Dec 5 CBS Weekend News report separately from the Dec 6 report and national web posting.",
+      "audit": "Checked both November sitemap parts, December national story/video indexes, the latest feed and CBS-owned YouTube shows, including unnamed Brooklyn subway and attempted-murder terms. Earlier November hits were CBS New York, not network broadcasts. Used player transcripts and show credits; national clips without an identified broadcast are labeled separately. Historical CBS This Morning preceded CBS Mornings. The follow-up verifies the Dec 5 CBS Weekend News report separately from the Dec 6 report and national web posting. The courthouse review distinguishes the original national X post, its editor’s note and two morning editions using shared reporting. The related article belongs to CBS New York.",
       "items": [
         {
           "id": "cbs-data",
@@ -1274,7 +1274,7 @@
           "by": "Gayle King, Norah O’Donnell, Nate Burleson and Shanelle Kaul",
           "words": "The anchor introduction doubles down on “horrific” and adds “disgusting and shocking.” The discussion treats the defense’s interpretation as blaming the victim.",
           "voices": "CBS legal analyst Caroline Polisi says prosecutors may frame a group attack while one suspect faces misdemeanors. King raises possible law changes. An unlabeled studio voice offers a firm view of instigation.",
-          "visuals": "Kaul warns before the reconstruction, distinguishes surveillance from phone video, and describes the intervening pause before the second approach.",
+          "visuals": "Kaul warns before the reconstruction, distinguishes surveillance from phone video, and describes the intervening pause before the second approach. In the related CBS Mornings YouTube upload, the tight doorway shot at about 02:16 gives way to a wider held image around 02:20. Those timing cues are for the upload.",
           "signals": {
             "wording": [
               2,
@@ -1556,9 +1556,9 @@
           "title": "Strong reactions follow newly released surveillance video of Jacky Liang's subway attack",
           "url": "https://www.youtube.com/watch?v=u1VvdiRzeug",
           "format": "Video · 5:57",
-          "access": "Official title, description and upload metadata; no YouTube playback.",
+          "access": "Checked channel, date, description, public timecoded transcript and hallway frames against the existing CBS Mornings report. YouTube posting time, not broadcast time.",
           "by": "CBS Mornings",
-          "observation": "The upload title emphasizes strong reactions. In CBS’s own player transcript of the program, Shanelle Kaul describes an apparent gesture before the shouting. She then discusses the hearing; Caroline Polisi joins the studio analysis. The YouTube edit was not independently verified.",
+          "observation": "The title and description focus on subway evidence. At about 2:16, the correspondent explicitly places the apparent gesture before the shouting. This is a later account of the exchange, not a rewording of the original X caption.",
           "voices": "Caroline Polisi is the legal analyst, not a lawyer for a party. Norah O’Donnell redirects her from age rules to the video’s significance; Gayle King raises possible law changes.",
           "words": "In the broadcast introduction, “horrific” is repeated by the hosts, not quoted from the lawyer.",
           "links": [
@@ -1568,7 +1568,13 @@
             }
           ],
           "reviewed": "2026-12-17",
-          "platform": "YouTube"
+          "platform": "YouTube",
+          "visuals": "At 2:16–2:19 the view is tight on the doorway. Around 2:20–2:24 the report holds a different, wider image with a blurred hand area, then cuts to an officer and the crowd. It does not establish that the wider image was part of the original camera file.",
+          "sampled": true,
+          "clip": {
+            "label": "CBS Mornings · hallway passage at 02:16",
+            "url": "https://www.youtube.com/watch?v=u1VvdiRzeug&t=136s"
+          }
         },
         {
           "id": "cbs-social-release",
@@ -1625,6 +1631,156 @@
           ],
           "reviewed": "2026-12-17",
           "platform": "YouTube"
+        },
+        {
+          "id": "cbs-liang-court-x-video",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T14:15:43-05:00",
+          "title": "CBS News on X: Courthouse exchange at the Liang hearing",
+          "url": "https://x.com/CBSNews/status/2132555149424111647",
+          "format": "Courthouse video and caption",
+          "access": "Read the public status and followed its article link. Direct X playback was unavailable; sampled the roughly 23-second clip in X’s public embedded player, matching the status ID, timestamp and video thumbnail. Times refer to this clip, not the comparison edit.",
+          "by": "CBS News",
+          "observation": "The caption leads with a woman’s reaction, then switches to the cases in court. It does not mention the earlier gesture. The original wording and a separate CBS reply were both visible on Dec 17.",
+          "words": "‘Went after’ suggests pursuit or confrontation. The caption does not say she struck anyone.",
+          "visuals": "The shot stays tight on a doorway as people pass. By about 0:09.5 the person seen gesturing in the wider account has moved out of the left edge. At 0:10–0:13 officers remain in view. Around 0:14 the view shifts across press cameras; near 0:20 a woman is visible among officers. The preceding gesture is not discernible in the sampled frames.",
+          "review": "social",
+          "links": [
+            {
+              "label": "CBS News · linked article, local reporting",
+              "url": "https://www.cbsnews.com/news/jacky-liang-nyc-subway-attack-teen-suspects-court/"
+            },
+            {
+              "label": "CBS News · later reply",
+              "url": "https://x.com/CBSNews/status/2132674894030901395"
+            },
+            {
+              "label": "NBC New York · other angle",
+              "url": "https://www.instagram.com/reel/Dg8lbV6BPI5/"
+            },
+            {
+              "label": "Public X player embedded in commentary · playback source only",
+              "url": "https://wltreport.com/2026/12/16/cbs-news-adds-editors-note-after-jacky-liang-video-leaves-out-crucial-context/"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "dateBasis": "social",
+          "platform": "X",
+          "sampled": true
+        },
+        {
+          "id": "cbs-liang-court-x-note",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T22:11:32-05:00",
+          "title": "CBS News on X: Editor’s note adds the preceding gesture",
+          "url": "https://x.com/CBSNews/status/2132674894030901395",
+          "format": "Editor’s reply",
+          "access": "Read the note at its own permalink and in the public thread. X timestamps converted to EST: 03:11 UTC on Dec 15 is 10:11 p.m. on Dec 14. Elapsed time from original: 7 hours, 55 minutes, 49 seconds.",
+          "by": "CBS News",
+          "observation": "CBS says a family member made the gesture before the exchange and that it was ‘out of frame’ in its video. This adds context in a reply, not a replacement caption or an admission of editing.",
+          "voices": "CBS wrote the clarification. A reader’s 4:11 p.m. ET complaint preceded it. The 10:25 p.m. reply and two Reddit examples came later. Reader annotations do not establish what prompted CBS to respond.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Original post · 2:15 p.m. ET",
+              "url": "https://x.com/CBSNews/status/2132555149424111647"
+            },
+            {
+              "label": "Fox News · camera explanation attributed to an unnamed source",
+              "url": "https://www.foxnews.com/media/cbs-news-adds-editors-note-omitting-liang-murder-suspect-family-member-flipping-off-crowd"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "dateBasis": "social",
+          "platform": "X",
+          "change": "clarification"
+        },
+        {
+          "id": "cbs-liang-court-morning-stream",
+          "case": "liang",
+          "date": "2026-12-15",
+          "time": "2026-12-15T07:18:00-05:00",
+          "title": "CBS Morning News: New video in the Liang case",
+          "url": "https://www.cbsnews.com/video/video-jacky-liang-moments-before-deadly-subway-attack/",
+          "format": "Streaming news · CBS Morning News, 3:18",
+          "access": "Checked CBS’s program index, video page, upload metadata and publisher transcript. Time is the web upload, not proof of an exact air time. Visual check used the matching CBS News YouTube cut.",
+          "by": "CBS News",
+          "observation": "The correspondent reports that someone in the group appeared to make an obscene gesture before a woman began shouting. The same narration occurs in the longer CBS Mornings segment. Neither transcript calls this an on-air correction of the X post.",
+          "voices": "The sequence is reported by the correspondent, not asserted by a guest. This is shared reporting, not a second independent eyewitness.",
+          "review": "partial",
+          "links": [
+            {
+              "label": "CBS Morning News · streaming program index",
+              "url": "https://www.cbsnews.com/cbs-news-mornings/"
+            },
+            {
+              "label": "Matching 3:18 YouTube upload · 2:14",
+              "url": "https://www.youtube.com/watch?v=_c47tWj3wUk"
+            },
+            {
+              "label": "CBS Mornings · separate 5:57 broadcast cut",
+              "url": "https://www.cbsnews.com/video/strong-reactions-follow-newly-released-surveillance-video-of-jacky-liangs-subway-attack/"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "dateBasis": "upload"
+        },
+        {
+          "id": "cbs-liang-court-morning-stream-youtube",
+          "case": "liang",
+          "date": "2026-12-15",
+          "time": "2026-12-15T09:12:46-05:00",
+          "title": "CBS News on YouTube: The shorter morning court report",
+          "url": "https://www.youtube.com/watch?v=_c47tWj3wUk",
+          "format": "Official YouTube upload · CBS Morning News, 3:18",
+          "access": "Read the description and timecoded transcript, sampled the hallway shots, and checked timing and words against the 3:18 CBS stream listing. The upload is a distribution copy, not another investigation.",
+          "by": "CBS News",
+          "observation": "The YouTube description concerns the subway evidence. The spoken report at about 2:14 gives the gesture first, followed by the shouting. The shared line comes about two seconds earlier in this cut than on the CBS Mornings channel.",
+          "visuals": "The CBS Morning News graphic identifies the program. The tight doorway view switches around 2:18 to a wider held image with the hand area blurred. The shot changes again around 2:22.",
+          "review": "social",
+          "links": [
+            {
+              "label": "CBS Morning News · corresponding stream report",
+              "url": "https://www.cbsnews.com/video/video-jacky-liang-moments-before-deadly-subway-attack/"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "dateBasis": "social",
+          "platform": "YouTube",
+          "sampled": true,
+          "clip": {
+            "label": "CBS News · hallway passage at 02:14",
+            "url": "https://www.youtube.com/watch?v=_c47tWj3wUk&t=134s"
+          }
+        },
+        {
+          "id": "cbs-liang-court-x-press",
+          "case": "liang",
+          "date": "2026-12-16",
+          "time": "2026-12-16T12:32:03-05:00",
+          "title": "CBS News PR on X: Clarification about responsibility for the post",
+          "url": "https://x.com/CBSNewsPress/status/2133253837414650330",
+          "format": "Newsroom statement on attribution",
+          "access": "Read the public CBS News PR status and checked its timestamp. This is a statement by the network’s communications account.",
+          "by": "CBS News PR",
+          "observation": "CBS said a local reporter named in the web coverage was off duty, absent from the hallway and uninvolved in the social post. The statement does not name the post’s producer, describe an edit or retract the wording. A web byline is not evidence of authorship of the X post.",
+          "review": "social",
+          "links": [
+            {
+              "label": "Original CBS News post",
+              "url": "https://x.com/CBSNews/status/2132555149424111647"
+            },
+            {
+              "label": "Dec 17 commentary discussing the attribution dispute",
+              "url": "https://www.mediaite.com/media/print/cbs-news-addressed-its-flawed-coverage-of-the-jacky-liang-hearing-they-made-things-worse/"
+            }
+          ],
+          "reviewed": "2026-12-17",
+          "dateBasis": "social",
+          "platform": "X",
+          "change": "clarification"
         }
       ],
       "comparisons": [
@@ -1684,6 +1840,28 @@
           ],
           "analysis": "The social description groups three teenagers together. The morning package distinguishes the allegations, and the next day’s report addresses different court tracks. The description is less precise than the reporting it promotes.",
           "limit": "A description is not a transcript. An arrest, charge and finding of responsibility are different things."
+        },
+        {
+          "kind": "within",
+          "highlight": "CBS: the courthouse sequence",
+          "ids": [
+            "cbs-liang-court-x-video",
+            "cbs-liang-court-x-note",
+            "cbs-polisi",
+            "cbs-liang-court-morning-stream"
+          ],
+          "analysis": "The first caption starts with a woman’s reaction. CBS’s own later reply puts a gesture first. Dec 15 broadcast and streaming versions also describe an apparent gesture before the shouting, without calling the reports a retraction.",
+          "limit": "A tight frame and a wider shot show different information. The camera original and edit history are unavailable. The two morning versions share reporting and are not independent confirmations.",
+          "links": [
+            {
+              "label": "NBC New York’s wider view",
+              "url": "https://www.instagram.com/reel/Dg8lbV6BPI5/"
+            },
+            {
+              "label": "amNewYork on uncertainty about the intended recipient",
+              "url": "https://www.amny.com/new-york/jacky-liang-murder-teen-suspect-charged-adult/"
+            }
+          ]
         }
       ],
       "scope": "US national",
