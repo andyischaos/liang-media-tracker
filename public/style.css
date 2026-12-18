@@ -104,6 +104,7 @@ mark {
 .follow-up {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: .5rem 1.1rem;
   background: #fff2be;
   border-left: 4px solid var(--red);
@@ -111,7 +112,8 @@ mark {
 }
 .follow-up a { font-weight: 650; text-decoration: none; }
 .follow-up a:hover { text-decoration: underline; }
-.follow-up a:last-child { margin-left: auto; color: var(--red); font-size: .9rem; }
+.follow-up a:not(:first-of-type) { color: var(--red); font-size: .9rem; }
+.follow-up a:nth-of-type(2) { margin-left: auto; }
 
 .directory { border-top: 2px solid var(--ink); }
 #filters {
@@ -202,6 +204,8 @@ tbody time, .amount strong { font-weight: 650; font-size: 1.04rem; }
 .score strong span { font: 600 .78rem Arial, sans-serif; padding-left: .15em; }
 .score small, .score .missing { grid-column: 1 / -1; }
 .score small { margin-top: .3rem; }
+.score .effect { color: var(--ink); font-weight: 600; margin-top: .1rem; }
+.finding-link { position: relative; display: inline-block; color: var(--red); font-size: .83rem; font-weight: 650; line-height: 1.4; padding: .18rem 0; }
 tbody .minimum { color: #815000; font-weight: 650; margin-top: .1rem; }
 meter { width: 100%; max-width: 3.5rem; height: .45rem; appearance: none; background: #ddd9cb; border: 0; }
 meter::-webkit-meter-bar { border: 0; border-radius: 0; height: 100%; background: #ddd9cb; }
@@ -220,7 +224,6 @@ footer { margin-top: 3.3rem; border-top: 4px double var(--ink); justify-content:
 .record > div { grid-column: 1; grid-row: 1; min-width: 0; }
 .scorecard { grid-column: 2; background: var(--white); padding: 1.35rem; border: 1px solid var(--line); border-top: 4px solid var(--ink); }
 .scorecard h2 { font-size: 1.42rem; }
-.scorecard h3 { margin: 1rem 0 .5rem; font: 700 .9rem/1.35 system-ui, sans-serif; letter-spacing: normal; }
 .scorecard .score { margin-top: .8rem; }
 .scorecard .score strong { font-size: 2.5rem; }
 .scorecard .score strong span { font-size: 1rem; }
@@ -235,15 +238,31 @@ footer { margin-top: 3.3rem; border-top: 4px double var(--ink); justify-content:
 .scorecard p { font-size: .9rem; margin: .4rem 0 .5rem; }
 .scorecard .caution { padding: .5rem .65rem; background: #fff2be; }
 .scorecard .note { font-size: .82rem; }
-.measure { border-top: 1px solid var(--line); font-size: .9rem; }
-.measure:last-of-type { border-bottom: 1px solid var(--line); }
-.measure summary { cursor: pointer; font-weight: 650; padding: .53rem 0; }
-.measure summary:hover { color: var(--red); }
-.measure small { display: block; font-weight: 400; }
-.measure .deduction { float: right; font-variant-numeric: tabular-nums; }
-.measure ul { list-style: none; padding: 0; margin: 0 0 .6rem; overflow-wrap: anywhere; }
-.measure li { padding: .45rem 0; }
-.measure a { color: var(--red); }
+.grade-limit { border-left: 3px solid var(--red); padding: .5rem .65rem; background: #fff2be; }
+.grade-limit a { display: block; color: var(--red); font-size: .84rem; padding: .18rem 0; }
+.grade-limit a:first-child { font-weight: 700; color: var(--ink); }
+.points dd { font-weight: 700; }
+.basis > .note { margin-top: .9rem; }
+.basis > .limit { margin: .75rem 0 1rem; }
+.basis .base-heading { margin: 1.4rem 0 .8rem; }
+#findings { margin-top: 1rem; }
+#findings .finding { margin-top: .6rem; font-weight: 650; }
+.case-finding { margin: 1rem 0; background: var(--white); padding: 1rem 1.15rem .65rem; border: 1px solid var(--line); }
+.case-finding h4 { font: 700 1.32rem/1.24 var(--serif); margin: .2rem 0; letter-spacing: -.02em; }
+.case-finding p { margin-top: .55rem; }
+.case-finding .limit { font-size: .93rem; }
+.case-finding:target { box-shadow: -5px 0 var(--yellow); }
+.measure { border-top: 1px solid var(--line); padding: 1.15rem 0; }
+.measure:target, .contrast:target { box-shadow: -5px 0 var(--yellow); padding-left: 1rem; }
+.measure h3 { display: inline; font-size: 1.35rem; margin-right: .7rem; }
+.measure p { margin-top: .6rem; }
+.judgment { display: inline-block; font-size: .86rem; }
+.basis summary { width: fit-content; cursor: pointer; font-weight: 650; color: var(--red); padding: .5rem 0; font-size: .9rem; }
+.sample-list { border-top: 1px solid var(--line); padding-block: .3rem; }
+.source-links { list-style: none; padding: 0; margin: .5rem 0; overflow-wrap: anywhere; }
+.source-links li { margin-top: .5rem; }
+.source-links small { display: block; }
+.source-links a, .basis .limit a { font-size: .9rem; text-underline-offset: .15em; }
 .block { border-top: 2px solid var(--ink); padding-top: 1.2rem; }
 .block + .block { margin-top: 2.5rem; }
 .block h2 + p { margin-top: 1.1rem; }
@@ -321,11 +340,10 @@ footer { margin-top: 3.3rem; border-top: 4px double var(--ink); justify-content:
 .method .block p { font-size: 1.05rem; line-height: 1.65; }
 .method h3 { margin-top: 1.7rem; }
 .method .block a, .correction-note a { color: var(--red); }
-.weights { margin: 1rem 0; border-block: 1px solid var(--ink); }
-.weights div { display: flex; justify-content: space-between; gap: .15rem 1rem; flex-wrap: wrap; padding: .65rem 0; }
-.weights div + div { border-top: 1px solid var(--line); }
-.weights dt { font-weight: 650; }
-.worked-example { padding: .85rem 1rem; background: #fff2be; border-left: 4px solid var(--ink); }
+.rubric { margin: 1rem 0; border-block: 1px solid var(--ink); }
+.rubric div { display: grid; grid-template-columns: 2.25rem 1fr; padding: .72rem 0; }
+.rubric div + div { border-top: 1px solid var(--line); }
+.rubric dt { font: 700 1.35rem var(--serif); }
 .page-heading .deck + .note { margin-top: .85rem; }
 .claim-layout { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 48rem); gap: 4vw; align-items: start; }
 .claim-nav { border-top: 2px solid var(--ink); }
@@ -353,6 +371,29 @@ footer { margin-top: 3.3rem; border-top: 4px double var(--ink); justify-content:
 .claim-notes { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1rem; margin-top: .9rem; font-size: .9rem; }
 .claim-notes a { text-decoration: none; }
 .claim-notes a:hover { text-decoration: underline; }
+.claim-grades { margin: 1rem 0; }
+.claim-grade { padding: .8rem 1rem; background: var(--white); border: 1px solid var(--line); }
+.claim-grade + .claim-grade { border-top: 0; }
+.claim-grade a { color: var(--red); font-weight: 650; }
+.claim-grade small { display: block; margin-top: .15rem; }
+.claim-grade p { margin-top: .45rem; font-size: .95rem; }
+.claim-grade .grade-effect { color: var(--ink); font-weight: 650; }
+.claim-grade .citations { margin: .4rem 0; }
+.contrast { border-top: 2px solid var(--ink); padding: 1.2rem 0 2rem; overflow-wrap: anywhere; }
+.contrast h3 { margin-top: 1.5rem; }
+.contrast > p, .contrast .reading-note p { margin-top: .55rem; }
+.contrast .limit { margin-top: 1rem; }
+.print-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+.print-summary p { border-top: 2px solid var(--ink); padding-top: .6rem; font-size: .95rem; }
+.print-summary strong { display: block; font: 700 2rem/1.25 var(--serif); }
+.contrast .reading-note { border-block: 1px solid var(--line); padding: .75rem 0; }
+.contrast summary, .folios a { color: var(--red); }
+.folios small { display: block; }
+.folios p strong { text-transform: capitalize; }
+.print-dates { padding-left: 0; margin-bottom: 0; }
+.print-dates li { display: flex; flex-wrap: wrap; gap: .3rem .85rem; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.print-dates strong { width: 3.6rem; }
+.print-dates mark { padding-inline: .2rem; }
 .evening-log { margin: 1rem 0; border-block: 1px solid var(--line); }
 .evening-log summary { font-weight: 650; cursor: pointer; padding: .8rem 0; }
 .evening-log > summary { color: var(--red); }
@@ -424,7 +465,7 @@ footer { margin-top: 3.3rem; border-top: 4px double var(--ink); justify-content:
   .scorecard .score strong { font-size: 1.8rem; }
   .claim-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .claim-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
-  .follow-up { flex-wrap: wrap; }
+  .follow-up { gap: .4rem .85rem; }
 }
 
 @media (max-width: 700px) {
@@ -444,12 +485,22 @@ footer { margin-top: 3.3rem; border-top: 4px double var(--ink); justify-content:
   .primer h2 { font-size: 1.3rem; }
   .primer p { grid-area: 2 / 1 / 3 / -1; font-size: .9rem; line-height: 1.44; margin-top: .55rem; }
   .primer .text-link { margin: 0; }
-  .follow-up { display: grid; grid-template-columns: auto 1fr; gap: .2rem .7rem; padding: .55rem .6rem; font-size: .91rem; }
+  .follow-up { display: grid; grid-template-columns: 1fr auto; gap: .4rem .7rem; padding: .55rem .6rem; font-size: .91rem; }
   .follow-up a:first-of-type { grid-area: 1 / 1 / 2 / -1; }
-  .follow-up a:last-child { font-size: .83rem; }
+  .follow-up a:not(:first-of-type) { font-size: .85rem; margin: 0; }
+  .follow-up .eyebrow { font-size: .69rem; }
   .claim-nav { gap: 0 .65rem; }
   .claim-nav a { gap: .4rem; font-size: .88rem; }
-  .claim h2 { font-size: 1.7rem; }
+  .claim h2, .contrast h2 { font-size: 1.7rem; }
+  .contrast h3 { font-size: 1.25rem; }
+  .print-dates { font-size: .82rem; }
+  .print-dates li { column-gap: .6rem; }
+  .print-dates strong { width: 3.15rem; }
+  .claim-grade { padding: .7rem; }
+  .case-finding { padding: .8rem .8rem .45rem; }
+  .case-finding h4 { font-size: 1.2rem; }
+  .finding-link { min-height: 1.6rem; }
+  .judgment { display: block; margin-top: .25rem; }
   .claim .assertion { font-size: 1.1rem; }
   .finding, .sequence li { padding: .65rem .75rem; }
   .night summary > span { display: flex; margin: .4rem 0 0; }
@@ -492,7 +543,8 @@ footer { margin-top: 3.3rem; border-top: 4px double var(--ink); justify-content:
   .mobile-base .flag { font-size: 1rem; }
   .mobile-base .location { vertical-align: bottom; }
   tbody th, tbody td, tbody td:nth-child(6) { display: block; width: auto; padding: 0; }
-  tbody th { grid-column: 1 / -1; padding: 0 2rem .55rem 0; border-bottom: 1px solid var(--line); }
+  tbody th { grid-area: 1 / 1 / 2 / -1; padding: 0 2rem .55rem 0; border-bottom: 1px solid var(--line); }
+  tbody .amount, tbody td:nth-child(6) { grid-row: 2; }
   tbody th a { font-size: 1.3rem; }
   .cell-label { display: block; font-size: .64rem; color: var(--gray); margin-bottom: .21rem; }
   tbody time, .amount strong { font-size: 1rem; }
@@ -519,7 +571,6 @@ footer { margin-top: 3.3rem; border-top: 4px double var(--ink); justify-content:
   .reaction h2, .block h2, .comparison h2 { font-size: 1.65rem; }
   .method .block p { font-size: 1rem; }
   .ratings { padding-inline: .65rem; }
-  .weights div { display: block; }
   footer { margin-top: 2.2rem; }
 }
 

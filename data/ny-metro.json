@@ -5,7 +5,7 @@
       "name": "New York Post",
       "country": "US",
       "medium": "Newspaper",
-      "audit": "Checked publisher searches for Fort Hamilton Parkway, Jacky Liang, Floyd/Cadman Plaza, GoFundMe and Milwaukee mosque. Read Metro reports, captions and a separate guest column. Checked the Dec 13 paraphrase against NBC's interview transcript. Times are publication metadata, not later edits or player uploads. No graphic media reviewed.",
+      "audit": "Reviewed the Post’s Metro reporting, a restaurant feature and separate opinion and syndicated work. Checked the council statement and NBC transcript against the Post’s descriptions and its promotions. Publication times are not video uploads or later edits. No graphic footage was reviewed.",
       "items": [
         {
           "id": "nypost-liang-appeal",
@@ -511,6 +511,326 @@
           "platform": "YouTube",
           "dateBasis": "social",
           "reviewed": "2026-12-17"
+        },
+        {
+          "id": "nypost-liang-kin-law",
+          "case": "liang",
+          "date": "2026-12-02",
+          "time": "2026-12-02T16:15:09-05:00",
+          "title": "Liang’s cousin questions juvenile penalties while the chef is hospitalized",
+          "url": "https://nypost.com/2026/12/02/us-news/family-of-nyc-chef-left-likely-brain-dead-by-subway-attack-furious-suspect-12-will-be-treated-with-kid-gloves/",
+          "by": "Joe Marino, Reuven Fenton, Ben Kochman and Jorge Fitz-Gibbon",
+          "format": "Metro news · family interview and legal background",
+          "access": "Article text and credits, not images or video. Descriptive title.",
+          "observation": "Before Liang’s death, Jimmy Wu described the cousins’ food-truck plans, questioned the mayor’s response and proposed parental penalties. The report distinguished that request from the prosecution’s conditional next step and a lawyer’s argument against changing the law on rare cases.",
+          "voices": "Wu spoke directly to the Post. A fundraiser passage is separate. Defense attorney Ron Kuby gave a legal counterargument, not a ruling.",
+          "words": "The headline uses “kid gloves.” The proposed penalty for parents is Wu’s position, not an existing rule.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Nov 29 interview with the wife and mother-in-law",
+              "url": "https://nypost.com/2026/11/29/us-news/shattered-kin-of-nyc-straphanger-beaten-by-12-year-old-thug-speak-out/"
+            },
+            {
+              "label": "DA’s Dec 4 statement on charges sought",
+              "url": "https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/"
+            }
+          ]
+        },
+        {
+          "id": "nypost-liang-council-language",
+          "case": "liang",
+          "date": "2026-12-05",
+          "time": "2026-12-05T15:15:19-05:00",
+          "title": "Council response: the Post’s translation claim versus the signed statement",
+          "url": "https://nypost.com/2026/12/05/us-news/nyc-councils-asian-pols-disgraceful-response-chinese-immigrants-beating-death-improve-translation-services/",
+          "by": "Rich Calder",
+          "format": "Metro news · political reaction and X posts",
+          "access": "Checked the article and caption, the critics’ public X posts and the signed statement posted by Council Member Sandra Ung. Times are in New York. The posts are examples, not a poll.",
+          "observation": "The lead and caption say eight AAPI members blamed the assault on inadequate translation. Their statement asks the DA for swift justice, describes violence and invisibility, and requests language access for reporting crime and getting help. It makes no causal claim about the assault.",
+          "words": "The article says the statement was signed hours after Liang died. Ung’s post was already public at 9:41 a.m. ET on Dec 4 and the statement wished him a full recovery. The Post’s death report puts the pronouncement at 12:29 p.m. that day. The march report repeated the translation claim.",
+          "voices": "Yiatin Chu’s Dec 4 X criticism genuinely faults the emphasis on language rather than criminal law. The Post also quotes criticism from Vickie Paladino and reports separate policing demands from signatories Wong and Zhuang. Those disagreements do not change the joint statement’s wording.",
+          "visuals": "Ung’s image shows a four-paragraph statement and eight signatures. The DA request and recovery wish are in paragraph one; language access is in paragraph three.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Dec 4, 9:41 a.m. ET · signed statement posted by Sandra Ung",
+              "url": "https://x.com/CMSandraUng/status/2128862159736361464"
+            },
+            {
+              "label": "Signed statement · original image, paragraphs 1 and 3",
+              "url": "https://pbs.twimg.com/media/HYs78RKW0AAwTva?format=jpg&name=large"
+            },
+            {
+              "label": "Dec 4, 11:28 a.m. ET · Yiatin Chu’s criticism",
+              "url": "https://x.com/ycinnewyork/status/2128889252997910641"
+            },
+            {
+              "label": "Dec 4 ET · Vickie Paladino’s reaction quoted by the Post",
+              "url": "https://x.com/VickieforNYC/status/2129065937961709777"
+            },
+            {
+              "label": "The Post’s Dec 4 time of death",
+              "url": "https://nypost.com/2026/12/04/us-news/nyc-chef-dies-from-vicious-subway-stomping-teens-expected-to-face-murder-charges/"
+            },
+            {
+              "label": "Dec 5 march report repeating the claim",
+              "url": "https://nypost.com/2026/12/05/us-news/thousands-march-on-city-hall-to-demand-mamdani-curb-subway-violence-following-deadly-attack-on-chinese-immigrant/"
+            },
+            {
+              "label": "Separate Dec 9 council statement on services and staffing",
+              "url": "https://council.nyc.gov/press/2026/12/09/3419/"
+            }
+          ]
+        },
+        {
+          "id": "nypost-liang-li-interview",
+          "case": "liang",
+          "date": "2026-12-08",
+          "time": "2026-12-08T19:22:44-05:00",
+          "title": "Bethany Li’s objections to more subway policing",
+          "url": "https://nypost.com/2026/12/08/us-news/bethany-li-opposes-more-cops-in-nyc-subways-after-jacky-liangs-murder/",
+          "by": "Carl Campanile",
+          "format": "Metro news · account of another newsroom’s interview",
+          "access": "Post text compared to WNYC’s complete Dec 8 rush transcript. Not a separate Post interview. No audio or video assessment.",
+          "observation": "The headline emphasizes opposition to extra police. Before the break Li specifically speaks for clients and partners. Earlier she proposed more frequent trains, school supports and access to services in people’s languages. Those alternatives receive much less space in the Post’s account.",
+          "words": "The lead says “complaining.” The account does include workers’ fear of patrols and a caller’s complaint that anti-Asian targeting gets less consideration.",
+          "voices": "WNYC host Brian Lehrer interviewed AALDEF executive director Bethany Li. The quoted caller’s counterfactual about other groups is not proof of differential treatment.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Brian Lehrer Show · full transcript under Transcript",
+              "url": "https://wnyc.org/browse/shows/episode/simplecast/cf2b433b-67a1-4823-a663-27747ab6f25a"
+            },
+            {
+              "label": "AALDEF’s published program excerpt",
+              "url": "https://www.aaldef.org/news/wnyc-jacky-liang-s-subway-death-and-race-in-violent-crime-brian-lehrer-show/"
+            }
+          ]
+        },
+        {
+          "id": "nypost-liang-colleagues",
+          "case": "liang",
+          "date": "2026-12-08",
+          "time": "2026-12-08T23:15:26-05:00",
+          "title": "Former colleagues describe Liang’s plans to visit his family in China",
+          "url": "https://nypost.com/2026/12/08/us-news/nyc-chef-jacky-liang-was-planning-to-visit-family-in-china-days-after-he-was-killed-in-horiffic-subway-attack-coworker/",
+          "by": "Sofia Pozansky and Ella Morrison",
+          "format": "Metro news · reported profile with credited additional sources",
+          "access": "Article text and source credits only. Disturbing material not viewed.",
+          "observation": "A former restaurant colleague described Liang’s work and savings for his family. The story also reports a planned Dec 3 departure, before his Dec 4 death. The headline’s reference to visiting after he was killed blurs the distinction between the date of attack and the date of death.",
+          "voices": "A former cashier spoke to the Post. The travel date and Yueyuan Liu’s memories are attributed to Gothamist; the family attorney’s remarks to CNN. Those are not new Post interviews.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Gothamist’s earlier Dec 8 colleague profile",
+              "url": "https://gothamist.com/news/they-beat-him-to-death-for-nothing-colleagues-of-subway-attack-victim-recall-a-family-man"
+            }
+          ]
+        },
+        {
+          "id": "nypost-liang-apology",
+          "case": "liang",
+          "date": "2026-12-10",
+          "time": "2026-12-10T15:14:16-05:00",
+          "title": "Mamdani apologizes for late response to killing of Jacky Liang on NYC subway",
+          "url": "https://nypost.com/2026/12/10/us-news/mamdani-apologizes-for-late-response-to-killing-of-jacky-liang-on-nyc-subway/",
+          "by": "Craig McCarthy and David Propper",
+          "format": "Metro news · City Hall accountability",
+          "access": "Read Post report, Gothamist’s attendee reporting and both public mayoral X posts. The meeting itself was closed.",
+          "observation": "The story distinguishes the Dec 2 statement on the Nov 25 assault from the Dec 4 death announcement and family visit. The Dec 5 march story had pointed to late Friday instead. Seven days here runs from the assault, not the death; neither source dates the first private contact.",
+          "voices": "Zhuang sought public action; Chu disputed the mayor’s explanation. The report also carried his answer, quarterly meeting pledge and a more receptive assessment from Li via the Times. It credits Gothamist and the Times for first reporting the apology.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Mayor on X · Dec 2 assault response, marked edited",
+              "url": "https://x.com/NYCMayor/status/2128244404267995444"
+            },
+            {
+              "label": "Mayor on X · Dec 4, 11:59 p.m. ET, condolences after family visit",
+              "url": "https://x.com/NYCMayor/status/2129078068656456059"
+            },
+            {
+              "label": "Gothamist’s Dec 9 report from attendees and spokesperson",
+              "url": "https://gothamist.com/news/mamdani-apologizes-for-response-to-fatal-beating-of-immigrant-chef"
+            },
+            {
+              "label": "Post’s Dec 13 comparison with Milwaukee",
+              "url": "https://nypost.com/2026/12/13/us-news/fellow-dem-blasts-mamdanis-double-standard-for-calling-out-gop-on-mosque-shooting/"
+            }
+          ]
+        },
+        {
+          "id": "nypost-liang-restaurants",
+          "case": "liang",
+          "date": "2026-12-11",
+          "time": "2026-12-11T18:29:25-05:00",
+          "title": "NYC’s restaurant community mourns brutal slaying of chef Jacky Liang, raises funds for family",
+          "url": "https://nypost.com/2026/12/11/business/nycs-restaurant-community-mourns-brutal-slaying-of-chef-jacky-liang-raises-funds-for-family/",
+          "by": "Jennifer Gould",
+          "format": "Business · Side Dish reported feature",
+          "access": "Full written feature and captions. Future benefits are plans as of publication, not verified proceeds.",
+          "observation": "The lead contrasts a seven-day mayoral delay with restaurants’ response. The body details benefit meals in Manhattan and Brooklyn, credits the family appeal and describes Liang as a colleague who fed the city. The interviewees’ reasons for helping are not statements about the mayor.",
+          "voices": "Simon Kim emphasized honoring a fellow chef. Cheng Lin explicitly said he had not known Liang personally. Jimmy Wu’s words came from the fundraiser.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Earlier Post report on the family appeal",
+              "url": "https://nypost.com/2026/12/09/us-news/jacky-liangs-gofundme-inches-towards-10m-with-celebrities-among-the-top-donors/"
+            },
+            {
+              "label": "Comparable Post fundraising report · June 5, 2020",
+              "url": "https://nypost.com/2020/06/05/george-floyd-gofundme-draws-most-donors-ever/"
+            }
+          ]
+        },
+        {
+          "id": "nypost-liang-board",
+          "case": "liang",
+          "date": "2026-12-12",
+          "time": "2026-12-12T15:32:12-05:00",
+          "title": "Editorial board contrasts anti-Asian intolerance with public safety",
+          "url": "https://nypost.com/2026/12/12/opinion/intolerance-didnt-kill-jacky-liang-feral-nyc-thugs-did/",
+          "by": "Post Editorial Board",
+          "format": "Opinion · institutional editorial",
+          "access": "Read the editorial. It is neither a news report nor the Dec 7 outside guest column. Not counted toward the two-report minimum.",
+          "observation": "The board calls anti-Asian prejudice secondary to enforcement and describes fighting hate as “abstract vapor.” It also acknowledges legitimate concerns and possible animosity. That is an editorial argument, not a finding about motive or a description of every reporter’s position.",
+          "voices": "Its account reduces the AAPI signatories’ joint response to translation funding. Their statement also asks the DA for swift justice and calls for safety and recognition of violence. This repeats the same underlying statement dispute, not another independent event.",
+          "review": "opinion",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Public statement the editorial discusses",
+              "url": "https://x.com/CMSandraUng/status/2128862159736361464"
+            },
+            {
+              "label": "Dec 5 news framing of that statement",
+              "url": "https://nypost.com/2026/12/05/us-news/nyc-councils-asian-pols-disgraceful-response-chinese-immigrants-beating-death-improve-translation-services/"
+            }
+          ]
+        },
+        {
+          "id": "nypost-liang-vigil",
+          "case": "liang",
+          "date": "2026-12-12",
+          "time": "2026-12-12T19:28:32-05:00",
+          "title": "Thousands gather across the country at rallies to demand justice for Jacky Liang",
+          "url": "https://nypost.com/2026/12/12/us-news/thousands-gather-across-the-country-to-demand-justice-for-jacky-liang/",
+          "by": "Marie Pohl and David Spector",
+          "format": "Metro news · vigil and national rally roundup",
+          "access": "Report and captions read, not a video or independent crowd count. Compared same-paper local vigils and bridge dispatches.",
+          "observation": "Unlike the Post’s Dec 5 mayor-focused march lead, this report begins with mourners. Wu’s chopsticks analogy and song precede legislators’ calls for stricter penalties. It distinguishes hundreds at this vigil from national mobilization and attributes the rally count to organizers.",
+          "voices": "The cousin appeals for unity; a mourner explains leaving food. Lawmakers separately argue for legal change. The report does not equate their proposals with the family’s wishes.",
+          "visuals": "The text describes a portrait, white wreaths and a memorial. In the Post’s Jan 18, 2022 Michelle Go subway vigil report, friends recalled her life and captions distinguished demands to address anti-Asian violence from the absence of a police hate-crime designation.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Post · Michelle Go subway vigil, Jan 18, 2022",
+              "url": "https://nypost.com/2022/01/18/vigil-for-times-square-subway-victim-michelle-go-denounces-anti-asian-violence/"
+            },
+            {
+              "label": "Post · Liang bridge march, Dec 5, 2026",
+              "url": "https://nypost.com/2026/12/05/us-news/thousands-march-on-city-hall-to-demand-mamdani-curb-subway-violence-following-deadly-attack-on-chinese-immigrant/"
+            },
+            {
+              "label": "Post · Floyd bridge march, June 4, 2020",
+              "url": "https://nypost.com/2020/06/04/thousands-march-across-the-brooklyn-bridge-after-george-floyd-memorial/"
+            },
+            {
+              "label": "Post · separate mayoral reception report that day",
+              "url": "https://nypost.com/2020/06/04/mayor-de-blasio-booed-off-stage-at-brooklyn-george-floyd-rally/"
+            }
+          ]
+        },
+        {
+          "id": "nypost-liang-albany",
+          "case": "liang",
+          "date": "2026-12-13",
+          "time": "2026-12-13T14:40:43-05:00",
+          "title": "Mayor’s response on state juvenile law and federal assistance",
+          "url": "https://nypost.com/2026/12/13/us-news/mamdani-blames-albany-for-soft-on-crime-laws-in-jacky-liang-case/",
+          "by": "Jorge Fitz-Gibbon",
+          "format": "Metro news · second account of the same NBC interview",
+          "access": "Read the Post report and NBC transcript. Not a new interview, an independent confirmation or a prediction of disposition.",
+          "observation": "The article quotes the 18-month portion of Mamdani’s answer. NBC’s transcript also records his explanation that placement can be extended. The omission matters to readers assessing calls for stronger consequences. An extension requires a separate legal process and is not automatic.",
+          "voices": "Kristen Welker asked the question on NBC. The Post also relays a cabinet secretary’s criticism on Fox. The mayor’s answer on legal motive is a different exchange in the same appearance.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "NBC · Dec 13 transcript, immediately after the targeting question",
+              "url": "https://www.nbcnews.com/meet-the-press/transcripts/meet-press-december-13-2026-rcna614234"
+            },
+            {
+              "label": "Family Court Act § 353.3(5) · initial placement",
+              "url": "https://codes.findlaw.com/ny/family-court-act/fct-sect-353-3/"
+            },
+            {
+              "label": "Family Court Act § 355.3 · extension after hearing",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
+            },
+            {
+              "label": "Post’s separate article on the evidence of motive",
+              "url": "https://nypost.com/2026/12/13/us-news/mamdani-says-jacky-liangs-nyc-subway-killing-was-not-a-hate-crime/"
+            }
+          ]
+        },
+        {
+          "id": "nypost-liang-zhao",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T18:33:26-05:00",
+          "title": "Peng Zhao calls for public measures of safety after Liang’s killing",
+          "url": "https://nypost.com/2026/12/14/us-news/citadel-securities-ceo-peng-zhao-urges-pols-to-address-asian-hate-after-jacky-liangs-murder-must-be-held-accountable/",
+          "by": "Zoe Hussain",
+          "format": "News · open-letter coverage",
+          "access": "Read the Post’s text and attributed excerpts. The company’s linked letter returned 403; the full letter and survey were not independently verified.",
+          "observation": "The article gives space to Zhao’s argument that people changing how they travel out of fear will not appear in crime totals. It reports his call for public goals on assaults and perceived safety. His argument concerns community impact, not proof of individual motive.",
+          "voices": "Zhao is identified as Citadel Securities CEO and a founding board member of the organization whose survey he cites. He says he never met Liang.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Open letter linked by the Post · access limited",
+              "url": "https://www.citadelsecurities.com/news-and-insights/peng-zhao/an-open-letter-from-peng-zhao-jacky-liang-and-i-came-to-america-with-the-same-dream/"
+            }
+          ]
+        },
+        {
+          "id": "nypost-liang-media-dispute",
+          "case": "liang",
+          "date": "2026-12-15",
+          "time": "2026-12-15T20:01:17-05:00",
+          "title": "Coverage dispute involving Don Lemon and an attorney",
+          "url": "https://nypost.com/2026/12/15/media/don-lemon-clashes-with-ny-attorney-on-lack-of-jacky-liang-coverage/",
+          "by": "CJ Womack, Fox News",
+          "format": "Media · Fox News Digital report carried by the Post",
+          "access": "Read the hosted text and the Dec 14 public X caption linked by it, not the recording. This is outside commentary on X and a syndicated article, not a Post interview or newsroom X post.",
+          "observation": "The X caption says Lemon cut off a challenge about coverage. The article reports the critic’s comparison and Lemon’s response, and notes Sharpton’s actual Dec 12 memorial appearance in Harlem. Neither a brief confrontation nor that appearance measures relative coverage.",
+          "voices": "Attorney and commentator Joe Sweeny made the allegation. Lemon was speaking on his own show, not for CNN. Sharpton’s representative disputed the criticism.",
+          "review": "syndicated",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Public commentary on X · Dec 14, not a newsroom account",
+              "url": "https://x.com/EndWokeness/status/2132501526220263509"
+            },
+            {
+              "label": "Fox News source credited by the Post",
+              "url": "https://www.foxnews.com/media/nyc-attorney-hits-back-don-lemon-after-clash-over-jacky-liang-coverage-rejects-maga-label"
+            },
+            {
+              "label": "WABC’s account of Sharpton, Meng and James in Harlem",
+              "url": "https://abc7ny.com/post/jacky-liang-day-nation-rallies-honor-slain-brooklyn-chef/20151887/"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -1080,7 +1400,7 @@
           "title": "National Jacky Liang Day brings rallies, vigils to NYC area, across U.S.",
           "url": "https://abc7ny.com/post/jacky-liang-day-nation-rallies-honor-slain-brooklyn-chef/20151887/",
           "format": "Local news · rally roundup",
-          "access": "Full updated article. Time is first publication, not the later event accounts or the clip. The muted samples come from the main 02:31 report credited to Crystal Cranmore, not the separate unity inset. The ratings concern the written report.",
+          "access": "Full updated article. Time is first publication, not the later event accounts or the clip. The muted samples come from the main 02:31 report credited to Crystal Cranmore, not the separate unity inset. The editorial notes concern the written report.",
           "sampled": true,
           "by": "Marcus Solis (WABC page credit)",
           "observation": "Moves from the Lower Manhattan march to Black–Asian solidarity in Harlem, the family vigil and other cities. The final paragraphs address a disputed allegation about one youth. The origin of each out-of-town passage is not separately labeled.",
@@ -1337,6 +1657,58 @@
           "platform": "YouTube",
           "dateBasis": "social",
           "reviewed": "2026-12-17"
+        },
+        {
+          "id": "abc7ny-liang-indictments",
+          "case": "liang",
+          "date": "2026-12-07",
+          "title": "Jacky Liang killing: Murder charges for 2 teens in Brooklyn attack",
+          "url": "https://abc7ny.com/post/youngest-suspect-jacky-liang-killing-appear-family-court-outrage-grows/20127441/",
+          "by": "Jaysha Patel",
+          "format": "WABC local news · charging update",
+          "access": "Read the Dec 7 updated text, not the embedded packages. The initial page time does not date the ruling.",
+          "observation": "The story distinguishes two murder cases, the third youth’s lesser allegations and requests to extend placement. It notes concern for Asian Americans, then attributes “not a hate crime” to police without a direct quote or date. WABC’s DA interview used a narrower, still-open evidence standard.",
+          "voices": "The family’s gratitude for visa help appears alongside criticism of the penalty. A police classification is not a finding by a prosecutor or court. The original police wording could not be independently confirmed.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "WABC’s Dec 4 DA interview",
+              "url": "https://abc7ny.com/story/brooklyn-chef-jacky-jie-cai-liang-dies-vicious-subway-attack-da-says/20118635/"
+            },
+            {
+              "label": "WABC’s follow-up with a placement qualification",
+              "url": "https://abc7ny.com/post/rallies-new-jersey-call-justice-jacky-liang/20159069/"
+            },
+            {
+              "label": "New York Family Court Act · extension procedure",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
+            }
+          ]
+        },
+        {
+          "id": "abc7ny-liang-leonia",
+          "case": "liang",
+          "date": "2026-12-13",
+          "title": "Rallies held for Jacky Liang; teen suspects due back in court Monday",
+          "url": "https://abc7ny.com/post/rallies-new-jersey-call-justice-jacky-liang/20159069/",
+          "by": "Sonia Rincón",
+          "format": "WABC local news · New Jersey rallies and hearing preview",
+          "access": "Written update and NBC transcript. Publication metadata: Dec 14 at 00:21 UTC, Dec 13 in New York. Updated Dec 14 ET. Not a second interview with the mayor.",
+          "observation": "The report pairs a Leonia participant’s fear for relatives and Princeton physicians’ calls for action with the family’s rejection of hate. Its discussion of the 18-month limit includes the mayor’s explicit qualification that placement can be extended.",
+          "voices": "The mayor’s remarks on long-standing community fears and extension of placement came from NBC. The article distinguishes what the cousin told WABC.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "NBC · Dec 13 interview transcript",
+              "url": "https://www.nbcnews.com/meet-the-press/transcripts/meet-press-december-13-2026-rcna614234"
+            },
+            {
+              "label": "Earlier WABC account of the family’s message",
+              "url": "https://abc7ny.com/post/brooklyn-march-subway-violence-follows-death-jacky-jie-cai-liang/20121248/"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -2086,6 +2458,30 @@
           "platform": "YouTube",
           "dateBasis": "social",
           "reviewed": "2026-12-17"
+        },
+        {
+          "id": "fox5ny-liang-release-vigil",
+          "case": "liang",
+          "date": "2026-12-17",
+          "title": "Family Court release and an Elmhurst vigil calling for change",
+          "url": "https://www.fox5ny.com/news/jacky-liang-death-case-15-year-old-suspect-to-be-released-from-custody",
+          "by": "Isabella Giardina",
+          "format": "FOX 5 New York · court and community update",
+          "access": "Read the updated text. The page displays 7:48 a.m. ET, before the hearing it reports; not used to time the ruling. No footage reviewed.",
+          "observation": "The article reports release to the mother, distinguishes the misdemeanor allegations from the other cases and uses the revised age of 15. It returns to the previous evening’s Queens vigil, the demand for law changes and a family funeral still to come.",
+          "voices": "Antwan Lewis is credited for local reporting. Councilmember Phil Wong spoke at the vigil. The former federal prosecutor on Newsroom Live earlier that day was a guest analyst, not the official deciding release.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Earlier FOX 5 guest discussion on flight risk",
+              "url": "https://www.youtube.com/watch?v=NyCfJiDJi-Y"
+            },
+            {
+              "label": "FOX 5’s Dec 5 rally report",
+              "url": "https://www.fox5ny.com/news/community-lawmakers-rally-justice-after-42-year-old-father-dies-brooklyn-subway-beating"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -2373,6 +2769,39 @@
           "platform": "YouTube",
           "dateBasis": "social",
           "reviewed": "2026-12-17"
+        },
+        {
+          "id": "pix11-liang-penalties",
+          "case": "liang",
+          "date": "2026-12-05",
+          "title": "Why defendants in the subway case could face different penalties",
+          "url": "https://pix11.com/news/crime/defendants-in-subway-murder-case-could-face-different-punishments/",
+          "by": "Derick Waller",
+          "format": "PIX11 local news · legal explainer",
+          "access": "Station text posted at 10:33 p.m. EST and updated one minute later. Access varied on recheck. Accompanying video not assessed.",
+          "observation": "The article notes the previously dropped attempted-murder allegation against one youth. After a guest explains the age bar to adult trial, the story calls 18 months the maximum for the youngest defendants. It does not distinguish initial placement, offense class and possible court-ordered extensions.",
+          "voices": "David Sarni, a retired NYPD detective and John Jay instructor, discussed age and accountability. The maximum-term sentence appears outside his quotation.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Family Court Act § 353.3(5) · initial placement by offense class",
+              "url": "https://codes.findlaw.com/ny/family-court-act/fct-sect-353-3/"
+            },
+            {
+              "label": "Family Court Act § 355.3 · extension procedure",
+              "url": "https://codes.findlaw.com/ny/family-court-act/fct-sect-355-3/"
+            },
+            {
+              "label": "PIX11’s later court article with timing correction",
+              "url": "https://pix11.com/news/crime/teen-charged-with-murder-in-connection-with-jacky-liangs-death/"
+            },
+            {
+              "label": "DA’s explanation of the charging decision to WABC",
+              "url": "https://abc7ny.com/story/brooklyn-chef-jacky-jie-cai-liang-dies-vicious-subway-attack-da-says/20118635/"
+            }
+          ],
+          "time": "2026-12-05T22:33-05:00"
         }
       ],
       "comparisons": [
@@ -2677,6 +3106,31 @@
           "platform": "YouTube",
           "dateBasis": "social",
           "reviewed": "2026-12-17"
+        },
+        {
+          "id": "news12brooklyn-liang-memorial",
+          "case": "liang",
+          "date": "2026-12-13",
+          "title": "Funeral arrangements underway for slain Brooklyn chef ‘Jacky’ Jie Cai Liang as community calls for safety",
+          "url": "https://brooklyn.news12.com/2026/12/13/funeral-arrangements-underway-for-slain-brooklyn-chef-jacky-jie-cai-liang-as-community-calls-for-safety/6MRldPNIlQHnuZpYuy1uwy",
+          "by": "Charlene Richards",
+          "format": "News 12 Brooklyn · memorial and neighborhood interviews",
+          "access": "Written local report and publication date. No playback; the displayed clock has no confirmed offset.",
+          "observation": "The report describes long shifts and dependence on late trains. It distinguishes the family’s expected funeral plans from the upcoming court proceedings and attributes the distinction between alleged escalation and the platform assault to city lawyers.",
+          "voices": "Zhuang describes immigrating without English. United Chinese Association chair Kyth Trieu asks for safety without division. The account also includes a neighbor, not just city officials.",
+          "visuals": "The article describes a portrait alongside other victims’ stories in English and Chinese at the station. This is a textual description, not independent frame analysis.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "News 12’s earlier family interview",
+              "url": "https://brooklyn.news12.com/2026/11/30/family-of-subway-assault-victim-calls-for-hate-crime-investigation-after-12-year-old-charged/74qIh9S7hUchAVQAyxmxKA"
+            },
+            {
+              "label": "Earlier safety roundtable brief",
+              "url": "https://brooklyn.news12.com/2026/12/09/mayor-mamdani-holds-safety-roundtable-with-aapi-leaders-less-than-week-after-brooklyn-chef-dies-from-subway-attack/yBCRXzLunGFM1Jrr9enz3"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -2980,6 +3434,40 @@
           "dateBasis": "social",
           "platform": "Instagram",
           "sampled": true
+        },
+        {
+          "id": "nbcnewyork-liang-upgrade",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T14:35:06-05:00",
+          "title": "Charges in chef’s NYC subway beating death upgraded to murder as outrage mounts",
+          "url": "https://www.nbcnewyork.com/news/local/charges-in-chefs-nyc-subway-beating-death-upgraded-to-murder-as-outrage-mounts/6580631/",
+          "by": "Jennifer Millman, Jessica Cunnington and Ethan Harp; NBC News contributions disclosed",
+          "format": "WNBC with NBC News contributions · court update",
+          "access": "Updated written account, not the original version or broadcast. Several passages recur in the Dec 8 joint patrol story and are not independent evidence.",
+          "observation": "Unlike the Dec 6 page’s assertion about all three current charges, this account notes the dropped attempted-murder allegation and subsequent misdemeanors for one youth. It also reports the family’s thanks for visa assistance and demands for a bias inquiry. The update is not labeled a correction.",
+          "voices": "The DA questioned deterrence. Defense counsel challenged conditions in secure detention. The report’s 18-month explanation lacks the extension detail supplied later by AP and local staff.",
+          "visuals": "The article explicitly warns that a circulating recording has a gap and does not show the complete encounter. No footage reviewed here.",
+          "review": "joint",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Dec 6 WNBC article · all three described together",
+              "url": "https://www.nbcnewyork.com/news/local/brooklyn-da-could-upgrade-charges-in-subway-death/6580328/"
+            },
+            {
+              "label": "Dec 4 police correction reported by the Post",
+              "url": "https://nypost.com/2026/12/04/us-news/nyc-chef-dies-from-vicious-subway-stomping-teens-expected-to-face-murder-charges/"
+            },
+            {
+              "label": "Dec 5 PIX11 report distinguishing the dropped charge",
+              "url": "https://pix11.com/news/crime/defendants-in-subway-murder-case-could-face-different-punishments/"
+            },
+            {
+              "label": "Dec 14 WNBC and AP court account",
+              "url": "https://www.nbcnewyork.com/news/local/jacky-liang-beating-suspects-court-monday/6584572/"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -3431,7 +3919,7 @@
           "url": "https://gothamist.com/news/17-year-old-arrested-in-brooklyn-subway-attack-that-left-a-man-on-life-support-nypd-says",
           "format": "Local news · second arrest",
           "by": "Brittany Kriegstein",
-          "access": "Public report dated Dec 1, 11:16 a.m. New York time. Verified as a timing source during the targeted post review, not added to the original rating sample.",
+          "access": "Public report dated Dec 1, 11:16 a.m. New York time. Verified for timing during the targeted post review, not reviewed as a full original for the index.",
           "observation": "The headline refers to an unnamed rider. The body identifies Liang through his family, dates the incident to Nov 25 and reports a second arrest while he was hospitalized. The role of another person was still unclear.",
           "voices": "Police provide the allegations and charges. The article attributes the medical and family account to Liang’s cousin.",
           "reports": {
@@ -3445,6 +3933,94 @@
               "url": "https://bsky.app/profile/gothamist.com/post/3n3mnsgmoxs2u"
             }
           ]
+        },
+        {
+          "id": "gothamist-liang-deployment",
+          "case": "liang",
+          "date": "2026-12-08",
+          "time": "2026-12-08T14:48:05-05:00",
+          "title": "Hochul sends more National Guard into subways as NYPD steps up presence after Liang attack",
+          "url": "https://gothamist.com/news/hochul-sends-more-national-guard-into-subways-as-nypd-steps-up-presence-after-liang-attack",
+          "by": "Catalina Gonella",
+          "format": "Local news · transit deployment and official response",
+          "access": "Full article and direct Dec 8 X posts from the identified reporter and mayor. Neither is treated as another outlet report.",
+          "observation": "Brittany Kriegstein’s X dispatch refers to two subway deaths; the mayor’s quote post singles out Liang. Gonella obtained an NYPD statement on 100 extra officers daily and flagged the unanswered question of whether the change followed Nov 25 or Dec 4. An announcement date is not a deployment date.",
+          "voices": "The governor’s additional Guard deployment is a separate decision. The report attributes figures to the relevant agencies rather than inferring their effectiveness.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Dec 8 · reporter Brittany Kriegstein on X, not the corporate account",
+              "url": "https://x.com/BKriegstein/status/2130330555497779335"
+            },
+            {
+              "label": "Dec 8 · mayor’s X response quoting that post",
+              "url": "https://x.com/NYCMayor/status/2130343247734243351"
+            },
+            {
+              "label": "Dec 9 · separate Gothamist safety analysis",
+              "url": "https://gothamist.com/news/fatal-attack-on-immigrant-chef-revives-concerns-around-rise-in-nyc-subway-violence"
+            }
+          ]
+        },
+        {
+          "id": "gothamist-liang-apology",
+          "case": "liang",
+          "date": "2026-12-09",
+          "time": "2026-12-09T17:23:00-05:00",
+          "title": "Mamdani apologizes for slow response to fatal beating of immigrant chef",
+          "url": "https://gothamist.com/news/mamdani-apologizes-for-response-to-fatal-beating-of-immigrant-chef",
+          "by": "Elizabeth Kim",
+          "format": "Local news · closed-door City Hall meeting",
+          "access": "Full written report, updated at 5:27 p.m. ET. Read the public posts; no independent access to the private meeting.",
+          "observation": "Three attendees told the newsroom about the apology. A mayoral spokesperson confirmed it and a commitment to regular meetings. The story separates public condemnation about a week after the assault from condolences and the family visit following death.",
+          "voices": "Jeehae Fischer described some hope. Jo-Ann Yoo described hurt, anger and fears for parents commuting home. The mayor’s explanation for waiting appears separately.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Dec 2 · mayor’s public acknowledgment on X",
+              "url": "https://x.com/NYCMayor/status/2128244404267995444"
+            },
+            {
+              "label": "Dec 4 ET · family visit and condolences on X",
+              "url": "https://x.com/NYCMayor/status/2129078068656456059"
+            },
+            {
+              "label": "Dec 10 · Post follow-up with critics",
+              "url": "https://nypost.com/2026/12/10/us-news/mamdani-apologizes-for-late-response-to-killing-of-jacky-liang-on-nyc-subway/"
+            }
+          ]
+        },
+        {
+          "id": "gothamist-liang-supervision",
+          "case": "liang",
+          "date": "2026-12-17",
+          "title": "Brooklyn judge OKs supervised release for girl charged in altercation with Liang Jiecai",
+          "url": "https://gothamist.com/news/judge-releases-girl-city-says-instigated-liang-jiecais-fatal-beating-to-home-confinement",
+          "by": "Charles Lane",
+          "format": "Local news · supervised release and separate court proceedings",
+          "access": "Read the article marked 4:20 p.m. and modified 5:55 p.m. ET, with both earlier social posts. No inference about when an individual sentence changed.",
+          "observation": "The initial card foregrounds an allegation attributed to the city. The updated headline foregrounds supervision. The text preserves the city’s and defense positions, specifies the separate charges and explains the difference between initial placement and possible extensions in another youth’s case.",
+          "voices": "The reporter says the judge did not explain her reasoning. The article does not substitute speculation for the closed-door discussion.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "4:26 p.m. · Gothamist link card",
+              "url": "https://bsky.app/profile/gothamist.com/post/3n4vg6wkkb724"
+            },
+            {
+              "label": "4:55 p.m. · Gothamist image post",
+              "url": "https://bsky.app/profile/gothamist.com/post/3n4vhtlwras2v"
+            },
+            {
+              "label": "New York law · extension procedure",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
+            }
+          ],
+          "time": "2026-12-17T16:20-05:00",
+          "change": "update"
         }
       ],
       "comparisons": [
@@ -3486,7 +4062,7 @@
       "name": "WNYC · New York Public Radio",
       "country": "US",
       "medium": "Radio",
-      "audit": "Checked NYC Now's index, first-published metadata and full Transcript tab, then WNYC's 2020 Ask the Mayor listing against the shared newsroom's transcript. The Milwaukee results checked were national NPR material, not verified local interviews. No matching Brian Lehrer interview on Liang was verified. No listening or video review.",
+      "audit": "The Dec 8 Brian Lehrer Show and Dec 9 NYC Now are distinct programs. We checked WNYC’s public rush transcripts, not audio or tone. The earlier date comes from the program page, not a broadcast clock. WNYC and Gothamist share a newsroom. The Milwaukee results located were national NPR material.",
       "items": [
         {
           "id": "wnyc-liang-nycnow",
@@ -3557,6 +4133,50 @@
               "url": "https://gothamist.com/news/heres-full-transcript-mayor-de-blasio-brian-lehrer-show"
             }
           ]
+        },
+        {
+          "id": "wnyc-liang-lehrer-li",
+          "case": "liang",
+          "date": "2026-12-08",
+          "time": "2026-12-08T12:46:12-05:00",
+          "title": "Jacky Liang’s Subway Death and Race in Violent Crime",
+          "url": "https://wnyc.org/browse/shows/episode/simplecast/cf2b433b-67a1-4823-a663-27747ab6f25a",
+          "by": "The Brian Lehrer Show · WNYC",
+          "format": "Local radio · original interview, rally excerpts and call-in",
+          "access": "Full WNYC rush transcript for the 44-minute segment, not an audio review. Time is the episode’s first-publication metadata, not a broadcast start. Transcript cues, not timecodes.",
+          "observation": "Lehrer opens with Liang’s work and family and reads the plea against revenge. He asks why Asian experience matters to a universal safety concern, then airs Zhuang, asks what City Hall should do and probes a reported language barrier. Li discusses fear, train frequency, school supports and service access.",
+          "voices": "AALDEF’s Bethany Li is the guest. Family attorney Jennifer Wu is heard in a credited Fox News excerpt; Esther Lee is a rally speaker. Callers dispute whether bias was discounted and how to improve safety. The host reads opposing texts and asks Li directly about additional patrols.",
+          "words": "After the Wu excerpt, Lehrer clarifies that a bias charge remained open. He asks if the law is too narrow but does not give its wording: § 485.05 says “in whole or in substantial part,” not the excerpt’s “sole or the predominant” formulation. After the break he correctly describes the first placement as up to 18 months.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Penal Law § 485.05(1)–(2) · statutory wording, not a finding about this case",
+              "url": "https://codes.findlaw.com/ny/penal-law/pen-sect-485-05/"
+            },
+            {
+              "label": "Family Court Act § 353.3(5) · initial placement",
+              "url": "https://codes.findlaw.com/ny/family-court-act/fct-sect-353-3/"
+            },
+            {
+              "label": "Family Court Act § 355.3 · possible extension",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
+            },
+            {
+              "label": "NYC Now · distinct Dec 9 reporting interview",
+              "url": "https://wnyc.org/browse/shows/episode/simplecast/84372821-e349-4366-8888-a70bad49f286"
+            },
+            {
+              "label": "New York Post’s Dec 8 account of this appearance",
+              "url": "https://nypost.com/2026/12/08/us-news/bethany-li-opposes-more-cops-in-nyc-subways-after-jacky-liangs-murder/"
+            }
+          ],
+          "material": "audio",
+          "dateBasis": "program",
+          "reports": {
+            "attack": "2026-12-08",
+            "death": "2026-12-08"
+          }
         }
       ],
       "comparisons": [
@@ -4127,6 +4747,38 @@
           "observation": "Uses Floyd's killing to introduce historical policing cases, neighborhood stop data and immigrant organizing. Its advocacy-inflected conclusion is not a straight-news baseline for Liang.",
           "voices": "Equality for Flatbush organizer Emily Batista and immigration lawyer Sophia Gurule, with NYCLU and community data.",
           "visuals": "Captions anchor earlier New York cases, not current demonstration footage."
+        },
+        {
+          "id": "documented-liang-day",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T19:16:51-05:00",
+          "title": "New Yorkers Flood the Streets for ‘Jacky Liang Day’",
+          "url": "https://documentedny.com/2026/12/14/jacky-liang-new-york-rally-march/",
+          "by": "Demi Guo",
+          "format": "Local news · reporting and photo essay",
+          "access": "Full article, captions and correction in the version modified Dec 16. Reported events were Dec 12. Not an independent count of attendees. Access varied on recheck.",
+          "observation": "The story moves from a mural to reform demands and complaints about politicians appropriating the cause, then to the family’s wish for a memorial centered on remembrance. It corrects the distinction between the main organizer and a physicians’ group that participated and spoke.",
+          "voices": "Artist André Trenier stresses a shared commute. Organizer Jane Hu says community fears were ignored. One participant criticizes both political camps. Cousin Jimmy Wu closes the account with a call for unity.",
+          "words": "The article describes a series of killings as “targeting Chinese immigrants.” The report establishes that these victims were Chinese immigrants, not that all were selected because of that identity. Its earlier court article distinguishes community concern from proof of motive.",
+          "visuals": "Reporter-credited captions identify the mural and the march from Foley Square; the text describes handwritten ribbons. No unreviewed images used to infer sentiment.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Documented’s Dec 8 court report",
+              "url": "https://documentedny.com/2026/12/08/upgraded-murder-charges-subway-attack/"
+            },
+            {
+              "label": "Documented’s Dec 7 march report",
+              "url": "https://documentedny.com/2026/12/07/jacky-jie-cai-liang-protest/"
+            },
+            {
+              "label": "Sing Tao USA’s account of the mural",
+              "url": "https://www.singtaousa.com/2026/12/11/news/usa/andre-trenier-paints-liang-jie-cai/"
+            }
+          ],
+          "change": "correction"
         }
       ],
       "comparisons": [
@@ -4591,6 +5243,14 @@
             {
               "label": "Sing Tao’s earlier account (Chinese)",
               "url": "https://www.singtaousa.com/2026/12/06/news/usa/mamdani-criticized-asian-safety/"
+            },
+            {
+              "label": "Mayor’s Dec 2 post on the attack · marked edited",
+              "url": "https://x.com/NYCMayor/status/2128244404267995444"
+            },
+            {
+              "label": "Mayor’s Dec 4 condolences",
+              "url": "https://x.com/NYCMayor/status/2129078068656456059"
             }
           ]
         },
@@ -4794,6 +5454,30 @@
           "platform": "YouTube",
           "dateBasis": "social",
           "reviewed": "2026-12-17"
+        },
+        {
+          "id": "singtaousa-liang-mural",
+          "case": "liang",
+          "date": "2026-12-11",
+          "title": "Artist paints Liang’s portrait; a Chinese passerby embraces him in thanks",
+          "url": "https://www.singtaousa.com/2026/12/11/news/usa/andre-trenier-paints-liang-jie-cai/",
+          "by": "Sing Tao Daily USA · no individual byline visible in the written report",
+          "format": "New York feature · Chinese-language report, translated label",
+          "access": "Full Chinese text and caption, modified Dec 12 Pacific. The related video post is a promotion of the same story, not independent corroboration. No video review.",
+          "observation": "The report describes the portrait on the newspaper’s own building. Trenier explains his bilingual description of Liang as a son, husband, father and chef and his worry about his own son’s commute. A student connects the work to her experience of going unseen.",
+          "voices": "The artist and a passerby object to divisive coverage distracting from Liang as a person. These are their assessments, not proof of what another outlet intended.",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "links": [
+            {
+              "label": "Sing Tao TV · related Dec 11 post",
+              "url": "https://www.youtube.com/watch?v=eHzZCuNEt2Q"
+            },
+            {
+              "label": "Documented · report from the unveiling",
+              "url": "https://documentedny.com/2026/12/14/jacky-liang-new-york-rally-march/"
+            }
+          ]
         }
       ],
       "comparisons": [

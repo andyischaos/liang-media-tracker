@@ -1,0 +1,592 @@
+{
+  "outlet": "nyt",
+  "peer": "nypost",
+  "from": "2026-11-25",
+  "through": "2026-12-18",
+  "finding": "The Post gave the case more visible print placement. The Times covered it inside. We count the Times’ low front-page priority once, not as a separate omission every day.",
+  "placement": "The Dec 14 vigil story was at the bottom of A20, the last A page. The Dec 9 comparison with Tokyo led International on A10. Dec 13’s page 15 was in the first half of a 34-page section. The Arts report was on C3, page 37 of the file.",
+  "frontMethod": "We inspected each New York A1 image and searched its text for names and terms including subway, chef, attack and Brooklyn. Nov 28 concerned transit funding. The Dec 6 reference to page 22 was for Fort Hood. Dec 7’s Brooklyn story concerned a building collapse. For the Post we followed the featured front-cover story link, not every small teaser. A tabloid cover and a broadsheet front page are different formats.",
+  "insideMethod": "We searched computer-read text from 1,110 inside pages, including names, descriptions of unnamed riders, locations, court, protest and byline terms. We checked the page labels and layout visually on all 14 matching pages. We count separately bylined news stories where they start, not subheadings, pictures, corrections, passing mentions, opinion or letters.",
+  "edition": "The scans are reader uploads with an N code by the matched page numbers. We could not confirm the market, print run or completeness. National and International are section headings, not edition names. Sunday’s first section uses bare numbers. File page numbers start at 1; the viewer’s links start at 0.",
+  "limits": "The Times print index was restricted. Text recognition can miss stories. These issue copies do not establish what every subscriber saw or what appeared online. Paper and website dates can differ. Related reports are context, not necessarily identical versions or additional stories.",
+  "issues": [
+    {
+      "date": "2026-11-25",
+      "inside": {
+        "status": "no-match",
+        "url": "https://archive.org/details/the-new-york-times-november-25-2026",
+        "note": "Issue dated the day of the evening attack, not a missed post-event day."
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/11/26/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/november-26-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "no-match",
+        "url": "https://archive.org/details/the-new-york-times-november-26-2026"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/11/27/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/november-27-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "no-match",
+        "url": "https://archive.org/details/the-new-york-times-november-27-2026"
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/11/28/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/november-28-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "no-match",
+        "url": "https://archive.org/details/the-new-york-times-november-28-2026"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/11/29/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/november-29-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "no-match",
+        "url": "https://archive.org/details/the-new-york-times-november-29-2026"
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/11/30/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/november-30-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "unavailable"
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/01/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-1-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "no-match",
+        "url": "https://archive.org/details/the-new-york-times-december-1-2026"
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/02/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-2-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "no-match",
+        "url": "https://archive.org/details/the-new-york-times-december-2-2026"
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/03/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-3-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "unavailable"
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/04/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-4-2026/",
+        "coverTopic": "The attack, before the death announcement"
+      },
+      "inside": {
+        "status": "no-match",
+        "url": "https://archive.org/details/the-new-york-times-december-4-2026"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/05/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-5-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "no-match",
+        "url": "https://archive.org/details/the-new-york-times-december-5-2026"
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/06/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-6-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "located",
+        "pages": [
+          {
+            "folio": "22",
+            "section": "National",
+            "pdfPage": 22,
+            "firstSectionPages": 30,
+            "url": "https://archive.org/details/the-new-york-times-december-6-2026/page/n21/mode/1up",
+            "items": [
+              {
+                "headline": "Man Dies a Week After a Brutal Beating in a Subway Station",
+                "by": "Miles G. Cohen",
+                "role": "news",
+                "position": "top",
+                "note": "Wide, five-column start with a station image and portrait. First matched print story in the available copies.",
+                "relatedId": "nyt-liang-death"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/07/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-7-2026/",
+        "coverTopic": "Criticism of a representative’s response"
+      },
+      "inside": {
+        "status": "no-match",
+        "url": "https://archive.org/details/the-new-york-times-december-7-2026"
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/08/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-8-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "located",
+        "pages": [
+          {
+            "folio": "A19",
+            "section": "National",
+            "pdfPage": 19,
+            "firstSectionPages": 24,
+            "url": "https://archive.org/details/the-new-york-times-december-8-2026/page/n18/mode/1up",
+            "items": [
+              {
+                "headline": "Fatal Subway Beating Deepens Fears",
+                "by": "Miles G. Cohen and Chelsia Rose Marcius",
+                "role": "news",
+                "position": "top",
+                "note": "Three columns at upper right, with a march photograph. Matches the signed riders report, not another independent story.",
+                "relatedId": "nyt-liang-riders"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/09/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-9-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "located",
+        "pages": [
+          {
+            "folio": "A10",
+            "section": "International",
+            "pdfPage": 10,
+            "firstSectionPages": 24,
+            "url": "https://archive.org/details/the-new-york-times-december-9-2026/page/n9/mode/1up",
+            "items": [
+              {
+                "headline": "Two Deadly Attacks, Two Different Responses From Beijing",
+                "by": "David Pierson and Berry Wang",
+                "role": "news",
+                "position": "top",
+                "note": "Five-column lead with photograph. Opens on Brooklyn and compares Beijing’s responses to the Brooklyn and Tokyo cases. Substantive shared focus, not a passing mention.",
+                "relatedId": "nyt-liang-beijing"
+              }
+            ]
+          },
+          {
+            "folio": "A20",
+            "section": "National",
+            "pdfPage": 20,
+            "firstSectionPages": 24,
+            "url": "https://archive.org/details/the-new-york-times-december-9-2026/page/n19/mode/1up",
+            "items": [
+              {
+                "headline": "More Law Enforcement Being Deployed to Patrol New York City Subways",
+                "by": "Ashley Southall",
+                "role": "news",
+                "position": "top",
+                "note": "Standalone policy report above the weather tables. Discusses Liang and another subway death. The inspected copy already says the deployment was since Nov. 25.",
+                "relatedId": "nyt-liang-social-patrols"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/10/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-10-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "located",
+        "pages": [
+          {
+            "folio": "A2",
+            "section": "Inside The Times",
+            "pdfPage": 2,
+            "firstSectionPages": 24,
+            "url": "https://archive.org/details/nyt-1012/page/n1/mode/1up",
+            "items": [
+              {
+                "headline": "Corrections",
+                "role": "correction",
+                "position": "lower left",
+                "note": "National notice: additional officers were sent after Nov. 25, not Dec. 4. Refers to Wednesday’s subway patrol story, not to Liang by name. The page warns corrections may not apply to every printing."
+              }
+            ]
+          },
+          {
+            "folio": "A16",
+            "section": "National",
+            "pdfPage": 16,
+            "firstSectionPages": 24,
+            "url": "https://archive.org/details/nyt-1012/page/n15/mode/1up",
+            "items": [
+              {
+                "headline": "Mayor Apologizes to Asian American Leaders Over Response to Fatal Attack",
+                "by": "Jeffery C. Mays and Emma G. Fitzsimmons",
+                "role": "news",
+                "position": "top",
+                "note": "Full-width headline and separate byline on the mayor’s response.",
+                "relatedId": "nyt-liang-mayor"
+              },
+              {
+                "headline": "Subway Beating Reignites a Sense of Dread Among New York’s Asian Americans",
+                "by": "Emma G. Fitzsimmons",
+                "role": "news",
+                "position": "middle",
+                "note": "Second full-width start with a large protest photograph. A Dec. 12 letter explicitly cites this print headline and date.",
+                "relatedId": "nyt-liang-fears"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/11/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-11-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "unavailable",
+        "references": [
+          {
+            "url": "https://archive.org/details/the-new-york-times-december-12-2026/page/n22/mode/1up",
+            "note": "Cited explicitly as a Dec. 11 news article in the second letter on Dec. 12 A23. The underlying print page was not available."
+          },
+          {
+            "url": "https://archive.org/details/the-new-york-times-december-15-2026/page/n1/mode/1up",
+            "note": "The Dec. 15 National correction identifies a Friday article on juvenile justice and Liang. The full print heading and page are unknown. A related US web article is dated Dec. 10, not evidence of its folio.",
+            "relatedId": "nyt-liang-juvenile-law"
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/12/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-12-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "located",
+        "pages": [
+          {
+            "folio": "A7",
+            "section": "International",
+            "pdfPage": 7,
+            "firstSectionPages": 24,
+            "url": "https://archive.org/details/the-new-york-times-december-12-2026/page/n6/mode/1up",
+            "items": [
+              {
+                "headline": "Xi’s Strategy: Stay Close With Trump to Stave Off D.C.’s China Hawks",
+                "by": "David Pierson and Berry Wang",
+                "role": "passing mention",
+                "position": "within top article",
+                "note": "The diplomacy story briefly discusses travel arrangements for Liang’s relatives. No separate Liang heading or story here."
+              }
+            ]
+          },
+          {
+            "folio": "A23",
+            "section": "Opinion",
+            "pdfPage": 23,
+            "firstSectionPages": 24,
+            "url": "https://archive.org/details/the-new-york-times-december-12-2026/page/n22/mode/1up",
+            "items": [
+              {
+                "headline": "What the Eulogies Miss About Jacky Liang",
+                "by": "Qian Julie Wang",
+                "role": "signed opinion",
+                "position": "top left",
+                "note": "Lead essay and photograph; not staff news.",
+                "relatedId": "nyt-liang-wang"
+              },
+              {
+                "headline": "The Subway Killing, and Asians’ Fears",
+                "role": "letters",
+                "position": "top right",
+                "note": "A separate two-column panel of three reader letters. The second cites a Dec. 11 news article by title, not page.",
+                "relatedId": "nyt-liang-social-letters"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/13/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-13-2026/",
+        "coverTopic": "Debate about the potential penalty"
+      },
+      "inside": {
+        "status": "located",
+        "pages": [
+          {
+            "folio": "15",
+            "section": "National",
+            "pdfPage": 15,
+            "firstSectionPages": 34,
+            "url": "https://archive.org/details/the-new-york-times-december-13-2026/page/n14/mode/1up",
+            "items": [
+              {
+                "headline": "Fatal Subway Attack on Chef Reverberates as Girl Charged Is Still Held",
+                "by": "Maia Coleman, Nate Schweber, Wesley Parnell and Andrea Barnes",
+                "role": "news",
+                "position": "top",
+                "note": "One combined court and public-response report with three photos, including a large vigil image. In the first half of the 34-page Sunday news section. Not two report starts."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/14/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-14-2026/",
+        "coverTopic": "The mayor’s responses to Liang and Milwaukee"
+      },
+      "inside": {
+        "status": "located",
+        "pages": [
+          {
+            "folio": "A20",
+            "section": "National",
+            "pdfPage": 20,
+            "firstSectionPages": 20,
+            "url": "https://archive.org/details/nyt-1412/page/n19/mode/1up",
+            "items": [
+              {
+                "headline": "Vigil for Beating Victim Draws Hundreds With Candles, Signs and Flowers in Brooklyn",
+                "by": "Maia Coleman and Andrea Barnes",
+                "role": "news",
+                "position": "bottom",
+                "note": "Full-width, separately bylined report with a photo at the bottom of the last A page. A clear example of late placement.",
+                "relatedId": "nyt-liang-vigil"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/15/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-15-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "located",
+        "pages": [
+          {
+            "folio": "A2",
+            "section": "Inside The Times",
+            "pdfPage": 2,
+            "firstSectionPages": 22,
+            "url": "https://archive.org/details/the-new-york-times-december-15-2026/page/n1/mode/1up",
+            "items": [
+              {
+                "headline": "Corrections",
+                "role": "correction",
+                "position": "lower left",
+                "note": "National notice on Friday’s juvenile-justice article: “It is Jacky, not Jackie.” No page given for that story. Not a new A2 news report."
+              }
+            ]
+          },
+          {
+            "folio": "A19",
+            "section": "National",
+            "pdfPage": 19,
+            "firstSectionPages": 22,
+            "url": "https://archive.org/details/the-new-york-times-december-15-2026/page/n18/mode/1up",
+            "items": [
+              {
+                "headline": "17-Year-Old to Be Tried as Adult if Case in Subway Attack Goes to Trial",
+                "by": "Chelsia Rose Marcius, Maria Cramer, Nate Schweber and Miles G. Cohen",
+                "role": "news",
+                "position": "top",
+                "note": "Full-width lead with large memorial image. The not-guilty plea is in a subheading, not a second article.",
+                "relatedId": "nyt-liang-plea"
+              }
+            ]
+          },
+          {
+            "folio": "C3",
+            "section": "Arts",
+            "pdfPage": 37,
+            "firstSectionPages": 22,
+            "url": "https://archive.org/details/the-new-york-times-december-15-2026/page/n36/mode/1up",
+            "items": [
+              {
+                "headline": "Azealia Banks’s Concert Pulled Over Racist Posts",
+                "by": "Anna Kodé and Derrick Bryson Taylor",
+                "role": "news",
+                "position": "top",
+                "note": "Standalone two-column Arts report at upper left about the reaction to posts about Liang. Third page of C, not the third page of the issue.",
+                "relatedId": "nyt-liang-cancellation"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/16/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-16-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "located",
+        "pages": [
+          {
+            "folio": "A15",
+            "section": "National",
+            "pdfPage": 15,
+            "firstSectionPages": 20,
+            "url": "https://archive.org/details/the-new-york-times-december-16-2026/page/n14/mode/1up",
+            "items": [
+              {
+                "headline": "After Subway Killing, Hochul Orders More Harder-to-Skip Fare Gates",
+                "by": "Stefanos Chen",
+                "role": "news",
+                "position": "top",
+                "note": "Full-width policy lead with photographs, connecting the fare-gate expansion to Liang’s case.",
+                "relatedId": "nyt-liang-gates"
+              },
+              {
+                "headline": "Racial Tensions Surface After the Murder of Liang",
+                "by": "Ashley Southall and Kaja Andric",
+                "role": "news",
+                "position": "lower left",
+                "note": "Separately bylined companion report. Its deck contrasts online stereotyping with a lack of hate-crime evidence. Not just a caption or an index pointer.",
+                "relatedId": "nyt-liang-tensions"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/17/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-17-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "no-match",
+        "url": "https://archive.org/details/the-new-york-times-december-17-2026"
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/18/nytfrontpage/scan.pdf",
+        "a1Match": false,
+        "cover": "https://nypost.com/cover/december-18-2026/",
+        "coverTopic": null
+      },
+      "inside": {
+        "status": "unavailable"
+      }
+    }
+  ]
+}

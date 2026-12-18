@@ -1,7 +1,7 @@
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { uniqueSourceCount } from "./model.mjs";
+import { compile, indexMethod, uniqueSourceCount } from "./model.mjs";
 import { render } from "./pages.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -10,16 +10,24 @@ const output = join(root, "dist", "liang-media-tracker");
 const read = file => JSON.parse(readFileSync(join(data, file), "utf8"));
 const { subjects, references, reactions } = read("audience.json");
 const edition = read("edition.json");
-const review = edition.supplement ? { ...read("claims.json"), eveningMatrix: read("evenings.json") } : {};
-const input = { ...edition, ...review, outlets: [], subjects, references, reactions };
+const review = edition.supplement ? {
+  ...read("claims.json"), eveningMatrix: read("evenings.json"), printReview: read("print.json"),
+} : {};
+const { reviews } = read("reviews.json");
+const input = { ...edition, indexMethod, reviews, ...review, outlets: [], subjects, references, reactions };
 for (const name of readdirSync(data).sort()) {
-  if (!name.endsWith(".json") || ["edition.json", "audience.json", "claims.json", "evenings.json"].includes(name)) continue;
+  if (!name.endsWith(".json") || ["edition.json", "audience.json", "claims.json", "evenings.json", "print.json", "reviews.json"].includes(name)) continue;
   const packet = read(name);
   if (!Array.isArray(packet.outlets)) throw new Error(`${name}: expected an outlets array`);
   input.outlets.push(...packet.outlets);
 }
 
-const pages = render(input);
+const compiled = compile(input);
+const pages = render(input, compiled);
+const indexResults = compiled.records.map(({ id, index }) => ({
+  id, fullReports: index.count, reportIds: index.reports.map(item => item.id),
+  base: index.base, findingCount: index.findings.length, ceiling: index.ceiling, grade: index.value,
+}));
 const items = input.outlets.flatMap(record => record.items);
 const liang = items.filter(item => item.case === "liang");
 if (!liang.length) throw new Error("No Liang reporting to publish");
@@ -34,5 +42,5 @@ for (const [file, content] of pages) {
 for (const file of ["style.css", "filters.js", "mark.svg", "press.svg"]) {
   copyFileSync(join(root, "public", file), join(output, file));
 }
-writeFileSync(join(output, "data.json"), JSON.stringify(input, null, 2) + "\n");
+writeFileSync(join(output, "data.json"), JSON.stringify({ ...input, indexResults }, null, 2) + "\n");
 console.log(`${pages.size} pages, ${input.outlets.length} outlets, ${uniqueSourceCount(items)} unique news sources, ${liang.length} Liang items, ${items.length - liang.length} comparator items, ${input.reactions.length} reactions`);

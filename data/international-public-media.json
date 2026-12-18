@@ -837,6 +837,47 @@
           "by": "Wang Wenwen, based on an interview with Fudan University professor Wei Zongyou",
           "observation": "Links protests to racial disparities, pandemic hardship and political leadership. Contrasts presidential responses over time.",
           "visuals": "Xinhua photograph of a Washington protest on May 30."
+        },
+        {
+          "id": "global-times-liang-representation",
+          "case": "liang",
+          "date": "2026-12-08",
+          "title": "Fatal attack on Chinese chef in NYC exposes challenges facing Chinese Americans in safeguarding rights, social divisions in US: expert",
+          "url": "https://www.globaltimes.cn/page/202612/1375864.shtml",
+          "by": "Li Yu and Zhang Ruiqi",
+          "format": "China / Society · reporting and expert interview",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-08",
+            "death": "2026-12-08"
+          },
+          "access": "Public English report. Posted and updated Dec 8; the displayed clock has no explicit zone. The Dec 9 People.cn version is a pickup.",
+          "observation": "The story covers the different charges, dates the fundraising total and explains the intended help for Liang’s family. It gives an 18-month figure without the extension provision. The case chronology draws on Xinhua.",
+          "voices": "Fudan professor Shen Yi told the Global Times that political representation affects how grievances are heard. The newsroom attributes this theory but does not establish a causal link to the attack or test it with local organizers here.",
+          "links": [
+            {
+              "label": "People.cn republication",
+              "url": "https://en.people.cn/n3/2026/1209/c90000-20527436.html"
+            },
+            {
+              "label": "NY Family Court Act on extensions",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
+            }
+          ]
+        },
+        {
+          "id": "global-times-liang-youth-viewpoint",
+          "case": "liang",
+          "date": "2026-12-08",
+          "title": "Why is youth violence getting worse in the US?",
+          "url": "https://www.globaltimes.cn/page/202612/1375862.shtml",
+          "by": "Wang Congyue",
+          "format": "Opinion / Viewpoint · signed commentary",
+          "review": "opinion",
+          "reviewed": "2026-12-17",
+          "access": "Public opinion page and author identification. Updated Dec 8. Not a second interview or independent case investigation.",
+          "observation": "The author uses Liang’s death to argue about social division, family support, juvenile policy and online influences. The headline assumes a worsening trend. Neither the essay nor the case by itself establishes a national trend or the motive here."
         }
       ],
       "comparisons": [
@@ -1209,6 +1250,56 @@
           "by": "刘亚南 (新华社 / Xinhua)",
           "observation": "Headline describes the incident and place; police targeting assessment is called preliminary in the text.",
           "dateBasis": "pickup"
+        },
+        {
+          "id": "peoples-daily-online-liang-ministry-video",
+          "case": "liang",
+          "date": "2026-12-07",
+          "title": "中国公民梁杰财在纽约遇袭身亡 外交部回应",
+          "url": "https://tv.people.com.cn/n1/2026/1207/c431206-40847187.html",
+          "by": "人民网-人民视频",
+          "format": "People’s Video · Chinese-language listing",
+          "review": "partial",
+          "reviewed": "2026-12-17",
+          "access": "Publisher page, Dec 7 date and section only. The page did not expose a transcript in the accessible text; the footage was not reviewed.",
+          "observation": "The headline identifies Liang by name and reports a foreign ministry response to the fatal attack in New York. It does not establish what a spokesperson said or how an interviewer responded."
+        },
+        {
+          "id": "peoples-daily-online-liang-representation-gt",
+          "case": "liang",
+          "date": "2026-12-09",
+          "title": "Fatal attack on Chinese chef in NYC exposes challenges facing Chinese Americans in safeguarding rights, social divisions in US: expert",
+          "url": "https://en.people.cn/n3/2026/1209/c90000-20527436.html",
+          "by": "Li Yu and Zhang Ruiqi, Global Times",
+          "format": "English edition · Global Times republication",
+          "review": "syndicated",
+          "dateBasis": "pickup",
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-09",
+            "death": "2026-12-09"
+          },
+          "access": "Public People.cn page with an explicit Global Times byline; compared with the Dec 8 original.",
+          "observation": "The republished coverage carries the earlier article’s family-fundraising details and electoral-representation interpretation. The interview with Shen Yi belongs to the Global Times, not a second local reporter.",
+          "links": [
+            {
+              "label": "Dec 8 Global Times original",
+              "url": "https://www.globaltimes.cn/page/202612/1375864.shtml"
+            }
+          ]
+        },
+        {
+          "id": "peoples-daily-online-liang-human-rights",
+          "case": "liang",
+          "date": "2026-12-10",
+          "title": "Clued-in | The beacon and the beating: Human rights, American style",
+          "url": "https://en.people.cn/n3/2026/1210/c90000-20528100.html",
+          "by": "Chi Zao, People’s Daily Online",
+          "format": "Clued-in · signed commentary",
+          "review": "opinion",
+          "reviewed": "2026-12-17",
+          "access": "Published argument and byline read on People.cn. No assessment of associated visuals.",
+          "observation": "The author links the attack and Dec 5 demonstrations to an argument about US human-rights rhetoric. This is a political interpretation, not independent evidence of the assailants’ motive or US media treatment."
         }
       ],
       "comparisons": [
@@ -2332,6 +2423,53 @@
           "reviewed": "2026-12-17",
           "platform": "Bluesky",
           "dateBasis": "social"
+        },
+        {
+          "id": "global-news-liang-vigils-tv",
+          "case": "liang",
+          "date": "2026-12-12",
+          "time": "2026-12-12T18:05:25-05:00",
+          "title": "‘We all want to get home safely’: Thousands across Canada honour Jacky Liang",
+          "url": "https://globalnews.ca/video/12190510/we-all-want-to-get-home-safely-thousands-across-canada-honour-jacky-liang/",
+          "by": "Toni De Guzman",
+          "format": "Global News · television clip listing, 2:42",
+          "review": "partial",
+          "dateBasis": "upload",
+          "reviewed": "2026-12-17",
+          "access": "Publisher upload metadata and synopsis only. The title is not proof of which speaker said those words, or of the televised running order.",
+          "observation": "The video title emphasizes getting home safely and the synopsis identifies the immigrant experience. The written report emphasizes speaking up. These related presentations of the same gatherings are not separate qualifying works.",
+          "links": [
+            {
+              "label": "Canadian vigils in the written report",
+              "url": "https://globalnews.ca/news/12190474/jacky-liang-death-canada-vigils/"
+            }
+          ]
+        },
+        {
+          "id": "global-news-liang-preview-ap",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T08:53:50-05:00",
+          "title": "17-year-old faces arraignment on murder charges in fatal NYC subway beating",
+          "url": "https://globalnews.ca/news/12191538/liang-jiecai-subway-beating-murder-suspect-nyc/",
+          "by": "Philip Marcelo, Associated Press",
+          "format": "Digital · AP arraignment preview",
+          "review": "syndicated",
+          "dateBasis": "pickup",
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-14",
+            "death": "2026-12-14"
+          },
+          "access": "Article and current video labels. The page was updated at 5:36 p.m. ET. The morning social card is not proof of the later player’s original placement.",
+          "observation": "The AP text previews arraignment, distinguishes alleged roles and reports the girl’s misdemeanor charges, not participation in the fatal assault. It includes the vigil, family travel and Liang’s work.",
+          "visuals": "The later page displays an adult-court decision in a 1:54 clip title. The text retains the morning preview. No playback inferred.",
+          "links": [
+            {
+              "label": "Morning Global News post",
+              "url": "https://bsky.app/profile/globalnews.ca/post/3n4n4i7j7tc2p"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -2432,6 +2570,32 @@
           "by": "Steve Megargee, Scott Bauer and Alanna Durkin Richer (Associated Press)",
           "observation": "Updated headline attributes the targeting assessment to police. The lead identifies the victim through a community organization; the URL still reflects earlier uncertainty.",
           "dateBasis": "pickup"
+        },
+        {
+          "id": "citynews-toronto-liang-rallies-ap",
+          "case": "liang",
+          "date": "2026-12-12",
+          "time": "2026-12-12T12:30:19-05:00",
+          "title": "Nationwide rallies honor Chinese immigrant killed by youths in NYC subway attack",
+          "url": "https://toronto.citynews.ca/2026/12/12/nationwide-rallies-honor-chinese-immigrant-killed-by-youths-in-brutal-nyc-subway-attack/",
+          "by": "Philip Marcelo and Michael Casey, Associated Press",
+          "format": "Digital · US rally roundup carried in Canada",
+          "review": "syndicated",
+          "dateBasis": "pickup",
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-12",
+            "death": "2026-12-12"
+          },
+          "access": "Public AP report on CityNews, updated Dec 12 at 9:20 p.m. ET. Access varied on recheck. Distinct from the local Toronto report, not a second CityNews original.",
+          "observation": "The story covers a station vigil, signs in Los Angeles, a 42-second silence and marchers in Boston. It records demands for accountability as well as the family resemblance participants saw in Liang.",
+          "voices": "A Boston tutor and Mayor Michelle Wu are among the voices in AP’s story, not guests on the local Toronto program.",
+          "links": [
+            {
+              "label": "CityNews Toronto’s own local reporting",
+              "url": "https://toronto.citynews.ca/2026/12/12/hundreds-gather-in-toronto-to-remember-jacky-liang-chinese-chef-killed-in-new-york-subway-attack/"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -3085,6 +3249,61 @@
           "reviewed": "2026-12-17",
           "platform": "TikTok",
           "dateBasis": "social"
+        },
+        {
+          "id": "al-jazeera-liang-cctv",
+          "case": "liang",
+          "date": "2026-12-15",
+          "time": "2026-12-15T20:53:54+00:00",
+          "title": "CCTV footage of teen suspects before fatal attack on Chinese immigrant",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/15/cctv-footage-of-teen-suspects-on-subway-before-fatal-attack-on-chinese-immi",
+          "format": "NewsFeed · video listing, 1:20",
+          "review": "partial",
+          "dateBasis": "upload",
+          "reviewed": "2026-12-17",
+          "access": "Public title, upload time, description and runtime. The Dec 16 UTC TikTok text matches the synopsis. No transcript or independent assessment of the cut.",
+          "observation": "The description identifies the footage as preceding the attack, not a full record, and gives both the not-guilty plea and adult-court status.",
+          "links": [
+            {
+              "label": "Related TikTok listing",
+              "url": "https://www.tiktok.com/@aljazeeraenglish/video/7719639146641247518"
+            }
+          ]
+        },
+        {
+          "id": "al-jazeera-liang-youth-law",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T18:37:58-08:00",
+          "title": "How do New York’s juvenile justice laws apply to the case of Jacky Liang?",
+          "url": "https://www.aljazeera.com/news/2026/12/18/how-do-new-yorks-juvenile-justice-laws-apply-to-the-case-of-jacky-liang",
+          "by": "Catherine Nouhan",
+          "format": "Digital · juvenile justice explainer",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-17",
+            "death": "2026-12-17"
+          },
+          "access": "Full article. The publisher displays Dec 18. Its timestamp is 02:37:58 UTC, Dec 17 at 6:37:58 p.m. Pacific, the time shown here.",
+          "observation": "Explains age at the incident, different charges, the not-guilty plea, the Dec 17 conditional release and calls for legal change. Unlike earlier accounts it expressly distinguishes an initial placement from a final ceiling.",
+          "voices": "Vera Institute president Insha Rahman and law professor Cynthia Godsoe argue for caution. The reporter also presents lawmakers’ reasons for reform. No family spokesperson answers those experts in this explainer.",
+          "words": "The account discusses extension to 21 without the ordinary consent requirement after 18. Section 355.3 provides for a petition, hearing, discretionary extensions and a statutory exception. Godsoe’s expectation of an extension is not a court decision.",
+          "visuals": "Publisher captions identify mourners at a vigil and officers near a station memorial.",
+          "links": [
+            {
+              "label": "Initial placement, NY Family Court Act § 353.3(5)",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/353.3"
+            },
+            {
+              "label": "Extensions, conditions and exception, § 355.3",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
+            },
+            {
+              "label": "Dec 12 report discussing extensions",
+              "url": "https://www.aljazeera.com/news/2026/12/12/mourning-jacky-liang-asian-new-yorkers-grapple-with-what-justice-means"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -3312,6 +3531,82 @@
           "observation": "Names a symbol and livestream in the headline. The writer calls the intervention heroic, and later quotes the police chief using that word. Police are the source for the preliminary assessment of targeting.",
           "voices": "Mayor, state governor and CAIR appear alongside a local faith leader credited to 12 News.",
           "visuals": "Reuters captions describe a police response at the center."
+        },
+        {
+          "id": "independent-liang-media",
+          "case": "liang",
+          "date": "2026-12-11",
+          "time": "2026-12-11T16:35:33+00:00",
+          "title": "New York Magazine forced to delete viral post about murdered NYC chef over ‘racial hierarchy’ comment",
+          "url": "https://www.independent.co.uk/news/world/americas/us-politics/new-york-magazine-jacky-liang-racial-hierarchy-b3101294.html",
+          "by": "Rachel Dobkin",
+          "format": "Digital news · media coverage and public reaction",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-11",
+            "death": "2026-12-11"
+          },
+          "access": "Full report. Cross-checked the magazine’s public Dec 10 X explanation and a critic’s follow-up. The original deleted post is represented by reporting, not independently recovered.",
+          "observation": "Dobkin distinguishes the short promotional line from Zak Cheney-Rice’s column, reports criticism and gives the magazine’s explanation that its post lacked context. The site says it sought further comment. It also reports the march and the legal distinction between the two murder cases.",
+          "words": "“Forced” is the Independent’s headline characterization. The magazine confirms removing the promotion, not withdrawing the column or being compelled to act. The disputed hierarchy wording is attributed to the column, not adopted by the reporter.",
+          "voices": "Jeremy O. Harris criticized the editing while praising the larger piece. The other critics are identified as social posters, not as a representative sample or invited guests.",
+          "links": [
+            {
+              "label": "New York Magazine’s own statement",
+              "url": "https://x.com/NYMag/status/2131139227127623974"
+            },
+            {
+              "label": "Harris’s follow-up",
+              "url": "https://x.com/jeremyoharris/status/2131092445899460788"
+            }
+          ]
+        },
+        {
+          "id": "independent-liang-release",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T17:09:12-05:00",
+          "title": "Judge releases 15-year-old girl arrested after Jacky Liang’s fatal subway beating",
+          "url": "https://www.independent.co.uk/news/world/americas/crime/jacky-liang-suspect-released-subway-killing-nyc-b3104909.html",
+          "by": "Philip Marcelo",
+          "format": "Digital · agency court update",
+          "review": "syndicated",
+          "dateBasis": "pickup",
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-17",
+            "death": "2026-12-17"
+          },
+          "access": "The Independent bylines Marcelo. Corresponding AP copy on PBS identifies the agency. Not independent on-scene reporting for each host.",
+          "observation": "The report distinguishes the misdemeanor charges from participation in the fatal assault and describes the conditions on release. It also describes Liang’s long shifts and support for his family.",
+          "voices": "The defense’s version of the confrontation is attributed. The city’s custody argument is also reported.",
+          "links": [
+            {
+              "label": "Corresponding AP edition on PBS",
+              "url": "https://www.pbs.org/newshour/nation/judge-releases-15-year-old-girl-arrested-after-nyc-subway-beating-that-killed-liang-jiecai"
+            }
+          ]
+        },
+        {
+          "id": "independent-liang-release-bulletin",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T22:43:01+00:00",
+          "title": "Girl, 15, released on parole after Jacky Liang killed in subway beating",
+          "url": "https://www.independent.co.uk/bulletin/news/jacky-liang-new-york-subway-beating-girl-released-parole-b3104928.html",
+          "by": "Philip Marcelo (credited on bulletin)",
+          "format": "Digital bulletin · summary of court report",
+          "review": "duplicate",
+          "reviewed": "2026-12-17",
+          "access": "Read the short bulletin and checked its link to the longer article. No inference about who composed the summary or whether automation was involved.",
+          "observation": "The summary retains the distinction between the allegation on the train and the fatal platform assault. It is a second presentation of the same reporting, not a new hearing.",
+          "links": [
+            {
+              "label": "Longer Independent article",
+              "url": "https://www.independent.co.uk/news/world/americas/crime/jacky-liang-suspect-released-subway-killing-nyc-b3104909.html"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -4539,6 +4834,81 @@
           "reviewed": "2026-12-17",
           "platform": "Bluesky",
           "dateBasis": "social"
+        },
+        {
+          "id": "guardian-liang-mta-video",
+          "case": "liang",
+          "date": "2026-12-15",
+          "time": "2026-12-15T16:48:15-05:00",
+          "title": "Video shows moments before Jacky Liang was attacked on subway – video",
+          "url": "https://www.theguardian.com/us-news/video/2026/dec/15/video-shows-moments-before-jacky-liang-was-attacked-on-subway-video",
+          "format": "Video listing · 1:22",
+          "review": "partial",
+          "dateBasis": "upload",
+          "reviewed": "2026-12-17",
+          "access": "Guardian title, runtime, description and publication metadata. Last modified Dec 16. No continuous playback or authentication of the recording.",
+          "observation": "The site describes a sequence before the attack and reports the plea and adult-court decision. It does not describe a complete recording of what happened.",
+          "visuals": "The publisher credits the Metropolitan Transportation Authority. The description is not independent proof about the edit, what preceded it or who initiated violence."
+        },
+        {
+          "id": "guardian-liang-gates",
+          "case": "liang",
+          "date": "2026-12-15",
+          "time": "2026-12-15T16:58:49-05:00",
+          "title": "New York governor pledges $350m for subway gates after Jacky Jie Cai Liang killing",
+          "url": "https://www.theguardian.com/us-news/2026/dec/15/new-york-subway-gates-jacky-jie-cai-liang",
+          "by": "Maya Yang",
+          "format": "Digital news · transit safety and infrastructure",
+          "review": "full",
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-15",
+            "death": "2026-12-15"
+          },
+          "access": "Full public text, updated at 7:29 p.m. ET. Checked the linked governor’s release, earlier Guardian article and Guardian US social card.",
+          "observation": "The report connects a new fare-gate commitment to public anger, distinguishes declining citywide murders from rising subway assaults and quotes an MTA caution on correlation. It does not establish that different gates would have prevented the attack.",
+          "voices": "Governor Kathy Hochul, the MTA and NYPD supply the policy case and figures. The police quote repeats the Dec 12 report’s inconsistent calculation: 513 of 815 is 62.9%, not 69.9%. The underlying correct count is not established here.",
+          "words": "The subheading and Bluesky text say three teenagers. The body specifies one was 12 at the time.",
+          "links": [
+            {
+              "label": "Guardian US post",
+              "url": "https://bsky.app/profile/us.theguardian.com/post/3n4qnyg7nfz23"
+            },
+            {
+              "label": "Dec 12 report containing the same police quote",
+              "url": "https://www.theguardian.com/us-news/2026/dec/12/new-york-subway-crime-liang"
+            },
+            {
+              "label": "Governor’s station and funding announcement",
+              "url": "https://www.governor.ny.gov/news/safer-more-accessible-subways-governor-hochul-announces-50-additional-stations-receive-modern"
+            }
+          ]
+        },
+        {
+          "id": "guardian-liang-release-ap",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T17:51:50-05:00",
+          "title": "New York judge orders release of teen girl arrested after killing of Jacky Liang",
+          "url": "https://www.theguardian.com/us-news/2026/dec/17/judge-release-teen-arrested-jacky-liang",
+          "by": "Associated Press",
+          "format": "Digital · AP court update",
+          "review": "syndicated",
+          "dateBasis": "pickup",
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-17",
+            "death": "2026-12-17"
+          },
+          "access": "Guardian’s public AP edition. The related AP coverage on PBS is not a separate original investigation.",
+          "observation": "The headline reports release, and the text gives reporting and school conditions. The story distinguishes the train confrontation from the fatal incident and reports public pressure and transit measures.",
+          "voices": "The account of how Liang behaved is expressly attributed to the defense. City lawyers give their reasons for opposing release.",
+          "links": [
+            {
+              "label": "Earlier Guardian report on custody",
+              "url": "https://www.theguardian.com/us-news/2026/dec/11/girl-custody-jacky-jie-cai-liang-attack"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -5465,6 +5835,42 @@
             "label": "Jump to the BLM comparison chapter · 07:00",
             "url": "https://www.youtube.com/watch?v=y17VQsinBWs&t=420s"
           }
+        },
+        {
+          "id": "bbc-liang-asia-specific",
+          "case": "liang",
+          "date": "2026-12-16",
+          "time": "2026-12-16T00:01:00+00:00",
+          "title": "How Jacky Liang’s killing became a test of Chinese identity",
+          "url": "https://www.bbc.co.uk/programmes/p0pt9w0v",
+          "by": "Mariko Oi (host), BBC journalist Koh Ewe and College of the Holy Cross assistant professor Kun Huang",
+          "format": "BBC World Service · Asia Specific, podcast",
+          "material": "audio",
+          "review": "automatic",
+          "dateBasis": "program",
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-16",
+            "death": "2026-12-16"
+          },
+          "access": "BBC page and feed; local automatic transcription of 6:20–27:05 of the 27:30 audio delivered with ads. Approximate cues are for this copy only. The feed lists 22:17. The 22:04 video dates recording to Dec 13 and labels the BLM chapter at 7:00. One discussion, not a second qualifying report.",
+          "observation": "The audio title asks about Chinese identity and the video title foregrounds celebrity pressure. Around 7:30 Oi notes the unresolved motive and asks why people see a pattern. Huang describes vulnerability in public spaces. At about 9:17 Oi asks about BLM and pandemic-era demonstrations. Huang stresses rapid organizing and visible first-generation participation as a personal observation, not a measured crowd comparison.",
+          "voices": "Oi hosts a BBC colleague and an outside scholar, not the celebrities under discussion. Around 20:40 she raises hostile online comments. Huang discusses racial stereotypes. Around 22:20 Oi asks what protesters want; the answer distinguishes tougher penalties and policing from workers’ safety and objections to more policing.",
+          "words": "A later identity assertion in the discussion is not independently established here. Neither the automatic transcript nor a YouTube chapter label is used to identify anyone or assign motive. The radio synopsis names Gu and MC Jin; the social description uses Gu and Yeoh.",
+          "links": [
+            {
+              "label": "Official BBC podcast feed",
+              "url": "https://podcasts.files.bbci.co.uk/w13xtwds.rss"
+            },
+            {
+              "label": "World Service video and chapters",
+              "url": "https://www.youtube.com/watch?v=y17VQsinBWs"
+            },
+            {
+              "label": "BBC reporting on the criticism and public figures’ responses",
+              "url": "https://www.bbc.com/news/articles/c8vg2e9znv1go"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -5535,7 +5941,7 @@
       "name": "NPR",
       "country": "United States",
       "medium": "Radio",
-      "audit": "NPR’s national program pages and published transcripts are distinct from local station schedules. The earliest item verified here is Dec 7. Times are page times, not broadcast order. Two national segments credit WNYC reporters; neither is counted again in the local sample. AP copy and Code Switch commentary are not rated. The follow-up matched the Code Switch transcript to podcast audio for approximate cues. Separate video listings do not establish exact edits.",
+      "audit": "NPR’s national program pages and published transcripts are distinct from local station schedules. The earliest item verified here is Dec 7. Times are page times, not broadcast order. Two national segments credit WNYC reporters; neither is counted again in the local sample. AP copy and Code Switch commentary do not count as original news reports. The follow-up matched the Code Switch transcript to podcast audio for approximate cues. Separate video listings do not establish exact edits.",
       "items": [
         {
           "id": "npr-liang-power",
@@ -5658,7 +6064,7 @@
           "title": "2 teens face second-degree murder charges in fatal New York subway beating",
           "url": "https://www.npr.org/2026/12/08/nx-s1-6068190/2-teens-face-second-degree-murder-charges-in-fatal-new-york-subway-beating",
           "format": "Morning Edition · WNYC report for NPR, 2:38",
-          "access": "Full transcript on NPR; not a second independent NPR investigation.",
+          "access": "Full NPR transcript. This Morning Edition report was produced by a WNYC reporter for NPR. Counted once here, not again under WNYC.",
           "by": "Brittany Kriegstein (WNYC)",
           "observation": "Separates charges and alleged roles on the train and platform, notes the medical examiner's ruling and gives absolute transit homicide counts as well as the year-over-year change.",
           "words": "“Face ... charges” rather than convictions; the reporter distinguishes the youngest child's age at the incident from the age at the hearing.",
@@ -5723,7 +6129,7 @@
           "access": "Full NPR transcript.",
           "by": "Mia Venkat, Ailsa Chang and Christopher Intagliata",
           "observation": "Grief and travel arrangements lead. The interview then distinguishes a legal allegation from what the event means to a community.",
-          "words": "Chang says prosecutors are not pursuing hate-crime charges “right now”; Wu specifies “direct evidence”.",
+          "words": "Chang says prosecutors are not pursuing hate-crime charges “right now”; Wu specifies “direct evidence”. The opening describes a brutal attack, says Liang “succumbed to his injuries” and immediately reports the charges.",
           "voices": "Chang identifies Jennifer Wu as the family's attorney, not a criminal lawyer, and presses her on racial animus. Wu says she has not seen direct evidence supporting that charge, while describing collective fear.",
           "signals": {
             "wording": [
@@ -5744,7 +6150,13 @@
             "attack": "2026-12-08",
             "death": "2026-12-08"
           },
-          "dateBasis": "program"
+          "dateBasis": "program",
+          "links": [
+            {
+              "label": "NPR · full Dec 8 family-lawyer transcript",
+              "url": "https://www.npr.org/transcripts/nx-s1-6069487"
+            }
+          ]
         },
         {
           "id": "npr-liang-code-switch",
@@ -5755,11 +6167,11 @@
           "title": "Jacky Liang and the trope of Black on Asian crime",
           "url": "https://www.npr.org/2026/12/11/nx-s1-6070827/jacky-liang-and-the-trope-of-black-on-asian-crime",
           "format": "Code Switch · podcast commentary, 26:42",
-          "access": "NPR’s episode, transcript and feed agree on the title. Approximate audio cues match the transcript to a transcription of the podcast audio; they are not YouTube offsets. Commentary, not scored.",
+          "access": "NPR’s episode, transcript and feed agree on the title. Approximate audio cues match the transcript to a transcription of the podcast audio; they are not YouTube offsets. Commentary, not an original news report.",
           "by": "Gene Demby, Leah Donnella and Jasmine Romero",
           "observation": "The hosts condemn the alleged acts, challenge racial generalizations, and ask whether justice has to mean punishment. They distinguish assumptions based on video from confirmed identities.",
           "words": "The headline's “trope” refers to a racial narrative, not to whether the assault occurred.",
-          "voices": "Host Gene Demby and editor Leah Donnella are colleagues, not opposing guests. Around 02:10 Demby rejects defending the alleged acts. Near 19:51 he asks if examples of solidarity are outliers; Donnella concedes they may be and challenges which histories are recalled.",
+          "voices": "Host Gene Demby and editor Leah Donnella are colleagues, not opposing guests. Around 02:10 Demby rejects defending the alleged acts. Near 19:51 he asks if examples of solidarity are outliers; Donnella concedes they may be and challenges which histories are recalled. After the chant, Demby calls the demand understandable. Donnella questions equating justice only with prison. Demby adds that convictions can matter. Neither describes revenge as the protesters’ demand.",
           "visuals": "Transcript marks archived rally chants and remarks by Jimmy Wong, Donald Trump, Viet Thanh Nguyen and Connie Wun. These are clips, not live interviews. Getty caption describes a portrait of Liang.",
           "review": "opinion",
           "dateBasis": "program",
@@ -6210,6 +6622,118 @@
           "reviewed": "2026-12-17",
           "platform": "TikTok",
           "dateBasis": "social"
+        },
+        {
+          "id": "npr-liang-consider-power",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T18:26:00-05:00",
+          "title": "Jacky Liang's killing and a conversation on anti-Asian hate",
+          "url": "https://www.npr.org/2026/12/07/nx-s1-6067986/jacky-liangs-killing-and-a-conversation-on-anti-asian-hate",
+          "by": "Ailsa Chang (host), Karen Zamora, Sarah Handel and Michelle Aslam",
+          "format": "Consider This · extended podcast edition, 13:41",
+          "material": "audio",
+          "review": "duplicate",
+          "dateBasis": "program",
+          "reviewed": "2026-12-17",
+          "access": "NPR episode, feed and published transcript compared with the shorter All Things Considered transcript. One Nguyen interview, not an additional original.",
+          "observation": "Unlike the earlier “How power factors” title, this one names anti-Asian hate. The opening identifies a Cantonese chef, separates an unresolved motive from the history of violence and notes the limits of public information about the accused.",
+          "voices": "The opening includes a justice chant and an archived Grace Meng appeal for safe journeys home. Chang asks novelist Viet Thanh Nguyen about exclusion and shared grief. An additional closing question about collaboration elicits his reference to Martin Luther King Jr.’s “Beyond Vietnam” speech.",
+          "words": "Chang invites a structural interpretation of the killing. It is a discussion of history, not an investigation identifying the attackers’ motive.",
+          "links": [
+            {
+              "label": "NPR’s extended transcript",
+              "url": "https://www.npr.org/transcripts/nx-s1-6067986"
+            },
+            {
+              "label": "Shorter ATC transcript",
+              "url": "https://www.npr.org/transcripts/nx-s1-6067995"
+            },
+            {
+              "label": "Next day’s family-lawyer interview",
+              "url": "https://www.npr.org/transcripts/nx-s1-6069487"
+            }
+          ]
+        },
+        {
+          "id": "npr-liang-brooklyn",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T18:20:37-05:00",
+          "title": "Ahead of Jacky Liang's funeral, sadness and unease weigh on his Brooklyn community",
+          "url": "https://www.npr.org/2026/12/17/nx-s1-6081488/ahead-of-jacky-liangs-funeral-sadness-and-unease-weigh-on-his-brooklyn-community",
+          "by": "Kat Lonsdorf with Ailsa Chang",
+          "format": "All Things Considered · Brooklyn field reporting and debrief, 4:05",
+          "material": "audio",
+          "review": "full",
+          "dateBasis": "program",
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-17",
+            "death": "2026-12-17"
+          },
+          "access": "NPR page, full publisher transcript and program feed. Page time, not a claim about broadcast order. No independent translation of the clips.",
+          "observation": "Lonsdorf visited the station memorial and the restaurant where Liang worked. She describes a chef’s coat at the station, the distress of commuters and the family’s request that people not bring political banners. The closing court update distinguishes charges and reports the plea.",
+          "voices": "Chang asks what the reporter saw, what people told her and whether others shared the safety concerns. Lonsdorf relays coworker Juan Feng’s memories and a longtime resident’s reaction. She attributes funeral arrangements to the family’s attorney.",
+          "words": "The opening refers broadly to teenagers. The closing specifies the youngest was 12 at the time and distinguishes the third youth’s allegations. Unknown motive is stated twice without treating local fear as unfounded.",
+          "links": [
+            {
+              "label": "Full NPR transcript",
+              "url": "https://www.npr.org/transcripts/nx-s1-6081488"
+            }
+          ]
+        },
+        {
+          "id": "npr-floyd-code-switch-video",
+          "case": "floyd",
+          "reviewed": "2026-12-18",
+          "date": "2020-05-31",
+          "time": "2020-05-31T11:15:00-04:00",
+          "title": "A Decade Of Watching Black People Die",
+          "url": "https://www.npr.org/2020/05/29/865261916/a-decade-of-watching-black-people-die",
+          "by": "Gene Demby and Shereen Marisol Meraji (hosts); Jamil Smith (contributor)",
+          "format": "Code Switch · podcast analysis and essay, 22:04",
+          "material": "audio",
+          "access": "NPR episode, transcript and feed. May 31 is the displayed publication date, not May 29 in the URL. The May 31 correction concerns the spelling of Breonna Taylor’s first name.",
+          "observation": "Six days after Floyd’s death, the opening treats it as part of a sequence of deaths involving police. The episode revisits an earlier essay and asks whether repeated images bring accountability or compound trauma.",
+          "voices": "Demby and Meraji introduce journalist Jamil Smith reading and reflecting on his 2015 essay. This is not an interview with Floyd’s family. The credits identify Leah Donnella as an editor, not the featured voice.",
+          "words": "The heading emphasizes repeated loss; the Liang title instead names a recurring racial narrative. Both are interpretive choices in a specialist show, not a pair of breaking-news headlines.",
+          "links": [
+            {
+              "label": "NPR transcript",
+              "url": "https://www.npr.org/transcripts/865261916"
+            }
+          ]
+        },
+        {
+          "id": "npr-floyd-code-switch-agency",
+          "case": "floyd",
+          "reviewed": "2026-12-18",
+          "date": "2020-06-10",
+          "time": "2020-06-10T00:11:00-04:00",
+          "title": "Unmasking The 'Outside Agitator'",
+          "url": "https://www.npr.org/2020/06/09/873592665/unmasking-the-outside-agitator",
+          "by": "Gene Demby and Shereen Marisol Meraji (hosts), with historian Peniel Joseph",
+          "format": "Code Switch · protest narrative and historical interview, 28:38",
+          "material": "audio",
+          "access": "NPR episode, transcript and feed. The page and feed specify June 10; June 9 appears in the URL.",
+          "observation": "The program opens with demonstrators’ words and brief portraits of Ahmaud Arbery, Breonna Taylor and George Floyd. It questions officials’ claims about outsiders and whether attention to unrest displaces protesters’ reasons for marching.",
+          "voices": "Meraji explicitly asks Joseph what the framing does to the agency of Black protesters and organizers. The program quotes officials and includes an activist’s account. Joseph is the invited historian, not the voice of every protester.",
+          "words": "The hosts also use “trope” here, for an outside-agitator narrative. The revealing difference is whose portrayal they interrogate. The movements and evidence of official conduct differ; the word alone is not proof of a double standard.",
+          "links": [
+            {
+              "label": "NPR transcript",
+              "url": "https://www.npr.org/transcripts/873592665"
+            },
+            {
+              "label": "Dec 11 Liang episode: chant and discussion of justice",
+              "url": "https://www.npr.org/transcripts/nx-s1-6070827"
+            },
+            {
+              "label": "Organizers’ stated Dec 12 aims, not NPR’s position",
+              "url": "https://www.ucausa.org/national-rally"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -6254,7 +6778,7 @@
             "npr-liang-youtube-code-switch"
           ],
           "analysis": "The YouTube title keeps the podcast’s “trope” phrasing and adds the name of the show. Its description calls the killing horrific. The podcast opens with the case and charges before the hosts debate broader narratives.",
-          "limit": "The podcast and its promotion are not two independent investigations. NPR’s transcript supports the discussion notes, not a claim about the exact video edit. Neither item enters the index."
+          "limit": "The podcast and its promotion are not two independent investigations. NPR’s transcript supports the discussion notes, not a claim about the exact video edit. Neither counts toward the minimum number of original news reports."
         },
         {
           "kind": "within",
@@ -6265,6 +6789,30 @@
           ],
           "analysis": "The two-topic newsletter promotion refers to a charge. TikTok explicitly reports the plea. On Morning Edition the host asks the reporter about the judge’s reasoning and the family.",
           "limit": "A newsletter card, a short video and a longer radio exchange serve different purposes. The TikTok timing is from automatic captions."
+        },
+        {
+          "ids": [
+            "npr-liang-code-switch",
+            "npr-floyd-code-switch-agency",
+            "npr-floyd-code-switch-video"
+          ],
+          "highlight": "NPR · whose definition of justice?",
+          "analysis": "In June 2020, Code Switch asked a historian whether a focus on outsiders obscured protesters’ own reasons for marching. In December 2026, a chant for Liang led to the hosts’ interpretation of justice and prison. They did not ask an organizer to define that demand. The Dec 12 organizers’ public theme included safety and dignity as well as justice.",
+          "limit": "The hosts did not equate every protester with a demand for revenge. Demby said the chant made sense and convictions could matter. The cases and guests differed. Commentary and a repeated upload do not count as independent original reports.",
+          "links": [
+            {
+              "label": "NPR · June 2020 transcript",
+              "url": "https://www.npr.org/transcripts/873592665"
+            },
+            {
+              "label": "NPR · Dec 11 transcript",
+              "url": "https://www.npr.org/transcripts/nx-s1-6070827"
+            },
+            {
+              "label": "Dec 12 · organizer’s statement",
+              "url": "https://www.ucausa.org/national-rally"
+            }
+          ]
         }
       ],
       "scope": "US national",
@@ -6507,7 +7055,8 @@
             "attack": "2026-12-11",
             "death": "2026-12-11"
           },
-          "dateBasis": "program"
+          "dateBasis": "program",
+          "incidental": true
         },
         {
           "id": "pbs-liang-crime-ap",
@@ -6517,7 +7066,7 @@
           "title": "NYC is on pace for its fewest murders since 1944. Liang Jiecai's death has renewed fears over safety",
           "url": "https://www.pbs.org/newshour/nation/nyc-is-on-pace-for-its-fewest-murders-since-1944-liang-jiecais-killing-has-muted-the-celebration",
           "format": "Digital news analysis · AP republication",
-          "access": "Full AP text on PBS.",
+          "access": "AP text as hosted by PBS. The current page title differs from the earlier link preview. The author of each headline, the timing of the change and any response to criticism are unconfirmed.",
           "by": "Michael R. Sisak, Matthew Brown and Terry Tang (Associated Press)",
           "observation": "Contrasts a projected citywide low in murders with rising serious assaults in transit and fear of harassment. A projection is not a full-year total.",
           "voices": "Columbia's Qin Gao discusses riding habits and Stop AAPI Hate co-founder Cynthia Choi explains why some incidents go unreported.",
@@ -6527,7 +7076,17 @@
             "attack": "2026-12-12",
             "death": "2026-12-12"
           },
-          "dateBasis": "pickup"
+          "dateBasis": "pickup",
+          "links": [
+            {
+              "label": "Earlier headline in PBS’s Dec 12 Bluesky preview",
+              "url": "https://bsky.app/profile/pbsnews.org/post/3n4ipmgpz372o"
+            },
+            {
+              "label": "Another AP edition · The Journal, Dec 12",
+              "url": "https://www.the-journal.com/articles/associated-press/nyc-is-on-pace-for-its-fewest-murders-since-1944-liang-jiecais-killing-has-muted-the-celebration/"
+            }
+          ]
         },
         {
           "id": "pbs-liang-court-ap",
@@ -6951,11 +7510,16 @@
             {
               "label": "PBS / AP citywide and transit figures",
               "url": "https://www.pbs.org/newshour/nation/nyc-is-on-pace-for-its-fewest-murders-since-1944-liang-jiecais-killing-has-muted-the-celebration"
+            },
+            {
+              "label": "Another AP edition · The Journal, Dec 12",
+              "url": "https://www.the-journal.com/articles/associated-press/nyc-is-on-pace-for-its-fewest-murders-since-1944-liang-jiecais-killing-has-muted-the-celebration/"
             }
           ],
           "reviewed": "2026-12-17",
           "platform": "Bluesky",
-          "dateBasis": "social"
+          "dateBasis": "social",
+          "words": "The link card says the killing “muted the celebration.” PBS’s own caption does not use that phrase. The current page instead says the death renewed fears over safety. The earlier wording also appears in another AP edition."
         },
         {
           "id": "pbs-liang-bsky-court-ap",
@@ -7097,6 +7661,32 @@
           "reviewed": "2026-12-17",
           "platform": "Bluesky",
           "dateBasis": "social"
+        },
+        {
+          "id": "pbs-liang-release-ap",
+          "case": "liang",
+          "date": "2026-12-17",
+          "time": "2026-12-17T17:41:26-05:00",
+          "title": "Judge releases 15-year-old girl arrested after NYC subway beating that killed Liang Jiecai",
+          "url": "https://www.pbs.org/newshour/nation/judge-releases-15-year-old-girl-arrested-after-nyc-subway-beating-that-killed-liang-jiecai",
+          "by": "Philip Marcelo, Associated Press",
+          "format": "Digital · AP court update on PBS",
+          "review": "syndicated",
+          "dateBasis": "pickup",
+          "reviewed": "2026-12-17",
+          "reports": {
+            "attack": "2026-12-17",
+            "death": "2026-12-17"
+          },
+          "access": "Public PBS article and timestamp. The Dec 17 PBS social post links to this AP dispatch, not an additional PBS interview.",
+          "observation": "The article distinguishes the alleged train confrontation from the fatal platform attack, explains release conditions pending trial and describes Liang’s work supporting family in China. Release does not mean dismissal.",
+          "voices": "The judge, the defense and city lawyers give different accounts of conditions and risk. The defense’s contention about Liang is attributed, not a finding.",
+          "links": [
+            {
+              "label": "PBS post promoting the story",
+              "url": "https://bsky.app/profile/pbsnews.org/post/3n4votny3m42j"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -7159,6 +7749,22 @@
           ],
           "analysis": "The short Dec 14 Bluesky caption names the court decision but not the plea. The report itself includes the plea, as do the next day’s Bluesky and TikTok descriptions. The longer AP account also gives a specific defense objection.",
           "limit": "These are related edits and a separate written wire story. The TikTok timings are approximate, and a longer run time includes a membership appeal."
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "pbs-liang-bsky-citywide",
+            "pbs-liang-crime-ap"
+          ],
+          "highlight": "PBS · two headlines on an AP story",
+          "analysis": "The card presents the death as interrupting a celebration of lower citywide murder figures. The current headline emphasizes fear. The article discusses both rising transit assaults and concerns among Asian American riders.",
+          "limit": "The phrase appears in the link preview, not the social caption itself. It also appears at another AP host. No evidence locates the headline decision with a particular editor, establishes why the title changed or shows that a social post caused it.",
+          "links": [
+            {
+              "label": "Another AP edition · The Journal, Dec 12",
+              "url": "https://www.the-journal.com/articles/associated-press/nyc-is-on-pace-for-its-fewest-murders-since-1944-liang-jiecais-killing-has-muted-the-celebration/"
+            }
+          ]
         }
       ],
       "scope": "US national",

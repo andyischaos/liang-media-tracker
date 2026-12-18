@@ -18,7 +18,16 @@
     "china": { "label": "Chinese coverage", "kind": "cross" },
     "cbs": { "label": "CBS News · Courthouse caption", "kind": "outlet", "outlets": ["cbs"] },
     "cbs-ny": { "label": "CBS New York · Subway footage", "kind": "outlet", "outlets": ["cbsnewyork"] },
-    "inside-edition": { "label": "Inside Edition", "kind": "program" }
+    "inside-edition": { "label": "Inside Edition", "kind": "program" },
+    "times-print": {"label": "The New York Times · Print placement", "kind": "outlet", "outlets": ["nyt"]},
+    "times-attribution": {"label": "The New York Times · Attribution", "kind": "outlet", "outlets": ["nyt"]},
+    "times-chinese": {"label": "The New York Times · Chinese edition", "kind": "outlet", "outlets": ["nyt"]},
+    "abc-gma": {"label": "Good Morning America · ABC News", "kind": "program", "outlets": ["abc"]},
+    "network-evenings": {"label": "ABC, CBS and NBC · Dec 4 evening news", "kind": "cross", "outlets": ["abc", "cbs", "nbc"]},
+    "rally-spot-check": {"label": "CNN, MS NOW and NBC · Dec 12 rally", "kind": "cross", "outlets": ["cnn", "ms-now", "nbc"]},
+    "new-york-promotion": {"label": "New York Magazine · Removed promotion", "kind": "outlet", "outlets": ["nymag"]},
+    "pbs-interview": {"label": "PBS News Hour · Interview with Norman Chen", "kind": "program", "outlets": ["pbs"]},
+    "pbs-ap": {"label": "PBS and AP · Two headlines", "kind": "cross", "outlets": ["pbs", "ap"]}
   },
   "references": {
     "abc-alert": { "label": "ABC News alert on X", "url": "https://x.com/ABC/status/2128950918351646866" },
@@ -53,6 +62,7 @@
     "npr-rallies": { "label": "NPR via Houston Public Media, Dec 12", "url": "https://www.houstonpublicmedia.org/npr/2026/12/12/nx-s1-6076840/nationwide-rallies-honor-jacky-liang-chinese-chef-killed-in-the-new-york-subway/" },
     "ny-transit": { "label": "New York transit announcement, Dec 8", "url": "https://www.governor.ny.gov/news/video-audio-photos-rush-transcript-governor-hochul-makes-subway-safety-announcement" },
     "daily-feed": { "label": "The Daily publisher feed", "url": "https://feeds.simplecast.com/Sl5CSM3S" },
+    "daily-liang": { "label": "The Daily · Dec 17 episode and listener emails", "url": "https://podcasts.apple.com/us/podcast/the-killing-of-jacky-liang-and-the-reckoning-it-provoked/id1200361736?i=1000808020207" },
     "daily-show-clip": { "label": "Viewer’s excerpt on Reddit", "url": "https://www.reddit.com/r/DailyShow/comments/1yioaz5/why_is_dailyshow_not_covering_this_jackyliang/" },
     "code-switch": { "label": "Code Switch, Dec 11", "url": "https://www.npr.org/2026/12/11/nx-s1-6070827/jacky-liang-and-the-trope-of-black-on-asian-crime" },
     "code-transcript": { "label": "Code Switch transcript", "url": "https://www.npr.org/transcripts/nx-s1-6070827" },
@@ -74,7 +84,68 @@
     "cbs-ny-video": { "label": "CBS New York broadcast on YouTube", "url": "https://www.youtube.com/watch?v=y76rZxBBnF4" },
     "abc7-video": { "label": "ABC7 New York on the recordings", "url": "https://abc7ny.com/post/jacky-liang-case-new-video-shows-moments-leading-deadly-subway-attack/20162462/" },
     "inside-video": { "label": "Inside Edition on YouTube", "url": "https://www.youtube.com/watch?v=81U5ltH_cX0" },
-    "inside-listing": { "label": "Inside Edition listing", "url": "https://www.insideedition.com/media/videos/81U5ltH_cX0" }
+    "inside-listing": { "label": "Inside Edition listing", "url": "https://www.insideedition.com/media/videos/81U5ltH_cX0" },
+    "x-nyt-mon-national-issue-source": {"label": "Dec 7 · reader-uploaded Times issue", "url": "https://archive.org/details/the-new-york-times-december-7-2026"},
+    "x-nyt-mon-national-issue-ref-1": {"label": "Dec 6 · National section, p. 22", "url": "https://archive.org/details/the-new-york-times-december-6-2026/page/n21/mode/1up"},
+    "x-nyt-mon-national-issue-ref-2": {"label": "Dec 7 · publisher's New York A1 only", "url": "https://static01.nyt.com/images/2026/12/07/nytfrontpage/scan.pdf"},
+    "x-nyt-mon-national-issue-ref-3": {"label": "Dec 8 · National section, A19", "url": "https://archive.org/details/the-new-york-times-december-8-2026/page/n18/mode/1up"},
+    "x-nyt-mon-national-issue-ref-4": {"label": "Dec 4 · Times death alert on Bluesky, not print", "url": "https://bsky.app/profile/nytimes.com/post/3n3vboinrkl2i"},
+    "x-nyt-mon-national-issue-ref-5": {"label": "Times death report · credited syndication", "url": "https://www.straitstimes.com/world/united-states/chinese-immigrant-who-suffered-severe-head-injuries-after-attack-by-teens-in-brooklyn-subway-dies"},
+    "x-nyt-march-print-space-ref-1": {"label": "Parent · single-day national print complaint", "url": "https://x.com/ClayTravis/status/2130027653038034960"},
+    "x-nyt-march-print-space-ref-2": {"label": "Times · Dec 6 bridge video post", "url": "https://bsky.app/profile/nytimes.com/post/3n3z7hxzpns2h"},
+    "x-nyt-march-print-space-ref-3": {"label": "Times · bridge march in the explainer", "url": "https://cn.nytimes.com/usa/20261207/brooklyn-subway-attack-what-we-know/dual/"},
+    "x-nyt-march-print-space-ref-4": {"label": "Post · Dec 5 march report", "url": "https://nypost.com/2026/12/05/us-news/thousands-march-on-city-hall-to-demand-mamdani-curb-subway-violence-following-deadly-attack-on-chinese-immigrant/"},
+    "x-nyt-march-print-space-ref-5": {"label": "Post · Dec 7 front", "url": "https://nypost.com/cover/december-7-2026/"},
+    "x-nyt-march-print-space-ref-6": {"label": "Post · political story linked from that cover", "url": "https://nypost.com/2026/12/06/us-news/daniel-penny-calls-out-aoc-for-double-standard-on-nyc-subway-stomping/"},
+    "x-nyt-print-race-comparison-ref-1": {"label": "AllSides · separate quoted print claim, indexed excerpts only", "url": "https://www.allsides.com/blog/new-york-times-racially-biased-coverage-jacky-liangs-death"},
+    "x-nyt-print-race-comparison-ref-3": {"label": "Dec 8 · publisher’s A1, not the inside page", "url": "https://static01.nyt.com/images/2026/12/08/nytfrontpage/scan.pdf"},
+    "x-nyt-print-race-comparison-ref-4": {"label": "Times · related rider-safety web report, metadata only", "url": "https://www.nytimes.com/2026/12/06/nyregion/jacky-liang-jiecai-subway-attack-protest.html"},
+    "x-nyt-print-race-comparison-ref-5": {"label": "Times · charge report on A1, May 12, 2023", "url": "https://static01.nyt.com/images/2023/05/12/nytfrontpage/scan.pdf"},
+    "x-nyt-print-race-comparison-ref-6": {"label": "Times · verdict report on A1, Dec 10, 2024", "url": "https://static01.nyt.com/images/2024/12/10/nytfrontpage/scan.pdf"},
+    "x-nyt-attribution-update-source": {"label": "Dec 8 · Times feature, bilingual text", "url": "https://cn.nytimes.com/usa/20261209/subway-attack-fear-asian-americans/dual/"},
+    "x-nyt-attribution-update-ref-1": {"label": "Dec 8 US feature · US article (restricted)", "url": "https://www.nytimes.com/2026/12/08/nyregion/subway-attack-fear-asian-americans.html"},
+    "x-nyt-attribution-update-ref-2": {"label": "Dec 9 US follow-up · bilingual text", "url": "https://cn.nytimes.com/usa/20261210/jacky-liang-subway-death-asian-american-reaction/dual/"},
+    "x-nyt-comparison-sourcing-ref-1": {"label": "Parent · attribution objection", "url": "https://x.com/ClayTravis/status/2130512032818737532"},
+    "x-nyt-comparison-sourcing-ref-2": {"label": "Times · Dec 7 charges, bilingual copy", "url": "https://cn.nytimes.com/usa/20261208/subway-attack-chef-brooklyn-murder-charge/dual/"},
+    "x-nyt-comparison-sourcing-ref-3": {"label": "Post · Dec 7 charges", "url": "https://nypost.com/2026/12/07/us-news/youngest-suspect-in-jacky-liang-subway-beating-officially-charged-with-murder/"},
+    "x-nyt-comparison-sourcing-ref-4": {"label": "Post · Dec 4 death report", "url": "https://nypost.com/2026/12/04/us-news/nyc-chef-dies-from-vicious-subway-stomping-teens-expected-to-face-murder-charges/"},
+    "x-nyt-chinese-camera-method-source": {"label": "Times Chinese · X promotion", "url": "https://x.com/nytchinese/status/2133799737182830974"},
+    "x-nyt-chinese-camera-method-ref-1": {"label": "Times · Dec 17 US reconstruction (restricted)", "url": "https://www.nytimes.com/2026/12/17/nyregion/jacky-liang-subway-attack-encounter.html"},
+    "x-nyt-chinese-camera-method-ref-2": {"label": "Chinese desk · Dec 18 bilingual text", "url": "https://cn.nytimes.com/usa/20261218/jacky-liang-subway-attack-encounter/dual/"},
+    "x-evening-dec4-window-source": {"label": "ABC · national broadcast replay", "url": "https://archive.org/details/KGO_20261205_090600_ABC_World_News_Tonight_With_David_Muir"},
+    "x-evening-dec4-window-ref-1": {"label": "Watchdog article · Dec 4", "url": "https://www.newsbusters.org/blogs/nb/nicholas-spinnato/2026/12/04/abc-only-evening-newscast-finally-cover-deadly-nyc-subway"},
+    "x-evening-dec4-window-ref-2": {"label": "Dec 4 · CBS Evening News relay", "url": "https://archive.org/details/KPIX_20261204_233000_CBS_Evening_News"},
+    "x-evening-dec4-window-ref-3": {"label": "Dec 4 · NBC Nightly News relay", "url": "https://archive.org/details/KNTV_20261205_000000_NBC_Nightly_News_With_Tom_Llamas"},
+    "x-evening-dec4-window-ref-4": {"label": "Dec 4 · NBC News NOW, not Nightly News", "url": "https://www.nbcnews.com/now/video/three-juveniles-charged-in-nyc-subway-attack-274690117895"},
+    "x-evening-dec4-window-ref-5": {"label": "Dec 4 · CBS web report, updated Dec 7", "url": "https://www.cbsnews.com/news/fatal-subway-attack-highlights-surge-nyc-felony-assaults/"},
+    "x-abc-verb-defense-ref-1": {"label": "Earlier objection", "url": "https://x.com/MilenaAmit/status/2128962532627124393"},
+    "x-abc-verb-emphasis-ref-1": {"label": "Dec 4 · defense being answered", "url": "https://x.com/ElkaBelka10/status/2129013592368570879"},
+    "x-abc-verb-emphasis-ref-2": {"label": "Dec 8 · further rebuttal", "url": "https://x.com/dfAtheYankees/status/2130441848099688860"},
+    "x-abc-gma-who-source": {"label": "Good Morning America on X", "url": "https://x.com/GMA/status/2129913810253234499"},
+    "x-abc-gma-who-ref-1": {"label": "Dec 7 · broadcast captions", "url": "https://archive.org/details/KGO_20261207_150000_Good_Morning_America"},
+    "x-abc-gma-who-ref-2": {"label": "Dec 14 · prosecutor's release on alleged conduct", "url": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/"},
+    "x-cbs-replace-vs-reply-ref-3": {"label": "Fox News · attributed camera explanation", "url": "https://www.foxnews.com/media/cbs-news-adds-editors-note-omitting-liang-murder-suspect-family-member-flipping-off-crowd"},
+    "x-cbs-note-sourcing-ref-2": {"label": "amNewYork · on-scene reporting", "url": "https://www.amny.com/new-york/jacky-liang-murder-teen-suspect-charged-adult/"},
+    "x-cbs-gesture-recipient-ref-1": {"label": "Earlier reaction", "url": "https://x.com/justimportant2/status/2132584186171326844"},
+    "x-cbs-press-accountability-source": {"label": "CBS News PR · Dec 16 response", "url": "https://x.com/CBSNewsPress/status/2133253837414650330"},
+    "x-nymag-qualified-reading-source": {"label": "Intelligencer · signed column", "url": "https://nymag.com/intelligencer/article/jacky-liangs-killing-policing-response.html"},
+    "x-nymag-qualified-reading-ref-1": {"label": "Initial objection · same account", "url": "https://x.com/jeremyoharris/status/2131091387915686322"},
+    "x-nymag-qualified-reading-ref-2": {"label": "Magazine · removal statement", "url": "https://x.com/NYMag/status/2131139227127623974"},
+    "x-nymag-qualified-reading-ref-3": {"label": "The Independent via AOL · quotation and thread attribution", "url": "https://www.aol.com/articles/ny-mag-sets-off-viral-012623000.html"},
+    "x-pbs-interview-excerpt-source": {"label": "PBS · full report and transcript", "url": "https://www.pbs.org/newshour/show/beating-death-of-chinese-immigrant-chef-sparks-protests-for-justice-and-safer-nyc-subways"},
+    "x-pbs-interview-excerpt-ref-1": {"label": "PBS segment captions · question at 07:41", "url": "https://ga.pbs-video.pbs.org/captions/newshour/59f9a513-1487-41b6-ad53-8421af0f4ae1/captions/jcWWMU_caption_en.vtt"},
+    "x-pbs-wedge-priority-ref-1": {"label": "Parent · commentary excerpt", "url": "https://x.com/TimJGraham/status/2130516218998059041"},
+    "x-ap-pbs-headline-variants-source": {"label": "AP report on PBS", "url": "https://www.pbs.org/newshour/nation/nyc-is-on-pace-for-its-fewest-murders-since-1944-liang-jiecais-killing-has-muted-the-celebration"},
+    "x-ap-pbs-headline-variants-ref-1": {"label": "Parent · original eight claims on X", "url": "https://x.com/antonruizenor/status/2133027525076922575"},
+    "x-ap-pbs-headline-variants-ref-2": {"label": "PBS News · Dec 12 card with earlier wording", "url": "https://bsky.app/profile/pbsnews.org/post/3n4ipmgpz372o"},
+    "x-ap-pbs-headline-variants-ref-3": {"label": "The Journal · AP copy retaining that wording", "url": "https://www.the-journal.com/articles/associated-press/nyc-is-on-pace-for-its-fewest-murders-since-1944-liang-jiecais-killing-has-muted-the-celebration/"},
+    "x-npr-listener-justice-biography-ref-2": {"label": "Parent · commentary, not a newsroom post", "url": "https://x.com/peterboghossian/status/2131526928532447489"},
+    "x-cnn-msnow-nbc-rally-snapshot-source": {"label": "CNN · 2 p.m. ET hour", "url": "https://transcripts.cnn.com/show/cnr/date/2026-12-12/segment/02"},
+    "x-cnn-msnow-nbc-rally-snapshot-ref-1": {"label": "Reporter · earlier source of the anthem clip", "url": "https://x.com/CB_Cotton/status/2131804954952335832"},
+    "x-cnn-msnow-nbc-rally-snapshot-ref-2": {"label": "CNN · 1 p.m. ET hour", "url": "https://transcripts.cnn.com/show/cnr/date/2026-12-12/segment/01"},
+    "x-cnn-msnow-nbc-rally-snapshot-ref-3": {"label": "CNN · 3 p.m. ET hour", "url": "https://transcripts.cnn.com/show/cnr/date/2026-12-12/segment/03"},
+    "x-cnn-msnow-nbc-rally-snapshot-ref-4": {"label": "MS NOW · 11:41 a.m. and 12:30–12:34 p.m. Pacific", "url": "https://archive.org/details/MSNOW_20261212_180000_The_Assignment_With_Antonia_Hylton"},
+    "x-cnn-msnow-nbc-rally-snapshot-ref-5": {"label": "NBC News · web story, not a live TV slot", "url": "https://www.nbcnews.com/news/us-news/thousands-march-liang-jie-cai-chef-brooklyn-subway-beating-rcna614198"}
   },
   "reactions": [
     {
@@ -201,9 +272,10 @@
       "id": "daily-priorities", "subject": "daily", "platform": "Reddit", "date": "2026-12-09",
       "url": "https://www.reddit.com/r/Thedaily/comments/1yh3iut/but_why/",
       "observation": "A listener questioned why The Daily prioritized Washington renovations and encryption over a dedicated Liang episode despite the rallies.",
-      "context": "The Dec 8 and 9 listings confirm those topics. No Liang-focused title appeared in the Nov 25–Dec 15 listings reviewed. That does not rule out a brief mention. The newspaper separately published a Liang explainer.",
+      "context": "The Dec 8 and 9 listings confirm those topics. We found no dedicated title through Dec 15, though the newspaper had published an explainer. On Dec 17 at 5:45 a.m. ET, The Daily published a Liang episode. Its description acknowledges listener emails saying the program had missed an important story.",
       "access": "Episode descriptions, archived titles and the rolling publisher feed, not subscriber audio.",
-      "checks": ["daily-archive", "daily-feed", "nyt-explainer"]
+      "checkIds": ["nyt-liang-daily"],
+      "checks": ["daily-liang", "daily-archive", "daily-feed", "nyt-explainer"]
     },
     {
       "id": "consider-this-local", "subject": "consider-this", "platform": "Reddit", "date": "2026-12-09",
@@ -218,9 +290,10 @@
       "highlight": "The Daily and Floyd protests",
       "url": "https://www.reddit.com/r/Thedaily/comments/1yh3iut/comment/19twb90k8uw3n/",
       "observation": "A listener proposed following The Daily’s 2020 example by interviewing marchers before the criminal case was resolved.",
-      "context": "The June 1, 2020 episode reported from protests seven days after Floyd died. Seven days after Liang’s death, on Dec 11, the show covered deportations. This is a difference in topic, not an explanation of motive.",
+      "context": "The June 1, 2020 episode reported from protests seven days after Floyd died. Seven days after Liang’s death, the Dec 11 show covered deportations. On Dec 17, 13 days after his death, The Daily devoted an episode to Liang and a listener’s experience. The difference in timing cannot explain the editorial decisions.",
       "access": "The Dec 11 episode came after the reply. The comparison uses descriptions, not total airtime.",
-      "checks": ["daily-protests", "daily-archive"]
+      "checkIds": ["nyt-liang-daily"],
+      "checks": ["daily-protests", "daily-liang", "daily-archive", "daily-feed"]
     },
     {
       "id": "daily-scale", "subject": "daily", "platform": "Reddit", "date": "2026-12-10",
@@ -242,9 +315,10 @@
       "id": "daily-roundup", "subject": "daily", "platform": "Reddit", "date": "2026-12-10",
       "url": "https://www.reddit.com/r/Thedaily/comments/1yh3iut/comment/19tx86eusp4at/",
       "observation": "Another listener wanted at least a closing news brief while acknowledging they could have missed one.",
-      "context": "An episode title can identify a dedicated story but not every item in a closing roundup. The absence of a brief is unverified.",
+      "context": "The Dec 17 episode description acknowledges requests for coverage and introduces a listener’s account. A dedicated episode later does not tell us whether Liang was mentioned in earlier closing roundups. The absence of a brief is unverified.",
       "access": "Public podcast feed, not a complete set of closing audio or transcripts.",
-      "checks": ["daily-feed"]
+      "checkIds": ["nyt-liang-daily"],
+      "checks": ["daily-liang", "daily-feed"]
     },
     {
       "id": "daily-show-length", "subject": "daily-show", "platform": "Reddit", "date": "2026-12-11",
@@ -406,6 +480,520 @@
       "context": "The narration describes shouting around 0:12 without explaining the gesture. NBC New York puts the gesture first. A transcript alone cannot resolve every visual detail or show editorial intent.",
       "access": "Dec 14 upload and transcript. The comment showed “5 hours ago” at 2:13 p.m. ET on Dec 15.",
       "coverage": "inside-video", "checks": ["inside-listing", "nbc-ny-court"]
+    },
+    {
+      "id": "x-nyt-mon-national-issue",
+      "subject": "times-print",
+      "platform": "X",
+      "date": "2026-12-07",
+      "reviewed": "2026-12-18",
+      "topic": "Dec 7 national edition",
+      "url": "https://x.com/ClayTravis/status/2130027653038034960",
+      "observation": "At 2:52 p.m. ET a commentator said that day’s national print issue contained no article on Liang’s death or the protests.",
+      "context": "No case match in the 42-page Dec 7 upload, consistent with a one-day gap in that copy. The Sunday Dec 6 National section, p. 22, already reported the death and the march to City Hall. Tuesday’s A19 opens with marchers. Neither earlier digital reporting nor a different day’s print coverage disproves the narrow Monday claim.",
+      "access": "Read the X text and searched public searchable page text in three reader-uploaded issues. Checked names, location and incident terms, including generic subway hits. Text extraction, missing regional sections and edition differences preclude verifying this subscriber’s exact copy.",
+      "coverage": "x-nyt-mon-national-issue-source",
+      "checks": [
+        "x-nyt-mon-national-issue-ref-1",
+        "x-nyt-mon-national-issue-ref-2",
+        "x-nyt-mon-national-issue-ref-3",
+        "x-nyt-mon-national-issue-ref-4",
+        "x-nyt-mon-national-issue-ref-5"
+      ],
+      "checkIds": [
+        "nyt-liang-death",
+        "nyt-liang-social-death",
+        "nyt-liang-print-death"
+      ],
+      "highlight": "The Times in print"
+    },
+    {
+      "id": "x-nyt-march-print-space",
+      "subject": "times-print",
+      "platform": "X",
+      "date": "2026-12-07",
+      "reviewed": "2026-12-18",
+      "topic": "Where was the march?",
+      "url": "https://x.com/Kevin_Bernal92/status/2130036243400708135",
+      "observation": "Responding to the Monday print complaint, a commenter questioned why a march of thousands across the Brooklyn Bridge did not merit space.",
+      "context": "The Dec 6 report on page 22 describes the Cadman Plaza crowd and the march across the Brooklyn Bridge to City Hall. The Times also posted a video Dec 6. The Post published a Dec 5 web story. Its Dec 7 cover featured a political dispute about the case, not a front-page march dispatch. A concern about prominence differs from saying the march was never covered.",
+      "access": "Read the direct X reply and parent, text from Sunday’s issue, publisher video description, Post story and cover archive. The reply is not an independent inspection of an edition or an endorsement of the Post. The comparison is ours.",
+      "coverage": "x-nyt-mon-national-issue-ref-1",
+      "checks": [
+        "x-nyt-march-print-space-ref-1",
+        "x-nyt-march-print-space-ref-2",
+        "x-nyt-march-print-space-ref-3",
+        "x-nyt-march-print-space-ref-4",
+        "x-nyt-march-print-space-ref-5",
+        "x-nyt-march-print-space-ref-6"
+      ],
+      "checkIds": [
+        "nyt-liang-social-bridge-bluesky",
+        "nyt-liang-explainer",
+        "nypost-liang-march",
+        "nyt-liang-print-death"
+      ]
+    },
+    {
+      "id": "x-nyt-print-race-comparison",
+      "subject": "times-print",
+      "platform": "X",
+      "date": "2026-12-08",
+      "reviewed": "2026-12-18",
+      "topic": "A19 and the earlier subway case",
+      "url": "https://x.com/ClayTravis/status/2130437517270794474",
+      "observation": "At 6:01 p.m. ET the same commentator argued that the Times emphasized race more in the earlier subway chokehold case than in Liang’s case.",
+      "context": "The Dec 8 Times issue shows the story on A19, not the first print report. It identifies Liang as a Chinese immigrant and does not describe the accused by race. Two Times front pages on Daniel Penny, at charge and acquittal, do not state his race in the opening paragraph. That rebuts an absolute claim about openings, not a possible difference in frequency or placement.",
+      "access": "We read the caption, not the entire commentary video. The separate page-19 and first-paragraph claims appeared in indexed AllSides excerpts. We could not verify the earlier post’s permalink or reproduce the AllSides count. The 2026 inside pages are reader uploads; the two earlier front pages are publisher PDFs.",
+      "coverage": "x-nyt-mon-national-issue-ref-3",
+      "checks": [
+        "x-nyt-print-race-comparison-ref-1",
+        "x-nyt-mon-national-issue-ref-1",
+        "x-nyt-print-race-comparison-ref-3",
+        "x-nyt-print-race-comparison-ref-4",
+        "x-nyt-print-race-comparison-ref-5",
+        "x-nyt-print-race-comparison-ref-6"
+      ],
+      "checkIds": [
+        "nyt-liang-riders",
+        "nyt-liang-riders-edition",
+        "nyt-liang-print-death"
+      ]
+    },
+    {
+      "id": "x-nyt-attribution-update",
+      "subject": "times-attribution",
+      "platform": "X",
+      "date": "2026-12-08",
+      "reviewed": "2026-12-18",
+      "topic": "Attribution to online commenters",
+      "url": "https://x.com/ClayTravis/status/2130512032818737532",
+      "observation": "A commentator objected to the Times attributing descriptions of the accused to people online and said this was the paper’s first mention of their backgrounds.",
+      "context": "A separate Dec 8 online feature says law enforcement declined to comment, attributes descriptions to people discussing images online, and says prosecutors had not found evidence of ethnic targeting. A Dec 9 follow-up repeats the distinction. This is a real sourcing choice, not an official confirmation or an alteration of the A19 story.",
+      "access": "Read the public post and the English text in two Times bilingual editions, dated a day later than their US links. Did not rely on the attached image or verify the claimed first occurrence across the entire archive.",
+      "coverage": "x-nyt-attribution-update-source",
+      "checks": [
+        "x-nyt-attribution-update-ref-1",
+        "x-nyt-attribution-update-ref-2",
+        "x-nyt-mon-national-issue-ref-3"
+      ],
+      "checkIds": [
+        "nyt-liang-debate"
+      ]
+    },
+    {
+      "id": "x-nyt-comparison-sourcing",
+      "subject": "times-attribution",
+      "platform": "X",
+      "date": "2026-12-08",
+      "reviewed": "2026-12-18",
+      "topic": "Comparing the sources",
+      "url": "https://x.com/ClayTravis/status/2130512882110480630",
+      "observation": "The commentator also asked whether the Times required social-media attribution to describe the adult defendant in the earlier case.",
+      "context": "The comparison does not establish equivalent sourcing for the two cases. A closer control: the Times Dec 7 charge report and the Post Dec 7 charge report both identify Liang as Chinese without specifying the accused’s race in the text. The Post’s Dec 4 death report does the same. Its cover prominence is a different question from racial identification.",
+      "access": "Read the follow-up and parent, Times bilingual charge text, Post article text and captions. Clothing colors were not counted as identity labels. No inference from images, no proof of a newsroom rule or intent. The Post comparison is our check, not the author’s claim.",
+      "coverage": "x-nyt-attribution-update-source",
+      "checks": [
+        "x-nyt-comparison-sourcing-ref-1",
+        "x-nyt-comparison-sourcing-ref-2",
+        "x-nyt-comparison-sourcing-ref-3",
+        "x-nyt-comparison-sourcing-ref-4",
+        "x-nyt-print-race-comparison-ref-5",
+        "x-nyt-print-race-comparison-ref-6"
+      ],
+      "checkIds": [
+        "nyt-liang-indictment",
+        "nypost-liang-death"
+      ]
+    },
+    {
+      "id": "x-nyt-reader-video-attribution",
+      "subject": "times-attribution",
+      "platform": "X",
+      "date": "2026-12-08",
+      "reviewed": "2026-12-18",
+      "topic": "What images can establish",
+      "url": "https://x.com/thinkorswim03/status/2130512948720230841",
+      "observation": "A reply argued the Times was too tentative about identity because video existed.",
+      "context": "The feature attributes the descriptions to people interpreting photos and videos after officials declined to comment. The reply’s paraphrase is not the article’s wording. Footage can document conduct without establishing someone’s self-identification or why an attack occurred.",
+      "access": "Read the direct reply, its parent and the Times’ bilingual text. This is a reaction to a commentator’s excerpt, not proof the commenter read the full article. No identities inferred from images.",
+      "coverage": "x-nyt-attribution-update-source",
+      "checks": [
+        "x-nyt-comparison-sourcing-ref-1",
+        "x-nyt-attribution-update-ref-2"
+      ],
+      "checkIds": [
+        "nyt-liang-debate"
+      ]
+    },
+    {
+      "id": "x-nyt-chinese-camera-method",
+      "subject": "times-chinese",
+      "platform": "X",
+      "date": "2026-12-18",
+      "reviewed": "2026-12-18",
+      "topic": "Camera evidence",
+      "url": "https://x.com/lovelyworld26/status/2133807459894530051",
+      "observation": "A Chinese-language reply argued that cameras were necessary to establish the sequence and alleged a double standard in how the Times talks about surveillance in China.",
+      "context": "The newsroom post and reconstruction credit phone and surveillance footage, interviews and court records. The commenter did not identify a comparable China article. Using video to reconstruct a case does not establish a position on surveillance policy or bias against the victim.",
+      "access": "The Times link leads to a Dec 17 report. The Chinese desk posted at 9:41 p.m. Pacific on Dec 17 and the reader replied at 10:11 p.m. (12:41 and 1:11 a.m. ET on Dec 18). We read the post, reply and bilingual text, not the recordings.",
+      "coverage": "x-nyt-chinese-camera-method-source",
+      "checks": [
+        "x-nyt-chinese-camera-method-ref-1",
+        "x-nyt-chinese-camera-method-ref-2"
+      ],
+      "checkIds": [
+        "nyt-liang-reconstruction"
+      ]
+    },
+    {
+      "id": "x-evening-dec4-window",
+      "subject": "network-evenings",
+      "platform": "X",
+      "date": "2026-12-04",
+      "reviewed": "2026-12-18",
+      "topic": "Evening news on Dec 4",
+      "url": "https://x.com/nspin310/status/2129026331862008143",
+      "observation": "At 8:33 p.m. ET a watchdog writer credited ABC with the week’s only national evening-news story among the three networks and noted the report included another subway case.",
+      "context": "The ABC replay covers Liang and another transit case. We found no Liang report in the Dec 4 CBS and NBC evening relays checked. NBC News NOW posted a separate report at 6:24 p.m. ET that still described Liang as critically ill. The CBS web article shows 8:45 p.m. ET, after this post. This is not a finding about every platform.",
+      "access": "Read the X caption and linked watchdog article; checked ABC replay, CBS and NBC relay text and publisher timestamps. The early ABC archive entry was incomplete, so the captioned replay was used. Not a fresh audit of every bulletin or the full week.",
+      "coverage": "x-evening-dec4-window-source",
+      "checks": [
+        "x-evening-dec4-window-ref-1",
+        "x-evening-dec4-window-ref-2",
+        "x-evening-dec4-window-ref-3",
+        "x-evening-dec4-window-ref-4",
+        "x-evening-dec4-window-ref-5"
+      ],
+      "checkIds": [
+        "abc-wnt-death",
+        "nbc-early",
+        "cbs-data"
+      ]
+    },
+    {
+      "id": "x-abc-verb-defense",
+      "subject": "abc",
+      "platform": "X",
+      "date": "2026-12-04",
+      "reviewed": "2026-12-18",
+      "topic": "A defense of ABC’s wording",
+      "url": "https://x.com/ElkaBelka10/status/2129013592368570879",
+      "observation": "A respondent to the wording objection argued that attributing death to the injuries was compatible with holding someone responsible.",
+      "context": "ABC’s alert paired “succumbed” with “viciously assaulted.” The linked article says “declared dead.” On Dec 4 the prosecutor was seeking upgraded charges; no verdict had been reached. A direct statement about the assault would not require naming the accused or asserting guilt.",
+      "access": "Read the reply, earlier objection, original newsroom post, linked article and prosecutor’s statement. This is a defense of accuracy, not evidence everyone found the wording adequate.",
+      "coverage": "abc-alert",
+      "checks": [
+        "x-abc-verb-defense-ref-1",
+        "abc-death",
+        "da"
+      ],
+      "checkIds": [
+        "abc-death"
+      ]
+    },
+    {
+      "id": "x-abc-verb-emphasis",
+      "subject": "abc",
+      "platform": "X",
+      "date": "2026-12-05",
+      "reviewed": "2026-12-18",
+      "topic": "A challenge to ABC’s wording",
+      "url": "https://x.com/BananKnapp/status/2129290682649256379",
+      "observation": "A second commenter pushed back: a medically accurate description could still minimize the violence. They wanted more explicit language about the killing.",
+      "context": "The alert described a violent assault but used an indirect phrase for the death. A further reply read it as a simple statement that Liang did not survive. ABC’s later articles repeated the phrase while describing the attack. This is a dispute about emphasis, not a finding about intent.",
+      "access": "Read the linked exchange and compared it with the original Dec 4 post and article, not with wording available only after later charges. This is the same conversation as the defense.",
+      "coverage": "abc-alert",
+      "checks": [
+        "x-abc-verb-emphasis-ref-1",
+        "x-abc-verb-emphasis-ref-2",
+        "abc-death"
+      ],
+      "checkIds": [
+        "abc-death",
+        "abc-family-mother",
+        "abc-blame-hearing"
+      ],
+      "highlight": "ABC wording dispute"
+    },
+    {
+      "id": "x-abc-gma-who",
+      "subject": "abc-gma",
+      "platform": "X",
+      "date": "2026-12-07",
+      "reviewed": "2026-12-18",
+      "topic": "What the morning caption left out",
+      "url": "https://x.com/bdsooner72/status/2129923806894424379",
+      "observation": "A reply to the morning show’s march clip challenged the lack of information about who was accused and wanted an explicit racial description.",
+      "context": "The caption mentions an immigrant chef, a brutal beating and marches, not the accused. The broadcast identifies the youths by age and distinguishes the confrontation on the train from the alleged platform assault by two people. It also mentions Chinese and Asian American communities. That is more detail than the caption, not confirmation of the reply’s identity claim.",
+      "access": "Read the reply and the show’s X caption; checked the Dec 7 broadcast relay captions, not a frame-by-frame comparison of the social edit. The later DA statement is a check on the allegations, not evidence of what was known at posting.",
+      "coverage": "x-abc-gma-who-source",
+      "checks": [
+        "x-abc-gma-who-ref-1",
+        "x-abc-gma-who-ref-2",
+        "x-nyt-attribution-update-source"
+      ],
+      "checkIds": [
+        "nyt-liang-fears"
+      ]
+    },
+    {
+      "id": "x-cbs-replace-vs-reply",
+      "subject": "cbs",
+      "platform": "X",
+      "date": "2026-12-14",
+      "reviewed": "2026-12-18",
+      "topic": "A reply rather than a replacement",
+      "url": "https://x.com/sola_chad/status/2132680653661446202",
+      "observation": "A reply asked why CBS did not replace its courthouse post with fuller footage instead of adding a separate editor’s note.",
+      "context": "The original was posted at 2:15 p.m. ET and the note at 10:11 p.m., almost eight hours later. The note supplies the preceding gesture. NBC New York described that sequence. Whether CBS had a wider recording to substitute is unknown; a second camera’s view is not proof of cropping.",
+      "access": "Read the public reply and both CBS posts, plus NBC New York’s account and the secondary report citing an unnamed source familiar with the camera. No inference from the reply’s attachment or public engagement counts.",
+      "coverage": "cbs-note",
+      "checks": [
+        "cbs-caption",
+        "nbc-ny-court",
+        "x-cbs-replace-vs-reply-ref-3"
+      ],
+      "checkIds": [
+        "cbs-liang-court-x-video",
+        "nbcnewyork-liang-court"
+      ]
+    },
+    {
+      "id": "x-cbs-note-sourcing",
+      "subject": "cbs",
+      "platform": "X",
+      "date": "2026-12-15",
+      "reviewed": "2026-12-18",
+      "topic": "Who reported the gesture first?",
+      "url": "https://x.com/redsteeze/status/2132889231320351039",
+      "observation": "A quote-post challenged CBS’s description of the missing context as ‘additional reporting’, arguing that others had already reported it.",
+      "context": "An on-scene account published at 2:55 p.m. ET and updated at 3:46 p.m. described the gesture well before CBS’s 10:11 p.m. reply. It came after the initial 2:15 p.m. post. CBS did not identify its source in the note, so the public timeline cannot establish what the newsroom knew at 2:15 or whose work it used.",
+      "access": "Read the quote-post, both publisher posts and the on-scene article with its timestamps. No access to the newsroom’s internal reporting or edit history.",
+      "coverage": "cbs-note",
+      "checks": [
+        "cbs-caption",
+        "x-cbs-note-sourcing-ref-2",
+        "nbc-ny-court"
+      ],
+      "checkIds": [
+        "cbs-liang-court-x-video",
+        "nbcnewyork-liang-court"
+      ]
+    },
+    {
+      "id": "x-cbs-gesture-recipient",
+      "subject": "cbs",
+      "platform": "X",
+      "date": "2026-12-16",
+      "reviewed": "2026-12-18",
+      "topic": "The intended recipient",
+      "url": "https://x.com/MichaelDan22866/status/2133075834038534519",
+      "observation": "A respondent to criticism of the CBS clip suggested that the gesture may have been directed toward cameras rather than at the people an earlier reply identified.",
+      "context": "CBS’s note identifies a woman in the crowd. NBC New York describes a gesture toward the crowd followed by shouting. The on-scene amNewYork report explicitly could not distinguish reporters from supporters as the intended recipients. The order is much better supported than the exact target.",
+      "access": "Read the reply and the three accounts. The reply came at 9:44 p.m. Pacific on Dec 15 (12:44 a.m. ET on Dec 16). It is not an eyewitness account.",
+      "coverage": "cbs-note",
+      "checks": [
+        "x-cbs-gesture-recipient-ref-1",
+        "cbs-caption",
+        "x-cbs-note-sourcing-ref-2",
+        "nbc-ny-court"
+      ],
+      "checkIds": [
+        "cbs-liang-court-x-video",
+        "nbcnewyork-liang-court"
+      ]
+    },
+    {
+      "id": "x-cbs-press-accountability",
+      "subject": "cbs",
+      "platform": "X",
+      "date": "2026-12-16",
+      "reviewed": "2026-12-18",
+      "topic": "Responsibility for the caption",
+      "url": "https://x.com/MAGADAMUS/status/2133290660551876625",
+      "observation": "A reply asked who was responsible for the national social post after CBS Press said a local reporter was not involved.",
+      "context": "The Dec 16 statement disclaims the local reporter’s involvement and presence. It does not identify who approved the national post, establish a deliberate edit or replace the Dec 14 editor’s note.",
+      "access": "Read the reply and the CBS Press statement in their original thread. This is a question about accountability, not an identification of any employee.",
+      "coverage": "x-cbs-press-accountability-source",
+      "checks": [
+        "cbs-caption",
+        "cbs-note"
+      ],
+      "checkIds": [
+        "cbs-liang-court-x-video",
+        "cbs-liang-court-x-note"
+      ]
+    },
+    {
+      "id": "x-nymag-qualified-reading",
+      "subject": "new-york-promotion",
+      "platform": "X",
+      "date": "2026-12-10",
+      "reviewed": "2026-12-18",
+      "topic": "Column vs. promotion",
+      "url": "https://x.com/jeremyoharris/status/2131092445899460788",
+      "observation": "Four minutes after criticizing the promotion, a reader praised the essay overall but objected to the editing of a paragraph near its end.",
+      "context": "This qualification at 1:23 p.m. ET preceded the magazine’s 4:29 p.m. statement that it had taken down a promotional post for lacking context. The statement still linked to the column; it did not announce a retraction of the essay.",
+      "access": "Read both public posts, the magazine’s removal statement and The Independent’s syndicated account linking the exchange. Original promotion unavailable; attribution of the missing post rests on contemporaneous reporting. Could not verify revisions to the full essay.",
+      "coverage": "x-nymag-qualified-reading-source",
+      "checks": [
+        "x-nymag-qualified-reading-ref-1",
+        "x-nymag-qualified-reading-ref-2",
+        "x-nymag-qualified-reading-ref-3"
+      ],
+      "checkIds": [
+        "nymag-liang-deleted-x",
+        "nymag-liang-removal-x"
+      ]
+    },
+    {
+      "id": "x-nymag-article-defense",
+      "subject": "new-york-promotion",
+      "platform": "X",
+      "date": "2026-12-10",
+      "reviewed": "2026-12-18",
+      "topic": "A reader defends the column",
+      "url": "https://x.com/Mismay360/status/2131137222611267650",
+      "observation": "A different respondent defended the article itself in the discussion criticizing its promotion.",
+      "context": "The reply is about the essay, not an explicit endorsement of the deleted wording. It came at 4:21 p.m. ET, before the magazine’s public explanation. The magazine distinguished the essay from its social copy too.",
+      "access": "Read the reply and its parent, the magazine’s later statement and syndicated reporting tracing the missing post. The short reply gives no rationale; the full article was not directly accessible here.",
+      "coverage": "x-nymag-qualified-reading-source",
+      "checks": [
+        "x-nymag-qualified-reading-ref-1",
+        "x-nymag-qualified-reading-ref-2",
+        "x-nymag-qualified-reading-ref-3"
+      ],
+      "checkIds": [
+        "nymag-liang-deleted-x",
+        "nymag-liang-removal-x"
+      ]
+    },
+    {
+      "id": "x-nymag-removal-hierarchy",
+      "subject": "new-york-promotion",
+      "platform": "X",
+      "date": "2026-12-10",
+      "reviewed": "2026-12-18",
+      "topic": "Reaction to the removal",
+      "url": "https://x.com/GuyWithTweet/status/2131145852865642911",
+      "observation": "After the removal statement, a respondent sarcastically asked the magazine to spell out the hierarchy, keeping the focus on the wording itself.",
+      "context": "A contemporaneous account quotes the removed promotion’s hierarchy language. The magazine said the post lacked context and linked back to the signed column on racial dynamics and punishment. The wording is documented; the response does not establish that the magazine endorses a ranking of people.",
+      "access": "Read the direct reply and the publisher’s statement. Checked the disputed line via The Independent’s syndicated reporting, not a screenshot or a live original. The objection is an interpretation.",
+      "coverage": "x-nymag-qualified-reading-ref-2",
+      "checks": [
+        "x-nymag-qualified-reading-ref-3",
+        "x-nymag-qualified-reading-source"
+      ],
+      "checkIds": [
+        "nymag-liang-deleted-x",
+        "nymag-liang-cheney-rice"
+      ]
+    },
+    {
+      "id": "x-pbs-interview-excerpt",
+      "subject": "pbs-interview",
+      "platform": "X",
+      "date": "2026-12-08",
+      "reviewed": "2026-12-18",
+      "topic": "The question in context",
+      "url": "https://x.com/TimJGraham/status/2130516218998059041",
+      "observation": "A watchdog commentator presented a short interview excerpt as the PBS anchor disparaging discussion of race.",
+      "context": "At 07:41–08:04 the anchor introduces a racial description before asking about people using the case “to fuel anti-black racism.” Earlier questions cover anti-Asian violence and safety. She does not call everyone who discusses race or asks for justice racist.",
+      "access": "Read the X text, the PBS transcript and timestamped segment captions. Checked the exchange in the full discussion, not just the excerpt. The anchor’s wording is not independent verification of anyone’s background.",
+      "coverage": "x-pbs-interview-excerpt-source",
+      "checks": [
+        "x-pbs-interview-excerpt-ref-1"
+      ]
+    },
+    {
+      "id": "x-pbs-wedge-priority",
+      "subject": "pbs-interview",
+      "platform": "X",
+      "date": "2026-12-09",
+      "reviewed": "2026-12-18",
+      "topic": "Which concern came first?",
+      "url": "https://x.com/helloshinko/status/2130642321565773893",
+      "observation": "A reply argued that the violence against Asians itself created division, objecting to the question’s emphasis on later reactions.",
+      "context": "The anchor shifts from anti-Asian hostility to the risk of another backlash late in the interview. At 08:04 the guest begins a reply rejecting collective blame and then returns to safety, justice and the family’s appeal against hatred. The segment did not substitute this one exchange for all discussion of the victim.",
+      "access": "Read the direct reply to a watchdog excerpt, then the PBS transcript and segment captions. No indication the respondent had watched the complete broadcast.",
+      "coverage": "x-pbs-interview-excerpt-source",
+      "checks": [
+        "x-pbs-wedge-priority-ref-1",
+        "x-pbs-interview-excerpt-ref-1"
+      ]
+    },
+    {
+      "id": "x-ap-pbs-headline-variants",
+      "subject": "pbs-ap",
+      "platform": "X",
+      "date": "2026-12-15",
+      "reviewed": "2026-12-18",
+      "topic": "A changed headline",
+      "url": "https://x.com/biotechnooby/status/2133040853254058075",
+      "observation": "A reply to the eight-claim post said AP changed a headline about Liang’s death muting a celebration of falling murder totals after public pressure.",
+      "context": "The PBS link preview at 3:10 p.m. ET on Dec 12 and another AP host used “muted the celebration.” The same PBS page now says “renewed fears over safety.” The text addresses Asian Americans’ safety concerns. We cannot tell who chose the headlines, why they differ, when they changed or whether the AP issued a clarification.",
+      "access": "Read the reply and parent; resolved the publisher card’s short link to the exact PBS-hosted AP page and read another syndication. No primary AP explanation for the alleged pressure or rationale was located. This is separate from the Dec 7 PBS interview.",
+      "coverage": "x-ap-pbs-headline-variants-source",
+      "checks": [
+        "x-ap-pbs-headline-variants-ref-1",
+        "x-ap-pbs-headline-variants-ref-2",
+        "x-ap-pbs-headline-variants-ref-3"
+      ],
+      "checkIds": [
+        "pbs-liang-bsky-citywide",
+        "ap-liang-citywide"
+      ]
+    },
+    {
+      "id": "x-npr-listener-justice-biography",
+      "subject": "code-switch",
+      "platform": "X",
+      "date": "2026-12-11",
+      "reviewed": "2026-12-18",
+      "topic": "What justice means",
+      "url": "https://x.com/MariGeorgeson/status/2131561524443463706",
+      "observation": "A respondent who said they listened to Code Switch objected to questioning imprisonment as justice and interpreted the discussion as criticism of people praising Liang’s character.",
+      "context": "The editor questions limiting justice to incarceration, not whether punishment is ever appropriate. She explicitly supports sharing Liang’s life story. The objection in the episode is to making safety depend on being an exemplary immigrant. The main exchange is host and editor, with recorded voices; NPR separately interviewed the family’s attorney Dec 8.",
+      "access": "Read the full X reply and checked the official episode page and transcript, including the archival-audio labels. Did not infer identity from names, infer listening from a screenshot or independently verify the respondent’s listening.",
+      "coverage": "code-switch",
+      "checks": [
+        "code-transcript",
+        "x-npr-listener-justice-biography-ref-2",
+        "npr-lawyer"
+      ],
+      "checkIds": [
+        "npr-liang-wu"
+      ]
+    },
+    {
+      "id": "x-cnn-msnow-nbc-rally-snapshot",
+      "subject": "rally-spot-check",
+      "platform": "X",
+      "date": "2026-12-12",
+      "reviewed": "2026-12-18",
+      "topic": "The 2:41 p.m. check",
+      "url": "https://x.com/BoLoudon/status/2131836851421933785",
+      "observation": "At 2:41:27 p.m. ET a commentator said a check of CNN, MS NOW and NBC found no New York rally coverage while the anthem was being sung. The post does not identify the channels, websites or feeds checked.",
+      "context": "CNN’s 2:40–2:45 transcript block concerns Milwaukee and MS NOW’s 2:41 relay captions concern Iran. CNN had announced the rallies in the 1:00:32 block, introduced live pictures at 1:25:46 and reported from City Hall Park in the 3:05:08 block. MS NOW covered City Hall around 3:30–3:34. NBC’s web story shows 12:37 p.m. publication and 10:33 p.m. update. The snapshot cannot support all-day silence.",
+      "access": "Read the X post and attached video’s original caption, posted at 12:34:42 p.m. ET, over two hours earlier. Neither timestamp establishes the precise anthem time. Checked CNN transcripts, MS NOW captions converted from Pacific and NBC’s displayed timestamps. Not a continuous visual monitor, homepage archive or verification of NBC’s live feed.",
+      "coverage": "x-cnn-msnow-nbc-rally-snapshot-source",
+      "checks": [
+        "x-cnn-msnow-nbc-rally-snapshot-ref-1",
+        "x-cnn-msnow-nbc-rally-snapshot-ref-2",
+        "x-cnn-msnow-nbc-rally-snapshot-ref-3",
+        "x-cnn-msnow-nbc-rally-snapshot-ref-4",
+        "x-cnn-msnow-nbc-rally-snapshot-ref-5"
+      ],
+      "checkIds": [
+        "cnn-newsroom-riders",
+        "cnn-newsroom-city-hall",
+        "cnn-newsroom-chan",
+        "ms-now-weekend-memorial",
+        "ms-now-assignment-rally",
+        "nbc-march-national"
+      ],
+      "highlight": "Dec 12 rally spot check"
     }
   ]
 }

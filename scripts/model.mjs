@@ -5,14 +5,41 @@ export const events = {
   floyd: { name: "George Floyd & the 2020 protests", date: "2020-05-25" },
 };
 
-export const dimensions = {
-  wording: { name: "Wording", qualifiedCost: 2, clearCost: 6 },
-  framing: { name: "Framing", qualifiedCost: 3, clearCost: 9 },
-  voices: { name: "Treatment of sources", qualifiedCost: 3, clearCost: 9 },
+export const editorialNotes = {
+  wording: "Wording", framing: "Framing", voices: "Treatment of sources",
 };
-
 export const levels = ["No issue observed", "Qualified concern", "Clear concern"];
 export const minimum = 2;
+export const criteria = {
+  harm: "Harm and dignity",
+  voice: "Community voice",
+  scrutiny: "Even-handed scrutiny",
+};
+export const judgments = [
+  "Severe or repeated adverse treatment", "Material or recurring concern", "Basic or mixed", "Sustained care",
+];
+export const findingKinds = { wording: "Softened wording", framing: "Misleading framing", coverage: "Coverage gap" };
+const ceilings = [null, 5, 3, 1];
+export const indexMethod = {
+  focus: "Indications of anti-East Asian bias in the presentation of Liang’s case. A reporting problem, including an accountability error, is not proof of hostility, intent or criminal motive.",
+  criteria,
+  judgments,
+  rubric: [
+    "Severe explicit derogation, blame or dismissal, or repeated, documented adverse treatment that materially changes the portrayal.",
+    "A material problem shapes the broader account, or lesser concerns recur across it.",
+    "Basic fair or mixed handling. The reporting addresses the question, but support is limited or uneven.",
+    "Sustained, specific care on this question across at least two independent reports. This does not mean every item was fair.",
+  ],
+  scope: "The three base judgments describe broader handling across the sample. A separate test looks for specific material exceptions, even in a strong sample. A high base is not a clean record.",
+  minimum,
+  calculation: "Base = 1 + harm + voice + scrutiny. Final = the lower of base and any applicable ceiling. No grade if any judgment is null or fewer than two independent original reports qualify. Higher means fairer treatment in this sample.",
+  findingKinds,
+  ceilings,
+  counting: "Ceilings for 0, 1, 2, 3 or more independent findings, respectively. Null means no ceiling. Count a repeated issue once, not once per link, category or day. No additional subtraction.",
+  findings: "Check the complete alert or headline, the surrounding reporting and comparable alternatives. Framing must materially change the portrayal of Liang, community concerns or accountability. A coverage finding needs an identified window or edition, a record of what ran and a fair baseline. Missing search results, criticism and audience volume do not qualify.",
+  sample: "Only fully reviewed original Liang news reports in reviewedIds count. Passing references are excluded. Related versions count once. Verified publisher presentations can inform a judgment or a finding, not increase the sample size.",
+  signals: "General editorial notes on individual items (0–2 concern levels), not index inputs.",
+};
 
 export const reviews = {
   full: "Reviewed news report or segment",
@@ -20,11 +47,11 @@ export const reviews = {
   paywall: "Paywall",
   opinion: "Opinion or commentary",
   syndicated: "Republished reporting",
-  joint: "Joint reporting · not rated",
+  joint: "Joint reporting",
   duplicate: "Same reporting",
   social: "Social post",
-  automatic: "Unverified automatic transcript · not rated",
-  unrated: "Not rated",
+  automatic: "Unverified automatic transcript",
+  unrated: "Outside the original report sample",
 };
 
 export const media = ["Newspaper", "Television", "Radio", "Wire", "Digital", "Magazine"];
@@ -167,6 +194,8 @@ function validateItem(item, outlet, through, urls) {
     return;
   }
   check(Object.hasOwn(reviews, review), `${id}: missing or invalid review basis`);
+  if (item.incidental !== undefined) check(item.incidental === true && review === "full",
+    `${id}: mark passing references only on fully reviewed reports`);
   for (const [event, reported] of Object.entries(reports ?? {})) {
     check(["attack", "death"].includes(event) && !["social", "duplicate", "opinion"].includes(review),
       `${id}: invalid reporting milestone ${event}`);
@@ -176,29 +205,107 @@ function validateItem(item, outlet, through, urls) {
   check(review === "full", `${id}: only fully reviewed original news may have ratings`);
   check(Object.keys(signals).length, `${id}: empty ratings`);
   for (const [dimension, rating] of Object.entries(signals)) {
-    check(Object.hasOwn(dimensions, dimension) && Array.isArray(rating) && rating.length === 2
+    check(Object.hasOwn(editorialNotes, dimension) && Array.isArray(rating) && rating.length === 2
       && [0, 1, 2].includes(rating[0]) && text(rating[1]), `${id}: invalid ${dimension} rating or reason`);
   }
 }
 
-function indexFor(items) {
-  const rated = items.filter(item => item.review === "full" && item.signals);
-  const parts = Object.entries(dimensions).map(([key, { name, qualifiedCost, clearCost }]) => {
-    const reports = rated.filter(item => item.signals[key]);
-    const qualified = reports.filter(item => item.signals[key][0] === 1).length;
-    const clear = reports.filter(item => item.signals[key][0] === 2).length;
-    const penalty = qualified * qualifiedCost + clear * clearCost;
-    return { key, name, reports, count: reports.length, qualified, clear, penalty };
+function sourcesFor(ids, items, label) {
+  check(Array.isArray(ids) && ids.length === new Set(ids).size && ids.every(id => items.has(id)),
+    `${label}: unknown, repeated or other-outlet item`);
+  return ids.map(id => items.get(id));
+}
+
+function checkedFindings(review, items, evaluated, originals, work) {
+  const used = new Set();
+  const names = new Set();
+  check(Array.isArray(review.findings), `${review.id}: findings must be an explicit list`);
+  return review.findings.map(finding => {
+    const label = `${review.id} finding`;
+    fields(finding, ["id", "kind", "title", "reason", "counter"], label);
+    const { id, kind, links, ids, contextIds = [] } = finding;
+    check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) && !names.has(id), `${label}: invalid or repeated finding ID ${id}`);
+    names.add(id);
+    check(Object.hasOwn(findingKinds, kind), `${label}: unknown finding type`);
+    const sources = sourcesFor(ids, items, label);
+    const context = sourcesFor(contextIds, items, label);
+    validateLinks(links, label);
+    check(sources.length && sources.every(i => evaluated.includes(i)), `${label}: missing reviewed evidence`);
+    check(context.every(i => !sources.includes(i) && (i.case !== "liang" || evaluated.includes(i))),
+      `${label}: invalid supporting context`);
+    if (kind === "coverage") {
+      fields(finding, ["window", "baseline"], label);
+      check(links && new Set(links.map(l => link(l.url, label))).size >= 2, `${label}: link the checked window and baseline`);
+    } else {
+      check(sources.every(i => originals.includes(i) || (i.review === "social" && work.has(i.id))),
+        `${label}: use original reports or corroborated publisher presentations`);
+    }
+    const episodes = new Set(sources.map(i => work.get(i.id) ?? i.id));
+    for (const episode of episodes) {
+      check(!used.has(episode), `${label}: do not count the same work twice (${episode})`);
+      used.add(episode);
+    }
+    return { ...finding, sources, context };
   });
-  let value = null;
-  if (parts.every(part => part.count >= minimum)) {
-    // Keep exact half-point ties intact when the measures have different sample sizes.
-    const denominator = parts.reduce((product, part) => product * part.count, 1);
-    const penalties = parts.reduce((sum, part) => sum + part.penalty * (denominator / part.count), 0);
-    value = Math.round(Math.max(1, (10 * denominator - penalties) / denominator));
-  }
-  const atMinimum = value !== null && parts.some(part => part.count === minimum);
-  return { value, count: rated.length, atMinimum, parts };
+}
+
+function indexFor(review, items) {
+  if (!review) return { value: null, base: null, ceiling: null, count: 0, reports: [], parts: [], versions: [], findings: [] };
+  const { id, limit, summary, reviewedIds, versions = [] } = review;
+  fields(review, ["limit"], id);
+  if (summary !== undefined) fields(review, ["summary"], id);
+  if (review.screen !== undefined) fields(review, ["screen"], id);
+  check(!["grade", "value", "score", "ceiling", "base"].some(key => key in review),
+    `${id}: calculate the grade, do not supply it`);
+  const evaluated = sourcesFor(reviewedIds, items, id);
+  check(evaluated.every(i => i.case === "liang"), `${id}: the review sample must be Liang items`);
+  const originals = evaluated.filter(i => i.review === "full" && !i.unavailable && !i.incidental);
+
+  // A story and its promotions, edits and corrections are one work.
+  const work = new Map();
+  check(Array.isArray(versions), `${id}: invalid version groups`);
+  const groups = versions.map(group => {
+    fields(group, ["note"], id);
+    const sources = sourcesFor(group.ids, items, id);
+    validateLinks(group.links, id);
+    check(sources.length && sources.every(i => evaluated.includes(i)), `${id}: versions outside the review`);
+    check(sources.length > 1 || group.links?.some(ref => link(ref.url, id) !== link(sources[0].url, id)),
+      `${id}: presentation needs corroborating evidence`);
+    for (const source of sources) {
+      check(!work.has(source.id), `${source.id}: repeated presentation group`);
+      work.set(source.id, group.ids[0]);
+    }
+    return { ...group, sources };
+  });
+  const workId = item => work.get(item.id) ?? item.id;
+  const reports = originals.filter((item, n) => originals.findIndex(i => workId(i) === workId(item)) === n);
+  const count = reports.length;
+  const parts = Object.entries(criteria).map(([key, name]) => {
+    const part = review[key];
+    if (part === null) return { key, name, score: null, sources: [] };
+    const label = `${id} ${key}`;
+    check(part && Number.isInteger(part.score) && part.score >= 0 && part.score <= 3,
+      `${label}: expected a judgment of 0–3 or null`);
+    fields(part, ["reason"], label);
+    if (part.counter !== undefined) fields(part, ["counter"], label);
+    const sources = sourcesFor(part.ids, items, label);
+    check(sources.every(i => evaluated.includes(i) || i.case !== "liang"),
+      `${label}: evidence outside the review`);
+    const supporting = sources.filter(i => originals.includes(i));
+    const posts = sources.filter(i => i.review === "social");
+    check(posts.every(i => work.has(i.id)), `${label}: uncorroborated publisher post`);
+    check(supporting.length || posts.length, `${label}: missing a reviewed report or checked presentation`);
+    check(part.score !== 3 || new Set(supporting.map(workId)).size >= minimum,
+      `${label}: sustained evidence requires two independent reports`);
+    return { key, name, score: part.score, reason: part.reason, counter: part.counter, sources };
+  });
+  const findings = checkedFindings(review, items, evaluated, originals, work);
+  const complete = count >= minimum && parts.every(part => part.score !== null);
+  const base = complete ? 1 + parts.reduce((sum, part) => sum + part.score, 0) : null;
+  const ceiling = complete ? ceilings[Math.min(findings.length, ceilings.length - 1)] : null;
+  const value = ceiling === null ? base : Math.min(base, ceiling);
+  return { value, base, ceiling, count, atMinimum: complete && count === minimum, reports,
+    parts, versions: groups, findings, screen: review.screen, limit, summary };
 }
 
 function earliest(items, event) {
@@ -214,9 +321,10 @@ function earliest(items, event) {
   return first;
 }
 
-function audienceFor({ through, reactions = [], subjects = {}, references = {} }, records, news) {
+function audienceFor({ through, assessed, reactions = [], subjects = {}, references = {} }, records, news) {
   check(Array.isArray(reactions), "Invalid reactions list");
   const byOutlet = new Map(records.map(record => [record.id, record]));
+  const byItem = new Map(records.flatMap(record => record.items.map(item => [item.id, { outlet: record.id, item }])));
   for (const [key, subject] of Object.entries(subjects)) {
     fields(subject, ["label", "kind"], key);
     check(Object.hasOwn(discussions, subject.kind), `${key}: unknown discussion type`);
@@ -234,11 +342,13 @@ function audienceFor({ through, reactions = [], subjects = {}, references = {} }
   const entries = reactions.map(reaction => {
     const { id, platform, coverage, checks = [] } = reaction;
     fields(reaction, ["id", "subject", "url", "date", "platform", "observation", "context", "access"], "Reaction");
+    if (reaction.topic !== undefined) fields(reaction, ["topic"], id);
     check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) && !ids.has(id), `Invalid or repeated reaction ID: ${id}`);
     ids.add(id);
     check(!reaction.signals && !reaction.reports, `${id}: audience material cannot be rated or timed as coverage`);
     check(platforms.includes(platform) && Object.hasOwn(subjects, reaction.subject), `${id}: unknown platform or subject`);
-    day(reaction.date, events.attack.date, through, id);
+    if (reaction.reviewed !== undefined) day(reaction.reviewed, through, assessed ?? through, id);
+    day(reaction.date, events.attack.date, reaction.reviewed ?? through, id);
     check(reaction.inferred === undefined || typeof reaction.inferred === "boolean", `${id}: invalid date precision`);
     const post = link(reaction.url, id);
     const address = new URL(reaction.url);
@@ -259,7 +369,8 @@ function audienceFor({ through, reactions = [], subjects = {}, references = {} }
     const matches = targets.map(outlet => ({
       id: outlet, name: byOutlet.get(outlet).name, itemId: direct?.outlet === outlet ? direct.item.id : null,
     }));
-    return { ...reaction, subject, coverage: related, checks: checks.map(ref => references[ref]), matches };
+    const sources = sourcesFor(reaction.checkIds ?? [], byItem, `${id}: audience source checks`);
+    return { ...reaction, subject, coverage: related, checks: checks.map(ref => references[ref]), matches, sources };
   }).sort((a, b) => b.date.localeCompare(a.date));
 
   for (const entry of entries) {
@@ -306,7 +417,76 @@ function eveningReview(matrix, records) {
   return checked;
 }
 
-function claimReview({ supplement, tweet, claims, eveningMatrix }, records, reactions) {
+function printLog(log, subject, other, assessed) {
+  check(log?.outlet === subject.id && log.peer === other.id, "Missing or mismatched print review");
+  fields(log, ["finding", "placement", "frontMethod", "insideMethod", "edition", "limits"], "Print review");
+  day(log.through, events.attack.date, assessed, "Print review");
+  check(log.from === events.attack.date && Array.isArray(log.issues) && log.issues.length > 1
+    && log.issues.length === daysAfter(log.through, "attack") + 1, "Incomplete print review");
+  const related = new Set(subject.liang.map(item => item.id));
+  const roles = ["news", "correction", "passing mention", "signed opinion", "letters"];
+  for (const [n, { date, front, inside }] of log.issues.entries()) {
+    const label = `Print issue ${date}`;
+    day(date, log.from, log.through, label);
+    check(daysAfter(date, "attack") === n, `${label}: missing or repeated date`);
+    if (n === 0) {
+      check(!front, `${label}: exclude the pre-attack front page`);
+    } else {
+      check(typeof front?.a1Match === "boolean" && (front.coverTopic === null || text(front.coverTopic)),
+        `${label}: record both front-page checks`);
+      link(front.a1, label);
+      link(front.cover, label);
+    }
+    if (inside?.status === "no-match") {
+      link(inside.url, label);
+    } else if (inside?.status === "unavailable") {
+      for (const ref of inside.references ?? []) {
+        fields(ref, ["note"], label);
+        link(ref.url, label);
+        if (ref.relatedId) check(related.has(ref.relatedId), `${label}: invalid related report`);
+      }
+    } else {
+      check(inside?.status === "located" && Array.isArray(inside.pages) && inside.pages.length,
+        `${label}: missing inside-page evidence`);
+      const seen = new Set();
+      for (const page of inside.pages) {
+        fields(page, ["folio", "section"], label);
+        link(page.url, label);
+        check([page.pdfPage, page.firstSectionPages].every(i => Number.isInteger(i) && i > 0)
+          && !seen.has(page.pdfPage) && page.url.endsWith(`/page/n${page.pdfPage - 1}/mode/1up`),
+          `${label}: repeated page or incorrect viewer offset`);
+        seen.add(page.pdfPage);
+        check(Array.isArray(page.items) && page.items.length, `${label}: empty folio`);
+        for (const item of page.items) {
+          fields(item, ["headline", "position", "note"], label);
+          check(roles.includes(item.role) && (!item.relatedId || related.has(item.relatedId)),
+            `${label}: invalid print role or related report`);
+        }
+      }
+    }
+  }
+  return log;
+}
+
+function printContrast(contrast, subject, records, printReview, assessed) {
+  const other = records.find(record => record.id === contrast.outlet);
+  check(other && other !== subject, "Invalid print comparison outlet");
+  fields(contrast, ["limit"], "Print comparison");
+  check(Array.isArray(contrast.points) && contrast.points.length, "Missing print comparison evidence");
+  const outlets = [subject, other];
+  const items = new Map(outlets.flatMap(o => o.items.map(item => [item.id, { outlet: o.id, item }])));
+  const points = contrast.points.map(point => {
+    fields(point, ["label", "observation"], "Print comparison");
+    validateLinks(point.links, point.label);
+    const sources = sourcesFor(point.ids ?? [], items, point.label);
+    check(sources.length || point.links?.length, `${point.label}: missing source`);
+    return { ...point, sources };
+  });
+  for (const record of outlets) record.printComparison = true;
+  return { outlets, points, limit: contrast.limit, log: printLog(printReview, subject, other, assessed) };
+}
+
+function claimReview({ supplement, assessed, tweet, claims, eveningMatrix, printReview }, records, reactions) {
   if (!supplement && !tweet && !claims) return [];
   check(supplement && text(tweet) && Array.isArray(claims) && claims.length === 8,
     "The follow-up requires the original post, review date and all eight claims");
@@ -346,16 +526,32 @@ function claimReview({ supplement, tweet, claims, eveningMatrix }, records, reac
       check(response, `${label}: unknown audience response`);
       response.claim = claim.number;
     }
+    const subjects = claim.outlets ?? [related[0].outlet];
+    check(Array.isArray(subjects) && subjects.length && new Set(subjects).size === subjects.length
+      && subjects.every(id => related.some(ref => ref.outlet === id)), `${label}: invalid subject outlet`);
+    const outlets = subjects.map(id => records.find(record => record.id === id));
+    const contrast = claim.contrast && printContrast(claim.contrast, outlets[0], records, printReview, assessed);
     const evenings = claim.number === 3 && eveningMatrix !== undefined ? eveningReview(eveningMatrix, records) : null;
-    return { ...claim, related, evenings };
+    return { ...claim, related, evenings, outlets, contrast };
   });
 }
 
 export function compile(input) {
-  const { through, supplement, outlets } = input;
+  const { through, supplement, assessed, outlets } = input;
   day(through, events.attack.date, "9999-12-31", "Review cutoff");
   if (supplement !== undefined) day(supplement, through, "9999-12-31", "Follow-up review");
   check(Array.isArray(outlets) && outlets.length, "No outlets to publish");
+  const assessments = new Map();
+  if (assessed !== undefined || input.reviews !== undefined) {
+    day(assessed, supplement ?? through, "9999-12-31", "Index review");
+    check(Array.isArray(input.reviews), "Missing index reviews");
+    for (const review of input.reviews) {
+      check(!assessments.has(review.id) && outlets.some(o => o.id === review.id),
+        `Unknown or repeated index review: ${review.id}`);
+      assessments.set(review.id, review);
+    }
+    check(assessments.size === outlets.length, "Each outlet needs an explicit review, including coverage gaps");
+  }
   const ids = new Set();
   const itemIds = new Set();
   const urls = new Map();
@@ -373,7 +569,7 @@ export function compile(input) {
     check(Array.isArray(items) && Array.isArray(comparisons), `${id}: missing items or comparisons list`);
     const byId = new Map();
     for (const item of items) {
-      if (item.reviewed !== undefined) day(item.reviewed, through, supplement ?? through, item.id);
+      if (item.reviewed !== undefined) day(item.reviewed, through, assessed ?? supplement ?? through, item.id);
       validateItem(item, outlet, item.reviewed ?? through, urls);
       check(!itemIds.has(item.id), `Repeated item ID: ${item.id}`);
       itemIds.add(item.id);
@@ -400,7 +596,7 @@ export function compile(input) {
       ...outlet, ...base, items: sorted, comparisons: pairs, liang, sourceCount: uniqueSourceCount(sorted),
       posts: liang.filter(item => item.review === "social"),
       other: sorted.filter(item => item.case !== "liang"),
-      index: indexFor(liang),
+      index: indexFor(assessments.get(id), byId),
       attack: earliest(liang, "attack"),
       death: earliest(liang, "death"),
       reactions: [],
