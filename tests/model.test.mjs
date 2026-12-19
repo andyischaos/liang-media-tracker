@@ -67,14 +67,15 @@ function assessment(items, extra = {}) {
 test("the base uses three case-specific judgments, not general notes or report volume", () => {
   const originals = [item(1, { signals: neutral }), item(2, { signals: neutral })];
   assert.equal(compile(data(originals)).records[0].index.value, null);
-  const grade = (a, b, c) => compile(assessment(originals, {
+  const index = (a, b, c) => compile(assessment(originals, {
     harm: judgment(a, 1, 2), voice: judgment(b, 1, 2), scrutiny: judgment(c, 1, 2),
-  })).records[0].index.value;
-  assert.equal(grade(0, 0, 0), 1);
-  assert.equal(grade(3, 3, 3), 10);
-  assert.equal(grade(3, 0, 2), 6);
+  })).records[0].index;
+  assert.equal(index(0, 0, 0).value, 1);
+  assert.equal(index(3, 3, 3).base, 10);
+  assert.equal(index(3, 3, 3).value, 8);
+  assert.equal(index(3, 0, 2).value, 6);
   originals.push(item(3, { signals: { wording: [2, "Charged language."] } }));
-  assert.equal(grade(3, 0, 2), 6);
+  assert.equal(index(3, 0, 2).value, 6);
   assert.equal(compile(assessment(originals, { voice: null })).records[0].index.value, null);
 });
 
@@ -85,6 +86,194 @@ function finding(n, extra = {}) {
     ids: [`paper-${n}`], ...extra,
   };
 }
+
+function broadSample() {
+  const input = assessment([item(1), item(2, { date: "2026-12-05" }), item(3), item(4, { material: "tv" })], {
+    harm: judgment(3, 1, 2), voice: judgment(3, 1, 3), scrutiny: judgment(3, 2, 4),
+    breadth: {
+      developments: [{ id: "paper-1", label: "Death", date: "2026-12-04" }, { id: "paper-2", label: "March", date: "2026-12-05" }],
+      challenge: { objection: "Did the opening omit the family?", ids: ["paper-1"],
+        answer: "Their testimony was in the next passage and the field dispatch.", counterIds: ["paper-2"], status: "resolved" },
+      comparison: { number: 1, note: "Both field dispatches interviewed organizers." },
+      presentation: { ids: ["paper-1", "paper-4"], note: "Checked the article and the national segment." },
+    },
+  });
+  const paper = input.outlets[0];
+  paper.items.push(item(5, { case: "floyd", review: undefined }));
+  paper.comparisons.push({ ids: ["paper-2", "paper-5"], analysis: "March coverage.", limit: "Different organizers." });
+  return input;
+}
+
+test("top grades require reporting breadth and an answered objection, never just a large base", () => {
+  const input = broadSample();
+  const review = input.reviews[0];
+  const index = () => compile(input).records[0].index;
+  assert.equal(index().value, 10);
+  for (const [key, expected] of [["challenge", 8], ["developments", 8], ["comparison", 9], ["presentation", 9]]) {
+    const saved = review.breadth[key];
+    delete review.breadth[key];
+    assert.equal(index().value, expected);
+    assert.equal(index().evidenceCeiling, expected);
+    assert.equal(index().ceiling, null);
+    review.breadth[key] = saved;
+  }
+  review.breadth.challenge.status = "open";
+  assert.equal(index().value, 9);
+  review.findings.push(finding(2));
+  assert.equal(index().value, 5);
+  assert.equal(index().evidenceCeiling, null);
+  review.voice = null;
+  assert.equal(index().value, null);
+});
+
+test("verified versions can show presentation, not add independent works or developments", () => {
+  const input = broadSample();
+  const review = input.reviews[0];
+  const index = () => compile(input).records[0].index;
+  input.outlets[0].items[3].material = "article";
+  assert.throws(index, /second format/);
+  review.versions = [{ ids: ["paper-1", "paper-4"], note: "Two editions." }];
+  assert.equal(index().count, 3);
+  assert.equal(index().value, 9);
+  review.versions[0].ids.push("paper-2");
+  review.harm = judgment(3, 1, 3);
+  review.scrutiny = judgment(3, 1, 3);
+  assert.throws(index, /separate original reports/);
+  review.versions[0].ids.pop();
+  review.versions.push({ ids: ["paper-2", "paper-3"], note: "Two formats." });
+  assert.equal(index().value, 8);
+  review.breadth.challenge.counterIds = ["paper-5"];
+  assert.throws(index, /counterevidence/);
+  review.breadth.challenge.counterIds = ["paper-2"];
+  review.breadth.comparison.number = 2;
+  assert.throws(index, /cross-case comparison/);
+});
+
+test("high-grade explanations link both sides of a challenge and distinguish evidence limits from findings", () => {
+  const input = broadSample();
+  input.reviews[0].breadth.challenge.status = "open";
+  const pages = render(input);
+  const directory = pages.get("index.html");
+  assert.match(directory, /Base 10 · evidence limit 9/);
+  assert.match(directory, /href="outlets\/paper\/#challenge"/);
+  assert.doesNotMatch(directory, /href="outlets\/paper\/#findings"/);
+  const outlet = pages.get("outlets/paper/index.html");
+  assert.match(outlet, /id="challenge"[\s\S]*Did the opening omit the family\?[\s\S]*href="#paper-1"/);
+  assert.match(outlet, /Counterevidence and context[\s\S]*href="#paper-2"/);
+  assert.match(outlet, /Open<\/strong> Substantive objections/);
+  assert.match(outlet, /href="#comparison-1">Compare coverage/);
+  assert.match(outlet, /id="paper-5"[\s\S]*href="#challenge"/);
+});
+
+test("a targeted refresh checks offsets against the cutoff and does not redate older coverage", () => {
+  const report = item(1, { date: "2026-12-18", time: "2026-12-18T21:53:00-08:00", reviewed: "2026-12-19" });
+  const input = { ...assessment([report, item(2)]), asOf: "2026-12-19T00:53:00-05:00" };
+  assert.equal(compile(input).records[0].liang[1].date, "2026-12-18");
+  report.time = "2026-12-18T21:53:01-08:00";
+  assert.throws(() => compile(input), /after the refresh cutoff/);
+  input.asOf = "2026-12-19T00:53:00-04:00";
+  assert.throws(() => compile(input), /New York time/);
+});
+
+test("a later revision gets its own cutoff without extending the publication window", () => {
+  const report = item(1, {
+    date: "2026-12-19", reviewed: "2026-12-19", time: "2026-12-19T00:00:21.342-05:00",
+    followUp: { revised: "2026-12-19T00:53:56.993-05:00", asOf: "2026-12-19T01:59:00-05:00" },
+  });
+  const input = { ...assessment([report, item(2)]), asOf: "2026-12-19T00:53:00-05:00" };
+  const pages = render(input);
+  assert.match(pages.get("method/index.html"), /Later revisions checked separately:[\s\S]+outlets\/paper\/#paper-1/);
+  assert.match(pages.get("outlets/paper/index.html"), /After the main cutoff:[\s\S]+00:53:56 ET/);
+  report.followUp.revised = "2026-12-19T01:59:00.001-05:00";
+  assert.throws(() => compile(input), /outside the separate follow-up/);
+  report.time = "2026-12-19T00:53:01-05:00";
+  assert.throws(() => compile(input), /after the refresh cutoff/);
+});
+
+test("podcast cues distinguish an episode from its radio source, social share and partial evidence", () => {
+  const radio = item(1, { material: "audio" });
+  const episode = item(2, {
+    material: "audio", review: "duplicate", voices: "The host questions the guest.",
+    podcast: { show: "The briefing", passage: "At 02:30", check: "The guest challenges the premise.",
+      basis: "transcript", url: "https://example.org/transcript" },
+  });
+  const post = item(3, { review: "social", dateBasis: "social", platform: "X" });
+  const input = assessment([radio, episode, post], { versions: [{ ids: [radio.id, episode.id, post.id], note: "One exchange." }] });
+  const pages = render(input);
+  assert.equal(compile(input).records[0].index.count, 1);
+  assert.match(pages.get("index.html"), /event=liang&amp;evidence=podcast/);
+  const sources = pages.get("sources/index.html");
+  assert.equal(sources.match(/data-evidence="[^"]*\bpodcast\b/g).length, 1);
+  assert.match(sources, /data-evidence="audio radio\b/);
+  assert.match(sources, /href="https:\/\/example.org\/transcript">At 02:30/);
+  assert.match(sources, /1 episode note from 1 newsroom/);
+  assert.match(sources, /The briefing<span class="episode-title">Episode: Test report/);
+  const outlet = pages.get("outlets/paper/index.html");
+  assert.match(outlet, /id="podcasts"[\s\S]*href="#paper-2">At 02:30/);
+  assert.match(outlet, /The guest challenges the premise\./);
+  episode.review = "full";
+  episode.podcast.basis = "sample";
+  assert.throws(() => compile(input), /incomplete podcast/);
+  episode.review = "partial";
+  post.podcast = episode.podcast;
+  assert.throws(() => compile(input), /podcast episode/);
+});
+
+test("a corroborated podcast description can support one finding but cannot qualify the recording", () => {
+  const episode = item(2, {
+    material: "audio", review: "partial", voices: "No verified speaker transcript.",
+    podcast: { show: "News", basis: "listing", passage: "Opening description", check: "Compare the charge count." },
+  });
+  const input = assessment([item(1), episode], { findings: [finding(2)] });
+  assert.throws(() => compile(input), /corroborated/);
+  episode.podcast.description = { wording: "The description grouped separate allegations.", label: "RSS", url: episode.url };
+  assert.throws(() => compile(input), /separate source/);
+  episode.podcast.description.url = "https://example.org/feed";
+  input.reviews[0].versions = [{ ids: [episode.id], note: "Checked page and feed." }];
+  assert.equal(compile(input).records[0].index.value, null);
+  input.outlets[0].items.push(item(3));
+  input.reviews[0].reviewedIds.push("paper-3");
+  const { index } = compile(input).records[0];
+  assert.equal(index.count, 2);
+  assert.equal(index.value, 5);
+  assert.match(render(input).get("sources/index.html"), /Publisher description, not a transcript/);
+});
+
+test("a document title must be verified and tied to the report, not promoted to another original", () => {
+  const clip = item(2, { review: "partial", material: "tv", documentTitle: "Different publisher title" });
+  const input = assessment([item(1), clip, item(3)], { findings: [finding(2)] });
+  assert.throws(() => compile(input), /accessible publisher evidence/);
+  clip.links = [{ label: "Article with embedded record", url: item(1).url }];
+  assert.throws(() => compile(input), /group the document title/);
+  input.reviews[0].versions = [{ ids: ["paper-1", clip.id], note: "Same embedded video ID." }];
+  const { index } = compile(input).records[0];
+  assert.equal(index.count, 2);
+  assert.equal(index.value, 5);
+  assert.match(render(input).get("outlets/paper/index.html"), /Browser title, not the displayed headline:[^<]*<\/strong> Different publisher title/);
+  input.reviews[0].findings.push(finding(1));
+  assert.throws(() => compile(input), /same work twice/);
+});
+
+test("matched broadcasts and feed screenings stay separate from stories and listening claims", () => {
+  const input = assessment([item(1), item(2)]);
+  const [outlet] = input.outlets;
+  const first = { label: "Day one", record: "No match in the captions.", url: "https://example.org/one" };
+  const second = { label: "Day two", record: "Court story in the opening.", url: "https://example.org/two" };
+  outlet.editionChecks = [{ program: "Evening News", slot: "6 p.m.", first, second, limit: "Named editions only." }];
+  outlet.programChecks = [{ show: "Morning", passage: "December listings", check: "Searched titles.",
+    limit: "Not playback.", ids: [], links: [{ label: "RSS", url: "https://example.org/feed" }] }];
+  const pages = render(input);
+  const detail = pages.get("outlets/paper/index.html");
+  assert.match(detail, /id="lineups"[\s\S]*Day one[\s\S]*Court story in the opening/);
+  assert.match(detail, /id="program-1"[\s\S]*Not playback./);
+  assert.doesNotMatch(detail, /id="podcasts"/);
+  assert.equal(compile(input).records[0].index.count, 2);
+  second.url = first.url + "?utm_source=alias";
+  assert.throws(() => compile(input), /two distinct broadcast sources/);
+  second.url = "https://example.org/two";
+  outlet.programChecks[0].ids.push("another-report");
+  assert.throws(() => compile(input), /other-outlet item/);
+});
 
 test("an independent finding limits the grade once; additional reporting cannot average it away", () => {
   const input = assessment([item(1), item(2), item(3), item(4)]);
@@ -315,9 +504,18 @@ test("front-page checks survive missing issues and print placements never add re
   const result = compile(input);
   assert.equal(result.records[0].index.count, 2);
   const html = render(input, result).get("claims/index.html");
-  assert.match(html, /1 of 2<\/strong> Post front-cover links/);
+  assert.match(html, /1 of 2<\/strong> Post front pages/);
   assert.match(html, /0 of 1<\/strong> started at the top/);
   assert.match(html, /href="https:\/\/example.org\/a1\/27"/);
+  Object.assign(input.printReview.issues[1].front, {
+    a1Match: true, a1Note: "Front-page photo", coverReferral: "Inside referral", coverImage: "https://example.org/image/26",
+  });
+  const update = render(input).get("claims/index.html");
+  assert.match(update, /1 of 2<\/strong> Times/);
+  assert.match(update, /2 of 2<\/strong> Post front pages[^<]*1 lead and 1 referral/);
+  input.printReview.issues[1].front.coverTopic = "Same cover";
+  assert.throws(() => compile(input), /same cover/);
+  input.printReview.issues[1].front.coverTopic = null;
   page.pdfPage = 19;
   assert.throws(() => compile(input), /viewer offset/);
   page.pdfPage = 20;

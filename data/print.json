@@ -2,11 +2,22 @@
   "outlet": "nyt",
   "peer": "nypost",
   "from": "2026-11-25",
-  "through": "2026-12-18",
-  "finding": "The Post gave the case more visible print placement. The Times covered it inside. We count the Times’ low front-page priority once, not as a separate omission every day.",
+  "through": "2026-12-19",
+  "asOf": "2026-12-19T01:59:00-05:00",
+  "finding": "The Times’ first front-page match came on Dec 19, after 0 of 23 through Dec 18. A prominent funeral photograph and the start of a reconstruction change the picture. The Post featured the case earlier. Its fifth mention was a Dec 19 funeral referral, not a fifth lead.",
   "placement": "The Dec 14 vigil story was at the bottom of A20, the last A page. The Dec 9 comparison with Tokyo ran at the top of page A10 in International. Dec 13’s page 15 was in the first half of a 34-page section. The Arts report was on C3, page 37 of the file.",
-  "frontMethod": "We inspected each New York A1 image and searched its text for names and terms including subway, chef, attack and Brooklyn. Nov 28 concerned transit funding. The Dec 6 reference to page 22 was for Fort Hood. Dec 7’s Brooklyn story concerned a building collapse. For the Post we followed the featured front-cover story link, not every small teaser. A tabloid cover and a broadsheet front page are different formats.",
-  "insideMethod": "We searched computer-read text from 1,110 inside pages, including names, descriptions of unnamed riders, locations, court, protest and byline terms. We checked the page labels and layout visually on all 14 matching pages. We count separately bylined news stories where they start, not subheadings, pictures, corrections, passing mentions, opinion or letters.",
+  "frontMethod": "We inspected all 24 Times New York A1s and all 24 Post New York Late City Final covers, including referrals. We also searched the Times text and checked the Post’s featured links. Nov 28’s Times transit headline concerned funding. The Dec 6 page 22 reference was for Fort Hood. The Post’s Dec 16 and 17 fronts concerned other transit developments, without identifying Liang. The Dec 19 Times PDF has a 1:00:11 a.m. ET last-modified time, after the general check. That is not a verified first publication time.",
+  "archives": [
+    {
+      "label": "Post · November New York covers",
+      "url": "https://nypost.com/covers/?monthnum=11&year=2026&post_type=cover&edition_slug=ny"
+    },
+    {
+      "label": "Post · December New York covers",
+      "url": "https://nypost.com/covers/?monthnum=12&year=2026&post_type=cover&edition_slug=ny"
+    }
+  ],
+  "insideMethod": "The original inside check covered 19 of the 23 post-attack dates through Dec 18, plus the Nov 25 issue. We searched computer-read text from 1,110 inside pages, including names, locations, bylines and descriptions of unnamed riders, court proceedings and protests. We verified page numbers and layout on all 14 matching pages. We count separately bylined news starts, not subheadings, pictures, corrections, passing mentions, opinion or letters. The Dec 19 A1 does not supply a full inside copy or change these counts.",
   "edition": "The scans are reader uploads with an N code by the matched page numbers. We could not confirm the market, print run or completeness. National and International are section headings, not edition names. Sunday’s first section uses bare numbers. File page numbers start at 1; the viewer’s links start at 0.",
   "limits": "The Times print index was restricted. Text recognition can miss stories. These issue copies do not establish what every subscriber saw or what appeared online. Paper and website dates can differ. Related reports are context, not necessarily identical versions or additional stories.",
   "issues": [
@@ -126,7 +137,8 @@
         "a1": "https://static01.nyt.com/images/2026/12/04/nytfrontpage/scan.pdf",
         "a1Match": false,
         "cover": "https://nypost.com/cover/december-4-2026/",
-        "coverTopic": "The attack, before the death announcement"
+        "coverTopic": "The attack, before the death announcement",
+        "coverImage": "https://nypost.com/wp-content/uploads/sites/2/2026/12/DECEMBER04.P1_LCF.jpg"
       },
       "inside": {
         "status": "no-match",
@@ -183,7 +195,8 @@
         "a1": "https://static01.nyt.com/images/2026/12/07/nytfrontpage/scan.pdf",
         "a1Match": false,
         "cover": "https://nypost.com/cover/december-7-2026/",
-        "coverTopic": "Criticism of a representative’s response"
+        "coverTopic": "Criticism of a representative’s response",
+        "coverImage": "https://nypost.com/wp-content/uploads/sites/2/2026/12/DECEMBER07.P1_LCF.jpg"
       },
       "inside": {
         "status": "no-match",
@@ -406,7 +419,8 @@
         "a1": "https://static01.nyt.com/images/2026/12/13/nytfrontpage/scan.pdf",
         "a1Match": false,
         "cover": "https://nypost.com/cover/december-13-2026/",
-        "coverTopic": "Debate about the potential penalty"
+        "coverTopic": "Alleged prior conduct, protests and possible punishment",
+        "coverImage": "https://nypost.com/wp-content/uploads/sites/2/2026/12/DECEMBER13.P1_LCF.jpg"
       },
       "inside": {
         "status": "located",
@@ -436,7 +450,8 @@
         "a1": "https://static01.nyt.com/images/2026/12/14/nytfrontpage/scan.pdf",
         "a1Match": false,
         "cover": "https://nypost.com/cover/december-14-2026/",
-        "coverTopic": "The mayor’s responses to Liang and Milwaukee"
+        "coverTopic": "The mayor’s responses to Liang and Milwaukee",
+        "coverImage": "https://nypost.com/wp-content/uploads/sites/2/2026/12/DECEMBER14.P1_LCF.jpg"
       },
       "inside": {
         "status": "located",
@@ -583,6 +598,21 @@
         "a1Match": false,
         "cover": "https://nypost.com/cover/december-18-2026/",
         "coverTopic": null
+      },
+      "inside": {
+        "status": "unavailable"
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "front": {
+        "a1": "https://static01.nyt.com/images/2026/12/19/nytfrontpage/scan.pdf",
+        "a1Match": true,
+        "a1Note": "Times · funeral photo, A13 referral and reconstruction continuing to A12",
+        "cover": "https://nypost.com/cover/december-19-2026/",
+        "coverTopic": null,
+        "coverReferral": "Post · funeral strip, pages 10–13, below the Mangione lead",
+        "coverImage": "https://nypost.com/wp-content/uploads/sites/2/2026/12/DECEMBER19.P1_LCF.jpg"
       },
       "inside": {
         "status": "unavailable"

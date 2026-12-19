@@ -127,8 +127,18 @@
         "outlet": "nypost",
         "points": [
           {
-            "label": "More visible on the Post’s front cover",
-            "observation": "The Post’s Dec 4 cover links to its Dec 3 report while Liang was still alive. The Dec 5 lead was unrelated. On Dec 7, 13 and 14 it featured political reactions to the case. The Dec 14 story explicitly contrasts the mayor’s responses to Liang and Milwaukee. The Dec 16 and 17 leads were other transit stories that mentioned Liang in passing.",
+            "label": "Dec 19: a prominent Times A1 and a Post referral",
+            "observation": "Near the center top of the Times front page, Lexi Parra’s funeral photograph and caption name Liang and direct readers to A13. Immediately below, “A Six-Minute Subway Ride That Turned Deadly” begins on A1 and continues to A12. It describes his work and family, protests against anti-Asian violence, the legal classification and juvenile justice. The Post led on Mangione but directed readers to pages 10–13 for the family’s demand for justice. These are front-page observations, not a check of the inside pages.",
+            "ids": ["nyt-liang-reconstruction", "nypost-liang-farewell", "nypost-liang-eulogies"],
+            "links": [
+              { "label": "Dec 19 · Times A1 (PDF)", "url": "https://static01.nyt.com/images/2026/12/19/nytfrontpage/scan.pdf" },
+              { "label": "Dec 19 · Post front-cover link", "url": "https://nypost.com/cover/december-19-2026/" },
+              { "label": "Post · funeral strip at bottom (image)", "url": "https://nypost.com/wp-content/uploads/sites/2/2026/12/DECEMBER19.P1_LCF.jpg" }
+            ]
+          },
+          {
+            "label": "Four Post leads and a separate referral",
+            "observation": "The Dec 4 cover featured the attack while Liang was alive. The Dec 5 lead was unrelated. The Dec 7 and 14 covers focused on political responses. On Dec 13 the image emphasized alleged prior conduct and mentioned protests and possible punishment. The linked story instead led on the president’s reaction. The Dec 4 and 13 covers gave an 18-month figure without explaining possible extensions. The Dec 16 and 17 covers did not identify Liang, even though related articles mentioned him.",
             "ids": ["nypost-liang-video"],
             "links": [
               { "label": "Dec 4 · attack", "url": "https://nypost.com/cover/december-4-2026/" },
@@ -140,7 +150,7 @@
           },
           {
             "label": "A difference in print priority",
-            "observation": "Liang was absent even from the 14 Times front pages dated Dec 5–18 after his death. The Times put Jordan Neely’s subway killing on A1 four days after his death and again as a charge was planned. Milwaukee made A1 the next day; Floyd appeared after the officers’ dismissals. The facts differed. The Nov 25 attack on Liang occurred around 9:20 p.m.; we do not know the Nov 26 print deadline.",
+            "observation": "We found no Liang reference on the 14 Times front pages dated Dec 5–18. Including Dec 19, that is one match in 15 issues after his death. The Times put Jordan Neely’s subway killing on A1 four days after his death and again as a charge was planned. Milwaukee made A1 the next day; Floyd appeared after the officers’ dismissals. The facts differed. The Nov 25 attack on Liang occurred around 9:20 p.m.; we do not know the Nov 26 print deadline.",
             "links": [
               { "label": "Times A1 · Dec 4 (PDF)", "url": "https://static01.nyt.com/images/2026/12/04/nytfrontpage/scan.pdf" },
               { "label": "Dec 5 (PDF)", "url": "https://static01.nyt.com/images/2026/12/05/nytfrontpage/scan.pdf" },
@@ -194,18 +204,57 @@
             ]
           },
           {
+            "label": "A call for action can also include thanks",
+            "observation": "The Post’s first funeral account described both. A later political account directed the appeal specifically at the mayor and governor and said leaders had not acknowledged calls for justice. In the published Mandarin address, Jimmy Wu thanked them and challenged all leaders to do more. The mayor explicitly mentioned justice. The governor named transit measures. Neither statement established that the family’s policy requests were met.",
+            "ids": ["nypost-liang-farewell", "nypost-liang-eulogies"],
+            "links": [
+              { "label": "World Journal · Wu’s address", "url": "https://www.worldjournal.com/wj/story/121470/9949718" },
+              { "label": "CNN · officials’ remarks at the service", "url": "https://transcripts.cnn.com/show/sitroom/date/2026-12-18/segment/04" }
+            ]
+          },
+          {
             "label": "A later podcast and a reconstruction",
-            "observation": "On Dec 17 at 5:45 a.m. ET, 13 days after Liang died, The Daily devoted an episode to him. Its description acknowledges listener complaints. In a separate reconstruction, the English heading on the bilingual page says “Fatal Encounter,” while the Chinese heading names Liang and his death. The Times’ earlier timed reconstruction told readers how George Floyd “Was Killed in Police Custody.” These facts differ, and the Liang feed teaser explicitly says “murder.” The Dec 18 X promotion at 12:41 a.m. ET (Dec 17, 9:41 p.m. Pacific) is not another report.",
-            "ids": ["nyt-liang-daily", "nyt-liang-reconstruction", "nyt-floyd-reconstruction"],
+            "observation": "The Dec 17 listener interview on The Daily came 13 days after the death. The host explained why the show waited. The Headlines covered the response on Dec 9. The English web headline of the reconstruction said “Fatal Encounter” without naming anyone, while the Chinese headline names Liang. A Floyd reconstruction named him and police custody. The same week as the Liang headline the Times used “Fatal Encounter” for Alex Pretti, naming him and federal agents. The phrase alone does not demonstrate an ethnic double standard.",
+            "ids": ["nyt-liang-daily", "nyt-liang-reconstruction", "nyt-floyd-reconstruction", "nyt-liang-headlines-patrols"],
             "links": [
               { "label": "The Daily · Dec 17", "url": "https://podcasts.apple.com/us/podcast/the-killing-of-jacky-liang-and-the-reckoning-it-provoked/id1200361736?i=1000808020207" },
               { "label": "Publisher feed", "url": "https://feeds.simplecast.com/Sl5CSM3S" },
               { "label": "Reconstruction · bilingual edition", "url": "https://cn.nytimes.com/usa/20261218/jacky-liang-subway-attack-encounter/dual/" },
-              { "label": "Times Chinese · X promotion", "url": "https://x.com/nytchinese/status/2133799737182830974" }
+              { "label": "Times Chinese · X promotion", "url": "https://x.com/nytchinese/status/2133799737182830974" },
+              { "label": "A Second-by-Second Account of Pretti’s Fatal Encounter With Federal Agents", "url": "https://www.nytimes.com/2026/12/15/us/alex-pretti-jesus-ochoa-shooting-timeline.html" },
+              { "label": "Dec. 16 home link · the same “fatal encounter” wording for Alex Pretti", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-16T08%3A19%3A20.638662-05%3A00.hyperlinks.json" },
+              { "label": "Dec. 18 home links · Liang reconstruction, service and turnout", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-18T08%3A15%3A43.560638-05%3A00.hyperlinks.json" }
+            ]
+          },
+          {
+            "label": "Online links, not a measure of visibility",
+            "observation": "At least one case-specific destination appeared in 15 of 18 archived Times home-page link lists, from the evening of Dec 8 through Dec 18. These are repeated snapshots, not 15 stories. The Dec 18 morning list includes the funeral, reconstruction and turnout. No earlier list was located for this window. Link text cannot show screen position or what a reader saw.",
+            "ids": ["nyt-liang-reconstruction", "nyt-liang-protest-turnout", "nyt-liang-funeral-service"],
+            "linksLabel": "Check all 18 archived link lists",
+            "links": [
+              { "label": "Internet Archive · collection and dates", "url": "https://archive.org/details/nytimes-2026" },
+              { "label": "Dec 8 · 21:16 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-08T21%3A16%3A13.882501-05%3A00.hyperlinks.json" },
+              { "label": "Dec 9 · 08:24 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-09T08%3A24%3A19.407801-05%3A00.hyperlinks.json" },
+              { "label": "Dec 9 · 21:06 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-09T21%3A06%3A27.015512-05%3A00.hyperlinks.json" },
+              { "label": "Dec 10 · 09:02 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-10T09%3A02%3A06.465035-05%3A00.hyperlinks.json" },
+              { "label": "Dec 11 · 08:24 ET · no case link identified", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-11T08%3A24%3A31.360344-05%3A00.hyperlinks.json" },
+              { "label": "Dec 11 · 20:47 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-11T20%3A47%3A36.389265-05%3A00.hyperlinks.json" },
+              { "label": "Dec 12 · 08:35 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-12T08%3A35%3A14.437015-05%3A00.hyperlinks.json" },
+              { "label": "Dec 12 · 20:44 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-12T20%3A44%3A22.633548-05%3A00.hyperlinks.json" },
+              { "label": "Dec 13 · 20:44 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-13T20%3A44%3A12.830848-05%3A00.hyperlinks.json" },
+              { "label": "Dec 14 · 08:43 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-14T08%3A43%3A25.229642-05%3A00.hyperlinks.json" },
+              { "label": "Dec 14 · 20:46 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-14T20%3A46%3A55.166658-05%3A00.hyperlinks.json" },
+              { "label": "Dec 15 · 21:11 ET · no case link identified", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-15T21%3A11%3A02.295727-05%3A00.hyperlinks.json" },
+              { "label": "Dec 16 · 08:19 ET · no case link identified", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-16T08%3A19%3A20.638662-05%3A00.hyperlinks.json" },
+              { "label": "Dec 16 · 21:06 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-16T21%3A06%3A05.615701-05%3A00.hyperlinks.json" },
+              { "label": "Dec 17 · 08:16 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-17T08%3A16%3A52.891985-05%3A00.hyperlinks.json" },
+              { "label": "Dec 17 · 20:21 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-17T20%3A21%3A29.019946-05%3A00.hyperlinks.json" },
+              { "label": "Dec 18 · 08:15 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-18T08%3A15%3A43.560638-05%3A00.hyperlinks.json" },
+              { "label": "Dec 18 · 21:22 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-18T21%3A22%3A09.643922-05%3A00.hyperlinks.json" }
             ]
           }
         ],
-        "limit": "We compared the Post’s featured cover links with the Times’ New York A1 scans, not every print edition, inside page or web homepage. The papers use different formats. The scans and other editions are placement evidence, not additional original reports. The placement pattern counts once, not once per day."
+        "limit": "We counted any identifiable story, photo or referral on both papers’ front pages for the same 24 dates. A tabloid cover and a broadsheet front page are different formats. The comparison cannot establish placement in every edition or online. Print versions, references and repeated claims do not add independent reports or extra findings."
       },
       "claim": "AllSides counted seven of eight New York Times articles as mentioning Liang’s race but not that of the accused.",
       "finding": "That is Julie Mastrine’s Dec 9 AllSides count, not our count of Times articles. It concerns mentions anywhere in the articles. The exception matches a Dec 8 Times passage attributing descriptions to online commenters while noting officials declined to comment.",
@@ -231,7 +280,7 @@
       "topic": "Vox’s political argument",
       "claim": "A Vox story about Liang said Donald Trump “deserves that blame” for anti-Asian hostility.",
       "finding": "Those words are Caitlin Dewey’s judgment about broader hostility in the Dec 7 Today, Explained newsletter. She does not say Trump caused the attack on Liang. The line is absent from the headline, subheading and verified Bluesky post.",
-      "context": "On Dec 8 the Media Research Center went further, saying Vox blamed Trump for Liang’s death. In the newsletter, Dewey notes the lack of hate-crime charges, then shifts to pandemic and campaign rhetoric. She cites research on reported incidents across counties and discusses the longer history of anti-Asian prejudice.",
+      "context": "On Dec 8 the Media Research Center went further, saying Vox blamed Trump for Liang’s death. In the newsletter, Dewey notes the lack of hate-crime charges, then shifts to pandemic and campaign rhetoric. She cites research on reported incidents across counties and discusses the longer history of anti-Asian prejudice. The Dec 17 Today, Explained podcast is a separate interview. Noel King and Samantha Max discuss transit surveillance, the pursuit, possible court extensions and the difference between fear and evidence of motive.",
       "limit": "Population-level research does not establish a motive in this case. The change in emphasis is observable in the newsletter; a single social post cannot establish what appeared on every platform.",
       "links": [
         { "label": "Vox newsletter · Go a little deeper", "url": "https://www.vox.com/today-explained-newsletter/513154/jacky-liang-death" },
@@ -242,7 +291,8 @@
       ],
       "related": [
         { "id": "vox-liang-bluesky", "label": "Bluesky versus newsletter", "comparison": 1 },
-        { "id": "vox-liang-newsletter", "label": "Dewey’s signed analysis" }
+        { "id": "vox-liang-newsletter", "label": "Dewey’s signed analysis" },
+        { "id": "vox-liang-surveillance", "label": "Dec 17 · separate podcast interview" }
       ]
     },
     {
@@ -265,7 +315,8 @@
       "related": [
         { "id": "pbs-liang-chen", "label": "Guest and segment notes" },
         { "id": "pbs-liang-bsky-chen", "label": "Broadcast and social versions", "comparison": 4 },
-        { "id": "pbs-liang-chen", "label": "Three PBS interviews", "comparison": 2 }
+        { "id": "pbs-liang-chen", "label": "Three PBS interviews", "comparison": 2 },
+        { "id": "pbs-liang-chen-full-podcast", "label": "Same interview · podcast clock and audio match" }
       ]
     },
     {
@@ -288,7 +339,8 @@
         { "id": "npr-liang-youtube-code-switch", "label": "YouTube versus podcast", "comparison": 5 },
         { "id": "npr-liang-wu", "label": "Separate interview with family counsel" },
         { "id": "npr-liang-code-switch", "label": "Whose definition of justice? 2020 and 2026", "comparison": 7 },
-        { "id": "npr-liang-florido", "label": "Dec 13 · reporting on demands for justice" }
+        { "id": "npr-liang-florido", "label": "Dec 13 · reporting on demands for justice" },
+        { "id": "npr-liang-consider-funeral", "label": "Dec 18 · family counsel and the interview with Janelle Wong" }
       ]
     },
     {

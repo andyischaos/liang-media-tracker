@@ -26,7 +26,8 @@ const compiled = compile(input);
 const pages = render(input, compiled);
 const indexResults = compiled.records.map(({ id, index }) => ({
   id, fullReports: index.count, reportIds: index.reports.map(item => item.id),
-  base: index.base, findingCount: index.findings.length, ceiling: index.ceiling, grade: index.value,
+  base: index.base, findingCount: index.findings.length, ceiling: index.ceiling,
+  checks: index.breadth?.checks ?? null, evidenceCeiling: index.evidenceCeiling, grade: index.value,
 }));
 const items = input.outlets.flatMap(record => record.items);
 const liang = items.filter(item => item.case === "liang");

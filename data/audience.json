@@ -27,7 +27,18 @@
     "rally-spot-check": {"label": "CNN, MS NOW and NBC · Dec 12 rally", "kind": "cross", "outlets": ["cnn", "ms-now", "nbc"]},
     "new-york-promotion": {"label": "New York Magazine · Removed promotion", "kind": "outlet", "outlets": ["nymag"]},
     "pbs-interview": {"label": "PBS News Hour · Interview with Norman Chen", "kind": "program", "outlets": ["pbs"]},
-    "pbs-ap": {"label": "PBS and AP · Two headlines", "kind": "cross", "outlets": ["pbs", "ap"]}
+    "pbs-ap": {"label": "PBS and AP · Two headlines", "kind": "cross", "outlets": ["pbs", "ap"]},
+    "lemon-show": {"label": "The Don Lemon Show · independent, not CNN", "kind": "program", "outlets": []},
+    "cnn-one-world": {"label": "One World · CNN International", "kind": "program", "outlets": ["cnn"]},
+    "cnn-court": {"label": "CNN · reporting from court", "kind": "outlet", "outlets": ["cnn"]},
+    "cnn-source": {"label": "The Source · CNN", "kind": "program", "outlets": ["cnn"]},
+    "cnn-footage": {"label": "CNN · video and court reporting", "kind": "outlet", "outlets": ["cnn"]},
+    "bbc-asia": {"label": "Asia Specific · BBC World Service", "kind": "program", "outlets": ["bbc"]},
+    "bbc-chinese": {"label": "BBC News Chinese", "kind": "outlet", "outlets": ["bbc"]},
+    "ms-now-joe": {"label": "Morning Joe · MS NOW", "kind": "program", "outlets": ["ms-now"]},
+    "abc7ny-funeral": {"label": "ABC7 New York · funeral report", "kind": "outlet", "outlets": ["abc7ny"]},
+    "cbs-funeral": {"label": "CBS News · funeral coverage", "kind": "outlet", "outlets": ["cbs"]},
+    "cbs-philadelphia": {"label": "CBS Philadelphia · local station", "kind": "outlet", "outlets": []}
   },
   "references": {
     "abc-alert": { "label": "ABC News alert on X", "url": "https://x.com/ABC/status/2128950918351646866" },
@@ -145,7 +156,76 @@
     "x-cnn-msnow-nbc-rally-snapshot-ref-2": {"label": "CNN · 1 p.m. ET hour", "url": "https://transcripts.cnn.com/show/cnr/date/2026-12-12/segment/01"},
     "x-cnn-msnow-nbc-rally-snapshot-ref-3": {"label": "CNN · 3 p.m. ET hour", "url": "https://transcripts.cnn.com/show/cnr/date/2026-12-12/segment/03"},
     "x-cnn-msnow-nbc-rally-snapshot-ref-4": {"label": "MS NOW · 11:41 a.m. and 12:30–12:34 p.m. Pacific", "url": "https://archive.org/details/MSNOW_20261212_180000_The_Assignment_With_Antonia_Hylton"},
-    "x-cnn-msnow-nbc-rally-snapshot-ref-5": {"label": "NBC News · web story, not a live TV slot", "url": "https://www.nbcnews.com/news/us-news/thousands-march-liang-jie-cai-chef-brooklyn-subway-beating-rcna614198"}
+    "x-cnn-msnow-nbc-rally-snapshot-ref-5": {"label": "NBC News · web story, not a live TV slot", "url": "https://www.nbcnews.com/news/us-news/thousands-march-liang-jie-cai-chef-brooklyn-subway-beating-rcna614198"},
+    "ig-cnn-early-comparison-ref-2": {"label": "Dec 5 · First of All, 08:14:25–08:15:11, recorded family clip", "url": "https://transcripts.cnn.com/show/foavb/date/2026-12-05/segment/01"},
+    "ig-cnn-early-comparison-ref-3": {"label": "Dec 5 · Newsroom, 14:10, live on the bridge", "url": "https://transcripts.cnn.com/show/cnr/date/2026-12-05/segment/02"},
+    "x-cnn-daily-courthouse-presence-source": {"label": "Independent program · the challenge at 29:28", "url": "https://www.youtube.com/watch?v=YghbiGX85Yg&t=1768s"},
+    "x-cnn-daily-courthouse-presence-ref-1": {"label": "CNN News Central · outside court before the show", "url": "https://transcripts.cnn.com/show/cnc/date/2026-12-14/segment/03"},
+    "x-cnn-daily-courthouse-presence-ref-2": {"label": "The Situation Room · outside court in the 10 a.m. hour", "url": "https://transcripts.cnn.com/show/sitroom/date/2026-12-14/segment/01"},
+    "x-cnn-daily-courthouse-presence-ref-3": {"label": "Independent show · subsequent discussion", "url": "https://www.youtube.com/watch?v=YghbiGX85Yg&t=2138s"},
+    "x-cnn-daily-courthouse-presence-ref-4": {"label": "Fox · interviewee attribution and response", "url": "https://www.foxnews.com/media/nyc-attorney-hits-back-don-lemon-after-clash-over-jacky-liang-coverage-rejects-maga-label"},
+    "x-cnn-daily-courthouse-presence-ref-5": {"label": "Post · credited report, not a second field check", "url": "https://nypost.com/2026/12/15/media/don-lemon-clashes-with-ny-attorney-on-lack-of-jacky-liang-coverage/"},
+    "yt-independent-courthouse-coalition-source": {"label": "The Don Lemon Show · Dec 14 livestream", "url": "https://www.youtube.com/watch?v=YghbiGX85Yg"},
+    "yt-independent-courthouse-coalition-ref-1": {"label": "Cooperation question at 05:58", "url": "https://www.youtube.com/watch?v=YghbiGX85Yg&t=358s"},
+    "yt-independent-courthouse-coalition-ref-2": {"label": "Different exchange selected for X", "url": "https://x.com/EndWokeness/status/2132501526220263509"},
+    "x-cnn-source-initial-placement-source": {"label": "The Source · Dec 7 broadcast transcript", "url": "https://transcripts.cnn.com/show/skc/date/2026-12-07/segment/01"},
+    "x-cnn-source-initial-placement-ref-1": {"label": "Watchdog article with embedded post", "url": "https://www.newsbusters.org/blogs/nb/siena-do/2026/12/08/cnn-trump-spot-about-liang-murder-light-sentence-insane"},
+    "x-cnn-source-initial-placement-ref-2": {"label": "Author page links this account", "url": "https://www.newsbusters.org/author/siena-do"},
+    "x-cnn-source-initial-placement-ref-3": {"label": "Family Court Act · initial placement", "url": "https://www.nysenate.gov/legislation/laws/FCT/353.3"},
+    "x-cnn-source-initial-placement-ref-4": {"label": "Family Court Act · possible extensions", "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"},
+    "yt-cnn-one-world-delay-source": {"label": "One World · Esther Lee interview upload", "url": "https://www.youtube.com/watch?v=bfpTcq-SQf4"},
+    "yt-cnn-one-world-delay-ref-4": {"label": "One World · guest and host discuss coverage after 11:50", "url": "https://transcripts.cnn.com/show/ow/date/2026-12-07/segment/01"},
+    "yt-cnn-short-inference-source": {"label": "CNN · 30-second Short, Dec 7", "url": "https://www.youtube.com/shorts/1niwlCzbZ0E"},
+    "yt-cnn-short-inference-ref-2": {"label": "AC360 · Dec 14 court footage report", "url": "https://transcripts.cnn.com/show/acd/date/2026-12-14/segment/01"},
+    "yt-cnn-roundup-start-of-sequence-source": {"label": "CNN · Dec 7 Primetime Roundup", "url": "https://www.youtube.com/watch?v=DEXur_GUoT4"},
+    "yt-cnn-roundup-start-of-sequence-ref-1": {"label": "Roundup · source qualification at 00:21", "url": "https://www.youtube.com/watch?v=DEXur_GUoT4&t=21s"},
+    "yt-cnn-roundup-start-of-sequence-ref-2": {"label": "AC360 · Dec 7 on-air wording after 20:46:33", "url": "https://transcripts.cnn.com/show/acd/date/2026-12-07/segment/01"},
+    "yt-cnn-noise-and-judges-source": {"label": "CNN · Dec 15 legal compilation", "url": "https://www.youtube.com/watch?v=fYDI4py7j6U"},
+    "yt-cnn-noise-and-judges-ref-1": {"label": "Viewer’s seek point · 12:35", "url": "https://www.youtube.com/watch?v=fYDI4py7j6U&t=755s"},
+    "yt-cnn-missing-prevention-expertise-ref-2": {"label": "Laura Coates Live · former judge and former mayor", "url": "https://transcripts.cnn.com/show/lcl/date/2026-12-14/segment/01"},
+    "yt-cnn-missing-prevention-expertise-ref-3": {"label": "The Situation Room · Dec 11 youth advocate", "url": "https://transcripts.cnn.com/show/sitroom/date/2026-12-11/segment/04"},
+    "yt-cnn-later-edit-counterclaim-ref-2": {"label": "CNN · earlier social framing of the linked report", "url": "https://bsky.app/profile/cnn.com/post/3n4rtzrerx42d"},
+    "yt-cnn-later-edit-counterclaim-ref-3": {"label": "CNN web · updated release headline, sequence still in body", "url": "https://www.cnn.com/2026/12/16/us/charges-three-suspects-jacky-liang-hnk"},
+    "yt-daily-three-week-clock-source": {"label": "The Daily · Dec 18 YouTube edition", "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ"},
+    "yt-daily-three-week-clock-ref-2": {"label": "Host’s explanation at 02:12", "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&t=132s"},
+    "yt-daily-one-listener-burden-ref-2": {"label": "Invitation to read email at 02:43", "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&t=163s"},
+    "yt-daily-voice-defense-ref-1": {"label": "Email and introduction at 02:47", "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&t=167s"},
+    "yt-daily-juvenile-focus-ref-1": {"label": "Motive discussion at 23:32", "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&t=1412s"},
+    "yt-daily-juvenile-focus-ref-2": {"label": "Question about consequences at 24:19", "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&t=1459s"},
+    "yt-daily-corroboration-note-ref-1": {"label": "Closing note at 26:50", "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&t=1610s"},
+    "yt-bbc-asia-focus-source": {"label": "Asia Specific · YouTube edition, 22:04", "url": "https://www.youtube.com/watch?v=y17VQsinBWs"},
+    "yt-bbc-asia-focus-ref-1": {"label": "BBC World Service · audio title and synopsis", "url": "https://www.bbc.co.uk/programmes/p0pt9w0v"},
+    "yt-bbc-asia-focus-ref-2": {"label": "Video · vulnerability around 07:02", "url": "https://www.youtube.com/watch?v=y17VQsinBWs&t=422s"},
+    "yt-bbc-asia-focus-ref-3": {"label": "Video · celebrity chapter at 09:10", "url": "https://www.youtube.com/watch?v=y17VQsinBWs&t=550s"},
+    "yt-bbc-pressure-vs-sympathy-ref-1": {"label": "Video · different examples from 09:20", "url": "https://www.youtube.com/watch?v=y17VQsinBWs&t=560s"},
+    "yt-bbc-western-comparison-ref-1": {"label": "Video · explicit international comparison at 14:36", "url": "https://www.youtube.com/watch?v=y17VQsinBWs&t=876s"},
+    "yt-bbc-asia-initial-placement-ref-1": {"label": "Video · discussion of punishment at 19:06", "url": "https://www.youtube.com/watch?v=y17VQsinBWs&t=1146s"},
+    "yt-bbc-asia-initial-placement-ref-2": {"label": "BBC · Dec 8 legal explainer", "url": "https://www.bbc.com/news/articles/ck1l02m5m7gyo"},
+    "yt-bbc-before-asia-specific-ref-1": {"label": "BBC News · Dec 6 report updated Dec 7", "url": "https://www.bbc.com/news/articles/cr782l5pwg94o"},
+    "yt-bbc-before-asia-specific-ref-2": {"label": "BBC Chinese · Dec 6", "url": "https://www.bbc.com/zhongwen/articles/c6j9m8d9gmk0o/trad"},
+    "yt-bbc-before-asia-specific-ref-4": {"label": "The Global Story · Dec 11 video", "url": "https://www.youtube.com/watch?v=7v-RGKEnXjw"},
+    "yt-bbc-solidarity-counterpoint-ref-1": {"label": "Video · differing priorities from 18:55", "url": "https://www.youtube.com/watch?v=y17VQsinBWs&t=1135s"},
+    "yt-bbc-zh-bridge-age-labels-source": {"label": "BBC News Chinese · bridge march on YouTube", "url": "https://www.youtube.com/watch?v=SMdLdLYBWlk"},
+    "yt-bbc-zh-bridge-age-labels-ref-1": {"label": "BBC Chinese · companion text", "url": "https://www.bbc.com/zhongwen/articles/cqp8648kg4p2o/trad"},
+    "yt-bbc-zh-cousin-portrait-source": {"label": "BBC News Chinese · cousin’s remarks on YouTube", "url": "https://www.youtube.com/watch?v=o-ffvMOm2b0"},
+    "yt-bbc-zh-cousin-portrait-ref-1": {"label": "BBC Chinese · family interview page", "url": "https://www.bbc.com/zhongwen/articles/ckgj3p0l48xxo/trad"},
+    "yt-msnow-three-weeks-source": {"label": "Morning Joe · Dec 15 upload", "url": "https://www.youtube.com/watch?v=6kjS96Ld-hc"},
+    "yt-msnow-three-weeks-ref-1": {"label": "Dec 8 · On the Line, 09:51–09:55 Pacific", "url": "https://archive.org/details/MSNOW_20261208_170000_On_the_Line_With_Alicia_Menendez"},
+    "yt-msnow-three-weeks-ref-3": {"label": "Dec 14 · Morning Joe, 03:19–03:23 Pacific", "url": "https://archive.org/details/MSNOW_20261214_110000_Morning_Joe"},
+    "yt-msnow-show-versus-report-ref-1": {"label": "Video · discussion at 01:09", "url": "https://www.youtube.com/watch?v=6kjS96Ld-hc&t=69s"},
+    "yt-msnow-show-versus-report-ref-2": {"label": "Dec 15 · Morning Joe relay", "url": "https://archive.org/details/MSNOW_20261215_110000_Morning_Joe"},
+    "yt-npr-transit-trends-source": {"label": "Code Switch · Dec 11 YouTube edition", "url": "https://www.youtube.com/watch?v=las_kJVoBDc"},
+    "yt-npr-transit-trends-ref-3": {"label": "Gothamist · overall trend versus violent offenses", "url": "https://gothamist.com/news/fatal-attack-on-immigrant-chef-revives-concerns-around-rise-in-nyc-subway-violence"},
+    "yt-abc7ny-funeral-translation-source": {"label": "ABC7 New York · Dec 18 video", "url": "https://www.youtube.com/watch?v=vGXwrAmBL1s"},
+    "yt-abc7ny-funeral-translation-ref-1": {"label": "ABC7NY · cousin’s remarks from 02:30", "url": "https://www.youtube.com/watch?v=vGXwrAmBL1s&t=150s"},
+    "yt-abc7ny-funeral-translation-ref-2": {"label": "WABC · fuller written account", "url": "https://abc7ny.com/post/jacky-liang-funeral-brooklyn-family-city-leaders-gather-mourn-subway-attack-victim/20174423/"},
+    "yt-abc7ny-funeral-translation-ref-3": {"label": "WABC · Mandarin tribute and brief English remarks", "url": "https://abc7ny.com/live-updates/jacky-liang-case-teen-suspect-due-court-thursday-ahead-funeral/20169442/"},
+    "yt-cbs-funeral-visibility-source": {"label": "CBS News · national funeral report", "url": "https://www.cbsnews.com/video/funeral-held-for-subway-beating-victim-jacky-liang/"},
+    "yt-cbs-funeral-visibility-ref-1": {"label": "Reuters · stream hosting the comment", "url": "https://www.youtube.com/watch?v=JQ3kajkM538"},
+    "yt-cbs-funeral-visibility-ref-2": {"label": "CBS New York · separate local report", "url": "https://www.cbsnews.com/newyork/news/jacky-liang-funeral-nyc-subway-attack/"},
+    "yt-cbs-philadelphia-funeral-count-source": {"label": "CBS Philadelphia · local presentation on YouTube", "url": "https://www.youtube.com/watch?v=eLlQHSm_YR0"},
+    "yt-cbs-philadelphia-funeral-count-ref-1": {"label": "NPR via WXXI · funeral transcript", "url": "https://www.wxxinews.org/npr-news/2026-12-18/hundreds-of-mourners-remember-jacky-liang-at-his-funeral-in-brooklyn"},
+    "yt-cbs-philadelphia-funeral-count-ref-2": {"label": "Al Jazeera · crowds outside, small groups admitted", "url": "https://www.aljazeera.com/news/2026/12/18/we-are-one-hundreds-gather-in-nyc-to-mourn-chinese-immigrant-jacky-liang"}
   },
   "reactions": [
     {
@@ -312,13 +392,23 @@
       "checks": ["cnn-march", "ny-transit"]
     },
     {
-      "id": "daily-roundup", "subject": "daily", "platform": "Reddit", "date": "2026-12-10",
+      "id": "daily-roundup",
+      "subject": "daily",
+      "platform": "Reddit",
+      "date": "2026-12-10",
       "url": "https://www.reddit.com/r/Thedaily/comments/1yh3iut/comment/19tx86eusp4at/",
       "observation": "Another listener wanted at least a closing news brief while acknowledging they could have missed one.",
-      "context": "The Dec 17 episode description acknowledges requests for coverage and introduces a listener’s account. A dedicated episode later does not tell us whether Liang was mentioned in earlier closing roundups. The absence of a brief is unverified.",
+      "context": "The Dec 17 episode acknowledges requests for coverage. We did locate a Dec 9 case item on The Headlines, a separate Times podcast. It does not tell us whether earlier closing roundups of The Daily mentioned Liang.",
       "access": "Public podcast feed, not a complete set of closing audio or transcripts.",
-      "checkIds": ["nyt-liang-daily"],
-      "checks": ["daily-liang", "daily-feed"]
+      "checkIds": [
+        "nyt-liang-daily",
+        "nyt-liang-headlines-patrols"
+      ],
+      "checks": [
+        "daily-liang",
+        "daily-feed"
+      ],
+      "reviewed": "2026-12-19"
     },
     {
       "id": "daily-show-length", "subject": "daily-show", "platform": "Reddit", "date": "2026-12-11",
@@ -928,11 +1018,11 @@
       "subject": "pbs-ap",
       "platform": "X",
       "date": "2026-12-15",
-      "reviewed": "2026-12-18",
+      "reviewed": "2026-12-19",
       "topic": "A changed headline",
       "url": "https://x.com/biotechnooby/status/2133040853254058075",
       "observation": "A reply to the eight-claim post said AP changed a headline about Liang’s death muting a celebration of falling murder totals after public pressure.",
-      "context": "The PBS link preview at 3:10 p.m. ET on Dec 12 and another AP host used “muted the celebration.” The same PBS page now says “renewed fears over safety.” The text addresses Asian Americans’ safety concerns. We cannot tell who chose the headlines, why they differ, when they changed or whether the AP issued a clarification.",
+      "context": "The PBS link preview at 3:10 p.m. ET on Dec 12, another wire host and AP’s own audio listing all used “muted the celebration.” The PBS page now says “renewed fears over safety.” The article addresses Asian Americans’ safety concerns. The AP listing confirms use of the wording, not who changed the PBS page or whether public pressure caused a change.",
       "access": "Read the reply and parent; resolved the publisher card’s short link to the exact PBS-hosted AP page and read another syndication. No primary AP explanation for the alleged pressure or rationale was located. This is separate from the Dec 7 PBS interview.",
       "coverage": "x-ap-pbs-headline-variants-source",
       "checks": [
@@ -942,7 +1032,8 @@
       ],
       "checkIds": [
         "pbs-liang-bsky-citywide",
-        "ap-liang-citywide"
+        "ap-liang-citywide",
+        "ap-liang-audio-citywide"
       ]
     },
     {
@@ -971,7 +1062,7 @@
       "subject": "rally-spot-check",
       "platform": "X",
       "date": "2026-12-12",
-      "reviewed": "2026-12-18",
+      "reviewed": "2026-12-19",
       "topic": "The 2:41 p.m. check",
       "url": "https://x.com/BoLoudon/status/2131836851421933785",
       "observation": "At 2:41:27 p.m. ET a commentator said a check of CNN, MS NOW and NBC found no New York rally coverage while the anthem was being sung. The post does not identify the channels, websites or feeds checked.",
@@ -991,9 +1082,718 @@
         "cnn-newsroom-chan",
         "ms-now-weekend-memorial",
         "ms-now-assignment-rally",
-        "nbc-march-national"
+        "nbc-march-national",
+        "cnn-vigil-dean",
+        "cnn-rally-web"
       ],
       "highlight": "Dec 12 rally spot check"
+    },
+    {
+      "id": "ig-cnn-early-comparison",
+      "subject": "cnn",
+      "topic": "A comparison with Floyd coverage",
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/p/DgnFw7tAAZ8/",
+      "date": "2026-12-06",
+      "reviewed": "2026-12-19",
+      "observation": "An attorney and political commentator compared CNN’s attention to this case with coverage after George Floyd’s death. He argued that CNN would emphasize race in a reversed case and had reported little more than a chef’s death here.",
+      "context": "CNN’s Dec 4 web headline identifies three juveniles, a Brooklyn chef and a brutal subway attack. It does not specify race. The updated article identifies Liang as a Chinese immigrant and attributes the early assessment of motive to a police source. Dec 5 broadcasts aired his cousin’s remarks at 08:15, reported from the bridge at 14:10 and returned to the march at 17:50. That contradicts a minimal account of the output, not a claim about relative prominence.",
+      "access": "Confirmed Instagram author, date and caption and followed Fox’s link. Speech is from Fox’s quotation, not independently transcribed. Read CNN article metadata and transcripts. No verified original X copy of this Dec 6 video, complete airtime comparison or evidence of a counterfactual. Instagram dates the video Dec 6. Fox’s article was published Dec 6 at 6:26 p.m. ET.",
+      "coverage": "cnn-death",
+      "checks": [
+        "fox-critique",
+        "ig-cnn-early-comparison-ref-2",
+        "ig-cnn-early-comparison-ref-3",
+        "cnn-march"
+      ],
+      "checkIds": [
+        "fox-news-response-check",
+        "cnn-bridge"
+      ]
+    },
+    {
+      "id": "x-cnn-daily-courthouse-presence",
+      "subject": "cnn-court",
+      "topic": "Was a CNN reporter there?",
+      "platform": "X",
+      "url": "https://x.com/EndWokeness/status/2132501526220263509",
+      "date": "2026-12-14",
+      "reviewed": "2026-12-19",
+      "observation": "An X repost of a street interview on the independent Don Lemon Show highlighted a commentator asking why CNN was not at court every day. The former CNN presenter referred him to the network.",
+      "context": "CNN News Central placed a reporter outside the Brooklyn courthouse in the 08:20–08:25 block. The Situation Room placed him outside court in the 10:15 block, after a family clip. Both precede the repost. These are strong counterexamples to absence that morning, not proof of attendance every day. The interviewer’s later explanation about avoiding collective blame was on his own show.",
+      "access": "We checked the public X caption and automatic captions on the independent upload at 28:39–29:50 and 35:38. CNN’s rush transcripts establish specific appearances, not daily attendance. A syndicated report and a repost are not separate eyewitnesses. Independent livestream started 10:02:34 a.m. ET; question at 29:28 of the upload. X repost at 10:42:38 a.m. ET, not the event clock.",
+      "coverage": "x-cnn-daily-courthouse-presence-source",
+      "checks": [
+        "x-cnn-daily-courthouse-presence-ref-1",
+        "x-cnn-daily-courthouse-presence-ref-2",
+        "x-cnn-daily-courthouse-presence-ref-3",
+        "x-cnn-daily-courthouse-presence-ref-4",
+        "x-cnn-daily-courthouse-presence-ref-5"
+      ],
+      "checkIds": [
+        "nypost-liang-media-dispute"
+      ]
+    },
+    {
+      "id": "yt-independent-courthouse-coalition",
+      "subject": "lemon-show",
+      "topic": "A guest on work across communities",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=YghbiGX85Yg&lc=Ugxdo6QBd-ZUa9Gr6XB4AaABAg",
+      "date": "2026-12-14",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A viewer appreciated hearing from a city council member who had been with the family and who described collaboration between Black and Asian communities.",
+      "context": "The presenter asks about the family and later about cooperation. The guest describes joint events and safety work. That part of the program precedes the 29:28 CNN challenge by more than 20 minutes. It is not evidence about CNN’s guest choices.",
+      "access": "Read the direct comment and the original upload’s automatic captions. Neither the guest’s visit nor the audience member’s viewing history was independently verified. Dec 14 livestream; guest introduced at 01:43, cooperation discussed at 05:58–06:18.",
+      "coverage": "yt-independent-courthouse-coalition-source",
+      "checks": [
+        "yt-independent-courthouse-coalition-ref-1",
+        "yt-independent-courthouse-coalition-ref-2"
+      ]
+    },
+    {
+      "id": "x-cnn-source-initial-placement",
+      "subject": "cnn-source",
+      "topic": "Questioning the 18-month figure",
+      "platform": "X",
+      "url": "https://x.com/Cici_Marie_1776/status/2130397034096296097",
+      "date": "2026-12-08",
+      "reviewed": "2026-12-19",
+      "observation": "A media watchdog contributor approved of the anchor’s incredulity at an apparent 18-month ceiling on the youngest child’s placement.",
+      "context": "CNN’s transcript confirms the reaction but not an absolute ceiling. The analyst mentions extensions before the reaction and again when pressed; the family attorney separately distinguishes emotional impact from proof of motive. New York law distinguishes initial placement from court-ordered extensions. This was not an imposed sentence.",
+      "access": "Read X’s public oEmbed text, the contributor’s linked author page and the CNN transcript. Checked the two statutory sections. No independent playback of the short X edit. Dec 7, after the 21:40 ET cue; X post Dec 8 at 3:20:08 p.m. ET.",
+      "coverage": "x-cnn-source-initial-placement-source",
+      "checks": [
+        "x-cnn-source-initial-placement-ref-1",
+        "x-cnn-source-initial-placement-ref-2",
+        "x-cnn-source-initial-placement-ref-3",
+        "x-cnn-source-initial-placement-ref-4"
+      ],
+      "checkIds": [
+        "cnn-source",
+        "cnn-source-podcast"
+      ]
+    },
+    {
+      "id": "yt-cnn-one-world-delay",
+      "subject": "cnn-one-world",
+      "topic": "When the story reached CNN",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=bfpTcq-SQf4&lc=UgyNSe65HrcqyEAErVV4AaABAg",
+      "date": "2026-12-07",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A viewer faulted CNN for taking too long to report the case.",
+      "context": "The first located CNN web article was posted at 5:31:54 p.m. ET Dec 4, nine days after the attack but on the day Liang died. CNN aired a family clip and field coverage Dec 5. In One World the guest herself objected to the pace of wider reporting, and the host agreed the media could have done better. The criticism of delay is not refuted by later coverage; Dec 7 was not CNN’s first report.",
+      "access": "Read the comment, video description and chapters, CNN’s article metadata and broadcast transcripts. The web page was updated Dec 5. No claim about a homepage slot or an exhaustive first mention. Dec 7 broadcast in the 11 a.m. ET hour; upload at 3:54:54 p.m. ET.",
+      "coverage": "yt-cnn-one-world-delay-source",
+      "checks": [
+        "cnn-death",
+        "ig-cnn-early-comparison-ref-2",
+        "ig-cnn-early-comparison-ref-3",
+        "yt-cnn-one-world-delay-ref-4"
+      ],
+      "checkIds": [
+        "cnn-one-world-lee",
+        "cnn-death",
+        "cnn-bridge",
+        "cnn-blackwell-first"
+      ]
+    },
+    {
+      "id": "yt-cnn-charge-headline-detail",
+      "subject": "cnn-one-world",
+      "topic": "Who the headline identifies",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=bfpTcq-SQf4&lc=Ugy_YBxrMJwti96WKsB4AaABAg",
+      "date": "2026-12-10",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A viewer questioned why the title omitted the accused’s race and alleged selective disclosure in other cases.",
+      "context": "The title foregrounds age, a murder charge and an immigrant chef. The description identifies Liang as Chinese but gives ages, not race, for the accused. The interview addresses anti-Asian fear and compares protest responses with 2020. A Dec 8 Times report says officials declined to confirm the youths’ backgrounds. The commenter supplied no like-for-like title comparison.",
+      "access": "Checked the public comment, actual title, description and CNN transcript and read the bilingual Times text. The Times account is context, not evidence of CNN’s internal sourcing. No classifications inferred from images. After the Dec 7 title appeared and after a separate Dec 8 account of official non-confirmation.",
+      "coverage": "yt-cnn-one-world-delay-source",
+      "checks": [
+        "yt-cnn-one-world-delay-ref-4",
+        "x-nyt-attribution-update-source"
+      ],
+      "checkIds": [
+        "cnn-one-world-lee",
+        "nyt-liang-fears"
+      ]
+    },
+    {
+      "id": "yt-cnn-short-inference",
+      "subject": "cnn-footage",
+      "topic": "What a short clip suggests",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=1niwlCzbZ0E&lc=UgzGYY_w4fwfk4c3JIV4AaABAg",
+      "date": "2026-12-07",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A viewer said the short changed their impression of a random attack: they thought Liang might have initiated the in-car exchange while rejecting the pursuit after he left.",
+      "context": "CNN described an initial altercation and said the recording ends as Liang leaves the car and two youths follow. The later prosecution account describes contact with his hand and hat first. The Dec 14 report places the interaction before his retreat. A viewer’s inference from the fragment is not a finding about who initiated the encounter.",
+      "access": "Read the comment and CNN’s description and edit disclosure, including prior alterations in the supplied clip. Checked the later DA statement and AC360 transcript. No frame review or claim CNN possessed the later footage Dec 7. Posted Dec 7 at 12:40:32 p.m. ET. Broader court footage was reported Dec 14.",
+      "coverage": "yt-cnn-short-inference-source",
+      "checks": [
+        "x-abc-gma-who-ref-2",
+        "yt-cnn-short-inference-ref-2"
+      ],
+      "checkIds": [
+        "cnn-court"
+      ]
+    },
+    {
+      "id": "yt-cnn-roundup-start-of-sequence",
+      "subject": "cnn-footage",
+      "topic": "What came before Liang’s response?",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=DEXur_GUoT4&lc=UgxENHYyygveNpxZdup4AaABAg",
+      "date": "2026-12-07",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A commenter said the presentation emphasized Liang’s response without showing what happened to him first and alleged that CNN cut the preceding action.",
+      "context": "At 00:21–00:24 the roundup attributes the recording to the Post and says it shows only part of the lead-up. The opening does not explain the earlier hand and hat contact later described in court. AC360 that evening characterized the recording as partial and the youths’ conduct as alleged harassment. The missing context matters, but intentional removal from a fuller source is unproven.",
+      "access": "Read the direct comment, CNN’s upload chapters and English subtitles and checked both dated broadcast transcripts. No shot-by-shot review, count of replays or evidence establishing what additional recordings CNN then had. Upload Dec 7 at 9:30:39 p.m. ET. The Liang segment leads and the next chapter starts at 08:28.",
+      "coverage": "yt-cnn-roundup-start-of-sequence-source",
+      "checks": [
+        "yt-cnn-roundup-start-of-sequence-ref-1",
+        "yt-cnn-roundup-start-of-sequence-ref-2",
+        "yt-cnn-short-inference-ref-2"
+      ],
+      "checkIds": [
+        "cnn-court",
+        "cnn-ac-miller",
+        "cnn-ac-miller-podcast"
+      ]
+    },
+    {
+      "id": "yt-cnn-noise-and-judges",
+      "subject": "cnn-footage",
+      "topic": "“Noise” and pressure on judges",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=fYDI4py7j6U&lc=UgzPXx3gEZPfT160R6V4AaABAg",
+      "date": "2026-12-16",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A viewer pointed to 12:35 in CNN’s Dec 15 legal compilation and heard the anchor’s word “noise” as dismissing calls for justice.",
+      "context": "In the broadcast transcript, the discussion turns from juries to bench trials. The anchor asks how outside pressure affects a judge. The former judge says good judges apply the rules despite it. Neither explicitly calls the family, mourners or protesters “noise.” The viewer’s reaction cannot establish the anchor’s intended meaning. The corresponding exchange is around 34:52 in the AC360 podcast edition. This comment concerns the video compilation, not the podcast.",
+      "access": "Read the direct comment and chapter list and matched the phrase and response in the original AC360 rush transcript. The precise 12:35 seek point is the viewer’s; the upload exposed no caption track here. No independent verification of tone. Dec 14 broadcast after 20:40:20 ET; compilation posted Dec 15 at 9:59:35 a.m. ET.",
+      "coverage": "yt-cnn-noise-and-judges-source",
+      "checks": [
+        "yt-cnn-noise-and-judges-ref-1",
+        "yt-cnn-short-inference-ref-2"
+      ],
+      "checkIds": [
+        "cnn-court",
+        "cnn-court-podcast"
+      ],
+      "highlight": "CNN · what “noise” meant"
+    },
+    {
+      "id": "yt-cnn-missing-prevention-expertise",
+      "subject": "cnn-footage",
+      "topic": "Who could speak about prevention?",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=fYDI4py7j6U&lc=UgzRVftyIHV6EG3ZEXl4AaABAg",
+      "date": "2026-12-15",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A viewer asked why nearly 20 minutes of coverage did not include a psychologist, social worker or school staff member to discuss warning signs and prevention.",
+      "context": "The title promises legal analysis. The chapters list a reporter, legal analyst, former judges, defense lawyer and former mayor, not the requested specialists. The Dec 11 Situation Room separately interviewed a youth-sentencing advocate about rehabilitation. That broadens CNN’s record but does not answer the narrower concern about this edit.",
+      "access": "Read the public comment, upload duration and chapters, and transcripts from AC360, Laura Coates Live and The Situation Room. A chapter list is not a census of every sound bite. No claim about individual school records. Dec 15 upload; related Dec 11 and Dec 14 interviews predate it.",
+      "coverage": "yt-cnn-noise-and-judges-source",
+      "checks": [
+        "yt-cnn-short-inference-ref-2",
+        "yt-cnn-missing-prevention-expertise-ref-2",
+        "yt-cnn-missing-prevention-expertise-ref-3"
+      ],
+      "checkIds": [
+        "cnn-court",
+        "cnn-youth"
+      ],
+      "highlight": "CNN · choice of experts"
+    },
+    {
+      "id": "yt-cnn-later-edit-counterclaim",
+      "subject": "cnn-footage",
+      "topic": "A different reading of the edit",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=fYDI4py7j6U&lc=Ugx2feacNDzcVMpYwlh4AaABAg",
+      "date": "2026-12-16",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A commenter thought the later edit understated Liang’s response and omitted an apparent kick, interpreting the hand contact differently from the reporter.",
+      "context": "AC360 described hands meeting, interference with Liang’s hat, apparent swings and his retreat. The current CNN article explicitly describes an apparent kick and a response after the hat contact, and notes the recording lacks sound. This is a difference in the specificity of the accounts, not proof of a removed frame, first aggressor or intent.",
+      "access": "Read the comment, the original Dec 14 narration and updated article linked from CNN’s Dec 16 social post. Did not inspect the frames, recover the earlier web version or establish whether the update preceded the comment. Dec 15 upload. CNN’s related web report was published Dec 16 at 4:13 a.m. ET and updated Dec 17 at 10:02 p.m. ET.",
+      "coverage": "yt-cnn-noise-and-judges-source",
+      "checks": [
+        "yt-cnn-short-inference-ref-2",
+        "yt-cnn-later-edit-counterclaim-ref-2",
+        "yt-cnn-later-edit-counterclaim-ref-3"
+      ],
+      "checkIds": [
+        "cnn-court",
+        "cnn-social-roles",
+        "cnn-roles-release",
+        "cnn-court-correction"
+      ]
+    },
+    {
+      "id": "bsky-cnn-account-changed",
+      "subject": "cnn-footage",
+      "topic": "What did the new video change?",
+      "platform": "Bluesky",
+      "url": "https://bsky.app/profile/robogreen.bsky.social/post/3n4rvm4mtxs2r",
+      "date": "2026-12-16",
+      "reviewed": "2026-12-19",
+      "observation": "A reader thought the new sequence differed sharply from early public accounts and rejected an interpretation centered on race.",
+      "context": "The reader did not specify which early account. CNN’s Dec 4 story as updated Dec 5 already said motive was unclear and attributed the assessment against a hate classification to a police source. The new recording can clarify actions without proving or excluding a motive. The response does not establish a reversal by CNN.",
+      "access": "Read the public Bluesky thread, parent text and timestamp, resolved the short link, and checked both web pages as updated. No snapshot of the article as it appeared at 6:51 a.m. CNN post 6:23:02 a.m. ET Dec 16; reply 6:51:11 a.m. ET. The linked web page was subsequently revised.",
+      "coverage": "yt-cnn-later-edit-counterclaim-ref-2",
+      "checks": [
+        "yt-cnn-later-edit-counterclaim-ref-3",
+        "cnn-death"
+      ],
+      "checkIds": [
+        "cnn-death"
+      ]
+    },
+    {
+      "id": "yt-daily-three-week-clock",
+      "subject": "daily",
+      "topic": "Three weeks from which date?",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&lc=UgyKyV6Xr8Tz61BMdil4AaABAg",
+      "date": "2026-12-18",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A commenter accused the Times of waiting more than three weeks to discuss the case.",
+      "context": "The dedicated audio came 22 calendar days after the Nov 25 attack and 13 after the Dec 4 death. At 02:12–02:32 the host acknowledges requests and says the show wanted more facts and a distinctive contribution. The paper had already published a Dec 4 death alert and a Dec 6 print report. The delay applies to this episode, not all Times journalism.",
+      "access": "Read the direct comment, publisher listings, earlier alert and print page. Checked automatic captions on the upload, not every earlier podcast roundup. Audio published Dec 17 at 5:45 a.m. ET; New York Times Podcasts video posted Dec 18 at 1:24:12 a.m. ET.",
+      "coverage": "yt-daily-three-week-clock-source",
+      "checks": [
+        "daily-liang",
+        "yt-daily-three-week-clock-ref-2",
+        "x-nyt-mon-national-issue-ref-4",
+        "x-nyt-mon-national-issue-ref-1"
+      ],
+      "checkIds": [
+        "nyt-liang-daily",
+        "nyt-liang-social-death"
+      ]
+    },
+    {
+      "id": "yt-daily-one-listener-burden",
+      "subject": "daily",
+      "topic": "How much can one listener explain?",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&lc=Ugy1IAjMa52S7ISASTR4AaABAg",
+      "date": "2026-12-18",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A listener felt the show put too much responsibility on one woman to explain a complex story and provided too little reporting of its own.",
+      "context": "The episode does center a listener’s email and subway experience. The host supplies a news introduction and raises motive, public safety and accountability. The Times’ same-day Metro reconstruction cites multiple recordings, interviews and court records. That different format does not expand the guest range in this episode.",
+      "access": "Read the public reply and selected automatic captions from the original channel, including the introduction, interview and closing. Read the bilingual reconstruction. No claim that the guest speaks for a community. The YouTube edition followed the audio release. The main interview begins around 02:43 and runs past 25:00.",
+      "coverage": "yt-daily-three-week-clock-source",
+      "checks": [
+        "daily-liang",
+        "yt-daily-one-listener-burden-ref-2",
+        "x-nyt-chinese-camera-method-ref-2"
+      ],
+      "checkIds": [
+        "nyt-liang-daily",
+        "nyt-liang-reconstruction"
+      ],
+      "highlight": "The Daily · one listener"
+    },
+    {
+      "id": "yt-daily-voice-defense",
+      "subject": "daily",
+      "topic": "Why hear the account in her voice?",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&lc=UgyzxMqnpow_Onv-tg94AaABAg",
+      "date": "2026-12-18",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A respondent said hearing the guest describe her own experience gave them something a written account could not.",
+      "context": "The show invited the guest to read her request and explain why the case resonated. This is evidence of a benefit some listeners see in that format, not an answer to the separate question of how many perspectives the reporting should include.",
+      "access": "Checked the direct comment, publisher description and automatic captions. Not a measure of listener consensus. Dec 18 YouTube discussion of the Dec 17 podcast.",
+      "coverage": "yt-daily-three-week-clock-source",
+      "checks": [
+        "yt-daily-voice-defense-ref-1",
+        "daily-liang"
+      ],
+      "checkIds": [
+        "nyt-liang-daily"
+      ]
+    },
+    {
+      "id": "yt-daily-juvenile-focus",
+      "subject": "daily",
+      "topic": "The focus on youth accountability",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&lc=UgzzSvk5GExjlUx6NDB4AaABAg",
+      "date": "2026-12-18",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A respondent would have preferred reporting on juvenile crime to a listener interview, pointing to the lack of evidence for a hate charge.",
+      "context": "At 23:32 the host states the evidentiary limitation. At 24:19 he asks what should happen to the accused. The guest favors punishment but says it would not resolve the underlying problems. The topic was raised, not examined with a juvenile-law expert.",
+      "access": "Read the comment, public episode listing and the relevant automatic captions. The commenter’s preferred focus is an editorial judgment. Dec 17 audio; the relevant exchange is at 23:32–24:47 in the Dec 18 upload.",
+      "coverage": "yt-daily-three-week-clock-source",
+      "checks": [
+        "yt-daily-juvenile-focus-ref-1",
+        "yt-daily-juvenile-focus-ref-2",
+        "daily-liang"
+      ],
+      "checkIds": [
+        "nyt-liang-daily"
+      ]
+    },
+    {
+      "id": "yt-daily-corroboration-note",
+      "subject": "daily",
+      "topic": "What the friend corroborated",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&lc=UgxY1XZnf4c6fYFTz3N4AaABAg",
+      "date": "2026-12-18",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A listener wondered whether announcing a corroboration check cast unnecessary doubt on the guest and whether the same standard would apply in other discrimination stories.",
+      "context": "The narrator says a friend confirmed the guest had told them about her separate subway encounter shortly afterward. The friend is not presented as a witness to that event or to Liang’s attack. The check is real; unequal verification standards would require comparable episodes.",
+      "access": "Read the public comment and the closing automatic captions. The statement confirms a prior disclosure, not the occurrence or motive of either event. Dec 18 YouTube upload at 26:50–27:00, before the funeral notice.",
+      "coverage": "yt-daily-three-week-clock-source",
+      "checks": [
+        "yt-daily-corroboration-note-ref-1",
+        "daily-liang"
+      ],
+      "checkIds": [
+        "nyt-liang-daily"
+      ]
+    },
+    {
+      "id": "yt-bbc-asia-focus",
+      "subject": "bbc-asia",
+      "topic": "How much attention went to celebrities?",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=y17VQsinBWs&lc=UgyBdq1YhVckVYwXAip4AaABAg",
+      "date": "2026-12-18",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A viewer thought the discussion spent too much time scrutinizing how Asian people show solidarity instead of focusing on Liang, prejudice and safety.",
+      "context": "The title foregrounds pressure on celebrities. The video chapter on that subject runs from 09:10 to 17:44. Earlier, the program covers Liang’s life, uncertainty about motive, vulnerability in public spaces and comparisons with 2020 protests. It returns to safety and policing near 19:36. The emphasis objection is specific; total omission would overstate it.",
+      "access": "Read the direct comment, official chapters, published English captions and BBC audio synopsis. Chapter boundaries are not measured speaking time. The audio title is about identity, not the same wording as YouTube. Video posted Dec 15, 7:00:25 p.m. ET, Dec 16 UTC. The audio listing uses Dec 16.",
+      "coverage": "yt-bbc-asia-focus-source",
+      "checks": [
+        "yt-bbc-asia-focus-ref-1",
+        "yt-bbc-asia-focus-ref-2",
+        "yt-bbc-asia-focus-ref-3"
+      ],
+      "checkIds": [
+        "bbc-liang-asia-specific"
+      ],
+      "highlight": "BBC · the celebrity angle"
+    },
+    {
+      "id": "yt-bbc-pressure-vs-sympathy",
+      "subject": "bbc-asia",
+      "topic": "Pressure or voluntary sympathy?",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=y17VQsinBWs&lc=UgxJC7nbWfuru1exFn94AaABAg",
+      "date": "2026-12-15",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A viewer argued that the headline mischaracterized voluntary expressions of sympathy as responses to pressure.",
+      "context": "At 09:20 the journalist distinguishes different responses, starting with an early tribute. From 10:33 and 12:08 she describes online demands for statements from other public figures. Pressure on particular people and spontaneous support can coexist; the discussion does not establish why each person spoke.",
+      "access": "Checked the linked comment, title, chapters and published English captions. Did not independently assess any celebrity’s motivation. Dec 15 evening ET upload, listed Dec 16 UTC.",
+      "coverage": "yt-bbc-asia-focus-source",
+      "checks": [
+        "yt-bbc-pressure-vs-sympathy-ref-1",
+        "yt-bbc-asia-focus-ref-1"
+      ],
+      "checkIds": [
+        "bbc-liang-asia-specific"
+      ]
+    },
+    {
+      "id": "yt-bbc-western-comparison",
+      "subject": "bbc-asia",
+      "topic": "Expectations outside China",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=y17VQsinBWs&lc=UgzaqNdeeGvjCaF97Tt4AaABAg",
+      "date": "2026-12-15",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A commenter asked why the show did not discuss comparable expectations directed at Western celebrities.",
+      "context": "The program explicitly says this is not unique to China and mentions the US and other countries at 14:45–14:47. It then argues that the expectations in China are especially demanding. This is a brief acknowledgment, not a systematic comparison of equivalent cases.",
+      "access": "Read the comment and BBC upload’s English captions at the cited passage. The claim of no mention fails; an objection to the depth of comparison remains possible. Dec 15 ET video; relevant passage at 14:36–15:02.",
+      "coverage": "yt-bbc-asia-focus-source",
+      "checks": [
+        "yt-bbc-western-comparison-ref-1",
+        "yt-bbc-asia-focus-ref-1"
+      ],
+      "checkIds": [
+        "bbc-liang-asia-specific"
+      ]
+    },
+    {
+      "id": "yt-bbc-asia-initial-placement",
+      "subject": "bbc-asia",
+      "topic": "The missing duration",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=y17VQsinBWs&lc=UgzCUJtTuEFhPwO4Otd4AaABAg",
+      "date": "2026-12-17",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A viewer was troubled that the episode did not mention the much-discussed 18-month limit.",
+      "context": "At 19:06–19:36 the guest discusses calls for harsher punishment and changing age rules. No 18-month figure was found in the video captions. The BBC’s Dec 8 explainer gives the figure and explicitly notes possible extensions. This is an initial placement limit, not an already imposed sentence.",
+      "access": "Read the linked comment, searched the full provided English captions for number and duration variants and read the separate BBC report and law. This negative finding is limited to the captioned video, not a claim about every audio cut. Dec 15 ET upload. The BBC’s separate Dec 8 legal report predates it.",
+      "coverage": "yt-bbc-asia-focus-source",
+      "checks": [
+        "yt-bbc-asia-initial-placement-ref-1",
+        "yt-bbc-asia-initial-placement-ref-2",
+        "x-cnn-source-initial-placement-ref-3",
+        "x-cnn-source-initial-placement-ref-4"
+      ],
+      "checkIds": [
+        "bbc-liang-youth"
+      ]
+    },
+    {
+      "id": "yt-bbc-before-asia-specific",
+      "subject": "bbc-asia",
+      "topic": "Had the BBC already covered the case?",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=y17VQsinBWs&lc=Ugzqi_ZYsoSGlhf8Yo14AaABAg",
+      "date": "2026-12-17",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A respondent believed the BBC had not reported the original story before taking up the celebrity-pressure angle.",
+      "context": "BBC News published an English account of the attack and march on Dec 6, updated Dec 7. Its Chinese service also reported the march Dec 6; the English legal explainer followed Dec 8 and The Global Story video Dec 11. These disprove total absence, not a complaint about the first days after Nov 25.",
+      "access": "Read the direct comment, dated BBC metadata and article text, and the Dec 11 BBC News upload’s chapter list. No inference about homepage placement. The World Service video was posted Dec 15 ET, after multiple earlier BBC formats.",
+      "coverage": "yt-bbc-asia-focus-source",
+      "checks": [
+        "yt-bbc-before-asia-specific-ref-1",
+        "yt-bbc-before-asia-specific-ref-2",
+        "yt-bbc-asia-initial-placement-ref-2",
+        "yt-bbc-before-asia-specific-ref-4"
+      ],
+      "checkIds": [
+        "bbc-liang-march",
+        "bbc-liang-zh-march",
+        "bbc-liang-youth",
+        "bbc-liang-youtube-global-story"
+      ]
+    },
+    {
+      "id": "yt-bbc-solidarity-counterpoint",
+      "subject": "bbc-asia",
+      "topic": "A defense of the discussion",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=y17VQsinBWs&lc=UgwL5JiQSI9IfZz_Ril4AaABAg",
+      "date": "2026-12-15",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A respondent found value in distinguishing solidarity against discrimination from pressure to make statements or blame entire groups.",
+      "context": "The program asks how protesters define justice and closes by discussing safety, more policing and the risk of further prejudice. This response supports examining those tensions, not every claim or the amount of time spent on celebrities.",
+      "access": "Read the direct reply and published English captions; did not infer that the commenter listened to a different audio edition. Under the Dec 15 ET upload of Asia Specific.",
+      "coverage": "yt-bbc-asia-focus-source",
+      "checks": [
+        "yt-bbc-solidarity-counterpoint-ref-1",
+        "yt-bbc-asia-focus-ref-1"
+      ],
+      "checkIds": [
+        "bbc-liang-asia-specific"
+      ]
+    },
+    {
+      "id": "yt-bbc-zh-bridge-age-labels",
+      "subject": "bbc-chinese",
+      "topic": "Ages and ethnic labels",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=SMdLdLYBWlk&lc=UgwllBgf-LV8TJOC66N4AaABAg",
+      "date": "2026-12-07",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A respondent objected to the use of youth and age labels in place of ethnic labels for the accused and saw a departure from normal practice.",
+      "context": "The Chinese title and description identify Liang as a chef of Chinese heritage, use ages for the arrested youths and mention calls to investigate possible bias. The asymmetry exists in this text. A later report says authorities declined to confirm the accused’s racial backgrounds. Neither habitual selectivity nor motive follows from one description.",
+      "access": "Read the Chinese comment, video metadata and companion text. No caption track was available for the upload. No visual identity inference. Video posted Dec 7 at 4:28:13 a.m. ET; companion BBC page dated Dec 8.",
+      "coverage": "yt-bbc-zh-bridge-age-labels-source",
+      "checks": [
+        "yt-bbc-zh-bridge-age-labels-ref-1",
+        "x-nyt-attribution-update-source"
+      ],
+      "checkIds": [
+        "bbc-liang-zh-bridge-video",
+        "nyt-liang-fears"
+      ]
+    },
+    {
+      "id": "yt-bbc-zh-cousin-portrait",
+      "subject": "bbc-chinese",
+      "topic": "A cousin’s portrait of Liang",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=o-ffvMOm2b0&lc=Ugz-HSy2mG0Rwzu0JlJ4AaABAg",
+      "date": "2026-12-09",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A reader described the cousin’s words about Liang’s improving circumstances as especially moving for people working far from home.",
+      "context": "The title leads with the cousin’s account. Both the description and companion text add details about work and paying down debt. This is a response to a particular choice of words and family perspective, not a judgment on the whole outlet.",
+      "access": "Read the direct Chinese-language reaction, title, description and companion page, not the full spoken interview. The publisher posted the video Dec 9 at 4:53 a.m. ET.",
+      "coverage": "yt-bbc-zh-cousin-portrait-source",
+      "checks": [
+        "yt-bbc-zh-cousin-portrait-ref-1"
+      ],
+      "checkIds": [
+        "bbc-liang-zh-wu-video"
+      ]
+    },
+    {
+      "id": "yt-msnow-three-weeks",
+      "subject": "ms-now-joe",
+      "topic": "An upload is not a first report",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=6kjS96Ld-hc&lc=UgyRFiMWsJBzL3WokwF4AaABAg",
+      "date": "2026-12-15",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A viewer treated the upload as MS NOW finally taking up Liang after roughly three weeks.",
+      "context": "On the Line interviewed a representative about the family’s loss, safety and justice Dec 8. The Assignment reported from City Hall Dec 12. Even Morning Joe itself discussed vigils and safety Dec 14. The channel post was not the network’s first treatment. These programs do not establish when this viewer could first find a dedicated YouTube clip.",
+      "access": "Read the direct comment, upload metadata and English captions plus public TV relay captions. The MS NOW site returned 403 on recheck; no assumption of complete channel history. Posted Dec 15 at 9:46:08 a.m. ET, 20 calendar days after the attack.",
+      "coverage": "yt-msnow-three-weeks-source",
+      "checks": [
+        "yt-msnow-three-weeks-ref-1",
+        "x-cnn-msnow-nbc-rally-snapshot-ref-4",
+        "yt-msnow-three-weeks-ref-3"
+      ],
+      "checkIds": [
+        "ms-now-meng",
+        "ms-now-assignment-rally",
+        "ms-now-joe-rallies"
+      ]
+    },
+    {
+      "id": "yt-msnow-show-versus-report",
+      "subject": "ms-now-joe",
+      "topic": "Discussing footage versus showing it",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=6kjS96Ld-hc&lc=Ugyouo1kMajSKmWBNI14AaABAg",
+      "date": "2026-12-15",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A commenter combined a lack-of-coverage complaint with the narrower objection that the network was avoiding showing what happened.",
+      "context": "The hosts discuss the video, the legal process and the lack of a hate classification. The previous day’s program covered the vigils. Speaking about footage is not the same as displaying it. The captions cannot settle which frames were shown or why some might have been omitted.",
+      "access": "Verified the comment, both public English caption tracks, channel description and relay captions. No visual audit or inference of deliberate avoidance. Dec 15 clip; discussion of the recording around 01:09 and 01:27.",
+      "coverage": "yt-msnow-three-weeks-source",
+      "checks": [
+        "yt-msnow-show-versus-report-ref-1",
+        "yt-msnow-show-versus-report-ref-2",
+        "yt-msnow-three-weeks-ref-3"
+      ],
+      "checkIds": [
+        "ms-now-joe-court",
+        "ms-now-joe-rallies"
+      ]
+    },
+    {
+      "id": "yt-npr-transit-trends",
+      "subject": "code-switch",
+      "topic": "Citywide and subway crime trends",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=las_kJVoBDc&lc=UgwhHxaXFv4DateBi0B4AaABAg",
+      "date": "2026-12-11",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A respondent appreciated the discussion but argued that falling citywide crime can coexist with rising subway crime and wanted greater attention to accountability and safety.",
+      "context": "The host actually refers to subway crime near long-term lows, not just citywide crime. Gothamist reported historically low overall major subway crime alongside 10 subway murders versus four in the comparable prior period and 646 felony assaults to date. A broad historical comparison can obscure a recent rise in particular violent offenses without being logically inconsistent.",
+      "access": "Read the comment, official NPR transcript and Gothamist’s Dec 9 report citing police data. The numbers are those reported at that time, not per-ride rates or a new independent statistical series. The viewer was responding to NPR, not Gothamist. Episode Dec 11 at 3 a.m. ET; YouTube upload 3:20:19 a.m. ET. Gothamist’s comparison predates the episode.",
+      "coverage": "yt-npr-transit-trends-source",
+      "checks": [
+        "code-transcript",
+        "code-switch",
+        "yt-npr-transit-trends-ref-3"
+      ],
+      "checkIds": [
+        "npr-liang-code-switch",
+        "gothamist-liang-safety"
+      ]
+    },
+    {
+      "id": "yt-npr-solidarity-history",
+      "subject": "code-switch",
+      "topic": "An account of historical solidarity",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=las_kJVoBDc&lc=Ugx74HuQeRnjHew1nBF4AaABAg",
+      "date": "2026-12-11",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A respondent welcomed the focus on often-overlooked cooperation between Black and Asian communities and on what justice could mean.",
+      "context": "The episode plays an archived account of historical solidarity. The host then challenges whether organized cooperation is representative, and the editor responds. That gives the approval a specific basis without resolving objections to the title or the absence of a new family interview in this episode.",
+      "access": "Read the linked comment and official transcript including archival labels. The archived speaker is not a newly booked interview guest. Dec 11 upload; a separate reaction to the episode content, not the earlier X headline discussion.",
+      "coverage": "yt-npr-transit-trends-source",
+      "checks": [
+        "code-transcript",
+        "code-switch"
+      ],
+      "checkIds": [
+        "npr-liang-code-switch"
+      ]
+    },
+    {
+      "id": "yt-abc7ny-funeral-translation",
+      "subject": "abc7ny-funeral",
+      "topic": "Translation of the cousin’s remarks",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=vGXwrAmBL1s&lc=Ugxk8sB2ev0Bjs_-blZ4AaABAg",
+      "date": "2026-12-18",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A viewer wanted newsrooms to translate the substance of the cousin’s Mandarin remarks, not just foreground his emotion, even if interpretation had to be added after the service.",
+      "context": "At 02:30–03:05 the report describes emotion and unity and carries English remarks about thanks and fear. The station’s written version also conveys the family’s food-truck plans, his distinction between peace and weakness, and his appeal for safety and action. The gap is in the selected clip’s spoken account, not a total omission by the station.",
+      "access": "Read the comment, English automatic captions, WABC live updates and the revised article. The live updates distinguish a longer Mandarin tribute from a short English passage. Did not audit possible on-screen translation, all broadcasts or staffing. Video posted 4:26:13 p.m. ET. Article published 4:36 a.m. ET and updated 6:15:37 p.m. ET, before the approximate comment time.",
+      "coverage": "yt-abc7ny-funeral-translation-source",
+      "checks": [
+        "yt-abc7ny-funeral-translation-ref-1",
+        "yt-abc7ny-funeral-translation-ref-2",
+        "yt-abc7ny-funeral-translation-ref-3"
+      ]
+    },
+    {
+      "id": "yt-cbs-funeral-visibility",
+      "subject": "cbs-funeral",
+      "topic": "Which CBS report was available?",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=JQ3kajkM538&lc=UgyWzgIO0hkRiT0AK4R4AaABAg",
+      "date": "2026-12-18",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A viewer of the Reuters funeral stream said they found nothing on CBS News. They did not specify a channel, feed, broadcast or homepage.",
+      "context": "A CBS News national funeral report and a separate CBS New York story were available on Dec 18. The local story’s revised text includes the family’s calls for action. This rules out all-day silence but does not show what was visible to the viewer, or establish whether the national upload preceded the comment.",
+      "access": "Read the public comment and checked Reuters stream metadata, national CBS video description and upload time, and WCBS article metadata and text. Comment clock is relative; no assumption of a simultaneous CBS live feed. The Reuters stream began at 7:34 a.m. ET. The national CBS video metadata gives 1:05 p.m. ET. The local page was first published at 5:30 a.m. ET.",
+      "coverage": "yt-cbs-funeral-visibility-source",
+      "checks": [
+        "yt-cbs-funeral-visibility-ref-1",
+        "yt-cbs-funeral-visibility-ref-2"
+      ]
+    },
+    {
+      "id": "yt-cbs-philadelphia-funeral-count",
+      "subject": "cbs-philadelphia",
+      "topic": "What a crowd estimate can show",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=eLlQHSm_YR0&lc=UgwO2-8AaSGeBwOf4KB4AaABAg",
+      "date": "2026-12-18",
+      "reviewed": "2026-12-19",
+      "inferred": true,
+      "observation": "A viewer of CBS Philadelphia’s local upload questioned whether “hundreds” understated turnout and whether the camera’s field of view was too narrow.",
+      "context": "The station uses ‘hundreds’ in its headline and introduction. NPR’s on-site report also describes hundreds lining up, and Al Jazeera describes people being admitted in small groups. These accounts support the language without establishing a precise total over the entire event or the adequacy of a particular shot.",
+      "access": "Read the comment, local upload title and automatic captions, an NPR transcript carried by WXXI and the Al Jazeera report. No crowd estimate from imagery and no evidence of cropping. Video posted Dec 18 at 5:14:37 p.m. ET; the estimate appears in the introduction around 00:16.",
+      "coverage": "yt-cbs-philadelphia-funeral-count-source",
+      "checks": [
+        "yt-cbs-philadelphia-funeral-count-ref-1",
+        "yt-cbs-philadelphia-funeral-count-ref-2"
+      ]
     }
   ]
 }

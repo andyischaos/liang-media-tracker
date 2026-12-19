@@ -9,6 +9,8 @@ const rows = Array.from(results.children);
 const finder = document.getElementById("find-sources");
 const examples = document.querySelector(".search-examples");
 const postOptions = form.querySelector(".post-options");
+const sourceIntro = document.querySelector(".source-intro");
+const podcastInfo = document.querySelector(".podcast-info");
 const sortControl = form.elements.namedItem("sort");
 const headers = [...document.querySelectorAll("thead th[data-key]")];
 const url = new URL(location.href);
@@ -63,6 +65,10 @@ for (const header of headers) {
 
 let previousSort;
 function update() {
+  if (podcastInfo) {
+    sourceIntro.hidden = form.elements.evidence.value === "podcast";
+    podcastInfo.hidden = !sourceIntro.hidden;
+  }
   if (postOptions) {
     postOptions.hidden = form.elements.evidence.value !== "social";
     if (postOptions.hidden) form.elements.platform.value = "";
@@ -86,7 +92,8 @@ function update() {
     sortRows(sort);
     previousSort = sort;
   }
-  total.textContent = `${matches === rows.length ? matches : `${matches} of ${rows.length}`} ${total.dataset.unit}${rows.length === 1 ? "" : "s"}`;
+  const size = rows.length.toLocaleString("en-US");
+  total.textContent = `${matches === rows.length ? size : `${matches.toLocaleString("en-US")} of ${size}`} ${total.dataset.unit}${rows.length === 1 ? "" : "s"}`;
   if (rated) rated.textContent = rows.filter(row => !row.hidden && row.dataset.score !== "").length;
   if (finder) finder.href = values.q ? `sources/?${new URLSearchParams({ q: values.q })}` : "sources/";
   clear.hidden = !Object.values(values).some(Boolean);

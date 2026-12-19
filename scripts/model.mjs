@@ -20,6 +20,19 @@ export const judgments = [
 ];
 export const findingKinds = { wording: "Softened wording", framing: "Misleading framing", coverage: "Coverage gap" };
 const ceilings = [null, 5, 3, 1];
+export const evidenceRules = {
+  9: {
+    threeReports: "At least three distinct original reports",
+    developments: "Two dated developments in separate reports",
+    challenge: "A specific objection checked against counterevidence",
+  },
+  10: {
+    fourReports: "At least four distinct original reports",
+    comparison: "A comparable case at this newsroom",
+    presentation: "A second format or a separately verified version",
+    resolved: "Substantive objections to this coverage resolved",
+  },
+};
 export const indexMethod = {
   focus: "Indications of anti-East Asian bias in the presentation of Liang’s case. A reporting problem, including an accountability error, is not proof of hostility, intent or criminal motive.",
   criteria,
@@ -32,12 +45,14 @@ export const indexMethod = {
   ],
   scope: "The three base judgments describe broader handling across the sample. A separate test looks for specific material exceptions, even in a strong sample. A high base is not a clean record.",
   minimum,
-  calculation: "Base = 1 + harm + voice + scrutiny. Final = the lower of base and any applicable ceiling. No grade if any judgment is null or fewer than two independent original reports qualify. Higher means fairer treatment in this sample.",
+  calculation: "Base = 1 + harm + voice + scrutiny. The lowest applicable limit wins. No grade if any judgment is null or fewer than two independent original reports qualify. Higher means fairer treatment in this sample, not an endorsement of the outlet.",
+  evidenceRules,
+  upperGrades: "For a possible 9 or 10, all requirements for 9 must be met or the grade stops at 8. A 10 also needs all requirements for 10 or it stops at 9. In indexResults, evidenceCeiling records a reduction for limited evidence, not a finding. The separate ceiling for material findings still applies. No curve or quota.",
   findingKinds,
   ceilings,
   counting: "Ceilings for 0, 1, 2, 3 or more independent findings, respectively. Null means no ceiling. Count a repeated issue once, not once per link, category or day. No additional subtraction.",
   findings: "Check the complete alert or headline, the surrounding reporting and comparable alternatives. Framing must materially change the portrayal of Liang, community concerns or accountability. A coverage finding needs an identified window or edition, a record of what ran and a fair baseline. Missing search results, criticism and audience volume do not qualify.",
-  sample: "Only fully reviewed original Liang news reports in reviewedIds count. Passing references are excluded. Related versions count once. Verified publisher presentations can inform a judgment or a finding, not increase the sample size.",
+  sample: "Only fully reviewed original Liang news reports in reviewedIds count. Passing references are excluded. Related versions count once. Corroborated publisher posts, document titles and podcast descriptions can inform a judgment or a finding about presentation but cannot add a report or establish what was said on air.",
   signals: "General editorial notes on individual items (0–2 concern levels), not index inputs.",
 };
 
@@ -52,6 +67,14 @@ export const reviews = {
   social: "Social post",
   automatic: "Unverified automatic transcript",
   unrated: "Outside the original report sample",
+};
+
+export const podcastEvidence = {
+  audio: "Full audio checked",
+  transcript: "Publisher transcript",
+  sample: "Selected passages",
+  automatic: "Automatic transcript",
+  listing: "Listing only",
 };
 
 export const media = ["Newspaper", "Television", "Radio", "Wire", "Digital", "Magazine"];
@@ -69,8 +92,16 @@ const bases = [
 ];
 const countries = new Map(bases.flatMap(([country, flag, ...aliases]) =>
   [country, ...aliases].map(alias => [alias, { country, flag }])));
+
+export function sourceKind(item) {
+  if (item.review === "social") return "social";
+  if (item.material) return item.material;
+  if (["aired", "upload", "listing", "program"].includes(item.dateBasis)) return "tv";
+  return "article";
+}
+
 export const discussions = { cross: "Across outlets", program: "Programs", outlet: "Individual outlets" };
-export const platforms = ["Reddit", "X", "YouTube", "Wenxuecity"];
+export const platforms = ["Reddit", "X", "YouTube", "Wenxuecity", "Instagram", "Bluesky"];
 export const changes = {
   update: "Update", correction: "Correction", clarification: "Clarification", removal: "Removal reported",
 };
@@ -100,6 +131,15 @@ function day(value, from, through, label) {
   check(text(value) && /^\d{4}-\d{2}-\d{2}$/.test(value)
     && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value
     && from <= value && value <= through, `${label}: invalid or out-of-range date ${value}`);
+}
+
+function validateCutoff(instant, from) {
+  check(text(instant) && /^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d:[0-5]\d-0[45]:00$/.test(instant)
+    && Number.isFinite(Date.parse(instant)), "Use an Eastern time and offset for the refresh cutoff");
+  day(instant.slice(0, 10), from, "9999-12-31", "Refresh cutoff");
+  const eastern = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", timeZoneName: "longOffset" });
+  const offset = eastern.formatToParts(Date.parse(instant)).find(part => part.type === "timeZoneName").value;
+  check(offset === `GMT${instant.slice(-6)}`, "Refresh cutoff offset does not match New York time");
 }
 
 function link(value, label) {
@@ -149,7 +189,7 @@ function validateLinks(links, label) {
   }
 }
 
-function validateItem(item, outlet, through, urls) {
+function validateItem(item, outlet, through, urls, asOf) {
   const { id, date, time, review, reports, signals } = item;
   fields(item, ["id", "date", "title", "url", "format", "access", "observation"], outlet.id);
   check(id.startsWith(`${outlet.id}-`) && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(id), `Invalid item ID: ${id}`);
@@ -159,13 +199,37 @@ function validateItem(item, outlet, through, urls) {
   if (item.material !== undefined) {
     check(["article", "audio", "tv"].includes(item.material) && review !== "social", `${id}: invalid source material`);
   }
+  if (item.podcast !== undefined) {
+    const episode = item.podcast;
+    check(episode && item.material === "audio" && Object.hasOwn(podcastEvidence, episode.basis),
+      `${id}: specify the evidence for a podcast episode, not a post or a radio listing`);
+    fields(episode, ["show", "passage", "check"], id);
+    fields(item, ["voices"], id);
+    if (episode.url !== undefined) link(episode.url, id);
+    check(review !== "full" || ["audio", "transcript"].includes(episode.basis),
+      `${id}: incomplete podcast evidence cannot qualify as an original`);
+    if (episode.description !== undefined) {
+      fields(episode.description, ["wording", "label", "url"], id);
+      check(link(episode.description.url, id) !== link(item.url, id),
+        `${id}: corroborate the publisher description at a separate source`);
+    }
+  }
   if (item.dateBasis !== undefined) check(Object.hasOwn(dateBases, item.dateBasis), `${id}: unknown date basis`);
   if (time !== undefined) {
     check(text(time) && time.startsWith(`${date}T`)
       && /T([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d+)?)?(Z|[+-]\d\d:[0-5]\d)$/.test(time)
       && Number.isFinite(Date.parse(time)), `${id}: time must match date and include its offset`);
+    if (asOf) check(Date.parse(time) <= Date.parse(asOf), `${id}: published after the refresh cutoff`);
   }
-  for (const name of ["by", "words", "voices", "visuals", "passage"]) {
+  if (item.followUp !== undefined) {
+    check(asOf && time && item.reviewed && item.followUp, `${id}: a later revision needs the original and review dates`);
+    const { revised, asOf: end } = item.followUp;
+    validateCutoff(end, asOf.slice(0, 10));
+    check(text(revised) && revised.startsWith(`${item.reviewed}T`) && revised.endsWith(end.slice(-6))
+      && Date.parse(asOf) < Date.parse(revised) && Date.parse(revised) <= Date.parse(end),
+      `${id}: revision outside the separate follow-up window`);
+  }
+  for (const name of ["by", "words", "voices", "visuals", "passage", "documentTitle"]) {
     if (item[name] !== undefined) fields(item, [name], id);
   }
   if (item.sampled !== undefined) check(item.sampled === true && text(item.visuals), `${id}: video sample needs visual notes`);
@@ -180,6 +244,10 @@ function validateItem(item, outlet, through, urls) {
     link(item.clip.url, id);
   }
   validateLinks(item.links, id);
+  if (item.documentTitle !== undefined) {
+    check(review === "partial" && !item.unavailable && item.links?.some(ref => link(ref.url, id) !== key),
+      `${id}: a separate document title needs accessible publisher evidence`);
+  }
   if (item.change !== undefined) check(Object.hasOwn(changes, item.change), `${id}: unknown update type`);
   if (item.unavailable !== undefined) {
     check(text(item.unavailable) && item.links?.length && item.links[0].url !== item.url && !signals,
@@ -216,6 +284,10 @@ function sourcesFor(ids, items, label) {
   return ids.map(id => items.get(id));
 }
 
+function checkedPresentation(item, work) {
+  return work.has(item.id) && (item.review === "social" || !!item.podcast?.description || !!item.documentTitle);
+}
+
 function checkedFindings(review, items, evaluated, originals, work) {
   const used = new Set();
   const names = new Set();
@@ -237,7 +309,7 @@ function checkedFindings(review, items, evaluated, originals, work) {
       fields(finding, ["window", "baseline"], label);
       check(links && new Set(links.map(l => link(l.url, label))).size >= 2, `${label}: link the checked window and baseline`);
     } else {
-      check(sources.every(i => originals.includes(i) || (i.review === "social" && work.has(i.id))),
+      check(sources.every(i => originals.includes(i) || checkedPresentation(i, work)),
         `${label}: use original reports or corroborated publisher presentations`);
     }
     const episodes = new Set(sources.map(i => work.get(i.id) ?? i.id));
@@ -249,13 +321,81 @@ function checkedFindings(review, items, evaluated, originals, work) {
   });
 }
 
-function indexFor(review, items) {
-  if (!review) return { value: null, base: null, ceiling: null, count: 0, reports: [], parts: [], versions: [], findings: [] };
+function checkedBreadth(review, items, comparisons, evaluated, originals, work, count) {
+  const label = `${review.id} evidence check`;
+  const { developments = [], challenge, comparison, presentation } = review.breadth ?? {};
+  const cited = new Set();
+  function evidence(ids) {
+    const sources = sourcesFor(ids, items, label);
+    check(sources.every(i => i.case !== "liang" || evaluated.includes(i)), `${label}: evidence outside review`);
+    for (const source of sources) cited.add(source);
+    return sources;
+  }
+
+  check(Array.isArray(developments), `${label}: expected dated developments`);
+  const reports = evidence(developments.map(d => d.id));
+  const works = new Set();
+  const subjects = new Set();
+  for (const [n, entry] of developments.entries()) {
+    const report = reports[n];
+    fields(entry, ["label"], label);
+    day(entry.date, events.attack.date, report.date, label);
+    const key = work.get(report.id) ?? report.id;
+    const subject = entry.label.trim().toLowerCase();
+    check(originals.includes(report) && !works.has(key) && !subjects.has(subject),
+      `${label}: distinct developments need separate original reports`);
+    works.add(key);
+    subjects.add(subject);
+  }
+
+  if (challenge !== undefined) {
+    fields(challenge, ["objection", "answer", "status"], label);
+    check(["open", "resolved"].includes(challenge.status), `${label}: invalid challenge status`);
+    validateLinks(challenge.links, label);
+    check(evidence(challenge.ids).some(i => originals.includes(i) || checkedPresentation(i, work)),
+      `${label}: link the objection to reporting or a checked publisher presentation`);
+    check(evidence(challenge.counterIds).some(i => originals.includes(i)),
+      `${label}: counterevidence needs a reviewed original`);
+  }
+
+  if (comparison !== undefined) {
+    fields(comparison, ["note"], label);
+    const pair = comparisons[comparison.number - 1];
+    check(Number.isInteger(comparison.number) && pair?.kind === "cross"
+      && pair.sources.some(i => originals.includes(i)) && pair.sources.some(i => i.case !== "liang" && !i.unavailable),
+      `${label}: select a same-outlet cross-case comparison with original Liang reporting`);
+    for (const source of pair.sources) cited.add(source);
+  }
+
+  if (presentation !== undefined) {
+    fields(presentation, ["note"], label);
+    const sources = evidence(presentation.ids);
+    const [a, b] = sources;
+    check(sources.length === 2 && sources.some(i => originals.includes(i))
+      && sources.every(i => !i.unavailable && (originals.includes(i) || checkedPresentation(i, work)
+        || (i.review === "duplicate" && work.has(i.id))))
+      && (sourceKind(a) !== sourceKind(b) || (work.has(a.id) && work.get(a.id) === work.get(b.id))),
+      `${label}: link a checked second format or version of the same work`);
+  }
+
+  const checks = {
+    threeReports: count >= 3, developments: works.size >= 2, challenge: !!challenge,
+    fourReports: count >= 4, comparison: !!comparison, presentation: !!presentation,
+    resolved: challenge?.status === "resolved",
+  };
+  const meets = grade => Object.keys(evidenceRules[grade]).every(key => checks[key]);
+  const maximum = !meets(9) ? 8 : !meets(10) ? 9 : 10;
+  return { developments, challenge, comparison, presentation, checks, maximum, cited };
+}
+
+function indexFor(review, items, comparisons) {
+  if (!review) return { value: null, base: null, ceiling: null, breadth: null, evidenceCeiling: null,
+    count: 0, reports: [], parts: [], versions: [], findings: [] };
   const { id, limit, summary, reviewedIds, versions = [] } = review;
   fields(review, ["limit"], id);
   if (summary !== undefined) fields(review, ["summary"], id);
   if (review.screen !== undefined) fields(review, ["screen"], id);
-  check(!["grade", "value", "score", "ceiling", "base"].some(key => key in review),
+  check(!["grade", "value", "score", "ceiling", "base", "evidenceCeiling", "checks"].some(key => key in review),
     `${id}: calculate the grade, do not supply it`);
   const evaluated = sourcesFor(reviewedIds, items, id);
   check(evaluated.every(i => i.case === "liang"), `${id}: the review sample must be Liang items`);
@@ -269,7 +409,8 @@ function indexFor(review, items) {
     const sources = sourcesFor(group.ids, items, id);
     validateLinks(group.links, id);
     check(sources.length && sources.every(i => evaluated.includes(i)), `${id}: versions outside the review`);
-    check(sources.length > 1 || group.links?.some(ref => link(ref.url, id) !== link(sources[0].url, id)),
+    check(sources.length > 1 || sources[0].podcast?.description
+      || group.links?.some(ref => link(ref.url, id) !== link(sources[0].url, id)),
       `${id}: presentation needs corroborating evidence`);
     for (const source of sources) {
       check(!work.has(source.id), `${source.id}: repeated presentation group`);
@@ -278,6 +419,13 @@ function indexFor(review, items) {
     return { ...group, sources };
   });
   const workId = item => work.get(item.id) ?? item.id;
+  for (const item of evaluated) {
+    if (item.podcast && (item.review === "duplicate" || item.podcast.description)) {
+      check(work.has(item.id), `${item.id}: group the podcast recut or description with its source`);
+    }
+    if (item.documentTitle) check(originals.some(other => workId(other) === workId(item)),
+      `${item.id}: group the document title with the original report`);
+  }
   const reports = originals.filter((item, n) => originals.findIndex(i => workId(i) === workId(item)) === n);
   const count = reports.length;
   const parts = Object.entries(criteria).map(([key, name]) => {
@@ -294,7 +442,8 @@ function indexFor(review, items) {
     const supporting = sources.filter(i => originals.includes(i));
     const posts = sources.filter(i => i.review === "social");
     check(posts.every(i => work.has(i.id)), `${label}: uncorroborated publisher post`);
-    check(supporting.length || posts.length, `${label}: missing a reviewed report or checked presentation`);
+    check(supporting.length || sources.some(i => checkedPresentation(i, work)),
+      `${label}: missing a reviewed report or checked presentation`);
     check(part.score !== 3 || new Set(supporting.map(workId)).size >= minimum,
       `${label}: sustained evidence requires two independent reports`);
     return { key, name, score: part.score, reason: part.reason, counter: part.counter, sources };
@@ -303,8 +452,12 @@ function indexFor(review, items) {
   const complete = count >= minimum && parts.every(part => part.score !== null);
   const base = complete ? 1 + parts.reduce((sum, part) => sum + part.score, 0) : null;
   const ceiling = complete ? ceilings[Math.min(findings.length, ceilings.length - 1)] : null;
-  const value = ceiling === null ? base : Math.min(base, ceiling);
-  return { value, base, ceiling, count, atMinimum: complete && count === minimum, reports,
+  const eligible = ceiling === null ? base : Math.min(base, ceiling);
+  const breadth = eligible >= 9 || review.breadth
+    ? checkedBreadth(review, items, comparisons, evaluated, originals, work, count) : null;
+  const evidenceCeiling = breadth && eligible > breadth.maximum ? breadth.maximum : null;
+  const value = evidenceCeiling ?? eligible;
+  return { value, base, ceiling, breadth, evidenceCeiling, count, atMinimum: complete && count === minimum, reports,
     parts, versions: groups, findings, screen: review.screen, limit, summary };
 }
 
@@ -321,7 +474,7 @@ function earliest(items, event) {
   return first;
 }
 
-function audienceFor({ through, assessed, reactions = [], subjects = {}, references = {} }, records, news) {
+function audienceFor({ through, assessed, asOf, reactions = [], subjects = {}, references = {} }, records, news) {
   check(Array.isArray(reactions), "Invalid reactions list");
   const byOutlet = new Map(records.map(record => [record.id, record]));
   const byItem = new Map(records.flatMap(record => record.items.map(item => [item.id, { outlet: record.id, item }])));
@@ -347,12 +500,14 @@ function audienceFor({ through, assessed, reactions = [], subjects = {}, referen
     ids.add(id);
     check(!reaction.signals && !reaction.reports, `${id}: audience material cannot be rated or timed as coverage`);
     check(platforms.includes(platform) && Object.hasOwn(subjects, reaction.subject), `${id}: unknown platform or subject`);
-    if (reaction.reviewed !== undefined) day(reaction.reviewed, through, assessed ?? through, id);
+    if (reaction.reviewed !== undefined) day(reaction.reviewed, through, asOf?.slice(0, 10) ?? assessed ?? through, id);
     day(reaction.date, events.attack.date, reaction.reviewed ?? through, id);
     check(reaction.inferred === undefined || typeof reaction.inferred === "boolean", `${id}: invalid date precision`);
     const post = link(reaction.url, id);
     const address = new URL(reaction.url);
     if (platform === "YouTube") check(address.searchParams.get("lc"), `${id}: missing comment link`);
+    if (platform === "Instagram") check(post.startsWith("instagram.com/p/"), `${id}: missing Instagram post link`);
+    if (platform === "Bluesky") check(/^bsky\.app\/profile\/[^/]+\/post\/[^/]+$/.test(post), `${id}: missing Bluesky post link`);
     const key = platform === "Wenxuecity" ? post + address.hash : post;
     check(!posts.has(key) && !news.has(post), `${id}: repeated reaction or news source`);
     posts.add(key);
@@ -420,7 +575,9 @@ function eveningReview(matrix, records) {
 function printLog(log, subject, other, assessed) {
   check(log?.outlet === subject.id && log.peer === other.id, "Missing or mismatched print review");
   fields(log, ["finding", "placement", "frontMethod", "insideMethod", "edition", "limits"], "Print review");
-  day(log.through, events.attack.date, assessed, "Print review");
+  validateLinks(log.archives, "Print archives");
+  if (log.asOf !== undefined) validateCutoff(log.asOf, assessed);
+  day(log.through, events.attack.date, log.asOf?.slice(0, 10) ?? assessed, "Print review");
   check(log.from === events.attack.date && Array.isArray(log.issues) && log.issues.length > 1
     && log.issues.length === daysAfter(log.through, "attack") + 1, "Incomplete print review");
   const related = new Set(subject.liang.map(item => item.id));
@@ -436,6 +593,12 @@ function printLog(log, subject, other, assessed) {
         `${label}: record both front-page checks`);
       link(front.a1, label);
       link(front.cover, label);
+      if (front.a1Match) fields(front, ["a1Note"], label);
+      if (front.coverReferral !== undefined) {
+        check(!front.coverTopic, `${label}: count the same cover only once`);
+        fields(front, ["coverReferral", "coverImage"], label);
+      }
+      if (front.coverImage !== undefined) link(front.coverImage, label);
     }
     if (inside?.status === "no-match") {
       link(inside.url, label);
@@ -478,6 +641,8 @@ function printContrast(contrast, subject, records, printReview, assessed) {
   const points = contrast.points.map(point => {
     fields(point, ["label", "observation"], "Print comparison");
     validateLinks(point.links, point.label);
+    if (point.linksLabel !== undefined) check(text(point.linksLabel) && point.links?.length,
+      `${point.label}: missing archive links`);
     const sources = sourcesFor(point.ids ?? [], items, point.label);
     check(sources.length || point.links?.length, `${point.label}: missing source`);
     return { ...point, sources };
@@ -486,7 +651,7 @@ function printContrast(contrast, subject, records, printReview, assessed) {
   return { outlets, points, limit: contrast.limit, log: printLog(printReview, subject, other, assessed) };
 }
 
-function claimReview({ supplement, assessed, tweet, claims, eveningMatrix, printReview }, records, reactions) {
+function claimReview({ supplement, assessed, asOf, tweet, claims, eveningMatrix, printReview }, records, reactions) {
   if (!supplement && !tweet && !claims) return [];
   check(supplement && text(tweet) && Array.isArray(claims) && claims.length === 8,
     "The follow-up requires the original post, review date and all eight claims");
@@ -530,16 +695,17 @@ function claimReview({ supplement, assessed, tweet, claims, eveningMatrix, print
     check(Array.isArray(subjects) && subjects.length && new Set(subjects).size === subjects.length
       && subjects.every(id => related.some(ref => ref.outlet === id)), `${label}: invalid subject outlet`);
     const outlets = subjects.map(id => records.find(record => record.id === id));
-    const contrast = claim.contrast && printContrast(claim.contrast, outlets[0], records, printReview, assessed);
+    const contrast = claim.contrast && printContrast(claim.contrast, outlets[0], records, printReview, asOf?.slice(0, 10) ?? assessed);
     const evenings = claim.number === 3 && eveningMatrix !== undefined ? eveningReview(eveningMatrix, records) : null;
     return { ...claim, related, evenings, outlets, contrast };
   });
 }
 
 export function compile(input) {
-  const { through, supplement, assessed, outlets } = input;
+  const { through, supplement, assessed, asOf, outlets } = input;
   day(through, events.attack.date, "9999-12-31", "Review cutoff");
   if (supplement !== undefined) day(supplement, through, "9999-12-31", "Follow-up review");
+  if (asOf !== undefined) validateCutoff(asOf, assessed ?? supplement ?? through);
   check(Array.isArray(outlets) && outlets.length, "No outlets to publish");
   const assessments = new Map();
   if (assessed !== undefined || input.reviews !== undefined) {
@@ -569,8 +735,8 @@ export function compile(input) {
     check(Array.isArray(items) && Array.isArray(comparisons), `${id}: missing items or comparisons list`);
     const byId = new Map();
     for (const item of items) {
-      if (item.reviewed !== undefined) day(item.reviewed, through, assessed ?? supplement ?? through, item.id);
-      validateItem(item, outlet, item.reviewed ?? through, urls);
+      if (item.reviewed !== undefined) day(item.reviewed, through, asOf?.slice(0, 10) ?? assessed ?? supplement ?? through, item.id);
+      validateItem(item, outlet, item.reviewed ?? through, urls, asOf);
       check(!itemIds.has(item.id), `Repeated item ID: ${item.id}`);
       itemIds.add(item.id);
       byId.set(item.id, item);
@@ -590,13 +756,30 @@ export function compile(input) {
       }
       return { ...pair, kind, sources, sourceCount: uniqueSourceCount(sources) };
     });
+    const programChecks = outlet.programChecks ?? [];
+    check(Array.isArray(programChecks), `${id}: invalid program checks`);
+    for (const entry of programChecks) {
+      fields(entry, ["show", "passage", "check", "limit"], `${id} program check`);
+      validateLinks(entry.links, entry.show);
+      check(entry.links?.length, `${entry.show}: link the program evidence`);
+      sourcesFor(entry.ids, byId, entry.show);
+    }
+    const editionChecks = outlet.editionChecks ?? [];
+    check(Array.isArray(editionChecks), `${id}: invalid edition checks`);
+    for (const pair of editionChecks) {
+      fields(pair, ["program", "slot", "limit"], `${id} edition check`);
+      check(pair.first && pair.second, `${id}: missing paired broadcast evidence`);
+      for (const entry of [pair.first, pair.second]) fields(entry, ["label", "record", "url"], pair.program);
+      check(link(pair.first.url, pair.program) !== link(pair.second.url, pair.program),
+        `${id}: compare two distinct broadcast sources`);
+    }
     const sorted = [...items].sort((a, b) => a.date.localeCompare(b.date));
     const liang = sorted.filter(item => item.case === "liang");
     return {
-      ...outlet, ...base, items: sorted, comparisons: pairs, liang, sourceCount: uniqueSourceCount(sorted),
+      ...outlet, ...base, items: sorted, comparisons: pairs, programChecks, editionChecks, liang, sourceCount: uniqueSourceCount(sorted),
       posts: liang.filter(item => item.review === "social"),
       other: sorted.filter(item => item.case !== "liang"),
-      index: indexFor(assessments.get(id), byId),
+      index: indexFor(assessments.get(id), byId, pairs),
       attack: earliest(liang, "attack"),
       death: earliest(liang, "death"),
       reactions: [],
