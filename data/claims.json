@@ -1,12 +1,89 @@
 {
-  "tweet": "https://x.com/antonruizenor/status/2133027525076922575",
-  "claims": [
+  "analysis": [
     {
-      "number": 1,
-      "topic": "CBS’s courthouse video",
+      "id": "death-alerts",
+      "section": "Headlines and video",
+      "topic": "How alerts described Liang’s death",
+      "response": "abc-wording",
+      "finding": "ABC’s Dec 4 alert said Liang was “viciously assaulted” but described his death indirectly, without saying who allegedly inflicted the injuries. The Daily News and Gothamist connected the beating and the death more directly without naming minors.",
+      "sequence": [
+        {
+          "label": "Dec 4, 3:32 p.m. ET · Daily News on Bluesky",
+          "note": "“Was beaten by a group of juveniles” and “has died” connect the action, alleged actors and death.",
+          "url": "https://bsky.app/profile/nydailynews.com/post/3n3un56ze2r2k"
+        },
+        {
+          "label": "Dec 4, 3:33 p.m. ET · ABC News on X",
+          "note": "“Viciously assaulted” and “succumbed to his injuries” occur in the same sentence. ABC attributes the update to the Brooklyn DA. It describes the chef but does not name him or say who allegedly assaulted him.",
+          "url": "https://x.com/ABC/status/2128950918351646866"
+        },
+        {
+          "label": "Dec 4, 4:06 p.m. ET · Gothamist on Bluesky",
+          "note": "“Brutally beaten by teens” and “has died” convey responsibility more directly, with attribution to officials.",
+          "url": "https://bsky.app/profile/gothamist.com/post/3n3uoz7lqle2u"
+        },
+        {
+          "label": "Dec 4, 9:40 p.m. ET · The Times on Bluesky",
+          "note": "The Times said he had died after an attack by three youths, citing police. That is direct about the death but does not distinguish the different allegations.",
+          "url": "https://bsky.app/profile/nytimes.com/post/3n3vboinrkl2i"
+        },
+        {
+          "label": "Dec 5, 9 a.m. ET · AP on Bluesky",
+          "note": "AP used “has died after being attacked.” This was the following morning, not a same-day post.",
+          "url": "https://bsky.app/profile/apnews.com/post/3n3whpe2hcn26"
+        }
+      ],
+      "context": "ABC’s linked article now says “declared dead,” names Liang and reports police allegations. World News Tonight distinguished two alleged platform participants from three arrests. Two later ABC stories use “succumbed” in fuller accounts. The same word in New York Magazine’s post follows “the murder of” and appears alongside “brutally beaten by teenagers.” MS NOW explicitly described the beating just before and charges just after the phrase.",
+      "limit": "Readers disagreed about whether medically accurate wording can still minimize the violence. Our concern is the emphasis of the whole alert, not the word alone or the writer’s intent. ABC’s article shows 5:27 p.m. ET and a Dec 8 revision; the original card and page could not be reconstructed.",
+      "links": [
+        { "label": "ABC News article", "url": "https://abcnews.com/US/chef-assaulted-new-york-city-subway-platform-dies/story?id=138670549" },
+        { "label": "World News Tonight · 09:53", "url": "https://www.youtube.com/watch?v=AHT0jQDH8nM&t=593s" },
+        { "label": "KGO replay captions", "url": "https://archive.org/details/KGO_20261205_090600_ABC_World_News_Tonight_With_David_Muir" },
+        { "label": "Brooklyn DA · Dec 4 statement", "url": "https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/" },
+        { "label": "Reply on wording", "url": "https://x.com/MilenaAmit/status/2128962532627124393" },
+        { "label": "Reply on omitted details", "url": "https://x.com/trafridrod/status/2128986569411547170" },
+        { "label": "A reader defends the wording", "url": "https://x.com/ElkaBelka10/status/2129013592368570879" },
+        { "label": "Another reader challenges the emphasis", "url": "https://x.com/BananKnapp/status/2129290682649256379" },
+        { "label": "Fox News on the criticism", "url": "https://www.foxnews.com/media/abc-news-draws-backlash-reporting-chinese-chef-succumbed-injuries-after-subway-beating" }
+      ],
+      "related": [
+        { "id": "nydailynews-liang-social-death-card", "label": "Daily News alert" },
+        { "id": "abc-post", "label": "ABC’s social caption" },
+        { "id": "gothamist-liang-social-death", "label": "Gothamist alert" },
+        { "id": "nyt-liang-social-death", "label": "Times alert" },
+        { "id": "ap-liang-social-death", "label": "AP alert" },
+        { "id": "abc-death", "label": "Three ABC formats", "comparison": 6 },
+        { "id": "abc-family-mother", "label": "ABC · Dec 9 family story" },
+        { "id": "abc-blame-hearing", "label": "ABC · Dec 10 courtroom story" },
+        { "id": "nymag-liang-explainer-bluesky", "label": "New York Magazine · another use" },
+        { "id": "ms-now-weekend-memorial", "label": "MS NOW · broadcast context" }
+      ]
+    },
+    {
+      "id": "wire-headlines",
+      "section": "Headlines and video",
+      "topic": "One AP story, two headlines",
+      "finding": "The preview PBS shared on Dec 12 said Liang’s killing “muted the celebration” of a projected low in New York City murders. The linked AP story on PBS instead led with “renewed fears over safety.” PBS’s own social caption did not use the celebration phrase.",
+      "context": "The earlier wording also appears in other copies of the AP dispatch and in the title of AP’s audio bulletin. The longer story explains how falling citywide murders can coincide with rising serious assaults in transit. Riders and advocates describe precautions and why harassment may go unreported.",
+      "limit": "The versions establish a difference in emphasis. They do not tell us who edited the headline on PBS, when it changed or why. The bulletin’s title is verifiable independently of the automated transcript.",
+      "links": [
+        { "label": "PBS News · Dec 12 preview", "url": "https://bsky.app/profile/pbsnews.org/post/3n4ipmgpz372o" },
+        { "label": "AP story on PBS", "url": "https://www.pbs.org/newshour/nation/nyc-is-on-pace-for-its-fewest-murders-since-1944-liang-jiecais-killing-has-muted-the-celebration" },
+        { "label": "AP edition in The Journal", "url": "https://www.the-journal.com/articles/associated-press/nyc-is-on-pace-for-its-fewest-murders-since-1944-liang-jiecais-killing-has-muted-the-celebration/" },
+        { "label": "AP audio listing", "url": "https://audioboom.com/posts/8991882" }
+      ],
+      "related": [
+        { "id": "pbs-liang-bsky-citywide", "label": "PBS caption and link card" },
+        { "id": "ap-liang-citywide", "label": "Full AP dispatch" },
+        { "id": "ap-liang-audio-citywide", "label": "AP bulletin and listening limits" }
+      ]
+    },
+    {
+      "id": "courthouse-video",
+      "section": "Headlines and video",
+      "topic": "What the CBS courthouse clip left out",
       "response": "cbs-caption",
-      "claim": "CBS News said a woman “went after” relatives of the accused without showing the gesture that preceded the shouting.",
-      "finding": "The original Dec 14 caption left out the preceding gesture. CBS added it in a separate reply 7 hours, 55 minutes and 49 seconds later. That omission is documented. Deliberate cropping is not.",
+      "finding": "CBS News’s Dec 14 caption said a woman “went after” relatives of the accused. It left out the gesture that preceded the shouting. CBS supplied that context in a separate reply 7 hours, 55 minutes and 49 seconds later.",
       "sequence": [
         {
           "label": "Dec 14, 2:15 p.m. ET · CBS News on X",
@@ -34,12 +111,9 @@
           "url": "https://x.com/CBSNewsPress/status/2133253837414650330"
         }
       ],
-      "context": "The Dec 15 reader post was a text reply, posted after CBS’s clarification. Its parent shared a commentator’s edited split screen. A circle highlights the lower view near 00:08, but the two views’ synchronization is unverified. NBC New York and amNewYork support the sequence. Reader-added notes are separate from CBS’s reply.",
+      "context": "NBC New York’s wider view and amNewYork’s on-scene account support the sequence in CBS’s later clarification. Someone seeing only the first caption could read the woman’s response as the start of the confrontation. CBS’s next-day reporting put the gesture first.",
       "limit": "amNewYork could not tell whether the gesture was directed at reporters or supporters. Fox News cited an unnamed source at CBS who said the camera was zoomed in. Without the original recording or an edit history, the framing cannot establish a deliberate crop or intent.",
       "links": [
-        { "label": "Reader’s text reply", "url": "https://x.com/antonruizenor/status/2133027525076922575" },
-        { "label": "Parent post", "url": "https://x.com/garrytan/status/2133008288535216335" },
-        { "label": "Commentator’s split screen · 00:08", "url": "https://x.com/ginamilan_/status/2132591423459652038" },
         { "label": "NBC New York’s account", "url": "https://www.nbcnewyork.com/news/local/jacky-liang-beating-suspects-court-monday/6584572/" },
         { "label": "amNewYork’s on-scene report", "url": "https://www.amny.com/new-york/jacky-liang-murder-teen-suspect-charged-adult/" },
         { "label": "CBS Morning News · streaming report", "url": "https://www.cbsnews.com/video/video-jacky-liang-moments-before-deadly-subway-attack/" },
@@ -53,14 +127,63 @@
         { "id": "cbs-liang-court-x-note", "label": "Editor’s note" },
         { "id": "cbs-polisi", "label": "Compare the CBS versions", "comparison": 6 },
         { "id": "cbsnewyork-liang-court-canonical", "label": "Separate local court story" },
-        { "id": "cbs-social-polisi", "label": "Sampled hallway frames" }
+        { "id": "cbs-social-polisi", "label": "Sampled hallway frames" },
+        { "id": "fox-news-cbs-note", "label": "Fox News on camera framing" }
       ]
     },
     {
-      "number": 2,
-      "topic": "New York Magazine’s deletion",
-      "claim": "New York Magazine highlighted “groups lower in the racial hierarchy” on X, then took down the post after criticism.",
-      "finding": "The magazine confirmed removing its promotion because it “lacked sufficient context.” The wording remains near the end of Zak Cheney-Rice’s Dec 9 column, not in its headline. The magazine did not retract the column.",
+      "id": "code-switch",
+      "section": "Interviews and discussion",
+      "topic": "Who defined justice on Code Switch?",
+      "response": "code-switch-title",
+      "finding": "NPR’s Dec 11 Code Switch episode, transcript and feed use the title “Jacky Liang and the trope of Black on Asian crime.” The YouTube version adds the show name. In the discussion, “trope” refers to a racial generalization, not a denial of the attack. The host and editor interpret calls for justice without interviewing a march organizer.",
+      "context": "At about 02:10 Gene Demby rejects defending the alleged acts. He calls the justice chant understandable and recognizes the value of convictions. He and editor Leah Donnella then move to prison and payback. In 2020 the show asked whether another narrative displaced protesters’ reasons for marching. Separate NPR reporting gave family and marchers space, even as a Dec 13 report let a sociologist interpret demands for heavier penalties without a reform advocate’s response.",
+      "limit": "The title and emphasis are editorial choices. A claim about reported hate crimes at roughly 18:16 has no dataset cited in that exchange. It cannot be generalized to all assaults or this case. Times are approximate matches between podcast audio and NPR’s transcript, not YouTube timecodes.",
+      "links": [
+        { "label": "Code Switch episode", "url": "https://www.npr.org/2026/12/11/nx-s1-6070827/jacky-liang-and-the-trope-of-black-on-asian-crime" },
+        { "label": "Official NPR transcript", "url": "https://www.npr.org/transcripts/nx-s1-6070827" },
+        { "label": "NPR podcast feed", "url": "https://feeds.npr.org/510312/podcast.xml" },
+        { "label": "NPR Podcasts on YouTube", "url": "https://www.youtube.com/watch?v=las_kJVoBDc" },
+        { "label": "NPR on hate-crime data limits", "url": "https://www.npr.org/2026/12/14/nx-s1-6070948/recent-fatal-nyc-subway-beating-fuels-debate-over-hate-crime-data" }
+      ],
+      "related": [
+        { "id": "npr-liang-code-switch", "label": "Code Switch notes" },
+        { "id": "npr-liang-youtube-code-switch", "label": "YouTube versus podcast", "comparison": 5 },
+        { "id": "npr-liang-wu", "label": "Separate interview with family counsel" },
+        { "id": "npr-liang-code-switch", "label": "Whose definition of justice? 2020 and 2026", "comparison": 7 },
+        { "id": "npr-liang-florido", "label": "Dec 13 · reporting on demands for justice" },
+        { "id": "npr-liang-consider-funeral", "label": "Dec 18 · family counsel and the interview with Janelle Wong" }
+      ]
+    },
+    {
+      "id": "news-hour",
+      "section": "Interviews and discussion",
+      "topic": "A PBS host’s premise and a guest’s answer",
+      "finding": "In a Dec 7 PBS News Hour interview, Amna Nawaz asked about people using the case “to fuel anti-black racism.” The premise was the host’s, not that of Norman Chen, CEO of The Asian American Foundation. PBS captions place the phrase at 07:57.8 in the segment and 22:30.9 in the full episode.",
+      "context": "Nawaz first asked about discrimination, safety and changes to Asian Americans’ routines. At 05:35 she said the motive was unknown. She discussed hate-crime figures before raising racial division at 07:41. At 08:04 Chen rejected collective blame and retaliation and cited the family’s appeal for justice. He later supported accountability and rehabilitation.",
+      "limit": "Nawaz referred to some people, not all demonstrators. Her setup included a racial identification we could not verify. The timestamps are for PBS’s own captions, not the YouTube upload. PBS’s social descriptions emphasized justice rather than the question.",
+      "links": [
+        { "label": "PBS report and transcript", "url": "https://www.pbs.org/newshour/show/beating-death-of-chinese-immigrant-chef-sparks-protests-for-justice-and-safer-nyc-subways" },
+        { "label": "PBS player", "url": "https://player.pbs.org/widget/partnerplayer/3115899979/" },
+        { "label": "Segment captions · 07:41–08:04", "url": "https://ga.pbs-video.pbs.org/captions/newshour/59f9a513-1487-41b6-ad53-8421af0f4ae1/captions/jcWWMU_caption_en.vtt" },
+        { "label": "Episode captions · 22:14–22:37", "url": "https://ga.pbs-video.pbs.org/captions/newshour/1dbbb3c1-3b92-4e9b-9019-ec69bb1b77fd/captions/x4CKeX_caption_en.vtt" },
+        { "label": "PBS audio", "url": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/nycsubwaymurder.mp3" },
+        { "label": "PBS News on Bluesky", "url": "https://bsky.app/profile/pbsnews.org/post/3n44u73zyc72q" },
+        { "label": "PBS News Hour on YouTube", "url": "https://www.youtube.com/watch?v=FP-FRZzVeMw" },
+        { "label": "PBS News on TikTok", "url": "https://www.tiktok.com/@pbsnews/video/7717006728058948877" }
+      ],
+      "related": [
+        { "id": "pbs-liang-chen", "label": "Guest and segment notes" },
+        { "id": "pbs-liang-bsky-chen", "label": "Broadcast and social versions", "comparison": 4 },
+        { "id": "pbs-liang-chen", "label": "Three PBS interviews", "comparison": 2 },
+        { "id": "pbs-liang-chen-full-podcast", "label": "Same interview · podcast clock and audio match" }
+      ]
+    },
+    {
+      "id": "column-promotion",
+      "section": "Attribution and opinion",
+      "topic": "What New York Magazine withdrew",
+      "finding": "New York Magazine lifted “groups lower in the racial hierarchy” from near the end of Zak Cheney-Rice’s Dec 9 column for a post on X. The magazine removed the promotion because it “lacked sufficient context.” The column and the passage remain online.",
       "context": "The columnist argues that groups are pitted against each other and that harsher sentencing would not address anti-Asian discrimination. The separate Bluesky post summarized his policy argument and named him without using the hierarchy phrase.",
       "limit": "The Independent quotes the missing X promotion. Its original address returns 404. Criticism preceded the magazine’s notice, but neither the exact deletion time nor a cause beyond the publisher’s explanation is established.",
       "links": [
@@ -76,11 +199,52 @@
       ]
     },
     {
-      "number": 3,
-      "topic": "Evening news timing",
-      "outlets": ["abc", "cbs", "nbc"],
-      "claim": "A Media Research Center analysis says the ABC, CBS and NBC evening newscasts did not cover the attack before Liang died on Dec 4.",
-      "finding": "Consistent with the editions we found, but not proof of complete absence. ABC reported the death on Dec 4. There was no identifiable Liang report in the complete Dec 4 CBS or Dec 4–5 NBC evening lineups checked. CBS reported the march on Dec 5 and NBC on Dec 6.",
+      "id": "newsletter-context",
+      "section": "Attribution and opinion",
+      "topic": "Vox on anti-Asian hostility",
+      "finding": "Caitlin Dewey’s Dec 7 Today, Explained newsletter says Donald Trump “deserves that blame” in a discussion of broader anti-Asian hostility. Dewey does not say Trump caused the attack on Liang. The line is absent from the headline, subheading and verified Bluesky post.",
+      "context": "On Dec 8 the Media Research Center went further, saying Vox blamed Trump for Liang’s death. In the newsletter, Dewey notes the lack of hate-crime charges, then shifts to pandemic and campaign rhetoric. She cites research on reported incidents across counties and discusses the longer history of anti-Asian prejudice. The Dec 17 Today, Explained podcast is a separate interview. Noel King and Samantha Max discuss transit surveillance, the pursuit, possible court extensions and the difference between fear and evidence of motive.",
+      "limit": "Population-level research does not establish a motive in this case. The change in emphasis is observable in the newsletter; a single social post cannot establish what appeared on every platform.",
+      "links": [
+        { "label": "Vox newsletter · Go a little deeper", "url": "https://www.vox.com/today-explained-newsletter/513154/jacky-liang-death" },
+        { "label": "Vox’s Bluesky post", "url": "https://bsky.app/profile/vox.com/post/3n44ebfgiyr2z" },
+        { "label": "MRC’s interpretation on X", "url": "https://x.com/theMRC/status/2130308369911001278" },
+        { "label": "NBER study abstract and journal citation", "url": "https://www.nber.org/papers/w30588" },
+        { "label": "Earlier Vox interview with Janelle Wong", "url": "https://www.vox.com/identities/2020/4/21/21221007/anti-asian-racism-coronavirus-xenophobia" }
+      ],
+      "related": [
+        { "id": "vox-liang-bluesky", "label": "Bluesky versus newsletter", "comparison": 1 },
+        { "id": "vox-liang-newsletter", "label": "Dewey’s signed analysis" },
+        { "id": "vox-liang-surveillance", "label": "Dec 17 · separate podcast interview" }
+      ]
+    },
+    {
+      "id": "race-attribution",
+      "section": "Attribution and opinion",
+      "topic": "Who described race in the Times?",
+      "finding": "On Dec 6 and 7 the Times described Liang as a “Chinese immigrant.” Its Dec 8 report attributed descriptions of the accused to online commenters and noted that officials declined to comment. Amy Qin’s Dec 9 story also attributed descriptions to commenters. National origin, ethnicity and race are not interchangeable.",
+      "context": "Julie Mastrine at AllSides reported on Dec 9 that seven of the eight Times articles she examined mentioned Liang’s race without mentioning that of the accused. Her exception matches the Dec 8 passage. She also reported that 16 of 36 articles on Daniel Penny and Jordan Neely did not mention race. We checked the openings of two Times front-page stories, on the planned charge and on Penny’s acquittal. Neither identified Penny’s race in its first paragraph.",
+      "limit": "An opening paragraph is not a count of mentions anywhere in an article. We could not reproduce the AllSides counts: access was restricted and the indexed text gave no complete source list, precise window or coding rule. It is unclear whether Qin’s article was included. We do not infer anyone’s background from images or names.",
+      "links": [
+        { "label": "AllSides analysis (direct access restricted)", "url": "https://www.allsides.com/blog/new-york-times-racially-biased-coverage-jacky-liangs-death" },
+        { "label": "Times · Dec 8, Fitzsimmons", "url": "https://cn.nytimes.com/usa/20261209/subway-attack-fear-asian-americans/dual/" },
+        { "label": "Times · Dec 9, Qin", "url": "https://cn.nytimes.com/usa/20261210/jacky-liang-subway-death-asian-american-reaction/dual/" },
+        { "label": "Times · Dec 6 explainer", "url": "https://cn.nytimes.com/usa/20261207/brooklyn-subway-attack-what-we-know/dual/" },
+        { "label": "Times · Dec 7 court report", "url": "https://cn.nytimes.com/usa/20261208/subway-attack-chef-brooklyn-murder-charge/dual/" },
+        { "label": "Times A1 · May 12, 2023, planned charge (PDF)", "url": "https://static01.nyt.com/images/2023/05/12/nytfrontpage/scan.pdf" },
+        { "label": "Times A1 · Dec 10, 2024, acquittal (PDF)", "url": "https://static01.nyt.com/images/2024/12/10/nytfrontpage/scan.pdf" }
+      ],
+      "related": [
+        { "id": "nyt-liang-fears", "label": "The matching passage" },
+        { "id": "nyt-liang-debate", "label": "A separate Dec 9 report" },
+        { "id": "nyt-liang-reconstruction", "label": "Timed reconstructions · Liang and Floyd", "comparison": 7 }
+      ]
+    },
+    {
+      "id": "evening-news",
+      "section": "Timing and placement",
+      "topic": "When the evening news covered Liang",
+      "finding": "The earliest national evening report we located was ABC’s Dec 4 account of Liang’s death. We found no identifiable report in the complete Dec 4 CBS or Dec 4–5 NBC lineups checked. CBS covered the march on Dec 5 and NBC on Dec 6.",
       "sequence": [
         {
           "label": "Dec 4 · ABC World News Tonight · 9 days after the attack",
@@ -121,12 +285,13 @@
       ]
     },
     {
-      "number": 4,
-      "topic": "AllSides and the Times",
+      "id": "times-post",
+      "section": "Timing and placement",
+      "topic": "The Times and the Post",
       "contrast": {
         "outlet": "nypost",
-        "overview": "The earliest Post report we found preceded the Times report by five days. Both papers reported Liang’s death on Dec 4 and checked government claims. Three findings lowered the Times grade: print placement, a softened headline and the framing of requests to investigate bias. The Post misrepresented a community request and made an open question sound settled. The grades describe this coverage, not either newsroom’s intent.",
-        "points": [
+        "overview": "The earliest Post report we found preceded the Times report by five days. Both papers reported Liang’s death on Dec 4 and checked government claims. The Times featured the case on fewer front pages, softened a headline and blurred the distinction between asking for a bias inquiry and stereotyping. The Post misrepresented a community request and made an open question sound settled.",
+        "observations": [
           {
             "label": "An unnamed rider on Nov 26, not a first identification",
             "observation": "The Post reported at 4:18:57 p.m. ET on Nov 26. The D train, station, hospital, age and time tie its unnamed rider to this case. The Nov 28 text revised the police account about quiet, though a caption still repeated it. Family interviews followed on Nov 29. A Dec 1 arrest brief at 2:07 p.m. used a spelling variant of Liang’s name. We cannot date the first identification more precisely.",
@@ -174,7 +339,7 @@
           },
           {
             "label": "A reader’s objection to an unsupported inference",
-            "observation": "In a signed Times guest essay, Qian Julie Wang says an accused child had “no doubt” also been dehumanized. A reader questioned that passage. The essay offers no case-specific basis for the claim. Its larger argument is that Liang deserved to be valued beyond his labor. It does not blame him, excuse the violence or establish a political cause. The Post’s separate family interview let Wu press for legal change. The essay and reactions are not news-grade inputs.",
+            "observation": "In a signed Times guest essay, Qian Julie Wang says an accused child had “no doubt” also been dehumanized. A reader questioned that passage. The essay offers no case-specific basis for the claim. Its larger argument is that Liang deserved to be valued beyond his labor. It does not blame him, excuse the violence or establish a political cause. The Post’s separate family interview let Wu press for legal change. We distinguish Wang’s opinion from staff reporting.",
             "ids": ["nyt-liang-wang", "nyt-liang-social-wang", "nypost-liang-kin-law"],
             "responseIds": [
               "pair-wen-unsupported-inference",
@@ -351,148 +516,7 @@
           }
         ],
         "limit": "We counted any identifiable story, photo or referral on both papers’ front pages for the same 24 dates. A tabloid cover and a broadsheet front page are different formats. The comparison cannot establish placement in every edition or online. Print versions, references and repeated claims do not add independent reports or extra findings. The Post’s early reporting, print priority and specific inquiries matter. So do the Times’ own checks and both papers’ errors. The Dec 7 X complaint matches the text of the checked national copy. Responses do not establish an overall reader ranking or hostility by a newsroom."
-      },
-      "claim": "AllSides counted seven of eight New York Times articles as mentioning Liang’s race but not that of the accused.",
-      "finding": "That is Julie Mastrine’s Dec 9 AllSides count, not our count of Times articles. It concerns mentions anywhere in the articles. The exception matches a Dec 8 Times passage attributing descriptions to online commenters while noting officials declined to comment.",
-      "context": "The Dec 6 and 7 reports describe Liang as a “Chinese immigrant.” National origin, ethnicity and race are not interchangeable. Amy Qin’s separate Dec 9 story also attributes descriptions to commenters. AllSides reported that 16 of 36 articles on Daniel Penny and Jordan Neely did not mention race. We checked a different question: did the Times always identify Penny’s race in the first paragraph? No. Neither its front-page report on the planned manslaughter charge nor its report on his acquittal did so. These examples test the opening paragraphs, not the AllSides counts.",
-      "limit": "The AllSides page restricted direct access. Indexed text does not supply a reproducible set of all eight links, a precise collection window or a coding rule. We do not know whether Qin’s article was included. Privacy and verification are possible reasons for omissions. We do not infer anyone’s background from images or names.",
-      "links": [
-        { "label": "AllSides analysis (direct access restricted)", "url": "https://www.allsides.com/blog/new-york-times-racially-biased-coverage-jacky-liangs-death" },
-        { "label": "Times · Dec 8, Fitzsimmons", "url": "https://cn.nytimes.com/usa/20261209/subway-attack-fear-asian-americans/dual/" },
-        { "label": "Times · Dec 9, Qin", "url": "https://cn.nytimes.com/usa/20261210/jacky-liang-subway-death-asian-american-reaction/dual/" },
-        { "label": "Times · Dec 6 explainer", "url": "https://cn.nytimes.com/usa/20261207/brooklyn-subway-attack-what-we-know/dual/" },
-        { "label": "Times · Dec 7 court report", "url": "https://cn.nytimes.com/usa/20261208/subway-attack-chef-brooklyn-murder-charge/dual/" },
-        { "label": "Times A1 · May 12, 2023, planned charge (PDF)", "url": "https://static01.nyt.com/images/2023/05/12/nytfrontpage/scan.pdf" },
-        { "label": "Times A1 · Dec 10, 2024, acquittal (PDF)", "url": "https://static01.nyt.com/images/2024/12/10/nytfrontpage/scan.pdf" }
-      ],
-      "related": [
-        { "id": "nyt-liang-fears", "label": "The matching passage" },
-        { "id": "nyt-liang-debate", "label": "A separate Dec 9 report" },
-        { "id": "nyt-liang-reconstruction", "label": "Timed reconstructions · Liang and Floyd", "comparison": 7 }
-      ]
-    },
-    {
-      "number": 5,
-      "topic": "Vox’s political argument",
-      "claim": "A Vox story about Liang said Donald Trump “deserves that blame” for anti-Asian hostility.",
-      "finding": "Those words are Caitlin Dewey’s judgment about broader hostility in the Dec 7 Today, Explained newsletter. She does not say Trump caused the attack on Liang. The line is absent from the headline, subheading and verified Bluesky post.",
-      "context": "On Dec 8 the Media Research Center went further, saying Vox blamed Trump for Liang’s death. In the newsletter, Dewey notes the lack of hate-crime charges, then shifts to pandemic and campaign rhetoric. She cites research on reported incidents across counties and discusses the longer history of anti-Asian prejudice. The Dec 17 Today, Explained podcast is a separate interview. Noel King and Samantha Max discuss transit surveillance, the pursuit, possible court extensions and the difference between fear and evidence of motive.",
-      "limit": "Population-level research does not establish a motive in this case. The change in emphasis is observable in the newsletter; a single social post cannot establish what appeared on every platform.",
-      "links": [
-        { "label": "Vox newsletter · Go a little deeper", "url": "https://www.vox.com/today-explained-newsletter/513154/jacky-liang-death" },
-        { "label": "Vox’s Bluesky post", "url": "https://bsky.app/profile/vox.com/post/3n44ebfgiyr2z" },
-        { "label": "MRC’s interpretation on X", "url": "https://x.com/theMRC/status/2130308369911001278" },
-        { "label": "NBER study abstract and journal citation", "url": "https://www.nber.org/papers/w30588" },
-        { "label": "Earlier Vox interview with Janelle Wong", "url": "https://www.vox.com/identities/2020/4/21/21221007/anti-asian-racism-coronavirus-xenophobia" }
-      ],
-      "related": [
-        { "id": "vox-liang-bluesky", "label": "Bluesky versus newsletter", "comparison": 1 },
-        { "id": "vox-liang-newsletter", "label": "Dewey’s signed analysis" },
-        { "id": "vox-liang-surveillance", "label": "Dec 17 · separate podcast interview" }
-      ]
-    },
-    {
-      "number": 6,
-      "topic": "PBS’s question to a guest",
-      "claim": "PBS News Hour asked a guest about people using Liang’s case “to fuel anti-black racism.”",
-      "finding": "Confirmed. Host Amna Nawaz used the phrase in a Dec 7 question to Norman Chen, CEO of The Asian American Foundation. It was her premise, not his. PBS captions place it at 07:57.8 in the segment and 22:30.9 in the full episode.",
-      "context": "Nawaz first asked about discrimination, safety and changes to Asian Americans’ routines. At 05:35 she said the motive was unknown. She discussed hate-crime figures before raising racial division at 07:41. At 08:04 Chen rejected collective blame and retaliation and cited the family’s appeal for justice. He later supported accountability and rehabilitation.",
-      "limit": "Nawaz referred to some people, not all demonstrators. Her setup included a racial identification we could not verify. The timestamps are for PBS’s own captions, not the YouTube upload. PBS’s social descriptions emphasized justice rather than the question.",
-      "links": [
-        { "label": "PBS report and transcript", "url": "https://www.pbs.org/newshour/show/beating-death-of-chinese-immigrant-chef-sparks-protests-for-justice-and-safer-nyc-subways" },
-        { "label": "PBS player", "url": "https://player.pbs.org/widget/partnerplayer/3115899979/" },
-        { "label": "Segment captions · 07:41–08:04", "url": "https://ga.pbs-video.pbs.org/captions/newshour/59f9a513-1487-41b6-ad53-8421af0f4ae1/captions/jcWWMU_caption_en.vtt" },
-        { "label": "Episode captions · 22:14–22:37", "url": "https://ga.pbs-video.pbs.org/captions/newshour/1dbbb3c1-3b92-4e9b-9019-ec69bb1b77fd/captions/x4CKeX_caption_en.vtt" },
-        { "label": "PBS audio", "url": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/nycsubwaymurder.mp3" },
-        { "label": "PBS News on Bluesky", "url": "https://bsky.app/profile/pbsnews.org/post/3n44u73zyc72q" },
-        { "label": "PBS News Hour on YouTube", "url": "https://www.youtube.com/watch?v=FP-FRZzVeMw" },
-        { "label": "PBS News on TikTok", "url": "https://www.tiktok.com/@pbsnews/video/7717006728058948877" }
-      ],
-      "related": [
-        { "id": "pbs-liang-chen", "label": "Guest and segment notes" },
-        { "id": "pbs-liang-bsky-chen", "label": "Broadcast and social versions", "comparison": 4 },
-        { "id": "pbs-liang-chen", "label": "Three PBS interviews", "comparison": 2 },
-        { "id": "pbs-liang-chen-full-podcast", "label": "Same interview · podcast clock and audio match" }
-      ]
-    },
-    {
-      "number": 7,
-      "topic": "NPR’s podcast title",
-      "response": "code-switch-title",
-      "claim": "NPR titled a podcast episode “Jacky Liang and the trope of Black on Asian crime.”",
-      "finding": "Confirmed. The Dec 11 episode, transcript and feed use that title. The YouTube version adds the show name. “Trope” refers to a racial generalization, not a denial of the attack. The concern is whose interpretation of the calls for justice the audience heard.",
-      "context": "At about 02:10 Gene Demby rejects defending the alleged acts. He calls the justice chant understandable and recognizes the value of convictions. But he and editor Leah Donnella move to prison and payback without asking an organizer what justice meant. In 2020 the show asked whether another narrative displaced protesters’ reasons for marching. Separate NPR reporting gave family and marchers space, even as a Dec 13 report let a sociologist interpret demands for heavier penalties without a reform advocate’s response.",
-      "limit": "The title and emphasis are editorial choices. A claim about reported hate crimes at roughly 18:16 has no dataset cited in that exchange. It cannot be generalized to all assaults or this case. Times are approximate matches between podcast audio and NPR’s transcript, not YouTube timecodes.",
-      "links": [
-        { "label": "Code Switch episode", "url": "https://www.npr.org/2026/12/11/nx-s1-6070827/jacky-liang-and-the-trope-of-black-on-asian-crime" },
-        { "label": "Official NPR transcript", "url": "https://www.npr.org/transcripts/nx-s1-6070827" },
-        { "label": "NPR podcast feed", "url": "https://feeds.npr.org/510312/podcast.xml" },
-        { "label": "NPR Podcasts on YouTube", "url": "https://www.youtube.com/watch?v=las_kJVoBDc" },
-        { "label": "NPR on hate-crime data limits", "url": "https://www.npr.org/2026/12/14/nx-s1-6070948/recent-fatal-nyc-subway-beating-fuels-debate-over-hate-crime-data" }
-      ],
-      "related": [
-        { "id": "npr-liang-code-switch", "label": "Code Switch notes" },
-        { "id": "npr-liang-youtube-code-switch", "label": "YouTube versus podcast", "comparison": 5 },
-        { "id": "npr-liang-wu", "label": "Separate interview with family counsel" },
-        { "id": "npr-liang-code-switch", "label": "Whose definition of justice? 2020 and 2026", "comparison": 7 },
-        { "id": "npr-liang-florido", "label": "Dec 13 · reporting on demands for justice" },
-        { "id": "npr-liang-consider-funeral", "label": "Dec 18 · family counsel and the interview with Janelle Wong" }
-      ]
-    },
-    {
-      "number": 8,
-      "topic": "ABC’s wording on X",
-      "response": "abc-wording",
-      "claim": "ABC said Liang “succumbed to injuries” in a post that critics called too soft.",
-      "finding": "The alert said “viciously assaulted” but made the death indirect and left who inflicted the injuries unstated. We count it as one instance of softened wording. A direct description was possible without naming minors, asserting guilt or claiming a motive.",
-      "sequence": [
-        {
-          "label": "Dec 4, 3:32 p.m. ET · Daily News on Bluesky",
-          "note": "“Was beaten by a group of juveniles” and “has died” connect the action, alleged actors and death.",
-          "url": "https://bsky.app/profile/nydailynews.com/post/3n3un56ze2r2k"
-        },
-        {
-          "label": "Dec 4, 3:33 p.m. ET · ABC News on X",
-          "note": "“Viciously assaulted” and “succumbed to his injuries” occur in the same sentence. ABC attributes the update to the Brooklyn DA. It describes the chef but does not name him or say who allegedly assaulted him.",
-          "url": "https://x.com/ABC/status/2128950918351646866"
-        },
-        {
-          "label": "Dec 4, 4:06 p.m. ET · Gothamist on Bluesky",
-          "note": "“Brutally beaten by teens” and “has died” convey responsibility more directly, with attribution to officials.",
-          "url": "https://bsky.app/profile/gothamist.com/post/3n3uoz7lqle2u"
-        },
-        {
-          "label": "Dec 4, 9:40 p.m. ET · The Times on Bluesky",
-          "note": "The Times said he had died after an attack by three youths, citing police. That is direct about the death but does not distinguish the different allegations.",
-          "url": "https://bsky.app/profile/nytimes.com/post/3n3vboinrkl2i"
-        },
-        {
-          "label": "Dec 5, 9 a.m. ET · AP on Bluesky",
-          "note": "AP used “has died after being attacked.” This was the following morning, not a same-day post.",
-          "url": "https://bsky.app/profile/apnews.com/post/3n3whpe2hcn26"
-        }
-      ],
-      "context": "ABC’s linked article now says “declared dead,” names Liang and reports police allegations. World News Tonight distinguished two alleged platform participants from three arrests. Two later ABC stories repeat “succumbed” in fuller accounts; those are not additional findings. The same word in New York Magazine’s post follows “the murder of” and appears alongside “brutally beaten by teenagers.” MS NOW explicitly described the beating just before and charges just after the phrase.",
-      "limit": "Readers disagreed about whether medically accurate wording can still minimize the violence. This is an editorial judgment about emphasis, not intent. Platforms and audiences differ. ABC’s article shows 5:27 p.m. ET and a Dec 8 revision; the original card and page could not be reconstructed.",
-      "links": [
-        { "label": "ABC News article", "url": "https://abcnews.com/US/chef-assaulted-new-york-city-subway-platform-dies/story?id=138670549" },
-        { "label": "World News Tonight · 09:53", "url": "https://www.youtube.com/watch?v=AHT0jQDH8nM&t=593s" },
-        { "label": "KGO replay captions", "url": "https://archive.org/details/KGO_20261205_090600_ABC_World_News_Tonight_With_David_Muir" },
-        { "label": "Brooklyn DA · Dec 4 statement", "url": "https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/" },
-        { "label": "Reply on wording", "url": "https://x.com/MilenaAmit/status/2128962532627124393" },
-        { "label": "Reply on omitted details", "url": "https://x.com/trafridrod/status/2128986569411547170" },
-        { "label": "A reader defends the wording", "url": "https://x.com/ElkaBelka10/status/2129013592368570879" },
-        { "label": "Another reader challenges the emphasis", "url": "https://x.com/BananKnapp/status/2129290682649256379" },
-        { "label": "Fox News on the criticism", "url": "https://www.foxnews.com/media/abc-news-draws-backlash-reporting-chinese-chef-succumbed-injuries-after-subway-beating" }
-      ],
-      "related": [
-        { "id": "abc-post", "label": "ABC’s social caption" },
-        { "id": "abc-death", "label": "Three ABC formats", "comparison": 6 },
-        { "id": "abc-family-mother", "label": "ABC · Dec 9 family story" },
-        { "id": "abc-blame-hearing", "label": "ABC · Dec 10 courtroom story" },
-        { "id": "nymag-liang-explainer-bluesky", "label": "New York Magazine · another use" },
-        { "id": "ms-now-weekend-memorial", "label": "MS NOW · broadcast context" }
-      ]
+      }
     }
   ]
 }

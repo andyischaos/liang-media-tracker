@@ -1,4 +1,4 @@
-import { changes, compile, dateBases, daysAfter, discussions, editorialNotes, events, evidenceRules, findingKinds, indexMethod, judgments, levels, media, platforms, podcastEvidence, reviews, scopes, sourceKind } from "./model.mjs";
+import { changes, compile, dateBases, daysAfter, discussions, editorialNotes, events, findingKinds, indexMethod, judgments, levels, media, platforms, podcastEvidence, reviews, scopes, sourceKind } from "./model.mjs";
 
 const repo = "https://github.com/andyischaos/liang-media-tracker";
 const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
@@ -16,10 +16,10 @@ function cutoff(asOf, zone = "America/New_York") {
   return `<time datetime="${asOf}">${stamp} ${zone === "America/New_York" ? "ET" : "PT"}</time>`;
 }
 function reviewDates({ through, supplement, assessed, asOf }) {
-  if (asOf) return `Base: ${date(through, true)} · Main cutoff: ${cutoff(asOf)}, ${asOf.slice(0, 4)}`;
+  if (asOf) return `${reviewed(through)} · Main sample through ${cutoff(asOf)}`;
   if (!supplement) return reviewed(through);
   const latest = assessed ?? supplement;
-  return `Base: ${date(through, true)} · Selected checks: ${date(latest, true)}, ${latest.slice(0, 4)}`;
+  return `Initial review: ${date(through, true)} · Selected checks: ${date(latest)}`;
 }
 const lag = days => days === 0 ? "Same day" : `${count(days, "day")} later`;
 const out = (url, label) => `<a href="${h(url)}">${h(label)}<span class="external" aria-hidden="true">↗</span></a>`;
@@ -37,7 +37,7 @@ function issue(record) {
 
 function page({ title, description, section, root, edition, record, body, interactive = false }) {
   const nav = [["Coverage", ""], ["Sources", "sources/"], ["Compare", "compare/"], ["Audience", "audience/"], ["Method", "method/"]];
-  if (edition.supplement) nav.splice(1, 0, ["Claims", "claims/"]);
+  if (edition.supplement) nav.splice(1, 0, ["Analysis", "claims/"]);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -114,11 +114,11 @@ function filters() {
       ${select("scope", "Scope", [["", "All regions"], ...choices(scopes)])}
       ${select("evidence", "Evidence available", [
         ["", "All records"], ["liang", "Liang items"], ["rated", "Grade available"], ["limited", "Graded with findings"],
-        ["direct", "Direct finding · cap 2"], ["accuracy", "Accuracy or context"], ["accountability", "Public accountability"],
+        ["direct", "Direct treatment"], ["accuracy", "Accuracy or context"], ["accountability", "Public accountability"],
         ["originals", "Original reporting"], ["single", "One original reviewed"],
         ["presentation", "Presentation only"], ["visibility", "Visibility only"],
-        ["prompt-attack", "Attack by Nov 26"], ["prompt-death", "Death by Dec 5"],
-        ["challenge", "High-grade checks"], ["evidence-limit", "Evidence limits grade"], ["sparse", "Not graded"],
+        ["prompt-attack", "Prompt attack report"], ["prompt-death", "Prompt death report"],
+        ["challenge", "Counterevidence"], ["evidence-limit", "Small report sample"], ["sparse", "Not graded"],
         ["cross", "Across cases"], ["within", "Within Liang"], ["podcast", "Podcasts"], ["social", "Publisher posts"], ["reactions", "Audience reactions"], ["gap", "No Liang item found"],
       ])}</div>
       ${select("sort", "Sort by", [["", "Largest sample"], ...columns.flatMap(col => [col.asc, col.desc])])}`);
@@ -159,31 +159,22 @@ function scopeNote(index) {
   return "Higher means fairer treatment of Liang and East Asian communities in this sample.";
 }
 
-function gradeLimit(index) {
-  if (index.directCeiling) return `Direct finding · cap ${index.directCeiling}/5`;
-  if (index.sampleCeiling) return `One original · cap ${index.sampleCeiling}/5`;
-  return "";
-}
-
 function score({ index }) {
-  const { value, totalPoints, startingGrade } = index;
+  const { value, assessment } = index;
   if (value === null) return `<div class="score"><span class="missing">${indexMethod.assessmentLabels[index.assessment]}</span>
     <small>${index.count ? sampleLabel(index) : "No grade"}</small></div>`;
-  const limit = gradeLimit(index);
-  const scope = totalPoints === null ? sampleLabel(index) : "higher is fairer in this sample";
+  const scope = sampleLabel(index);
   return `<div class="score grade-${gradeBand(value)}">
     <strong aria-hidden="true">${value}<span>/5</span></strong>
     <meter min="1" max="5" optimum="5" value="${value}" aria-label="Liang’s Index"
-      aria-valuetext="${value} out of 5; ${scope}${limit ? `; ${limit}` : ""}"></meter>
-    <small${totalPoints === null ? ` class="scope-label"` : ""}>${sampleLabel(index)}</small>
-    ${totalPoints !== null ? `<small class="effect">${totalPoints}/12 points · start ${startingGrade}</small>` : ""}
-    ${index.directCeiling ? `<small class="minimum">${limit}</small>` : ""}
+      aria-valuetext="${value} out of 5; higher is fairer in this sample; ${scope}"></meter>
+    <small${assessment !== "reporting" ? ` class="scope-label"` : ""}>${scope}</small>
   </div>`;
 }
 
 function findingLabel(index) {
-  return [index.directCount && `${index.directCount} direct`, index.accuracyCount && `${index.accuracyCount} accuracy`]
-    .filter(Boolean).join(" · ");
+  if (index.directCount && index.accuracyCount) return "Treatment &amp; accuracy";
+  return index.directCount ? "Direct treatment" : "Accuracy or context";
 }
 
 function meta(record) {
@@ -210,7 +201,7 @@ function row(record) {
   if (index.value !== null && index.findings.length) flags.push("limited");
   if (index.directCount) flags.push("direct");
   if (index.count) flags.push("originals");
-  if (index.sampleCeiling) flags.push("single");
+  if (index.assessment === "single") flags.push("single");
   if (index.presentation) flags.push("presentation");
   if (index.inventory) flags.push("visibility");
   if (index.accuracyCount) flags.push("accuracy");
@@ -218,7 +209,7 @@ function row(record) {
   if (index.actions?.attack?.prompt) flags.push("prompt-attack");
   if (index.actions?.death?.prompt) flags.push("prompt-death");
   if (index.breadth) flags.push("challenge");
-  if (index.evidenceCeiling !== null || index.sampleCeiling) flags.push("evidence-limit");
+  if (index.assessment === "single" || index.count === 2) flags.push("evidence-limit");
   if (reactions.length) flags.push("reactions");
   return `<tr data-name="${searchText(record)}" data-medium="${record.medium}" data-scope="${record.scope}"
       data-outlet="${h(record.name)}" data-country="${h(record.country)}"
@@ -233,13 +224,13 @@ function row(record) {
       <small>${[record.posts.length && count(record.posts.length, "post"), pairCounts(comparisons)].filter(Boolean).join(" · ")
         || count(record.sourceCount - liang.length, "other source")}</small></td>
     <td><span class="cell-label">Liang’s Index</span>${score(record)}
-      ${index.sampleCeiling ? `<a class="finding-link" href="${pathFor(record)}#grade">Coverage cap ${index.sampleCeiling}/5 ${arrow}</a>` : ""}
+      ${index.assessment === "single" ? `<a class="finding-link" href="${pathFor(record)}#${index.reports[0].id}">Report notes ${arrow}</a>` : ""}
       ${index.presentation ? `<a class="finding-link" href="${pathFor(record)}#presentation">Public evidence ${arrow}</a>` : ""}
       ${index.inventory ? `<a class="finding-link" href="${pathFor(record)}#inventory">Check the inventory ${arrow}</a>` : ""}
       ${index.findings.length ? `<a class="finding-link" href="${pathFor(record)}#findings">${findingLabel(index)} ${arrow}</a>` : ""}
       ${index.actions?.accountability.confirmed ? `<a class="finding-link support-link" href="${pathFor(record)}#accountability">Accountability ${arrow}</a>` : ""}
-      ${index.breadth ? `<a class="finding-link support-link" href="${pathFor(record)}#challenge">${index.evidenceCeiling ? "Why not higher?" : "Evidence check"} ${arrow}</a>` : ""}
-      ${index.count === 2 ? `<small class="minimum">Small sample</small>` : ""}</td>
+      ${index.breadth ? `<a class="finding-link support-link" href="${pathFor(record)}#challenge">Evidence check ${arrow}</a>` : ""}
+      ${index.count === 2 ? `<small class="small-sample">Small sample</small>` : ""}</td>
     <td class="go">${arrow}</td>
   </tr>`;
 }
@@ -251,7 +242,7 @@ function home(records, edition) {
   const podcasts = records.flatMap(record => record.liang.filter(item => item.podcast));
   return page({
     edition, title: "Who covered Liang?", section: "Coverage", root: "./", interactive: true,
-    description: "Compare newsrooms’ coverage of Jacky Liang. Liang’s Index runs from 1 to 5. Any verified direct treatment finding or a sample of one original limits the grade to 2.",
+    description: "Compare when and how newsrooms covered Jacky Liang’s case. Explore Liang’s Index, reporting timelines, interviews, source notes and corrections.",
     body: `<section class="intro" aria-labelledby="title">
       <div>
         <p class="eyebrow memorial">In memory of Jacky Jie Cai Liang</p>
@@ -262,16 +253,16 @@ function home(records, edition) {
       <aside class="primer">
         <h2><mark>Liang’s Index</mark> <span>1–5</span></h2>
         <p><span class="grade-key"><b class="grade-low">1 · More concerns</b><b class="grade-high">5 · Fairer</b></span>
-          We check for anti-East Asian bias. <a href="method/#limits-on-grades">One direct finding</a> caps the grade at 2. So does <a href="method/#one-original">one reviewed original</a>, for a different reason.</p>
+          We look for signs of anti-East Asian bias in how newsrooms portrayed Liang, represented his community and questioned officials. A low grade can reflect serious concerns or limited evidence.</p>
         <a class="text-link" href="method/#index">How we grade ${arrow}</a>
       </aside>
     </section>
     ${edition.supplement || podcasts.length ? `<aside class="follow-up" aria-label="Latest review">
       <span class="eyebrow">${edition.asOf ? `Main check · ${cutoff(edition.asOf)}` : `${date(edition.assessed ?? edition.supplement ?? edition.through, true)} follow-up`}</span>
       ${podcasts.length ? `<a href="sources/?event=liang&amp;evidence=podcast">Podcasts (${podcasts.length}) ${arrow}</a>` : ""}
-      ${edition.supplement ? `<a href="claims/">Eight claims checked ${arrow}</a>` : ""}
+      ${edition.supplement ? `<a href="claims/">Coverage analysis ${arrow}</a>` : ""}
       ${records.some(r => r.printComparison) ? `<a href="claims/#times-post">Times vs. Post ${arrow}</a>` : ""}
-      <a href="audience/?platform=X">X criticism ${arrow}</a>
+      <a href="audience/">Audience responses ${arrow}</a>
       <a href="sources/?evidence=social">Publisher posts ${arrow}</a>
     </aside>` : ""}
     <section aria-label="Coverage directory" class="directory">
@@ -282,7 +273,7 @@ function home(records, edition) {
         <thead><tr>${columns.map(column).join("")}<th scope="col"><span class="sr-only">Record</span></th></tr></thead>
         <tbody id="results">${records.map(row).join("")}</tbody>
       </table>
-      <p class="footnote">For <a href="?evidence=originals">original reporting</a>, up to 9 judgment points and <a href="method/#actions">3 documented actions</a> set a starting grade. <a href="?evidence=direct">Direct findings</a> lower it and rule out grades above 2. Accuracy issues have separate limits. <a href="?evidence=single">One original reviewed</a> means limited verified reporting, not proof of silence. <a href="?evidence=presentation">Presentation only</a> and <a href="?evidence=visibility">visibility only</a> are narrower assessments, not grades of unseen reports. The attack was Nov 25 and the death Dec 4. Dates can include pickups; only a newsroom’s own reporting earns timing points. Item totals include previews, commentary and posts. Flags identify the newsroom’s location. <a href="method/#timing">Timing rules</a>.</p>
+      <p class="footnote">Compare similar samples. <a href="?evidence=single">One original reviewed</a> describes what we verified, not everything published. <a href="?evidence=presentation">Presentation only</a> and <a href="?evidence=visibility">visibility only</a> cover public material or placement, not unseen reports. <a href="method/#timing">Earliest dates</a> can include wire pickups. Item totals include previews, commentary and posts. Flags identify the newsroom’s location.</p>
     </section>`,
   });
 }
@@ -538,11 +529,11 @@ function itemRatings(item, record) {
   if (!item.signals) return "";
   const reportLink = `<a class="source-return text-link" href="#${item.id}">↑ ${h(record.name)} · ${date(item.date, true)} report</a>`;
   return `<div class="ratings">
-    <div class="rating-key">General editorial notes · 0–2 concerns, not index points <a href="../../method/#notes">About these notes ${arrow}</a></div>
+    <div class="rating-key">General editorial notes · separate from Liang’s Index <a href="../../method/#notes">About these notes ${arrow}</a></div>
     ${Object.entries(editorialNotes).map(([key, name]) => {
       const rating = item.signals[key];
       return `<div id="rating-${item.id}-${key}">${reportLink}<strong>${name}</strong>${rating
-        ? `<span class="level level-${rating[0]}">${rating[0]} · ${levels[rating[0]]}</span><p>${h(rating[1])}</p>`
+        ? `<span class="level ${["neutral", "qualified", "clear"][rating[0]]}">${levels[rating[0]]}</span><p>${h(rating[1])}</p>`
         : `<span class="missing">Not rated</span>`}</div>`;
     }).join("")}
   </div>`;
@@ -551,7 +542,7 @@ function itemRatings(item, record) {
 function source(item, record) {
   const notes = [["words", "Language"], ["voices", "Voices & context"], ["visuals", "Images & video"]];
   const updates = Object.entries(item.reports ?? {}).filter(([, day]) => day !== item.date);
-  const claims = record.claims.filter(claim => claim.related.some(ref => ref.id === item.id));
+  const topics = record.analysis.filter(entry => entry.related.some(ref => ref.id === item.id));
   const formats = record.comparisons.filter(pair => pair.kind === "within" && pair.ids.includes(item.id));
   const measures = record.index.parts.filter(part => part.sources.includes(item));
   const findings = record.index.findings.filter(f => f.sources.includes(item) || f.context.includes(item));
@@ -590,8 +581,8 @@ function source(item, record) {
     </div>` : ""}
     ${itemRatings(item, record)}
     ${citations(item.unavailable ? item.links.slice(1) : item.links)}
-    ${claims.length || formats.length ? `<div class="citations">
-      ${claims.map(claim => `<a href="../../claims/#claim-${claim.number}">Claim ${claim.number}: ${h(claim.topic)} ${arrow}</a>`).join("")}
+    ${topics.length || formats.length ? `<div class="citations">
+      ${topics.map(entry => `<a href="../../claims/#${entry.id}">${h(entry.topic)} ${arrow}</a>`).join("")}
       ${formats.map(pair => `<a href="#${pairId(record, pair)}">Compare formats and voices ${arrow}</a>`).join("")}
     </div>` : ""}
   </article>`;
@@ -625,7 +616,7 @@ function response(entry, record) {
     </div>
     <p class="access"><strong>Limits:</strong> ${h(access)} ${restrictions[platform] ?? ""}${entry.reviewed ? ` ${reviewed(entry.reviewed)}.` : ""}</p>
     <div class="response-links">
-      ${entry.claim ? `<a href="${record ? "../../" : "../"}claims/#claim-${entry.claim}">Read claim ${entry.claim} review ${arrow}</a>` : ""}
+      ${entry.analysis ? `<a href="${record ? "../../" : "../"}claims/#${entry.analysis.id}">${h(entry.analysis.topic)} ${arrow}</a>` : ""}
       ${matches.filter(match => match.id !== record?.id || match.itemId).map(match => {
         const path = match.id === record?.id ? "" : (record ? "../../" : "../") + pathFor(match);
         return `<a href="${path}${match.itemId ? `#${match.itemId}` : ""}">${h(match.name)} ${match.itemId ? "item notes" : "record"} ${arrow}</a>`;
@@ -651,7 +642,7 @@ function audiencePage(reactions, edition) {
         <p>Searches and replies were sometimes restricted. Links can require sign-in or browser verification and may show names or disturbing material. We do not embed posts or footage.</p>
       </details>
       <nav class="jump" aria-label="Selected discussions"><a href="?platform=X">X criticism and checks</a>
-        ${edition.supplement ? `<a href="../claims/">Eight claims checked ${arrow}</a>` : ""}
+        ${edition.supplement ? `<a href="../claims/">Coverage analysis ${arrow}</a>` : ""}
         ${reactions.filter(entry => entry.highlight).map(entry =>
         `<a href="./#response-${entry.id}">${h(entry.highlight)}</a>`).join("")}</nav>
     </div>
@@ -677,27 +668,13 @@ function responseLinks(replies, path = "") {
     `<li><a href="${path}#response-${r.id}">${h(r.platform)} · ${h(r.topic ?? r.highlight ?? r.subject.label)} · ${date(r.date, true)}${r.inferred ? " (estimated)" : ""}</a></li>`).join("")}</ul>`;
 }
 
-function decision(index) {
-  if (index.inventory) return `Visibility only · documented index gap · direct cap ${index.directCeiling} · final ${index.value}/5`;
-  const steps = [index.presentation ? "Presentation only" : `${index.totalPoints}/12 points`, `start ${index.startingGrade}`];
-  if (index.sampleCeiling) steps.push(`one original: at most ${index.sampleCeiling}`);
-  if (index.directCount) {
-    steps.push(`${index.directCount} direct → ${index.afterDirect}${index.afterDirect === 1 ? " (minimum)" : ""}`);
-    steps.push(`direct cap ${index.directCeiling}`);
-  }
-  if (index.accuracyCount) steps.push(`${index.accuracyCount} accuracy: at most ${index.accuracyCeiling}`);
-  if (index.evidenceCeiling !== null) steps.push(`evidence limit ${index.evidenceCeiling}`);
-  if (index.value === 5) steps.push("all top-grade requirements met");
-  return `${steps.join(" · ")} · final ${index.value}/5`;
-}
-
 function presentationBlock(index) {
   const { examples, broad } = index.presentation;
   return `<section id="presentation">
     <h3>What the public material shows</h3>
     <p class="support-outcome">${broad
-      ? "Distinct newsroom excerpts on different dates show the violence and its impact or the response. These support a starting grade of 3, the highest possible without a full report."
-      : "The verified appearances do not establish two substantive newsroom accounts of different developments on different dates. The starting grade is 2. We do not subtract for a paywall or a failed search."}</p>
+      ? "Across different developments, the newsroom’s public accounts describe both the violence and its impact or the response. We cannot assess the full reports."
+      : "The material below shows how the story was presented, but it gives a limited view of how the newsroom covered the violence and the response over time."}</p>
     <ul class="sequence">${examples.map(({ source, type, development, violence, response, note }) => `<li>
       <small>${date(source.date, true)} · ${indexMethod.presentationTypes[type]}</small>
       <h4><a href="#${source.id}">${h(development)} ${arrow}</a></h4>
@@ -727,29 +704,25 @@ function actionsBlock(record) {
   const { index } = record;
   const { accountability, visibility } = index.actions;
   const { kind, confirmed, sources, context } = accountability;
-  const scored = index.actionPoints !== null;
-  const status = verified => verified
-    ? `<strong class="met">${scored ? "+1 point" : "Documented"}</strong>`
-    : `<span class="missing">Not established</span>`;
   return `<section id="actions" class="action-checks">
-    <h3>Timing and public accountability${scored ? ` · ${index.actionPoints}/3` : ""}</h3>
-    <p class="limit">Only the newsroom’s own reports qualify. Missing evidence is not a finding of silence.${scored ? "" : " These checks are context only. No action points were assigned."}</p>
-    ${Object.entries(indexMethod.promptThrough).map(([key, through]) => {
+    <h3>Timing and public accountability</h3>
+    <p class="limit">These are the earliest dates we verified in the newsroom’s own reporting. A missing date does not establish silence.${index.count ? "" : " These checks are context only; we could not review an original report in full."}</p>
+    ${["attack", "death"].map(key => {
       const report = index.actions[key];
       const source = report && record.items.find(i => i.id === report.id);
       return `<div class="action" id="prompt-${key}">
-        <h4>${key === "attack" ? "Attack" : "Death"} reported by ${date(through, true)} · ${status(report?.prompt)}</h4>
-        ${source ? `<p>${report.prompt ? "Confirmed" : "Later verified report"} ${date(report.date, true)} · <a href="#${source.id}">${h(source.title)}</a></p>
+        <h4>${key === "attack" ? "Attack" : "Death"} report · ${report ? date(report.date, true) : `<span class="missing">Not verified</span>`}</h4>
+        ${source ? `<p>${report.basis ? `${dateBases[report.basis]} · ` : ""}<a href="#${source.id}">${h(source.title)}</a></p>
           ${report.proof ? `<p class="limit">${h(report.proof)}</p>` : ""}`
-          : `<p>No qualifying report verified for this deadline.</p>`}
+          : ""}
       </div>`;
     }).join("")}
     <div class="action" id="accountability">
-      <h4>Public accountability · ${status(confirmed)}</h4>
+      <h4>Public accountability · ${confirmed ? `<strong class="met">Documented</strong>` : `<span class="missing">Not established</span>`}</h4>
       <p>${confirmed ? `<strong>${indexMethod.accountabilityKinds[kind]}.</strong> ` : ""}${h(accountability.reason)}</p>
       ${accountability.limit ? `<p class="limit">${h(accountability.limit)}</p>` : ""}
       ${sources.length || context.length || accountability.links?.length ? `<details class="reading-note">
-        <summary>${confirmed ? "Reporting behind this point" : "What we checked"}</summary>
+        <summary>${confirmed ? "Supporting reports" : "What we checked"}</summary>
         ${sources.length ? itemLinks(sources) : ""}
         ${context.length ? `<strong>Context only</strong>${itemLinks(context)}` : ""}
         ${citations(accountability.links)}
@@ -761,7 +734,7 @@ function actionsBlock(record) {
         <summary>Sources and limits</summary>${itemLinks(visibility.sources)}${citations(visibility.links)}
       </details>` : ""}
     </div>
-    <a class="text-link" href="../../method/#actions">What counts as a newsroom action ${arrow}</a>
+    <a class="text-link" href="../../method/#actions">How we check reporting and accountability ${arrow}</a>
   </section>`;
 }
 
@@ -769,15 +742,11 @@ function findingsBlock(record) {
   const { index } = record;
   if (!index.findings.length) return "";
   return `<section id="findings">
-    <h3>${index.value === null ? "Findings without a grade" : "What limits this grade"}</h3>
-    ${index.value === null ? "" : `<p class="finding">${decision(index)}</p>`}
-    ${index.directCeiling && !index.inventory ? `<p class="limit"><strong>Direct treatment limit: ${index.directCeiling}/5.</strong> ${index.afterDirect > index.directCeiling
-      ? `The grade after the deduction is ${index.afterDirect}. The cap rules out that higher result.`
-      : "The deduction already leaves the grade at or below the cap. The cap does not subtract again or raise the grade."}</p>` : ""}
+    <h3>${index.value === null ? "Findings without a grade" : "Concerns in the coverage"}</h3>
     ${index.findings.map(f => `<div class="case-finding" id="finding-${f.id}">
       <span class="eyebrow">${indexMethod.impacts[f.impact]} · ${findingKinds[f.kind]}</span>
       <h4>${h(f.title)}</h4>
-      <p class="impact"><strong>${f.impact === "direct" ? "Direct effect" : "Accuracy limit"}:</strong> ${h(f.impactReason)}</p>
+      <p class="impact"><strong>Why it matters:</strong> ${h(f.impactReason)}</p>
       ${f.window ? `<p class="note"><strong>Window:</strong> ${h(f.window)}</p>` : ""}
       <p>${h(f.reason)}</p>
       ${f.baseline ? `<p><strong>Comparison:</strong> ${h(f.baseline)}</p>` : ""}
@@ -799,42 +768,27 @@ function findingsBlock(record) {
   </section>`;
 }
 
-function evidenceDecision(index) {
-  if (index.value === null) return "The evidence check cannot substitute for the minimum sample or missing judgments.";
-  if (index.evidenceCeiling !== null) {
-    return `The evidence supports at most ${index.evidenceCeiling}/5. This is not a finding of bias.`;
-  }
-  if (index.value === 5) return "All 9 judgment points, public accountability, prompt reporting and both evidence checks are documented. No material finding qualified.";
-  if (index.findings.length) return "Meeting the evidence requirements does not cancel a finding. The checks below do not lower this grade again.";
-  return `${index.judgmentPoints}/9 judgment points. A 5 also needs all 9, at least one prompt report, public accountability, no material findings and both sets of evidence checks.`;
-}
-
 function breadthBlock(record) {
   const { index } = record;
   if (!index.breadth) return "";
-  const { checks, challenge, presentation, comparison, developments } = index.breadth;
+  const { challenge, presentation, comparison, developments } = index.breadth;
   const sources = ids => itemLinks(ids.map(id => record.items.find(item => item.id === id)));
   return `<section class="breadth" id="challenge">
-    <h3>Testing the grade</h3>
-    <p class="support-outcome">${evidenceDecision(index)}</p>
+    <h3>Evidence and counterevidence</h3>
+    ${index.evidenceCeiling !== null ? `<p class="support-outcome">The available evidence limits how confidently we can judge consistency across the coverage. That is not itself a finding of bias.</p>` : ""}
     ${challenge ? `<div class="objection">
-      <span class="eyebrow">Strongest objection</span>
+      <span class="eyebrow">${challenge.status === "open" ? "Open question" : "Question addressed"}</span>
       <h4>${h(challenge.objection)}</h4>
-      <details><summary>What prompted the question</summary>${sources(challenge.ids)}${citations(challenge.links)}</details>
+      <details><summary>Reporting examined</summary>${sources(challenge.ids)}${citations(challenge.links)}</details>
       <p><strong>What the evidence shows:</strong> ${h(challenge.answer)}</p>
       <details><summary>Counterevidence and context</summary>${sources(challenge.counterIds)}</details>
     </div>` : ""}
-    <div class="requirements">${Object.entries(evidenceRules).map(([grade, rules]) => `<div>
-      <h4>${grade === "4" ? "For 4 or 5" : "Also required for 5"}</h4>
-      <ul>${Object.entries(rules).map(([key, label]) =>
-        `<li><strong class="${checks[key] ? "met" : "missing"}">${checks[key] ? "Met" : key === "resolved" && challenge ? "Open" : "Not shown"}</strong> ${h(label)}</li>`).join("")}</ul>
-    </div>`).join("")}</div>
     ${developments.length ? `<p><strong>Developments:</strong> ${developments.map(entry =>
       `<a href="#${entry.id}">${date(entry.date, true)} · ${h(entry.label)}</a>`).join("; ")}.</p>` : ""}
     ${comparison ? `<p><strong>Other case:</strong> ${h(comparison.note)} <a href="#comparison-${comparison.number}">Compare coverage ${arrow}</a></p>` : ""}
     ${presentation ? `<p><strong>Second presentation:</strong> ${h(presentation.note)}</p>
       <details><summary>Compare the two presentations</summary>${sources(presentation.ids)}</details>` : ""}
-    <a class="text-link" href="../../method/#top-grades">What a high grade requires ${arrow}</a>
+    <a class="text-link" href="../../method/#top-grades">How we assess consistency ${arrow}</a>
   </section>`;
 }
 
@@ -852,12 +806,10 @@ function basis(record) {
     ${breadthBlock(record)}
     ${index.screen ? `<p class="note"><strong>Other checks:</strong> ${h(index.screen)}</p>` : ""}
     <p class="limit"><strong>Limits:</strong> ${h(index.limit)}</p>
-    ${index.judgmentPoints !== null ? `<h3 class="points-heading">Judgment points · ${index.judgmentPoints}/9</h3>
-      <p class="limit">${index.sampleCeiling ? "Each judgment cites the one reviewed original and can earn at most 2." : "These three judgments describe the broader sample."} ${index.findings.length ? "The findings above describe specific problems." : "There were no material findings in this sample."}</p>` : ""}
     ${index.parts.map(part => `<section class="measure" id="grade-${part.key}">
       <h3>${part.name}</h3>
       ${part.score === null ? `<span class="missing">Not assessed</span>` : `
-        <strong class="judgment">${part.score}/3 · ${judgments[part.score]}</strong>
+        <strong class="judgment">${judgments[part.score]}</strong>
         <p>${h(part.reason)}</p>
         ${part.counter ? `<p><strong>Counterpoint:</strong> ${h(part.counter)}</p>` : ""}
         <details><summary>Evidence · ${count(part.sources.length, "source")}</summary>${itemLinks(part.sources)}</details>`}
@@ -878,7 +830,6 @@ function basis(record) {
 function scorecard(record) {
   const { index } = record;
   const graded = index.value !== null;
-  const scored = index.judgmentPoints !== null;
   return `<aside class="scorecard" aria-label="Liang’s Index and timing">
     <section id="grade">
       <a class="source-return text-link" href="#top">↑ ${h(record.name)} overview</a>
@@ -886,35 +837,24 @@ function scorecard(record) {
       <p>${scopeNote(index)}</p>
       ${index.presentation ? `<a class="text-link" href="#presentation">See the public material ${arrow}</a>` : ""}
       ${index.inventory ? `<a class="text-link" href="#inventory">Inspect the matched periods ${arrow}</a>` : ""}
-      ${index.actions ? `<dl class="points">
-        ${scored ? `<div><dt>Three judgments</dt><dd>${index.judgmentPoints}/9</dd></div>` : ""}
-        ${[["attack", "Attack by Nov 26"], ["death", "Death by Dec 5"], ["accountability", "Accountability"]].map(([key, label]) => {
-          const verified = key === "accountability" ? index.actions.accountability.confirmed : index.actions[key]?.prompt;
-          return `<div><dt><a href="#${key === "accountability" ? key : `prompt-${key}`}">${label}</a></dt>
-            <dd>${verified ? scored ? "+1" : "Verified" : "Not shown"}</dd></div>`;
-        }).join("")}
-      </dl>
-      ${graded ? `<p class="calculation">${decision(index)}</p>` : `<p class="note">Missing evidence is not a zero.</p>`}` : ""}
-      ${index.findings.length ? `<p class="grade-limit"><a href="#findings">${count(index.findings.length, "finding")}${graded ? "" : " · no grade"} ${arrow}</a>
-        ${index.findings.map(f => `<a href="#finding-${f.id}">${h(f.title)}</a>`).join("")}</p>` : ""}
-      ${index.breadth ? `<p class="support-outcome"><a href="#challenge">${index.evidenceCeiling ? "Why not higher?" : "Check the evidence"} ${arrow}</a>
-        ${index.breadth.challenge ? h(index.breadth.challenge.objection) : "See what the sample can establish."}</p>` : ""}
-      ${index.sampleCeiling ? `<p class="caution"><strong>One original reviewed.</strong> The <a href="../../method/#one-original">limited-coverage penalty</a> caps the starting grade at ${index.sampleCeiling}. It does not prove this was the only coverage published.</p>` : ""}
+      ${index.assessment === "single" ? `<p class="caution"><a href="#${index.reports[0].id}">This report</a> supports a <a href="../../method/#one-original">limited assessment</a>. We cannot tell from one report how consistently the newsroom covered the case.</p>` : ""}
       ${index.count === 2 ? `<p class="caution"><strong>Small sample.</strong> Only two full reports. Other coverage could change this picture.</p>` : ""}
-      ${index.count && index.parts.length ? `<dl class="points">${index.parts.map(part => `<div>
-        <dt><a href="#grade-${part.key}">${part.name}</a></dt>
-        <dd>${part.score === null ? "Unknown" : `${part.score}/3`}</dd>
-      </div>`).join("")}</dl>` : ""}
-      ${graded && !scored ? `<p class="note">No full-report judgments or action points. <a href="../../method/#limited">Limits of this grade</a></p>` : ""}
-      <a class="text-link" href="../../method/#index">Grading rules ${arrow}</a>
+      ${index.count && index.parts.length ? `<div class="citations">${index.parts.map(part =>
+        `<a href="#grade-${part.key}">${part.name} ${arrow}</a>`).join("")}</div>` : ""}
+      ${index.findings.length ? `<p class="finding-links"><a href="#findings">${count(index.findings.length, "finding")}${graded ? "" : " · no grade"} ${arrow}</a>
+        ${index.findings.map(f => `<a href="#finding-${f.id}">${h(f.title)}</a>`).join("")}</p>` : ""}
+      ${index.breadth ? `<p class="support-outcome"><a href="#challenge">Check the evidence ${arrow}</a>
+        ${index.breadth.challenge ? h(index.breadth.challenge.objection) : "See what the sample can establish."}</p>` : ""}
+      <p><a class="text-link" href="../../method/#${graded && !index.count ? "limited" : "index"}">How to read the index ${arrow}</a></p>
     </section>
     <section>
       <h2>Earliest documented</h2>
-      <p class="note">Includes pickups and previews. Only verified newsroom reporting can earn a timing point.</p>
+      <p class="note">Includes pickups and previews. These may predate the newsroom’s own reporting.</p>
       <dl>
         <div><dt>Attack report</dt><dd>${timing(record.attack, true)}</dd></div>
         <div><dt>Death report</dt><dd>${timing(record.death, true)}</dd></div>
       </dl>
+      ${index.actions ? `<p><a class="text-link" href="#actions">Staff reporting and accountability ${arrow}</a></p>` : ""}
       <a class="text-link" href="../../method/#timing">How dates are counted ${arrow}</a>
     </section>
   </aside>`;
@@ -927,7 +867,7 @@ function outletPage(record, edition) {
   const episodes = reporting.filter(item => item.podcast);
   return page({
     edition, title: name, section: "Coverage", root: "../../", record,
-    description: `${name} on Liang’s Index: ${record.index.value === null ? "not graded" : `${record.index.value}/5`}. ${indexMethod.assessmentLabels[record.index.assessment]}. ${gradeLimit(record.index) ? `${gradeLimit(record.index)}. ` : ""}${scopeNote(record.index)}`,
+    description: `${name} on Liang’s Index: ${record.index.value === null ? "not graded" : `${record.index.value}/5`}. ${indexMethod.assessmentLabels[record.index.assessment]}. ${scopeNote(record.index)}`,
     body: `<div class="page-heading">
       <a href="../../" class="text-link">← All outlets</a>
       <h1>${h(name)}</h1><p class="eyebrow">${locationLabel(record)} · ${meta(record)} · ${stamp}</p>
@@ -935,12 +875,12 @@ function outletPage(record, edition) {
       ${citations(record.links)}
       ${sharedSources(record.items, record.sourceCount)}
       <nav class="jump" aria-label="On this page">
-        <a href="#grade">${record.index.value === null ? "Why no grade?" : "Grade breakdown"}</a>
+        <a href="#grade">${record.index.value === null ? "Why no grade?" : "Liang’s Index"}</a>
         ${record.index.presentation ? `<a href="#presentation">Public material</a>` : ""}
         ${record.index.inventory ? `<a href="#inventory">Visibility check</a>` : ""}
         ${record.index.actions ? `<a href="#actions">Timing &amp; accountability</a>` : ""}
-        ${record.index.findings.length ? `<a href="#findings">${record.index.value === null ? "Findings without a grade" : "What limits the grade"}</a>` : ""}
-        ${record.index.breadth ? `<a href="#challenge">Testing the grade</a>` : ""}
+        ${record.index.findings.length ? `<a href="#findings">${record.index.value === null ? "Findings without a grade" : "Concerns in the coverage"}</a>` : ""}
+        ${record.index.breadth ? `<a href="#challenge">Evidence check</a>` : ""}
         ${record.editionChecks.length ? `<a href="#lineups">Broadcast checks</a>` : ""}
         ${episodes.length ? `<a href="#podcasts">Podcasts (${episodes.length})</a>` : ""}
         ${record.programChecks.length ? `<a href="#programs">Program checks</a>` : ""}
@@ -950,7 +890,7 @@ function outletPage(record, edition) {
         ${other.length ? `<a href="#context">Other cases (${other.length})</a>` : ""}
         ${reactions.length ? `<a href="#audience">Audience (${reactions.length})</a>` : ""}
         ${record.printComparison ? `<a href="../../claims/#times-post">Times vs. Post ${arrow}</a>` : ""}
-        ${record.claims.map(({ number }) => `<a href="../../claims/#claim-${number}">Claim ${number} review ${arrow}</a>`).join("")}
+        ${record.analysis.map(({ id, topic }) => `<a href="../../claims/#${id}">${h(topic)} ${arrow}</a>`).join("")}
       </nav>
     </div>
     <div class="record">
@@ -998,7 +938,7 @@ function outletPage(record, edition) {
         </section>` : ""}
         ${comparisons.length ? `<section id="comparisons" class="block">
           <h2>Side by side</h2>${comparisons.map(pair => comparison(record, pair)).join("")}
-          <p class="note"><a href="../../method/#context">Different facts and reporting conditions</a> limit what comparisons can show. They are context, not extra reports or points.</p>
+          <p class="note"><a href="../../method/#context">Different facts and reporting conditions</a> limit what comparisons can show. They provide context, not additional reports about Liang.</p>
         </section>` : ""}
         ${other.length ? `<section id="context" class="block">
           <h2>Other cases</h2>${other.map(item => source(item, record)).join("")}
@@ -1007,7 +947,7 @@ function outletPage(record, edition) {
           <h2>Audience reactions</h2>
           <p>These examples include follow-ups, not independent votes. They never count toward the index. <a href="../../audience/">All audience discussions</a></p>
           ${reactions.map(entry => response(entry, record)).join("")}
-        </section>` : ""}
+        </section>` : `<p class="note" id="audience"><a href="../../audience/">Browse audience responses across outlets ${arrow}</a></p>`}
         <p class="correction-note">Missing a report or spotted an error? <a href="${issue(record)}">Suggest a correction on GitHub ↗</a></p>
       </div>
     </div>`,
@@ -1030,25 +970,6 @@ function eveningLog(rows) {
         </section>`).join("")}
       </details>`).join("")}
   </details>`;
-}
-
-function outletFinding(record) {
-  const { index } = record;
-  const grade = index.value === null ? "Not graded" : `${index.value}/5`;
-  return `<div class="claim-grade">
-    <a href="../${pathFor(record)}#grade">${h(record.name)} · ${grade} ${arrow}</a>
-    <small>${sampleLabel(index)}${index.count === 2 ? " · Small sample" : ""}</small>
-    ${index.value === null ? "" : `<p class="grade-effect">${decision(index)}</p>`}
-    ${index.sampleCeiling ? `<p>The <a href="../method/#one-original">coverage limit</a> applies to the sample, not the allegation.
-      Reviewed: <a href="../${pathFor(record)}#${index.reports[0].id}">${h(index.reports[0].title)}</a></p>` : ""}
-    ${index.actions ? `<p><a href="../${pathFor(record)}#actions">Timing &amp; accountability${index.actionPoints === null ? "" : ` · ${index.actionPoints}/3`} ${arrow}</a></p>` : ""}
-    ${index.findings.length ? `<div class="citations">${index.findings.map(f =>
-        `<a href="../${pathFor(record)}#finding-${f.id}">${h(f.title)} ${arrow}</a>`).join("")}</div>` : ""}
-    ${index.breadth ? `<p><a href="../${pathFor(record)}#challenge">Evidence check ${arrow}</a></p>` : ""}
-    ${index.parts.length ? `<small>${index.parts.map(part =>
-      `${part.name}: ${part.score === null ? "unknown" : `${part.score}/3`}`).join(" · ")}</small>` : ""}
-    ${index.summary || index.limit ? `<p>${h(index.summary ?? index.limit)}</p>` : ""}
-  </div>`;
 }
 
 function printEvidence(log) {
@@ -1104,95 +1025,94 @@ function printEvidence(log) {
 }
 
 function timesPost(contrast, pressAsOf) {
-  return `<section id="times-post" class="contrast">
-    <div class="response-meta"><span class="eyebrow">New York coverage</span><a href="#times-post">Link to comparison</a></div>
-    <h2>The Times and the Post</h2>
-    <div class="paper-pair">${contrast.outlets.map(record => {
+  return `<div class="paper-pair">${contrast.outlets.map(record => {
       const { index } = record;
       const path = `../${pathFor(record)}`;
       return `<div>
         <a href="${path}#grade"><span>${h(record.name)}</span>${index.value === null
           ? `<span class="missing">Not graded</span>` : `<strong class="grade-${gradeBand(index.value)}">${index.value}/5</strong>`}</a>
+        <small>${sampleLabel(index)}</small>
         ${index.actions ? `<p class="paper-links">${["attack", "death"].map(key => {
           const report = index.actions[key];
           return `<a href="${path}#prompt-${key}">${key === "attack" ? "Attack" : "Death"} report: ${report ? date(report.date, true) : "Not verified"}</a>`;
         }).join("")}</p>` : ""}
-        ${index.judgmentPoints == null ? "" : `<p class="paper-links"><a href="${path}#basis">Judgments: ${index.judgmentPoints}/9</a><a href="${path}#actions">Actions: ${index.actionPoints}/3</a></p>
-          <p>${decision(index)}</p>`}
+        <p class="paper-links"><a href="${path}#basis">See evidence ${arrow}</a></p>
       </div>`;
     }).join("")}</div>
     ${contrast.overview ? `<p>${h(contrast.overview)}</p>` : ""}
     ${pressAsOf ? `<p class="note">Selected press and audience checks through ${cutoff(pressAsOf)}. Earliest reports found, not necessarily the first ever.</p>` : ""}
     ${printEvidence(contrast.log)}
-    <h3>Why placement is not the whole grade</h3>
-    <div class="claim-grades">${contrast.outlets.map(outletFinding).join("")}</div>
-    ${contrast.points.map(point => `<h3>${h(point.label)}</h3>
-      <p>${h(point.observation)}</p>
-      ${point.linksLabel ? `<details class="reading-note"><summary>${h(point.linksLabel)}</summary>${citations(point.links)}</details>` : citations(point.links)}
-      ${citedItems(point.sources, "../")}
-      ${point.responses.length ? `<details class="reading-note"><summary>Audience responses checked (${point.responses.length})</summary>
-        ${responseLinks(point.responses, "../audience/")}</details>` : ""}`).join("")}
-    <p class="limit"><strong>Limits:</strong> ${h(contrast.limit)}</p>
-  </section>`;
+    <h3>Beyond the front pages</h3>
+    ${contrast.outlets.map(record => `<div class="paper-notes">
+      <strong><a href="../${pathFor(record)}#actions">${h(record.name)} · Timing and accountability ${arrow}</a></strong>
+      <p>${h(record.index.summary ?? record.index.limit)}</p>
+      <div class="citations">${record.index.findings.map(f =>
+        `<a href="../${pathFor(record)}#finding-${f.id}">${h(f.title)} ${arrow}</a>`).join("")}</div>
+    </div>`).join("")}
+    ${contrast.observations.map(entry => `<h3>${h(entry.label)}</h3>
+      <p>${h(entry.observation)}</p>
+      ${entry.linksLabel ? `<details class="reading-note"><summary>${h(entry.linksLabel)}</summary>${citations(entry.links)}</details>` : citations(entry.links)}
+      ${citedItems(entry.sources, "../")}
+      ${entry.responses.length ? `<details class="reading-note"><summary>Audience responses checked (${entry.responses.length})</summary>
+        ${responseLinks(entry.responses, "../audience/")}</details>` : ""}`).join("")}
+    <p class="limit"><strong>Limits:</strong> ${h(contrast.limit)}</p>`;
 }
 
-function claimsPage(claims, edition, tweet) {
-  const subjects = [...new Set(claims.flatMap(claim => claim.outlets))];
+function analysisTopic(entry, edition) {
+  const { id, topic, section, contrast, sequence, related, evenings } = entry;
+  // Old bookmarks still land on the corresponding topic. New links use descriptive fragments.
+  const bookmarks = {
+    "death-alerts": "claim-8", "courthouse-video": "claim-1", "code-switch": "claim-7", "news-hour": "claim-6",
+    "column-promotion": "claim-2", "newsletter-context": "claim-5", "race-attribution": "claim-4", "evening-news": "claim-3",
+  };
+  return `<article id="${id}" class="${contrast ? "contrast" : "analysis-topic"}">
+    ${Object.hasOwn(bookmarks, id) ? `<span id="${bookmarks[id]}" aria-hidden="true"></span>` : ""}
+    <div class="response-meta">
+      <span class="eyebrow">${h(section)}</span>
+      <a href="#${id}" aria-label="Permalink: ${h(topic)}">Permalink</a>
+    </div>
+    <h2>${h(topic)}</h2>
+    ${contrast ? timesPost(contrast, edition.pressAsOf) : `
+      <p class="finding">${h(entry.finding)}</p>
+      ${sequence ? `<ol class="sequence">${sequence.map(step => `
+        <li>${out(step.url, step.label)}<p>${h(step.note)}</p></li>`).join("")}</ol>` : ""}
+      <p>${h(entry.context)}</p>
+      <p class="limit"><strong>Limits:</strong> ${h(entry.limit)}</p>
+      ${evenings ? eveningLog(evenings) : ""}
+      ${citations(entry.links)}
+      <div class="analysis-notes"><strong>Source notes</strong>
+        ${related.map(ref => `<a href="${ref.comparison ? `../compare/#${ref.outlet}-comparison-${ref.comparison}` : `../outlets/${ref.outlet}/#${ref.id}`}">${h(ref.label)} ${arrow}</a>`).join("")}
+        ${entry.response ? `<a href="../audience/#response-${entry.response}">Audience response ${arrow}</a>` : ""}
+      </div>`}
+    <a class="text-link" href="#topics">↑ All topics</a>
+  </article>`;
+}
+
+function analysisPage(analysis, edition) {
+  const sections = Object.entries(Object.groupBy(analysis, entry => entry.section));
   return page({
-    edition, title: "Eight claims checked", section: "Claims", root: "../",
-    description: "See the grades behind eight claims about coverage of Jacky Liang, with primary evidence, corrections, and separate limits for direct findings and single reports.",
+    edition, title: "Coverage analysis", section: "Analysis", root: "../",
+    description: "Compare headlines, footage, interviews, evening broadcasts and print placement in coverage of Jacky Liang. Read the original sources, corrections and limits.",
     body: `<div class="page-heading">
-      <p class="eyebrow">Claims · ${reviewed(edition.supplement)}${edition.asOf ? ` · Main cutoff: ${cutoff(edition.asOf)}` : ""}</p>
-      <h1>Eight claims, <em>checked.</em></h1>
-      <p class="deck">A ${out(tweet, "reader’s post on X")} raised eight concerns. We checked them in order. Each grade covers a newsroom’s sample, not just the example here. The reader’s post and outside audits are not grade inputs.</p>
-      <p class="note">This is a targeted follow-up. Some external pages require sign-in or contain distressing material.</p>
-      <nav class="jump" aria-label="Related checks">
-        ${claims.some(claim => claim.contrast) ? `<a href="#times-post">Times vs. Post · print and reporting ${arrow}</a>` : ""}
-        <a href="../audience/?platform=X">More criticism checked on X ${arrow}</a>
-        <a href="../method/#index">How we grade ${arrow}</a>
+      <p class="eyebrow">Coverage analysis · ${reviewDates(edition)}</p>
+      <h1>Inside the <em>coverage.</em></h1>
+      <p class="deck">A headline can leave out what the article explains. A clip can start after a crucial moment. Compare how newsrooms described the attack on Jacky Liang, whose voices they included and where the story ran.</p>
+      <p class="note">Some sources require sign-in or contain distressing material.</p>
+      <nav class="jump" aria-label="Explore the evidence">
+        ${analysis.some(entry => entry.contrast) ? `<a href="#times-post">Times vs. Post · print and reporting ${arrow}</a>` : ""}
+        <a href="../sources/?evidence=changes">Updates and corrections ${arrow}</a>
+        <a id="grades" href="../">All outlet grades ${arrow}</a>
       </nav>
     </div>
-    ${edition.assessed ? `<section class="claim-index" id="grades">
-      <h2>Grades behind the claims</h2>
-      <p>One direct finding caps a grade at ${indexMethod.directLimit}/5. A single reviewed original has the same cap for limited coverage, not because a reader’s allegation is necessarily true.</p>
-      <ul>${subjects.map(record => {
-        const { index } = record;
-        const numbers = claims.filter(c => c.outlets.includes(record)).map(c => c.number);
-        return `<li>
-          <a class="claim-outlet" href="../${pathFor(record)}#grade"><span>${h(record.name)}</span>
-            ${index.value === null ? `<span class="missing">Not graded</span>` : `<strong class="grade-${gradeBand(index.value)}">${index.value}/5</strong>`}</a>
-          <small>${index.sampleCeiling ? sampleLabel(index) : gradeLimit(index) || sampleLabel(index)}</small>
-          <span>${numbers.map(n => `<a href="#claim-${n}">Claim ${n}</a>`).join(" · ")}</span>
-        </li>`;
-      }).join("")}</ul>
-    </section>` : ""}
-    <div class="claim-layout">
-      <nav class="claim-nav" aria-label="Jump to a claim">
-        ${claims.map(claim => `<a href="#claim-${claim.number}"><span>${claim.number}</span>${h(claim.topic)}</a>`).join("")}
+    <div class="analysis-layout">
+      <nav class="topic-nav" id="topics" aria-label="Analysis by topic">
+        ${sections.map(([section, entries]) => `<div>
+          <strong class="eyebrow">${h(section)}</strong>
+          ${entries.map(entry => `<a href="#${entry.id}">${h(entry.topic)}</a>`).join("")}
+        </div>`).join("")}
       </nav>
-      <div>${claims.map(claim => `
-        <article id="claim-${claim.number}" class="claim">
-          <div class="response-meta">
-            <span class="eyebrow">Claim ${claim.number} of ${claims.length}</span>
-            <a href="#claim-${claim.number}" aria-label="Direct link to claim ${claim.number}">Link to this claim</a>
-          </div>
-          <h2>${h(claim.topic)}</h2>
-          <p class="assertion">${h(claim.claim)}</p>
-          <p class="finding"><strong>Finding:</strong> ${h(claim.finding)}</p>
-          ${claim.contrast ? `<p><a class="text-link" href="#times-post">Separate print check: front covers and inside pages ${arrow}</a></p>` : ""}
-          ${edition.assessed ? `<div class="claim-grades">${claim.outlets.map(outletFinding).join("")}</div>` : ""}
-          ${claim.sequence ? `<ol class="sequence">${claim.sequence.map(step => `
-            <li>${out(step.url, step.label)}<p>${h(step.note)}</p></li>`).join("")}</ol>` : ""}
-          <p>${h(claim.context)}</p>
-          <p class="limit"><strong>What remains uncertain:</strong> ${h(claim.limit)}</p>
-          ${claim.evenings ? eveningLog(claim.evenings) : ""}
-          ${citations(claim.links)}
-          <div class="claim-notes"><strong>Tracker notes</strong>
-            ${claim.related.map(ref => `<a href="${ref.comparison ? `../compare/#${ref.outlet}-comparison-${ref.comparison}` : `../outlets/${ref.outlet}/#${ref.id}`}">${h(ref.label)} ${arrow}</a>`).join("")}
-            ${claim.response ? `<a href="../audience/#response-${claim.response}">Audience example ${arrow}</a>` : ""}
-          </div>
-        </article>${claim.contrast ? timesPost(claim.contrast, edition.pressAsOf) : ""}`).join("")}
-        <p class="correction-note">Explore <a href="../sources/?evidence=social">publisher posts</a> or <a href="../audience/">audience responses</a>. ${out(tweet, "Original eight claims on X")}</p>
+      <div>${sections.flatMap(([, entries]) => entries.map(entry => analysisTopic(entry, edition))).join("")}
+        <p class="correction-note">Explore <a href="../sources/?evidence=social">publisher posts</a> or <a href="../audience/">audience responses</a>.</p>
       </div>
     </div>`,
   });
@@ -1201,9 +1121,6 @@ function claimsPage(claims, edition, tweet) {
 function methodPage(edition, records) {
   const statement = "https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/";
   const charges = "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/";
-  const examples = ["nypost", "nyt", "cnn", "bbc"].map(id =>
-    records.find(r => r.id === id && r.index.value !== null && r.index.findings.length)).filter(Boolean);
-  const highCheck = records.find(r => r.index.evidenceCeiling !== null) ?? records.find(r => r.index.value >= 4);
   const laterChecks = records.flatMap(r => r.items.filter(i => i.followUp?.revised).map(i =>
     `<a href="../${pathFor(r)}#${i.id}">${h(r.name)} · ${h(i.title)}</a> through ${cutoff(i.followUp.asOf)}`));
   return page({
@@ -1213,11 +1130,10 @@ function methodPage(edition, records) {
       <div class="page-heading">
         <p class="eyebrow">Methodology · ${reviewDates(edition)}</p>
         <h1>Reading <em>Liang’s Index</em></h1>
-        <p class="deck">We look for anti-East Asian bias in how newsrooms presented Liang’s case. <strong>1 means the most concerns; 5 means the strongest evidence of fair treatment</strong> in the reviewed sample. A grade is not a finding of hate, intent or criminal motive.</p>
-        <p class="finding"><strong>What changed:</strong> A single verified direct treatment problem now limits the grade to 2/5, even when the rest of the reporting is strong. One fully reviewed original now earns a grade, with a separate limit for the narrow sample.</p>
-        <p class="audit"><strong>Research and ratings were AI-assisted.</strong> The ratings are editorial judgments, not a panel consensus.</p>
+        <p class="deck">We look for signs of anti-East Asian bias in coverage of Jacky Liang. Grades range from <strong>1 (most concern) to 5 (strongest evidence of fair treatment)</strong>. They describe the material reviewed, not an outlet’s overall reliability or anyone’s intent.</p>
+        <p class="audit"><strong>Research and ratings were AI-assisted.</strong> Each grade is an editorial judgment. A low grade can reflect serious problems, a narrow sample or both. Check the scope, sources and counterevidence before comparing outlets.</p>
         <nav class="jump" aria-label="On this page">
-          <a href="#index">Grading</a><a href="#one-original">One original</a><a href="#limited">Other evidence</a><a href="#actions">Newsroom actions</a><a href="#limits-on-grades">Findings</a><a href="#top-grades">High grades</a><a href="#podcasts">Podcasts</a><a href="#notes">Editorial notes</a><a href="#timeline">Case timeline</a><a href="#timing">Timing</a><a href="#context">Comparisons</a><a href="#limits">Limits</a>
+          <a href="#index">Criteria</a><a href="#one-original">One original</a><a href="#limited">Other evidence</a><a href="#actions">Accountability</a><a href="#limits-on-grades">Findings</a><a href="#top-grades">Consistency</a><a href="#podcasts">Podcasts</a><a href="#notes">Editorial notes</a><a href="#timeline">Case timeline</a><a href="#timing">Timing</a><a href="#context">Comparisons</a><a href="#limits">Limits</a>
         </nav>
       </div>
       <section class="block" id="index">
@@ -1229,61 +1145,37 @@ function methodPage(edition, records) {
         <p><strong>Harm and dignity.</strong> Does the coverage explain what happened to Liang and who he was? Does it fairly represent his actions, or minimize the harm, blame him or distort the sequence?</p>
         <p><strong>Community voice.</strong> Do East Asian residents, family members and advocates get to describe their experience and safety concerns? Does the coverage convey what they actually asked for, including disagreements?</p>
         <p><strong>Even-handed scrutiny.</strong> Does the newsroom examine officials’ and guests’ claims consistently, follow up on accountability and distinguish possible anti-Asian harm from evidence of criminal motive? We look for double standards in comparable reporting, not simply different outcomes.</p>
-        <h3>How points work</h3>
-        <p>${h(indexMethod.scope)} We consider counterevidence at both steps. We do not average articles: ten routine updates cannot erase a misleading caption.</p>
-        <dl class="rubric">
-          ${indexMethod.rubric.map((text, score) => `<div><dt>${score}</dt><dd>${h(text)}</dd></div>`).join("")}
-        </dl>
-        <p>Add the three judgments for <strong>up to 9 points</strong>. An original-report grade needs at least one independent Liang news report reviewed in full and evidence for all three judgments. Unknown is not zero. Two-report samples are marked small.</p>
+        <p>For <a href="../?evidence=originals">original reporting</a>, we read or review the full work and cite the evidence for each judgment. We look at the broader pattern, how promptly the newsroom reported the attack and death, and what it did to hold officials to account. We also check individual choices that could materially change someone’s understanding of the case.</p>
         <h3 id="one-original">One original reviewed</h3>
-        <p>All three judgments must cite that work, and each can earn at most 2. The <strong>limited-coverage penalty</strong> caps the starting grade at 2/5 before any direct deduction. A direct finding in a one-original sample leaves 1/5. Repeated clips, promotions and editions cannot lift the limit.</p>
-        <p>This measures the breadth of the <a href="../?evidence=single">verified sample</a>, not everything the outlet published. It is not proof of a blackout, and it is different from a demonstrated omission in a specific edition.</p>
+        <p>When we can verify <a href="../?evidence=single">only one original report</a>, each judgment must cite that work. It can show how a newsroom handled one story, but cannot establish sustained care across events. That uncertainty limits the grade. It is not evidence that the outlet published nothing else.</p>
         <h3 id="limited">When no original report was reviewed in full</h3>
-        <p><strong><a href="../?evidence=presentation">Presentation only.</a></strong> We assess what readers could actually see, not the contents of a restricted page. A verified appearance starts at 2/5. A listing, wire pickup, host discussion or opinion piece can document coverage, but cannot earn a 3. A promotion of the same piece is not another work.</p>
-        <p>For 3/5, at least two substantive first-party news excerpts must cover different developments on different dates. Together they must identify the violence and show a family or community concern, a safety demand or a response from authorities. We can assess a channel’s own detailed written account without assuming it conducted every interview. A graphic, automatic transcript or title alone does not meet this test. The same direct deductions and accuracy limits apply. A single appearance with a direct finding gets 1/5.</p>
-        <p><strong><a href="../?evidence=visibility">Visibility only.</a></strong> With no verified Liang item, a 1/5 requires a documented gap in a dated publisher index. We require a matching period of the same length, identifiable comparison reports, counterevidence and explicit limits. An index measures how a story can be found there. It does not show what was in every article, newsletter or broadcast.</p>
-        <p>These narrower grades use no harm, voice, scrutiny or action points. They are not interchangeable with an <a href="../?evidence=originals">original-report grade</a>. An access error, paywall or unsuccessful search alone never earns a low grade. Without verified material or a substantiated gap, we show <strong>No verified coverage</strong> and no number.</p>
-        <h3 id="actions">Three documented newsroom actions</h3>
-        <p><strong>One point each:</strong> an identifiable report on the attack by Nov 26, a report of the death by Dec 5, and public accountability. The deadlines include the following calendar day. An early report about the unnamed rider can qualify if the details link it to this case. We use the day the report actually documented each fact.</p>
+        <p><strong><a href="../?evidence=presentation">Presentation only.</a></strong> We assess what a reader or viewer could see, not the rest of a restricted article or broadcast. We look for reporting across different developments that describes both the violence and the response from family, community or officials. A listing, opinion, wire pickup or host discussion can establish an appearance, but not the depth of original news reporting.</p>
+        <p><strong><a href="../?evidence=visibility">Visibility only.</a></strong> This concerns a specific gap in a dated publisher index. We compare periods of equal length, document identifiable coverage in the comparison period and show counterexamples and search limits. An index cannot tell us what was in every article, newsletter or broadcast.</p>
+        <p>Neither assessment is interchangeable with a review of original reporting. A paywall, access error or unsuccessful search alone never counts against a newsroom. Without verified material or a substantiated gap we show <strong>No verified coverage</strong>, not a number.</p>
+        <h3 id="actions">Timeliness and public accountability</h3>
+        <p>We distinguish prompt reporting by a newsroom from an item it picked up elsewhere. We check the first verified version that actually reported the <a href="#timing">attack or death</a>, even if an early account did not name Liang. A dated staff preview can establish timing without showing how the full story treated him.</p>
         <p><strong>Accountability takes more than a quotation.</strong> A reporter must challenge an official on this case, test a public claim against records, data or field reporting, or put a specific demand to the responsible office and document its answer or an outstanding request. A legislator advocating change is not necessarily responsible for delivering it. We identify who asked whom and what was checked.</p>
-        <p>Repeating criticism, routine contact, a guest’s political argument or another newsroom’s interview does not earn the point. We require a reviewed original. One newsroom can earn at most one accountability point, regardless of how often it follows up.</p>
-        <p class="support-outcome">“Not established” means we have not verified the action. It adds no point and is not a finding of bias. A dated preview can prove prompt reporting but is not a full report. Where we grade presentation alone, even a confirmed date is context only.</p>
-        <h3>From points to a starting grade</h3>
-        <p>Combine the three judgments and the three actions for up to 12 points. No curve, quota, popularity vote or bonus for volume.</p>
-        <dl class="grade-ranges" aria-label="Total points and starting grades">
-          ${indexMethod.gradeThresholds.map((start, n, all) => `<div>
-            <dt>${start}–${(all[n + 1] ?? 13) - 1} points</dt>
-            <dd><span class="sr-only">Grade </span>${n + 1}</dd>
-          </div>`).join("")}
-        </dl>
-        <h3 id="limits-on-grades">How findings change the grade</h3>
-        <p><strong>Direct treatment: subtract one grade per independent finding, down to 1. Even one sets a hard limit of 2/5.</strong> A single verified alert, a misleading account of who acted first, a misrepresented community demand or a documented gap in prominence can qualify. A reader’s accusation alone cannot.</p>
-        <p><strong>Accuracy or context: apply a ceiling, not a subtraction.</strong> A wrong count of charges or a mistaken legal maximum matters even when it does not minimize the harm. One such finding permits at most 4, two at most 3, and three or more at most 2.</p>
-        <p class="finding"><strong>Use the lowest applicable result.</strong> For example, 8 judgment points and 2 actions start at 4. One direct finding lowers that to 3, then the direct cap makes the final grade <strong>2/5</strong>. Two accuracy issues would set a separate ceiling of 3, not subtract again. If the grade already fell to 1, the cap cannot raise it.</p>
-        <p>We check what a theory actually does in the story. Reporting disagreement or asking what evidence supports a motive is not the same as asserting a theory without support or using it to discredit requests for safety. We do not reduce a broader judgment automatically for each factual mistake.</p>
-        <h3 id="top-grades">What earns a 4 or 5?</h3>
-        <p><strong>For 4 or 5:</strong> at least three independent original reports, two distinct dated developments covered in separate reports, and a specific objection checked against linked evidence and counterevidence. Without all three, the grade cannot exceed 3.</p>
-        <p><strong>For 5:</strong> all 9 judgment points, at least one prompt report, documented public accountability and no findings. We also require at least four independent originals, a comparable case at that newsroom, a checked second format or version, and no unresolved material objection to the handling of the case. Points alone cannot earn 5.</p>
-        <p>${highCheck ? `<a href="../${pathFor(highCheck)}#challenge">See ${h(highCheck.name)}’s evidence check</a> · ` : ""}<a href="../?evidence=challenge">Browse the checks</a></p>
-        ${examples.length ? `<h3>Worked examples from the sample</h3>
-        <ul class="sequence grade-examples">${examples.map(record => `<li>
-          <a href="../${pathFor(record)}#findings">${h(record.name)} · ${decision(record.index)}</a>
-          <p>${record.index.findings.map(f => h(f.title)).join("; ")}.</p>
-        </li>`).join("")}</ul>` : ""}
+        <p>We verify <a href="../?evidence=accountability">accountability reporting</a> in the newsroom’s own work. Routine contact, a guest’s political argument or another outlet’s interview is different. “Not established” means we did not verify such reporting in this sample, not that the newsroom failed to do it.</p>
+        <h3 id="limits-on-grades">How findings affect a grade</h3>
+        <p><strong><a href="../?evidence=direct">Direct treatment.</a></strong> Serious distortions of what happened to Liang, who acted or what his community sought weigh heavily. Even a brief, self-contained alert can shape a reader’s understanding. A documented problem of this kind sharply limits a grade, regardless of how much other reporting we found.</p>
+        <p><strong><a href="../?evidence=accuracy">Accuracy or context.</a></strong> A wrong account of charges or the court’s options can mislead readers without minimizing the violence. We distinguish these narrower errors from direct treatment and consider how often independent errors occur. They can limit a grade without demonstrating prejudice.</p>
+        <p>We read the full exchange. Reporting disagreement or asking what evidence supports a motive is not the same as asserting an unsupported theory or using it to discredit a request for safety.</p>
+        <h3 id="top-grades">How we assess consistency</h3>
+        <p>Stronger grades need evidence across distinct developments and original reports, including a credible objection checked against contrary reporting. Our strongest assessment also looks for prompt reporting, scrutiny of officials, comparable coverage of another case and consistency across formats or editions. Unresolved problems matter. <a href="../?evidence=challenge">Explore the evidence checks</a>.</p>
         <h3>What counts as a material finding?</h3>
         <p><strong>Softened wording.</strong> Does a headline or self-contained alert make the violence or responsibility materially harder to see? We compare the complete wording and direct alternatives available at the time. A term in a quote or a phrase surrounded by explicit identification of the act and who allegedly did it is not automatically a finding.</p>
-        ${edition.supplement ? `<p>For example, <a href="../claims/#claim-8">ABC’s death alert</a> said “viciously assaulted” but also “succumbed to his injuries” without saying who inflicted them. We counted the wording once, not once per later use. The same word in a post that explicitly identifies the killing and alleged attackers is different.</p>` : ""}
+        ${records.some(r => r.analysis.some(entry => entry.id === "death-alerts")) ? `<p><a href="../claims/#death-alerts">Compare the death alerts</a> to see how similar language can read differently depending on whether a report describes the assault and identifies who allegedly inflicted the injuries.</p>` : ""}
         <p><strong>Misleading framing.</strong> Did the newsroom materially change how a reader would understand Liang’s actions, the harm, what community members sought, or who could be held accountable? An attributed guest view, a general style concern or an unrelated error does not suffice.</p>
         <p><strong>Accountability errors are not proof of anti-East Asian hostility.</strong> We require a concrete effect on the case. Attributing the fatal phase to someone accused of different conduct can overstate the reach of the prosecution. Reporting a final limit on custody where none was established can make the court response seem weaker than it is. Neither the harshest punishment nor support for a particular policy is the test.</p>
         <p>We distinguish three arrests or an earlier confrontation on the train from an explicit statement that all three took part in the fatal beating. Describing two murder charges does not necessarily correct a statement about who took part. Ambiguous pronouns, early police accounts and immediate clarifications need to be read in context.</p>
         <p>For example, New York’s ${out("https://www.nysenate.gov/legislation/laws/FCT/353.3", "Family Court Act § 353.3(5)")} sets an 18-month limit on an <em>initial</em> felony placement. Under ${out("https://www.nysenate.gov/legislation/laws/FCT/355.3", "§ 355.3")}, a court may extend it after a petition and hearing. Renewal is not automatic. We distinguish a newsroom’s unqualified final ceiling from an estimate, an attributed claim or a report that explains the extension.</p>
         <p><strong>Coverage gaps.</strong> We require an identified edition or time window, a positive record of what ran, and a comparable baseline. A missing search hit, an unavailable broadcast or one viewer’s claim cannot establish an omission. Low prominence in one format does not mean no reporting elsewhere.</p>
-        ${records.some(r => r.printComparison) ? `<p>See the <a href="../claims/#times-post">matched print issues</a>, the <a href="../claims/#claim-3">national evening newscasts</a> and <a href="../outlets/the-hill/#finding-community-omission">two excerpts from one interview</a>. They test different choices: placement, selection and what part of an answer the newsroom kept.</p>` : ""}
-        <p>One underlying problem counts once, even across days, corrections, promotions or categories. Recurring wording is one pattern, not a penalty per use. We link counterevidence and consider the timing and prominence of corrections. These are editorial judgments, not calibrated measures of intent.</p>
+        ${records.some(r => r.printComparison) ? `<p>See the <a href="../claims/#times-post">matched print issues</a>, the <a href="../claims/#evening-news">national evening newscasts</a> and <a href="../outlets/the-hill/#finding-community-omission">two excerpts from one interview</a>. They test different choices: placement, selection and what part of an answer the newsroom kept.</p>` : ""}
+        <p>We treat a recurring issue across versions as one pattern. We link counterevidence and consider when and where a correction or clarification appeared. A later reply and a revised headline do not necessarily reach the same readers.</p>
         <h3>Which evidence counts?</h3>
         <p>Original reporting includes fully reviewed news segments, transcripts or credited full editions, counted once at the newsroom responsible. A story, updates, repeated clips, posts and corrections about the same work count together. A correction can mitigate the concern without changing the original wording.</p>
         <p>A verified publisher caption, title or clip can show how the newsroom presented a story when checked against other evidence. We distinguish the complete browser title from the page headline, sharing text and words spoken on air. A URL alone is not a headline. We assess the editor’s or host’s choices, not the mere presence of a guest’s opinion. Passing references, posts, signed opinions, partial access, third-party criticism, duplicate versions and wire pickups are not full original reports. A factual claim in a signed column can be checked against a primary document in a presentation-only review; it is not attributed to a news reporter.</p>
-        <p>There are no points simply for naming or omitting a demographic, using or avoiding “hate crime,” expressing outrage, demanding punishment, political alignment or volume. We check <a href="../audience/?platform=X">criticism on X</a> against the work itself. A popular allegation does not become a finding.</p>
+        <p>We do not judge coverage by whether it names a demographic, uses “hate crime,” expresses outrage or supports a particular punishment or political view. We check <a href="../audience/">audience observations</a> against the coverage itself. Popularity does not establish accuracy.</p>
         <p>The directory starts with the largest full-report samples. Item totals include previews, commentary and <a href="../sources/?evidence=social">publisher posts</a>. Distinct source links need not be independent investigations.</p>
         <p>The publisher sample covers public accounts on Bluesky, YouTube, X, TikTok and Instagram. We checked account names, publisher links, channel credits and available dates. Some posts show only a day; titles may be descriptive labels. A second post promoting one article is not a second investigation. Limited search access means the sample cannot tell us how often an outlet posted overall.</p>
         <h3 id="podcasts">How we check podcasts</h3>
@@ -1293,8 +1185,8 @@ function methodPage(edition, records) {
         <p>The linked titles include translated headlines and descriptive labels for segments, not necessarily the original wording at first publication.</p>
       </section>
       <section class="block" id="notes">
-        <h2>Why the older notes are separate</h2>
-        <p>The former index measured general editorial concerns. It is not comparable to this case-specific grade. The <a href="../sources/?evidence=rated">original report notes</a> still show wording, framing and treatment of sources on a different scale: 0 means no issue observed, 1 a qualified concern and 2 a clear concern. <strong>They do not feed this index.</strong></p>
+        <h2>Editorial notes on individual reports</h2>
+        <p>The <a href="../sources/?evidence=rated">report notes</a> identify general concerns about wording, framing and treatment of sources. They describe the particular piece, not the newsroom’s treatment of Liang across the sample. They are separate from Liang’s Index.</p>
         <p>For example, an emphatic adjective may have drawn a wording concern. That alone says nothing about whether an article minimized harm to Liang or dismissed East Asian voices.</p>
       </section>
       <section class="block" id="timeline">
@@ -1308,7 +1200,7 @@ function methodPage(edition, records) {
         <h2>Two clocks, not one</h2>
         <p>The attack clock starts November 25 and the death clock December 4. We count calendar days to the earliest dated item we could verify that reports each fact, not necessarily the first ever published. A report can cover the attack before Liang was named. It cannot establish coverage of his death unless it explicitly reports it.</p>
         <p>“Same day” does not mean instant. A precise time appears only with an explicit time zone. For a changing story we use the earliest verified version containing the fact. “By” marks an indexed edition or update, not a claim about first publication. Opinion and social posts do not start the clocks.</p>
-        <p>The directory includes documented pickups. The action check is narrower: the newsroom’s own report must show the fact by the deadline. A dated first-party news preview can suffice, but a post, a listing alone, a replay or another publisher’s wire report cannot. A full credited copy can confirm the original newsroom’s work without giving its host a point.</p>
+        <p>The directory includes documented pickups. Our timeliness assessment uses the newsroom’s own dated reporting. A first-party news preview can establish a fact, but a post, a listing alone, a replay or another publisher’s wire report cannot. A credited copy can confirm the original newsroom’s work, not that of the distributor.</p>
         <p>Dates follow the publisher’s calendar unless the record notes a time-zone conversion. A host copy documents when the distributor published it, not when the wire first filed. A wire pickup on another outlet’s page does not count as its staff reporting. Some bilingual editions link to earlier originals; the record distinguishes the two dates.</p>
       </section>
       <section class="block" id="context">
@@ -1316,18 +1208,17 @@ function methodPage(edition, records) {
         <p>We compare like formats, reporting stages and available evidence. Consider the audience, video and what officials had confirmed. Other cases can help test a possible double standard but are not extra reports about Liang. When one episode covers two cases we label the passages and count one source.</p>
         <p><strong>George Floyd and Black Lives Matter.</strong> Floyd was killed on ${date(events.floyd.date)} during an encounter with police. The ${out("https://www.ag.state.mn.us/Office/Communications/2020/05/26_GeorgeFloyd.asp", "Minnesota attorney general’s May 26 statement")} discussed video and police conduct. State power, public footage and subsequent protests make the circumstances distinct.</p>
         <p><strong>Milwaukee, Wisconsin.</strong> ${out("https://www.wpr.org/news/police-respond-milwaukee-islamic-center-shooting-multiple-victims", "Wisconsin Public Radio")} reported that police described the ${date(events.milwaukee.date)} Islamic Dawah Center attack as suspected targeting of Muslims. Reporting that assessment with attribution is different from asserting a motive without evidence.</p>
-        <p>On the comparison pages, day gaps start at the Milwaukee attack or Floyd’s death. These are points of reference, not proof that one event deserved more or less coverage.</p>
+        <p>On the comparison pages, day gaps start at the Milwaukee attack or Floyd’s death. Those dates provide context, not proof that one event deserved more or less coverage.</p>
       </section>
       <section class="block" id="limits">
         <h2>Limits and corrections</h2>
         <p>This is a selected sample, not a census. The review date identifies this edition, not a guarantee that we captured every report by the end of that day. News sites change, and searches can miss local editions, broadcasts, earlier headlines and corrections. Each record explains what we could check. Absence here does not prove silence.</p>
-        ${edition.supplement ? `<p>We reviewed the original sample on ${date(edition.through)}. On ${date(edition.supplement)}, we checked <a href="../claims/">eight specific claims</a>, selected publisher posts and related reporting. We did not repeat the entire search. Review dates are not publication dates.</p>` : ""}
+        ${edition.supplement ? `<p>We reviewed the original sample on ${date(edition.through)}. On ${date(edition.supplement)}, we compared <a href="../claims/">headlines, clips and interviews</a> with related reporting. Review dates are not publication dates.</p>` : ""}
         ${edition.assessed ? `<p>On ${date(edition.assessed)}, we revisited the evidence for this index, added targeted source checks and tested further criticism against original coverage. This was not a new search of every outlet’s archive.</p>` : ""}
         ${edition.asOf ? `<p><strong>Main cutoff:</strong> ${cutoff(edition.asOf)} (${cutoff(edition.asOf, "America/Los_Angeles")}), ${edition.asOf.slice(0, 4)}. The <a href="../sources/?evidence=refreshed">latest checks</a> include new reports and earlier material revisited for this edition. A review date is not a publication date. Search depth differs by outlet; a larger sample can reveal more problems. We did not rescan every archive.</p>` : ""}
         ${edition.printAsOf ? `<p>The separate <a href="../claims/#times-post">print follow-up</a> ran through ${cutoff(edition.printAsOf)}.</p>` : ""}
         ${edition.pressAsOf ? `<p>Selected <a href="../claims/#times-post">press and audience checks</a> continued through ${cutoff(edition.pressAsOf)}. These include newly accessible copies of earlier articles. This did not extend the main cutoff for every newsroom.</p>` : ""}
         ${laterChecks.length ? `<p>Later revisions checked separately: ${laterChecks.join("; ")}. We do not assume those versions were available by the main cutoff.</p>` : ""}
-        <p>ABC News, ABS-CBN News and NPR are separate organizations. No current outlet matching “NBR” was confirmed. If it refers to <em>Nightly Business Report</em>, ${out("https://www.sopbs.org/announcements/nbr-says-goodnight/", "Southern Oregon PBS")} dates its final episode to December 2019.</p>
         <p>Network, affiliate and wire reporting are distinct. A website story or video upload is not proof of airtime. A broadcast date identifies the program edition. A relay clock, chapter marker or clip offset helps locate a passage; it is not a measure of airtime. <a href="../sources/">Search guests and programs</a> for the source notes.</p>
         <p>A transcript cannot verify what appeared on screen. Where we checked selected frames, the notes identify the video and distinguish visual cues from captioned speech. We link rather than embedding footage; external pages can change or contain disturbing material.</p>
         <p><a href="../audience/">Audience responses</a> are selected examples and follow-ups, not independent votes or evidence that a criticism is true. Editorial coding involves judgment. Read the linked sources and item-level reasons before comparing small samples.</p>
@@ -1337,7 +1228,47 @@ function methodPage(edition, records) {
   });
 }
 
-export function render(input, { records, reactions, claims } = compile(input)) {
+export function publicData(input, { records } = compile(input)) {
+  const { through, supplement, assessed, asOf, pressAsOf, analysis, eveningMatrix, printReview,
+    subjects, references, reactions } = input;
+  const judgment = part => part && {
+    assessment: judgments[part.score], reason: part.reason, ids: part.ids, counter: part.counter,
+  };
+  const report = item => item && { id: item.id, date: item.date, days: item.days, basis: item.basis, proof: item.proof };
+  return {
+    through, supplement, assessed, asOf, pressAsOf, indexMethod,
+    reviews: input.reviews?.map(review => ({
+      id: review.id, reviewedIds: review.reviewedIds, summary: review.summary, limit: review.limit,
+      harm: judgment(review.harm), voice: judgment(review.voice), scrutiny: judgment(review.scrutiny),
+      findings: review.findings, versions: review.versions, screen: review.screen, breadth: review.breadth,
+      accountability: review.accountability, visibility: review.visibility, presentations: review.presentations,
+    })),
+    analysis, eveningMatrix, printReview,
+    outlets: input.outlets.map(outlet => ({
+      ...outlet,
+      items: outlet.items.map(item => item.signals ? {
+        ...item, signals: Object.fromEntries(Object.entries(item.signals).map(([key, [level, reason]]) =>
+          [key, { assessment: levels[level], reason }])),
+      } : item),
+    })),
+    subjects, references, reactions,
+    indexResults: records.map(({ id, index }) => {
+      const { actions } = index;
+      return {
+        id, grade: index.value, assessment: index.assessment, fullReports: index.count,
+        reportIds: index.reports.map(item => item.id),
+        presentationIds: index.presentation?.examples.map(p => p.id) ?? [],
+        actions: actions && {
+          attack: report(actions.attack), death: report(actions.death),
+          accountability: { kind: actions.accountability.kind, confirmed: actions.accountability.confirmed,
+            ids: actions.accountability.ids },
+        },
+      };
+    }),
+  };
+}
+
+export function render(input, { records, reactions, analysis } = compile(input)) {
   const edition = { through: input.through, supplement: input.supplement, assessed: input.assessed,
     asOf: input.asOf, printAsOf: input.printReview?.asOf, pressAsOf: input.pressAsOf };
   const pages = new Map([
@@ -1347,7 +1278,7 @@ export function render(input, { records, reactions, claims } = compile(input)) {
     ["audience/index.html", audiencePage(reactions, edition)],
     ["method/index.html", methodPage(edition, records)],
   ]);
-  if (claims.length) pages.set("claims/index.html", claimsPage(claims, edition, input.tweet));
+  if (analysis.length) pages.set("claims/index.html", analysisPage(analysis, edition));
   for (const record of records) {
     pages.set(`${pathFor(record)}index.html`, outletPage(record, edition));
   }

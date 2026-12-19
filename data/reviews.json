@@ -59,7 +59,7 @@
       ],
       "harm": {
         "score": 3,
-        "reason": "The Post returned to the initial police explanation before Liang was named in the reports we found. Relatives could dispute it. Wu described their plans, colleagues recalled his work, and mourners described their loss. The Dec 14 train account puts earlier conduct before Liang’s response. These are distinctions about dignity and agency, not points for harsh descriptions of the accused.",
+        "reason": "The Post returned to the initial police explanation before Liang was named in the reports we found. Relatives could dispute it. Wu described their plans, colleagues recalled his work, and mourners described their loss. The Dec 14 train account puts earlier conduct before Liang’s response. These details matter to his dignity and agency, regardless of how harshly the paper described the accused.",
         "ids": [
           "nypost-liang-appeal",
           "nypost-liang-family",
@@ -237,7 +237,7 @@
           "id": "mayor",
           "kind": "framing",
           "title": "A provisional answer presented as ruling out a hate crime",
-          "reason": "The Dec 13 lead and caption say the mayor ruled out a hate crime. On NBC he said there was no evidence of specific animus “at this time.” The stronger paraphrase makes an open question sound closed. In the same coverage, a prison-cap description leaves out possible judicial extensions. The latter is context, not a second deduction for the same interview.",
+          "reason": "The Dec 13 lead and caption say the mayor ruled out a hate crime. On NBC he said there was no evidence of specific animus “at this time.” The stronger paraphrase makes an open question sound closed. The same coverage also describes a custody limit without mentioning possible judicial extensions.",
           "counter": "The headline fragment, body, DA caveat and Short description preserve some uncertainty. The separate Milwaukee article and Dec 14 Jeffries report give the time qualification. The Dec 4 and 13 covers give 18 months without explaining renewal. The Dec 15 article reports the governor describing longer custody, without reconciling its own maximum language.",
           "ids": [
             "nypost-liang-evidence",
@@ -413,7 +413,7 @@
           "nypost-liang-staffing-reply"
         ],
         "reason": "Dec 7: the Post asked court administration about a petition seeking independent review and recorded no reply. Dec 8: it sought a City Hall response on priorities and checked patrol funding. Dec 12: it asked about a school referral and reported the agencies’ privacy limits. It obtained Menin’s case for 580 hires, distinct from 100 redeployments. On Dec 16–17 City Hall pointed it to the mayor’s 35,000 staffing defense; NYPD had not immediately replied.",
-        "limit": "One point for the work, not per request. The Dec 9 analysis compares one reported major offense per 590,000 rides with one per 679,000 in 2019. That checks a denominator, not anyone’s personal risk. No official misconduct is established by an unanswered inquiry. The Post did not conduct NBC’s mayoral or FOX 5’s gubernatorial interview.",
+        "limit": "The Dec 9 analysis compares one reported major offense per 590,000 rides with one per 679,000 in 2019. That checks a denominator, not anyone’s personal risk. No official misconduct is established by an unanswered inquiry. The Post did not conduct NBC’s mayoral or FOX 5’s gubernatorial interview.",
         "contextIds": [
           "nypost-liang-per-ride",
           "nypost-liang-zhao",
@@ -576,7 +576,7 @@
           "ids": [
             "nydailynews-liang-bridge"
           ],
-          "answer": "The account distinguishes two alleged assailants at first, but a later pronoun blurs the roles. The advance spells out the safety demands and the dispatch gives family and riders a voice. The earlier staff previews establish timing, not additional full reports. Two originals about one march cannot meet the three-report requirement.",
+          "answer": "The account distinguishes two alleged assailants at first, but a later pronoun blurs the roles. The advance spells out the safety demands and the dispatch gives family and riders a voice. Both full reports concern the same march. Earlier staff previews establish timing but cannot show how the full articles treated the case.",
           "counterIds": [
             "nydailynews-liang-march",
             "nydailynews-liang-appeal",
@@ -1791,7 +1791,7 @@
           "kind": "framing",
           "title": "NYC Now credited the DA with both murder upgrades",
           "reason": "In the first Dec 9 court answer after headlines, the reporter attributes both murder upgrades to the Brooklyn DA. The city Law Department brought the younger case in Family Court; the DA announced the older youth’s indictment. Combining them misdirects demands for accountability to a single office.",
-          "counter": "Earlier in the same program the reporter did distinguish the courts. Her Dec 7 Gothamist reporting correctly identifies the two authorities. On Dec 16 Bragg explains the division on WNYC. The issue is the specific attribution in the public rush transcript, not evidence of motive or a separate penalty finding.",
+          "counter": "Earlier in the same program the reporter did distinguish the courts. Her Dec 7 Gothamist reporting correctly identifies the two authorities. On Dec 16 Bragg explains the division on WNYC. The concern is the specific attribution in the public rush transcript, not the reporter’s motive.",
           "ids": [
             "wnyc-liang-nycnow"
           ],
@@ -2424,7 +2424,7 @@
         ],
         "counter": "The Dec 6 compilation dates condolences to Dec 4, not more than ten days later. The Dec 2 statement concerned the assault. Neither date settles how adequate the response was."
       },
-      "limit": "Dec 10 is a 2026 political retrospective, not a contemporaneous Floyd report. The newspaper’s early death and policing summaries rely on other publishers. The Chinese-language mural article and its social promotion are one example. Neither high turnout estimates nor the paper’s language determine its score.",
+      "limit": "Dec 10 is a 2026 political retrospective, not a contemporaneous Floyd report. The newspaper’s early death and policing summaries rely on other publishers. The Chinese-language mural article and its social promotion are one example. Neither high turnout estimates nor the paper’s language establish fair treatment.",
       "versions": [
         {
           "ids": [
@@ -3451,8 +3451,8 @@
           "nbc-scoop-juvenile"
         ]
       },
-      "limit": "One mayoral interview, not three appearances. NBC’s Dec 12 web story predates the 2:41 p.m. ET X post but was revised that evening. The precise NBC channel, market and homepage at the check are unknown. AP contributions, affiliate material, partial clips and the paywalled profile do not meet the original-report minimum.",
-      "summary": "NBC reported the memorial on TODAY, on News NOW with a legal analyst and online with mourners’ own words. The checked Nightly News editions did not include it, unlike the earlier court coverage. This extends the selection concern, not the number of deductions.",
+      "limit": "One mayoral interview, not three appearances. NBC’s Dec 12 web story predates the 2:41 p.m. ET X post but was revised that evening. The precise NBC channel, market and homepage at the check are unknown. AP contributions, affiliate material, partial clips and the paywalled profile are not fully reviewed NBC originals.",
+      "summary": "NBC reported the memorial on TODAY, on News NOW with a legal analyst and online with mourners’ own words. The checked Nightly News editions did not include it, unlike the earlier court coverage. The concern is what the national evening program selected, not silence across NBC.",
       "versions": [
         {
           "ids": [
@@ -3556,7 +3556,7 @@
               "url": "https://archive.org/details/KPIX_20261219_023000_CBS_Evening_News"
             }
           ],
-          "window": "National Nightly News on Dec 4, 5 and 18. The Dec 18 official netcast and 16:00 PT relay anchor the additional check. One pattern, not three deductions.",
+          "window": "National Nightly News on Dec 4, 5 and 18. We checked the Dec 18 official netcast and 16:00 PT relay. These editions show a recurring selection pattern.",
           "baseline": "ABC Dec 4, CBS Dec 5 and both networks Dec 18. NBC led with Milwaukee on Dec 11. Different stages and police evidence mean these are selection controls, not a demand for identical placement.",
           "impact": "direct",
           "impactReason": "The checked Nightly News editions left out the death, march or memorial on consequential dates. This is a finding about those broadcasts, not all NBC coverage."
@@ -4480,7 +4480,7 @@
           "ms-now-deadline-funeral"
         ],
         "reason": "In the Dec 18 Deadline: White House report, Maya Eaglin tested the practical reach of the mayor’s announced 100 additional officers against what riders and people at the Brooklyn station told her. Some riders felt safer seeing police; people at that station reported seeing none monitoring the area.",
-        "limit": "14:49–51 PT. Nicolle Wallace questioned her reporter, not the mayor. Local testimony is not a citywide headcount. One field report, not a second point for the related article.",
+        "limit": "14:49–51 PT. Nicolle Wallace questioned her reporter, not the mayor. Local testimony is not a citywide headcount. The related article draws on the same field reporting.",
         "contextIds": [
           "ms-now-security",
           "ms-now-funeral"
@@ -4679,7 +4679,7 @@
       "harm": null,
       "voice": null,
       "scrutiny": null,
-      "limit": "We checked what the network itself wrote about these reports. Newsmax.com pages were restricted and complete official captions were not available. Secondary transcripts help locate exchanges, but they do not establish the full broadcast or justify a deduction for speech.",
+      "limit": "We checked what the network itself wrote about these reports. Newsmax.com pages were restricted and complete official captions were not available. Secondary transcripts help locate exchanges, but they cannot verify exactly what was said or establish the content of the full broadcast.",
       "summary": "The channel’s descriptions connect the killing with marchers’ demands, the family lawyer’s concerns and Liang’s life. Political criticism often leads the titles. The assessment is of visible publication choices, not a review of complete television reports.",
       "presentations": [
         {
@@ -5516,7 +5516,7 @@
             }
           ],
           "impact": "direct",
-          "impactReason": "The pairing leaves a legitimate request to investigate anti-Asian targeting looking like group blame. This is one framing choice, not a separate penalty for each quoted view or edition."
+          "impactReason": "The pairing makes a legitimate request to investigate anti-Asian targeting look like group blame. The concern is how the article connects the two, not the individual views it quotes."
         }
       ],
       "screen": "A Dec 8 article attributed descriptions of the youths to online commenters. The AllSides article list and precise cutoff could not be reproduced. We did not infer anyone’s identity. A discrepancy between automatic transcripts of The Daily does not establish that the recording changed. The Dec 9 political theory is attributed, not a newsroom explanation. The reconstruction describes the initial contact and the subsequent pursuit; it does not establish victim blame. Wang’s unsupported inference about an accused child appears in Opinion, not the news sample. The Beijing comparison is about official messaging, not evidence that anyone organized the protests.",
@@ -7261,7 +7261,7 @@
           ]
         }
       ],
-      "screen": "The Dec 8 editorial opening groups three people in the killing. The Dec 11 and 17 news openings distinguish the allegations. The Dec 12 fundraising preview’s kinship and donation count are questionable, but no full-article score follows from restricted text.",
+      "screen": "The Dec 8 editorial opening groups three people in the killing. The Dec 11 and 17 news openings distinguish the allegations. The Dec 12 fundraising preview’s kinship and donation count are questionable, but restricted access prevents a review of the full article.",
       "accountability": {
         "kind": "unverified",
         "ids": [
@@ -7326,7 +7326,7 @@
           ]
         }
       ],
-      "screen": "The essay also places the commute at 1 a.m., unlike the DA’s roughly 9:20 p.m. chronology. It describes plans for murder charges even though separate filings had been reported by Dec 7. These are contextual checks on the same work, not additional deductions.",
+      "screen": "The essay also places the commute at 1 a.m., unlike the DA’s roughly 9:20 p.m. chronology. It describes plans for murder charges even though separate filings had been reported by Dec 7. These details concern the same essay.",
       "accountability": {
         "kind": "unverified",
         "ids": [
@@ -7990,7 +7990,7 @@
             }
           ],
           "impact": "direct",
-          "impactReason": "The selected excerpt recast safety demands as a claim to racial rank. It is the magazine’s choice of excerpt, not a penalty for publishing a columnist’s viewpoint."
+          "impactReason": "The selected excerpt recast safety demands as a claim to racial rank. The concern is how the magazine promoted the piece, not its decision to publish a columnist’s viewpoint."
         }
       ],
       "screen": "The separate Dec 7 Bluesky summary also says “succumbed,” but leads with “the murder of” Liang and says he was “brutally beaten by teenagers.” The complete alert names the killing, action and alleged actors.",
@@ -8119,7 +8119,7 @@
           "cna-taiwan-liang-sf",
           "cna-taiwan-liang-plea"
         ],
-        "counter": "Those explanations are strengths across the sample. The New York vigil dispatch nevertheless attributed the platform attack to all three. That specific error limits the final grade."
+        "counter": "Those explanations are strengths across the sample. The New York vigil dispatch nevertheless attributed the platform attack to all three, obscuring the different allegations."
       },
       "limit": "These are separate Taiwan CNA bureau reports, not Singapore CNA. The earlier bridge estimate rests on social video. Compilations and Reuters are not extra eyewitnesses. A 2020 photo gallery and a translated Milwaukee roundup cannot establish equal broadcast emphasis. The AFP account and a later New York bureau dispatch cover the same funeral with different sourcing, not separate confirmations of the allegation.",
       "findings": [
@@ -9273,7 +9273,7 @@
           ]
         }
       ],
-      "screen": "The early description groups three on the train but the sequence identifies two alleged pursuers. This is not an explicit claim that all three delivered the fatal beating. The incident time discrepancy is not another deduction for the same work.",
+      "screen": "The early description groups three on the train but the sequence identifies two alleged pursuers. This is not an explicit claim that all three delivered the fatal beating. The discrepancy about the incident time concerns the same report.",
       "accountability": {
         "kind": "unverified",
         "ids": ["sky-news-liang-indictment", "sky-news-liang-family"],
@@ -9309,7 +9309,7 @@
           "id": "abs-cbn-liang-anc-indictment",
           "type": "screen",
           "development": "ANC indictment bulletin",
-          "note": "The on-screen text describes an indictment over a beating death, not a verdict. A possible legal error in the automatically generated speech notes is unconfirmed and does not affect the grade."
+          "note": "The on-screen text describes an indictment over a beating death, not a verdict. The automatically generated speech notes cannot establish whether a legal error was spoken."
         },
         {
           "id": "abs-cbn-liang-vigil",
@@ -9469,7 +9469,7 @@
           "kind": "framing",
           "title": "A political statement attributed to the wrong group",
           "reason": "The Guardian’s correction confirms it attributed a political organization’s quote to CAAAV. Substituting a different organization in a story about who represents the community can materially change whose views readers think they are hearing.",
-          "counter": "The Dec 11 correction names the actual source. CAAAV also objected to political exploitation of grief, which does not make a different group’s words its own. The correction mitigates the issue and is not a second penalty.",
+          "counter": "The Dec 11 correction names the actual source and mitigates the error. CAAAV also objected to political exploitation of grief, which does not make a different group’s words its own.",
           "ids": [
             "guardian-liang-politics"
           ],
@@ -9980,7 +9980,7 @@
           "id": "justice",
           "kind": "framing",
           "title": "A narrower account of what protesters wanted",
-          "reason": "Florido’s reporting presented a sociologist’s account of a wish for “stronger retribution” without a reform advocate explaining that demand. In related commentary, Code Switch moved from a chant for justice to prison and payback without asking a rally organizer what justice meant. Safety, dignity and prevention risk getting lost. This is one framing pattern, not a penalty for a guest’s views.",
+          "reason": "Florido’s reporting presented a sociologist’s account of a wish for “stronger retribution” without a reform advocate explaining that demand. In related commentary, Code Switch moved from a chant for justice to prison and payback without asking a rally organizer what justice meant. Safety, dignity and prevention risk getting lost. The concern is whose explanation listeners heard, not a guest’s views.",
           "counter": "Demby calls the chant understandable and recognizes convictions can matter; no host says all marchers want revenge. The Dec 13 podcast adds an attendee on family identification. Dec 18 reporting includes a resident favouring tougher penalties, Mo’s explanation of reform and the cousin’s safety challenge. These are real counterexamples, not retroactive changes to the earlier speakers.",
           "ids": [
             "npr-liang-florido"
@@ -10017,7 +10017,7 @@
           "kind": "framing",
           "title": "18 months presented as a final limit",
           "reason": "The Dec 12 web report and Dec 15 radio account used 18 months as a maximum without noting possible court extensions. The Dec 18 morning article again describes a final ceiling. This can make the court’s options appear narrower than they are when explaining the family’s demand for reform.",
-          "counter": "The initial period is limited and extensions require a petition and hearing. The corresponding Dec 18 morning radio exchange distinguishes the charges without stating a final ceiling. The recurrence is not a new penalty or proof of motive.",
+          "counter": "The initial period is limited and extensions require a petition and hearing. The corresponding Dec 18 morning radio exchange distinguishes the charges without stating a final ceiling. Repeated wording does not establish motive.",
           "ids": [
             "npr-liang-rallies",
             "npr-liang-arraignment"

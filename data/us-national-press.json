@@ -1608,7 +1608,7 @@
           "url": "https://www.nytimes.com/2026/12/19/nyregion/jacky-liang-obituary.html",
           "format": "Metro · obituary preview",
           "review": "paywall",
-          "access": "Metro feed and daily index. Timestamp is the feed entry, not a verified first publication hour. Restricted text; not a full report or a timing or grade input.",
+          "access": "Metro feed and daily index. The timestamp belongs to the feed entry. Restricted text prevents a full review or verification of the original publication time.",
           "observation": "The preview names his village, describes his restaurant work and connects his death with Asian American mobilization. It cannot establish the depth of the biography.",
           "links": [
             {
@@ -4819,7 +4819,7 @@
         {
           "show": "Post Reports · The 7",
           "passage": "Post Reports: available feed ends Oct 22, before the attack · The 7: 16 listings, Nov 25–Dec 18",
-          "check": "The accessible Post Reports feed ends Oct. 22, before the attack. The 7 has 16 available listings; no identifiable case reference found in the titles and notes reviewed. A second feed URL repeated The 7. No inference of silence or score from this gap.",
+          "check": "The accessible Post Reports feed ends Oct. 22, before the attack. The 7 has 16 available listings; no identifiable case reference found in the titles and notes reviewed. A second feed URL repeated The 7. This gap cannot establish that the programs were silent.",
           "limit": "Feed counts are all available listings in the stated window, not a count of reports about Liang. A title search can miss short passages.",
           "ids": [],
           "links": [

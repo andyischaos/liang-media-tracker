@@ -1058,7 +1058,7 @@
           "podcast": {
             "show": "Pod Force One",
             "passage": "About 0:10 opening; 2:41 march; 3:37–4:37 council statement and Meng; 5:02 onward safety figures.",
-            "check": "The recording and bylined column repeat one language-access characterization. Neither a new source for the statement nor a separate grade finding.",
+            "check": "The recording and bylined column repeat the same characterization of the language-access request. Neither supplies another source for that interpretation.",
             "basis": "automatic"
           },
           "links": [
@@ -1112,7 +1112,7 @@
           "url": "https://podcasts.apple.com/us/podcast/the-collapse-of-new-yorks-juvenile-system/id1818418128?i=1000807475100",
           "by": "New York Post · Miranda Devine",
           "format": "Pod Force One · opinion minisode",
-          "access": "Official RSS audio checked using local automatic transcription with approximate cues and compared to the linked column. No identifying details of juveniles, verbatim quotation or evidence about unverified allegations used for scoring.",
+          "access": "Official RSS audio checked using local automatic transcription with approximate cues and compared to the linked column. We omit identifying details of juveniles and do not rely on automatic text for exact quotations or unverified allegations.",
           "observation": "Devine frames the case as a failure of the juvenile system, invokes Trump’s demand for change and later quotes a retired judge. The opening argument, earlier warnings and historical analogy recur in her Dec 13 column. This is commentary, not a court report.",
           "review": "opinion",
           "reviewed": "2026-12-19",
@@ -7470,7 +7470,7 @@
           "podcast": {
             "show": "一洲焦點",
             "passage": "Podcast chapter 42:50–59:40. Recap around 43:47–45:41; age and placement 44:55–45:37; representation from 51:00; public attention and law changes 52:35–52:55. Video chapter: 47:31–1:06:03.",
-            "check": "Firstory clock and approximate machine cues, not the video clock. No exact quote or independent penalty finding from this commentary. The player attached to the U.S. brief is a podcast, separate from the site’s article narration.",
+            "check": "Firstory clock and approximate machine cues, not the video clock. The commentary cannot establish an exact quotation or a separate error about sentencing. The player attached to the U.S. brief is a podcast, separate from the site’s article narration.",
             "basis": "automatic"
           },
           "links": [

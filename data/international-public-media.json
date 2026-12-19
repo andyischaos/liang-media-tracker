@@ -2867,7 +2867,7 @@
           ],
           "passage": "The Current · all ten weekday episode transcripts Dec 7–18; Front Burner and As It Happens feed summaries; Island Morning Dec 10 excerpt.",
           "check": "No identifiable Liang reference in the ten published weekday transcript bodies checked by name and topic. The Dec 14 program included Paul Martin, intelligence and wait times; the Dec 18 edition included Lutnick, school phones and a documentary. Island Morning did carry a related P.E.I. interview. The companion report quotes Chen and Du.",
-          "limit": "Feed descriptions are not full audio. The Island Morning file was unavailable for playback and its guest turns were not verified. No network-wide omission finding or score from an inaccessible clip.",
+          "limit": "Feed descriptions are not full audio. The Island Morning file was unavailable for playback and its guest turns were not verified. An inaccessible clip cannot establish a network-wide omission.",
           "links": [
             {
               "label": "CBC The Current transcript archive",
@@ -8618,7 +8618,7 @@
             "npr-liang-youtube-code-switch"
           ],
           "analysis": "The YouTube title keeps the podcast’s “trope” phrasing and adds the name of the show. Its description calls the killing horrific. The podcast opens with the case and charges before the hosts debate broader narratives.",
-          "limit": "The podcast and its promotion are not two independent investigations. NPR’s transcript supports the discussion notes, not a claim about the exact video edit. Neither counts toward the minimum number of original news reports."
+          "limit": "The podcast and its promotion are not two independent investigations. NPR’s transcript supports the discussion notes, not a claim about the exact video edit. Neither is an additional original news report."
         },
         {
           "kind": "within",

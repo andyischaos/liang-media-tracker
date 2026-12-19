@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { compile } from "../scripts/model.mjs";
-import { render } from "../scripts/pages.mjs";
+import { publicData, render } from "../scripts/pages.mjs";
 
 function item(number, extra = {}) {
   return {
@@ -68,7 +68,7 @@ function assessment(items, extra = {}) {
   };
 }
 
-test("whole starting grades use the three judgments and documented actions, not volume or old notes", () => {
+test("the index uses documented evidence rather than volume or individual editorial notes", () => {
   const originals = [item(1, { signals: neutral }), item(2, { signals: neutral })];
   assert.equal(compile(data(originals)).records[0].index.value, null);
   const index = (a, b, c) => compile(assessment(originals, {
@@ -119,7 +119,7 @@ test("prompt reporting uses the verified fact dates and excludes reposts, unrela
   assert.throws(record, /dated newsroom preview/);
 });
 
-test("public accountability requires a sourced original and earns at most one point", () => {
+test("public accountability needs original reporting and groups related evidence", () => {
   const accountability = { kind: "records", ids: ["paper-1", "paper-2"], reason: "Checked a claim against the statute.",
     limit: "No interview with the official.", contextIds: ["paper-3"] };
   const input = assessment([item(1), item(2), item(3, { review: "opinion" }), item(4, { review: "duplicate" })], { accountability });
@@ -173,7 +173,7 @@ function broadSample() {
   return input;
 }
 
-test("5 requires all judgment points, prompt news, accountability, no findings and both evidence tiers", () => {
+test("the strongest assessments depend on broad reporting and resolved objections", () => {
   const input = broadSample();
   const review = input.reviews[0];
   const index = () => compile(input).records[0].index;
@@ -232,21 +232,20 @@ test("verified versions can show presentation, not add independent works or deve
   assert.throws(index, /cross-case comparison/);
 });
 
-test("high-grade explanations link both sides of a challenge and distinguish evidence limits from findings", () => {
+test("readers can follow both sides of an open question without mistaking a sample limit for a finding", () => {
   const input = broadSample();
   input.reviews[0].breadth.challenge.status = "open";
   const pages = render(input);
   const directory = pages.get("index.html");
-  assert.match(directory, /11\/12 points · start 4/);
-  assert.match(directory, /4 out of 5; higher is fairer/);
+  assert.match(directory, /4 out of 5; higher is fairer in this sample; 4 full reports/);
   assert.match(directory, /href="outlets\/paper\/#accountability"/);
   assert.match(directory, /href="outlets\/paper\/#challenge"/);
   assert.doesNotMatch(directory, /href="outlets\/paper\/#findings"/);
   const outlet = pages.get("outlets/paper/index.html");
-  assert.match(outlet, /The evidence supports at most 4\/5/);
+  assert.match(outlet, /not itself a finding of bias/);
   assert.match(outlet, /id="challenge"[\s\S]*Did the opening omit the family\?[\s\S]*href="#paper-1"/);
   assert.match(outlet, /Counterevidence and context[\s\S]*href="#paper-2"/);
-  assert.match(outlet, /Open<\/strong> Substantive objections/);
+  assert.match(outlet, /Open question/);
   assert.match(outlet, /href="#comparison-1">Compare coverage/);
   assert.match(outlet, /id="paper-5"[\s\S]*href="#challenge"/);
 });
@@ -378,7 +377,7 @@ test("matched broadcasts and feed screenings stay separate from stories and list
   assert.throws(() => compile(input), /other-outlet item/);
 });
 
-test("even one direct finding caps the grade at 2; accuracy never causes a second deduction", () => {
+test("direct treatment and accuracy findings remain distinct across broad and incomplete samples", () => {
   const input = broadSample();
   const review = input.reviews[0];
   const index = () => compile(input).records[0].index;
@@ -393,7 +392,9 @@ test("even one direct finding caps the grade at 2; accuracy never causes a secon
     assert.equal(index().value, expected);
   }
   review.findings = [finding(1), accuracy(2)];
-  assert.match(render(input).get("outlets/paper/index.html"), /1 direct → 3 · direct cap 2 · 1 accuracy: at most 4 · final 2\/5/);
+  const detail = render(input).get("outlets/paper/index.html");
+  assert.match(detail, /Direct treatment · Misleading framing/);
+  assert.match(detail, /Accuracy or context · Misleading framing/);
   delete review.breadth;
   assert.equal(index().value, 2);
   review.harm = judgment(0, 1);
@@ -409,7 +410,7 @@ test("even one direct finding caps the grade at 2; accuracy never causes a secon
   assert.doesNotMatch(outlet, /[+]1 point|[0-9]\/12 points/);
 });
 
-test("one original earns a grade limited before direct deductions, not a bonus from other editions", () => {
+test("one original supports a limited assessment even when several editions appear", () => {
   const original = item(1, { date: "2026-11-26", reports: { attack: "2026-11-26", death: "2026-12-04" } });
   const input = assessment([original, item(2, { review: "duplicate" })], {
     voice: judgment(2, 1), versions: [{ ids: ["paper-1", "paper-2"], note: "Same report." }],
@@ -436,7 +437,7 @@ test("one original earns a grade limited before direct deductions, not a bonus f
   assert.equal(index().value, 1);
 });
 
-test("presentation-only grades need substantive evidence of distinct developments, never action points", () => {
+test("presentation-only reviews distinguish separate developments from repeated public material", () => {
   const early = item(1, { review: "paywall", dateBasis: "preview", reports: { death: "2026-12-04" },
     timingProof: { death: "The staff preview names Liang and reports his death." } });
   const later = item(2, { review: "partial", dateBasis: "preview", date: "2026-12-07" });
@@ -451,6 +452,12 @@ test("presentation-only grades need substantive evidence of distinct development
   assert.equal(index().actionPoints, null);
   assert.equal(index().judgmentPoints, null);
   assert.equal(index().totalPoints, null);
+  const published = publicData(input);
+  assert.equal(published.reviews[0].harm, null);
+  assert.equal(published.indexResults[0].assessment, "presentation");
+  assert.deepEqual(published.indexResults[0].reportIds, []);
+  assert.deepEqual(published.indexResults[0].presentationIds, [early.id, later.id]);
+  assert.equal(published.indexResults[0].actions.death.proof, early.timingProof.death);
   const detail = render(input).get("outlets/paper/index.html");
   assert.match(detail, /Presentation only · 0 full reports/);
   assert.match(detail, /id="presentation"[\s\S]*href="#paper-2"/);
@@ -540,7 +547,7 @@ test("every finding needs a single supported classification, including on ungrad
   assert.throws(() => compile(input), /impactReason/);
 });
 
-test("a corroborated publisher post can limit a grade, not qualify it or incur a second penalty", () => {
+test("a corroborated publisher post can document a problem but is not an original report", () => {
   const post = item(2, { review: "social", dateBasis: "social", platform: "X" });
   const input = assessment([item(1), post], { findings: [finding(2, { kind: "wording" })] });
   assert.throws(() => compile(input), /corroborated/);
@@ -553,7 +560,7 @@ test("a corroborated publisher post can limit a grade, not qualify it or incur a
   assert.throws(() => compile(input), /same work twice/);
 });
 
-test("a corroborated alert caps even a broad sample, not just the post or a small-sample grade", () => {
+test("corroborated concerns in alerts matter even with extensive reporting elsewhere", () => {
   const input = broadSample();
   const alert = item(6, { review: "social", dateBasis: "social", platform: "X" });
   input.outlets[0].items.push(alert);
@@ -568,15 +575,15 @@ test("a corroborated alert caps even a broad sample, not just the post or a smal
   assert.equal(index.value, 2);
 });
 
-test("the directory and source notes link to the finding and show its effect and counterevidence", () => {
+test("the directory and source notes link to the finding, its significance and counterevidence", () => {
   const input = assessment([item(1), item(2)], { findings: [finding(1, { contextIds: ["paper-2"] })] });
   const pages = render(input);
   const home = pages.get("index.html");
   assert.match(home, /data-score="1"/);
-  assert.match(home, /5\/12 points · start 2/);
-  assert.match(home, /href="outlets\/paper\/#findings">1 direct/);
+  assert.match(home, /data-evidence="[^"]*evidence-limit[^"]*"[\s\S]*Small sample/);
+  assert.match(home, /href="outlets\/paper\/#findings">Direct treatment/);
   const record = pages.get("outlets/paper/index.html");
-  assert.match(record, /5\/12 points · start 2 · 1 direct → 1 \(minimum\) · direct cap 2 · final 1\/5/);
+  assert.match(record, /Why it matters:<\/strong> This changes who appears/);
   assert.match(record, /Direct treatment · Misleading framing/);
   assert.match(record, /id="finding-example-1"[\s\S]*Later reporting supplied the sequence\.[\s\S]*href="#paper-2"/);
   assert.match(record, /id="paper-1"[\s\S]*href="#finding-example-1"/);
@@ -657,7 +664,7 @@ test("grade links lead to evidence, with separate editorial anchors and ungraded
   assert.match(graded, /<meter min="1" max="5" optimum="5" value="2"/);
   assert.match(graded, /href="#grade-voice"/);
   assert.match(graded, /id="grade-voice"[\s\S]*?A later piece includes a family statement\.[\s\S]*?href="#paper-2"/);
-  assert.match(graded, /General editorial notes[^<]*not index points/);
+  assert.match(graded, /General editorial notes[^<]*separate from Liang’s Index/);
   assert.match(graded, /id="rating-paper-1-wording"/);
   input.reviews[0].voice = null;
   const ungraded = page();
@@ -720,42 +727,65 @@ test("an explicitly within-Liang comparison includes social context without addi
   assert.throws(() => compile(data([{ ...post, reports: { death: post.date } }])), /milestone/);
 });
 
-test("a dated claim review stays in original order and links only to documented items", () => {
+test("public records keep the grade, scope, qualitative reasons and reporting dates without calculation fields", () => {
+  const input = broadSample();
+  input.outlets[0].items[0].signals = neutral;
+  input.reviews[0].findings = [finding(1)];
+  input.reviews[0].harm.counter = "A different account followed.";
+  input.notes = "Internal draft";
+  const compiled = compile(input);
+  const exported = JSON.stringify(publicData(input, compiled));
+  const { indexResults: [result], reviews: [review], outlets: [outlet] } = JSON.parse(exported);
+  assert.equal(result.grade, compiled.records[0].index.value);
+  assert.equal(result.assessment, "reporting");
+  assert.equal(result.fullReports, result.reportIds.length);
+  assert.deepEqual(result.actions.death, { id: "paper-1", date: "2026-12-04", days: 0 });
+  assert.equal(review.harm.counter, input.reviews[0].harm.counter);
+  assert.deepEqual(review.harm.ids, input.reviews[0].harm.ids);
+  assert.equal(review.findings[0].impactReason, input.reviews[0].findings[0].impactReason);
+  assert.deepEqual(outlet.items[0].signals.wording, { assessment: "No issue observed", reason: "Descriptive." });
+  assert.doesNotMatch(exported, /Internal draft|"(?:score|calculation|rubric|prompt|promptThrough|evidenceRules|afterDirect|\w+(?:Points|Grade|Ceiling|Thresholds|Limit))":/);
+  assert.doesNotMatch([...render(input, compiled).values()].join(""),
+    /(?:\d+\/(?:3|9|12)(?:\s|<)|\+\d+ point|starting grade|direct cap\b|deduction|what changed:|worked examples)/i);
+  assert.equal(compile(input).records[0].index.value, result.grade);
+});
+
+test("coverage topics use stable descriptive links and require dated, independently documented evidence", () => {
   const post = item(1, {
     date: "2026-12-16", review: "social", dateBasis: "social", platform: "X", reviewed: "2026-12-17",
   });
-  const claims = Array.from({ length: 8 }, (_, n) => ({
-    number: n + 1, topic: "Coverage", claim: "Claim.", finding: "Finding.", context: "Evidence.", limit: "Limit.",
+  const topic = {
+    id: "camera-angle", section: "Video", topic: "Camera angle", finding: "Finding.", context: "Evidence.", limit: "Limit.",
     links: [{ label: "Publisher", url: post.url }], related: [{ id: post.id, label: "Source notes" }],
-  }));
-  const input = { ...data([post]), supplement: "2026-12-17", tweet: "https://example.org/reader", claims };
+  };
+  const input = { ...data([post]), supplement: "2026-12-17", analysis: [topic] };
   const result = compile(input);
-  assert.equal(result.claims[0].related[0].outlet, "paper");
+  assert.equal(result.analysis[0].related[0].outlet, "paper");
   assert.equal(result.records[0].index.value, null);
   assert.equal(result.records[0].attack, null);
-  assert.throws(() => compile({ ...input, claims: claims.slice(1) }), /all eight/);
-  assert.throws(() => compile({ ...input, claims: [...claims].reverse() }), /original order/);
+  const pages = render({ ...input, analysis: [{ ...topic, id: "caption", topic: "Caption" }, topic] });
+  assert.match(pages.get("claims/index.html"), /id="topics"[\s\S]*href="#caption"[\s\S]*href="#camera-angle"/);
+  assert.match(pages.get("outlets/paper/index.html"), /href="\.\.\/\.\.\/claims\/#camera-angle"/);
+  assert.doesNotMatch(pages.get("claims/index.html"), /href="#claim-\d|claim-index|claim-outlet/);
+  assert.throws(() => compile({ ...input, analysis: [topic, topic] }), /repeated topic/);
+  assert.throws(() => compile({ ...input, analysis: [{ ...topic, links: [] }] }), /independent links/);
   assert.throws(() => compile({ ...input, ...data([{ ...post, reviewed: undefined }]) }), /out-of-range/);
   assert.throws(() => compile({ ...input, ...data([{ ...post, unavailable: "Removed" }]) }), /accessible source/);
-  claims[0].related[0].id = "missing";
+  topic.related[0].id = "missing";
   assert.throws(() => compile(input), /unknown source ID/);
 });
 
 test("front-page checks survive missing issues and print placements never add reports", () => {
   const input = assessment([item(1), item(2)]);
   input.supplement = "2026-12-17";
-  input.tweet = "https://example.org/comment";
   input.outlets.push(data([], { id: "other", name: "Other paper" }).outlets[0]);
   input.reviews.push({ id: "other", reviewedIds: [], findings: [], limit: "No originals.",
     accountability: unverified, visibility: noPlacement, harm: null, voice: null, scrutiny: null });
-  input.claims = Array.from({ length: 8 }, (_, n) => ({
-    number: n + 1, topic: "Coverage", claim: "Claim.", finding: "Finding.", context: "Evidence.", limit: "Limit.",
-    links: [{ label: "Source", url: item(1).url }], related: [{ id: "paper-1", label: "Report" }],
-  }));
-  input.claims[3].contrast = {
-    outlet: "other", limit: "Selected issues.",
-    points: [{ label: "Priority", observation: "Inside.", ids: ["paper-1"], responseIds: ["print-reply"] }],
-  };
+  const observation = { label: "Priority", observation: "Inside.", ids: ["paper-1"], responseIds: ["print-reply"] };
+  input.analysis = [{
+    id: "times-post", section: "Placement", topic: "Two papers",
+    contrast: { outlet: "other", limit: "Selected issues.", observations: [observation] },
+  }];
   input.subjects = { paper: { label: "Paper", kind: "outlet", outlets: ["paper"] } };
   input.reactions = [{ id: "print-reply", subject: "paper", url: "https://example.org/reader",
     date: "2026-12-12", platform: "Reddit", observation: "Reader questioned placement.", context: "One issue.", access: "Public." }];
@@ -781,12 +811,12 @@ test("front-page checks survive missing issues and print placements never add re
   assert.equal(result.records[0].index.count, 2);
   const html = render(input, result).get("claims/index.html");
   assert.match(html, /class="paper-pair"[\s\S]*2\/5[\s\S]*Not graded/);
-  assert.equal(html.match(/class="claim-outlet"/g).length, 1);
-  assert.match(html, /id="grades"[\s\S]*href="\.\.\/outlets\/paper\/#grade"[\s\S]*href="#claim-8"/);
+  assert.match(html, /id="times-post"[\s\S]*href="\.\.\/outlets\/paper\/#grade"/);
+  assert.doesNotMatch(html, /claim-outlet|starting grade|judgment points|\/12 points/i);
   assert.match(html, /href="\.\.\/audience\/#response-print-reply"/);
-  input.claims[3].contrast.points[0].responseIds.push("missing");
+  observation.responseIds.push("missing");
   assert.throws(() => compile(input), /audience checks/);
-  input.claims[3].contrast.points[0].responseIds.pop();
+  observation.responseIds.pop();
   assert.match(html, /1 of 2<\/strong> Post front pages/);
   assert.match(html, /0 of 1<\/strong> started at the top/);
   assert.match(html, /href="https:\/\/example.org\/a1\/27"/);
@@ -812,12 +842,12 @@ test("evening checks distinguish an unverified edition after a report from a dup
     id: `${id}-report`, date: `2026-12-0${4 + n}`, dateBasis: "aired",
   }));
   const input = {
-    through: "2026-12-15", supplement: "2026-12-17", tweet: "https://example.org/reader",
+    through: "2026-12-15", supplement: "2026-12-17",
     outlets: networks.map((id, n) => data([evidence[n]], { id }).outlets[0]),
-    claims: Array.from({ length: 8 }, (_, n) => ({
-      number: n + 1, topic: "Shows", claim: "Timing.", finding: "Limited.", context: "Relay.", limit: "Gaps.",
+    analysis: [{
+      id: "evening-news", section: "Timing", topic: "Shows", finding: "Limited.", context: "Relay.", limit: "Gaps.",
       links: [{ label: "Show", url: evidence[0].url }], related: [{ id: evidence[0].id, label: "Coverage" }],
-    })),
+    }],
     eveningMatrix: Array.from({ length: 12 }, (_, d) => networks.map((outlet, n) => {
       const date = new Date(Date.UTC(2026, 10, 25 + d)).toISOString().slice(0, 10);
       return {
@@ -827,7 +857,8 @@ test("evening checks distinguish an unverified edition after a report from a dup
       };
     })).flat(),
   };
-  assert.equal(compile(input).claims[2].evenings.filter(row => row.result === "first-located").length, 3);
+  assert.equal(compile(input).analysis[0].evenings.filter(row => row.result === "first-located").length, 3);
+  assert.throws(() => compile({ ...input, analysis: [{ ...input.analysis[0], id: "unrelated" }] }), /Missing evening/);
   const [first] = input.eveningMatrix;
   assert.throws(() => compile({ ...input, eveningMatrix: [first, first, ...input.eveningMatrix.slice(2)] }), /per day/);
   first.result = "first-located";

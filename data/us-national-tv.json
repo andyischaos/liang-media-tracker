@@ -3785,7 +3785,7 @@
           "title": "CBS News on X: Courthouse exchange at the Liang hearing",
           "url": "https://x.com/CBSNews/status/2132555149424111647",
           "format": "Courthouse video and caption",
-          "access": "Read the public status and followed its article link. Direct X playback was unavailable; sampled the roughly 23-second clip in X’s public embedded player, matching the status ID, timestamp and video thumbnail. Times refer to this clip, not the comparison edit.",
+          "access": "Read the public status and followed its article link. Direct X playback was unavailable; sampled the roughly 23-second CBS clip in X’s public embedded player, matching the status ID, timestamp and video thumbnail. Times refer to the CBS clip.",
           "by": "CBS News",
           "observation": "The caption leads with a woman’s reaction, then switches to the cases in court. It does not mention the earlier gesture. The original wording and a separate CBS reply were both visible on Dec 17.",
           "words": "‘Went after’ suggests pursuit or confrontation. The caption does not say she struck anyone.",
@@ -3803,10 +3803,6 @@
             {
               "label": "NBC New York · other angle",
               "url": "https://www.instagram.com/reel/Dg8lbV6BPI5/"
-            },
-            {
-              "label": "Public X player embedded in commentary · playback source only",
-              "url": "https://wltreport.com/2026/12/16/cbs-news-adds-editors-note-after-jacky-liang-video-leaves-out-crucial-context/"
             }
           ],
           "reviewed": "2026-12-17",
@@ -4095,14 +4091,6 @@
             {
               "label": "amNewYork · uncertainty about the gesture’s target",
               "url": "https://www.amny.com/new-york/jacky-liang-murder-teen-suspect-charged-adult/"
-            },
-            {
-              "label": "Garry Tan · public reaction",
-              "url": "https://x.com/garrytan/status/2133008288535216335"
-            },
-            {
-              "label": "Original eight claims on X",
-              "url": "https://x.com/antonruizenor/status/2133027525076922575"
             }
           ],
           "words": "The demonstrator’s question is presented as a call for accountability, not evidence of the legal result.",
@@ -5374,7 +5362,7 @@
           "url": "https://www.nbcnews.com/news/us-news/thousands-march-liang-jie-cai-chef-brooklyn-subway-beating-rcna614198",
           "format": "National march report with AP contribution",
           "by": "Matt Lavietes; An Phung and The Associated Press contributed",
-          "access": "NBC’s page gives 12:37 p.m. ET publication and 10:33 p.m. ET revision on Dec 12. Full updated text, not an archive of the page at 2:41 p.m. Joint evidence; not used to meet the original-work minimum.",
+          "access": "NBC’s page gives 12:37 p.m. ET publication and 10:33 p.m. ET revision on Dec 12. Full updated text, not an archive of the page at 2:41 p.m. Joint reporting, not an independent NBC original.",
           "observation": "The article’s publication time precedes Bo Loudon’s X post. It does not establish homepage placement or simultaneous live video. The updated text covers vigils, riders’ fears, calls for changes to the law and a request to investigate bias.",
           "voices": "Marcher Adina Zhang fears her own commute and rejects setting minority groups against one another. Other voices include Michael Xie and Andrew Zheng. The Dec 14 Bluesky excerpt omits Zhang’s name and qualification.",
           "review": "joint",
@@ -6830,10 +6818,6 @@
             {
               "label": "Dec 16 · CBS PR on attribution",
               "url": "https://x.com/CBSNewsPress/status/2133253837414650330"
-            },
-            {
-              "label": "Dec 15 ET · public criticism",
-              "url": "https://x.com/garrytan/status/2133008288535216335"
             }
           ],
           "time": "2026-12-15T15:17:29-05:00",

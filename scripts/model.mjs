@@ -55,40 +55,23 @@ export const evidenceRules = {
   },
 };
 export const indexMethod = {
-  focus: "Indications of anti-East Asian bias in the presentation of Liang’s case. A reporting problem, including an accountability error, is not proof of hostility, intent or criminal motive.",
+  focus: "Liang’s Index examines the coverage of Jacky Liang for signs of anti-East Asian bias. These are editorial judgments about a sample, not findings about intent, criminal motive or a newsroom’s overall reliability.",
+  scale: { min: 1, max: 5 },
+  scope: "Higher grades reflect stronger evidence of fair treatment. Compare like samples: the grade can reflect limited evidence as well as problems in coverage.",
   criteria,
-  judgments,
-  rubric: [
-    "Severe explicit derogation, blame or dismissal, or repeated, documented adverse treatment that materially changes the portrayal.",
-    "A material problem shapes the broader account, or lesser concerns recur across it.",
-    "Basic fair or mixed handling. The reporting addresses the question, but support is limited or uneven.",
-    "Sustained, specific care on this question across at least two independent reports. This does not mean every item was fair.",
-  ],
-  scope: "Three judgments assess the broader reporting. Three additional checks ask what the newsroom documented promptly and how it held public officials to account. A specific material finding can change the grade.",
-  minimum,
-  scale: { min: 1, max: 5, decimalPlaces: 0 },
   assessmentLabels,
   presentationTypes,
-  promptThrough,
-  timing: "One point per verified attack or death report by the corresponding inclusive date. Use the fact’s reports date, not an earlier publication time. Only the newsroom’s own reporting or a verified dated preview qualifies. No credit for pickups, opinion, listings alone, replays or social posts. A missing confirmation is not a finding of silence.",
+  sample: "We assess original reporting in full. Repeated editions, promotions and corrections belong to the same work. A verified caption can show how a story was presented, but it cannot establish what was said on air.",
+  single: "One original supports a limited assessment. It cannot establish sustained coverage or prove that nothing else was published.",
+  presentation: "Only verified public material is assessed, not unseen reporting. Detailed accounts of different developments tell us more than listings or repeated promotions.",
+  visibility: "This assessment concerns a documented gap in a dated publisher index, compared with an equal period that includes identifiable coverage. It does not establish silence elsewhere.",
+  timing: "We look for prompt reporting of the attack and death separately. A dated newsroom preview can establish a fact, but a wire pickup, opinion or social post is not an original report. Dates are the earliest verified, not necessarily the first published.",
   accountabilityKinds,
-  accountability: "One point at most for a reviewed original that challenges an official, independently tests a public claim or response, or puts a specific demand to the responsible office and documents the answer or outstanding request. Merely repeating claims or another outlet’s interview does not qualify.",
-  gradeThresholds,
-  calculation: "Total points = judgment points (0–9) + documented actions (0–3). Minimum point totals for starting grades 1, 2, 3 and 4 are 0, 5, 7 and 9. An original-report grade requires at least one independently reviewed original and all three judgments. Grades are whole numbers. Higher means fairer treatment in this sample.",
-  singleLimit,
-  single: "One original reviewed: each judgment must cite that work and is at most 2. Limit the starting grade to 2 before direct deductions. This penalizes limited verified coverage, not an access failure, and does not prove the outlet published nothing else.",
-  presentation: "With no fully reviewed original, assess only documented public material. Start at 2 for a verified appearance. Start at 3 only if distinct substantive newsroom presentations on different dates and developments show the violence and family, community safety or accountability. Listings, sampled graphics, automatic transcripts, wire pickups, discussion and opinion cannot earn 3 by themselves. Apply the same direct and accuracy limits. No judgment or action points and no grade for a failed search or inaccessible URL alone.",
-  visibility: "Visibility only: 1/5 exclusively for a documented gap with no verified Liang item, a dated publisher inventory, an equal-length comparison with identifiable reports, counterevidence and explicit limits. This measures only the checked surface, not silence or intent. No judgment, action or starting points.",
+  accountability: "We distinguish a reporter questioning officials, testing a public claim or tracking a specific request from a newsroom simply quoting criticism or relaying another outlet’s interview.",
   impacts,
-  directLimit,
-  accuracyCeilings,
-  counting: "Subtract one grade per independent direct treatment finding, down to 1. Any direct finding also caps the final grade at 2, even with a high starting grade. Accuracy or context findings only set a ceiling: none, 4, 3 or 2 for zero, one, two or at least three. Use the lowest applicable result. A ceiling cannot raise a lower grade. Count each issue once across versions and categories. No curve or quota.",
-  evidenceRules,
-  upperGrades: "Grade 4 or higher requires all grade 4 checks. A 5 also requires all grade 5 checks, all nine judgment points, documented accountability, at least one prompt report and no findings. evidenceCeiling is an applied limit on the evidence, not a finding.",
   findingKinds,
-  findings: "Check the complete alert or headline, the surrounding reporting and comparable alternatives. Framing must materially change the portrayal of Liang, community concerns or accountability. A coverage finding needs an identified window or edition, a record of what ran and a fair baseline. Missing search results, criticism and audience volume do not qualify.",
-  sample: "Only fully reviewed original Liang news reports in reviewedIds count. Passing references are excluded. Related versions count once. Corroborated publisher posts, document titles and podcast descriptions can inform a judgment or a finding about presentation but cannot add a report or establish what was said on air.",
-  signals: "General editorial notes on individual items (0–2 concern levels), not index inputs.",
+  findings: "Serious problems in the portrayal of Liang or his community strongly limit a grade, even in otherwise thorough reporting. We distinguish these from narrower factual errors and consider contrary evidence and corrections. Access failures, isolated search misses and audience criticism are not findings.",
+  signals: "General editorial notes on individual items are separate from Liang’s Index.",
 };
 
 export const reviews = {
@@ -840,42 +823,52 @@ function printContrast(contrast, subject, records, printReview, assessed) {
   check(other && other !== subject, "Invalid print comparison outlet");
   fields(contrast, ["limit"], "Print comparison");
   if (contrast.overview !== undefined) fields(contrast, ["overview"], "Print comparison");
-  check(Array.isArray(contrast.points) && contrast.points.length, "Missing print comparison evidence");
+  check(Array.isArray(contrast.observations) && contrast.observations.length, "Missing print comparison evidence");
   const outlets = [subject, other];
   const items = new Map(outlets.flatMap(o => o.items.map(item => [item.id, { outlet: o.id, item }])));
   const reactions = new Map(outlets.flatMap(o => o.reactions.map(entry => [entry.id, entry])));
-  const points = contrast.points.map(point => {
-    fields(point, ["label", "observation"], "Print comparison");
-    validateLinks(point.links, point.label);
-    if (point.linksLabel !== undefined) check(text(point.linksLabel) && point.links?.length,
-      `${point.label}: missing archive links`);
-    const sources = sourcesFor(point.ids ?? [], items, point.label);
-    const responses = sourcesFor(point.responseIds ?? [], reactions, `${point.label} audience checks`);
-    check(sources.length || point.links?.length, `${point.label}: missing source`);
-    return { ...point, sources, responses };
+  const observations = contrast.observations.map(entry => {
+    fields(entry, ["label", "observation"], "Print comparison");
+    validateLinks(entry.links, entry.label);
+    if (entry.linksLabel !== undefined) check(text(entry.linksLabel) && entry.links?.length,
+      `${entry.label}: missing archive links`);
+    const sources = sourcesFor(entry.ids ?? [], items, entry.label);
+    const responses = sourcesFor(entry.responseIds ?? [], reactions, `${entry.label} audience checks`);
+    check(sources.length || entry.links?.length, `${entry.label}: missing source`);
+    return { ...entry, sources, responses };
   });
   for (const record of outlets) record.printComparison = true;
-  return { outlets, points, overview: contrast.overview, limit: contrast.limit, log: printLog(printReview, subject, other, assessed) };
+  return { outlets, observations, overview: contrast.overview, limit: contrast.limit, log: printLog(printReview, subject, other, assessed) };
 }
 
-function claimReview({ supplement, assessed, asOf, tweet, claims, eveningMatrix, printReview }, records, reactions) {
-  if (!supplement && !tweet && !claims) return [];
-  check(supplement && text(tweet) && Array.isArray(claims) && claims.length === 8,
-    "The follow-up requires the original post, review date and all eight claims");
-  link(tweet, "Reader post");
+function coverageAnalysis({ supplement, assessed, asOf, analysis, eveningMatrix, printReview }, records, reactions) {
+  if (!supplement && !analysis && !eveningMatrix && !printReview) return [];
+  check(supplement && Array.isArray(analysis) && analysis.length, "The coverage analysis needs a review date and topics");
+  if (eveningMatrix) check(analysis.some(entry => entry.id === "evening-news"), "Missing evening news analysis");
+  if (printReview) check(analysis.some(entry => entry.id === "times-post"), "Missing print analysis");
+  const anchors = new Set(["top", "content", "topics", "grades", "front-pages", "inside-pages", "print-log"]);
   const byId = new Map();
   for (const record of records) {
     for (const item of record.items) byId.set(item.id, record);
   }
-  return claims.map((claim, index) => {
-    const label = `Claim ${index + 1}`;
-    check(claim.number === index + 1, `${label}: keep the original order`);
-    check(!claim.signals && !claim.reports, `${label}: claims cannot be rated or timed as news`);
-    fields(claim, ["topic", "claim", "finding", "context", "limit"], label);
-    validateLinks(claim.links, label);
-    check(claim.links?.length && claim.links.some(source => source.url !== tweet), `${label}: independent links required`);
-    check(Array.isArray(claim.related) && claim.related.length, `${label}: missing related notes`);
-    const related = claim.related.map(ref => {
+  return analysis.map(entry => {
+    fields(entry, ["id", "section", "topic"], "Coverage analysis");
+    const { id, topic } = entry;
+    const label = `Analysis: ${id}`;
+    check(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id) && !anchors.has(id), `${label}: invalid or repeated topic ID`);
+    anchors.add(id);
+    check(!entry.signals && !entry.reports, `${label}: analysis cannot be rated or timed as news`);
+    if (id === "times-post") {
+      const subject = records.find(record => record.id === printReview?.outlet);
+      check(subject && entry.contrast, "Missing print comparison or review");
+      return { ...entry, contrast: printContrast(entry.contrast, subject, records, printReview, asOf?.slice(0, 10) ?? assessed) };
+    }
+    check(!entry.contrast, `${label}: unexpected print comparison`);
+    fields(entry, ["finding", "context", "limit"], label);
+    validateLinks(entry.links, label);
+    check(entry.links?.length, `${label}: independent links required`);
+    check(Array.isArray(entry.related) && entry.related.length, `${label}: missing related notes`);
+    const related = entry.related.map(ref => {
       fields(ref, ["id", "label"], label);
       const record = byId.get(ref.id);
       check(record, `${label}: unknown source ID ${ref.id}`);
@@ -883,28 +876,23 @@ function claimReview({ supplement, assessed, asOf, tweet, claims, eveningMatrix,
         check(Number.isInteger(ref.comparison) && record.comparisons[ref.comparison - 1]?.ids.includes(ref.id),
           `${label}: invalid comparison for ${ref.id}`);
       }
-      if (!record.claims.includes(claim)) record.claims.push(claim);
+      if (!record.analysis.includes(entry)) record.analysis.push(entry);
       return { ...ref, outlet: record.id };
     });
-    if (claim.sequence) {
-      check(Array.isArray(claim.sequence), `${label}: expected an ordered sequence`);
-      for (const step of claim.sequence) {
+    if (entry.sequence) {
+      check(Array.isArray(entry.sequence), `${label}: expected an ordered sequence`);
+      for (const step of entry.sequence) {
         fields(step, ["label", "note", "url"], label);
         link(step.url, label);
       }
     }
-    if (claim.response) {
-      const response = reactions.find(entry => entry.id === claim.response);
+    if (entry.response) {
+      const response = reactions.find(r => r.id === entry.response);
       check(response, `${label}: unknown audience response`);
-      response.claim = claim.number;
+      response.analysis = { id, topic };
     }
-    const subjects = claim.outlets ?? [related[0].outlet];
-    check(Array.isArray(subjects) && subjects.length && new Set(subjects).size === subjects.length
-      && subjects.every(id => related.some(ref => ref.outlet === id)), `${label}: invalid subject outlet`);
-    const outlets = subjects.map(id => records.find(record => record.id === id));
-    const contrast = claim.contrast && printContrast(claim.contrast, outlets[0], records, printReview, asOf?.slice(0, 10) ?? assessed);
-    const evenings = claim.number === 3 && eveningMatrix !== undefined ? eveningReview(eveningMatrix, records) : null;
-    return { ...claim, related, evenings, outlets, contrast };
+    const evenings = id === "evening-news" ? eveningReview(eveningMatrix, records) : null;
+    return { ...entry, related, evenings };
   });
 }
 
@@ -994,10 +982,10 @@ export function compile(input) {
       attack: earliest(liang, "attack"),
       death: earliest(liang, "death"),
       reactions: [],
-      claims: [],
+      analysis: [],
     };
   });
   records.sort((a, b) => b.index.count - a.index.count || a.name.localeCompare(b.name, "en"));
   const reactions = audienceFor(input, records, urls);
-  return { records, reactions, claims: claimReview(input, records, reactions) };
+  return { records, reactions, analysis: coverageAnalysis(input, records, reactions) };
 }

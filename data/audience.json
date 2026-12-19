@@ -27,7 +27,6 @@
     "rally-spot-check": {"label": "CNN, MS NOW and NBC · Dec 12 rally", "kind": "cross", "outlets": ["cnn", "ms-now", "nbc"]},
     "new-york-promotion": {"label": "New York Magazine · Removed promotion", "kind": "outlet", "outlets": ["nymag"]},
     "pbs-interview": {"label": "PBS News Hour · Interview with Norman Chen", "kind": "program", "outlets": ["pbs"]},
-    "pbs-ap": {"label": "PBS and AP · Two headlines", "kind": "cross", "outlets": ["pbs", "ap"]},
     "lemon-show": {"label": "The Don Lemon Show · independent, not CNN", "kind": "program", "outlets": []},
     "cnn-one-world": {"label": "One World · CNN International", "kind": "program", "outlets": ["cnn"]},
     "cnn-court": {"label": "CNN · reporting from court", "kind": "outlet", "outlets": ["cnn"]},
@@ -148,10 +147,6 @@
     "x-pbs-interview-excerpt-source": {"label": "PBS · full report and transcript", "url": "https://www.pbs.org/newshour/show/beating-death-of-chinese-immigrant-chef-sparks-protests-for-justice-and-safer-nyc-subways"},
     "x-pbs-interview-excerpt-ref-1": {"label": "PBS segment captions · question at 07:41", "url": "https://ga.pbs-video.pbs.org/captions/newshour/59f9a513-1487-41b6-ad53-8421af0f4ae1/captions/jcWWMU_caption_en.vtt"},
     "x-pbs-wedge-priority-ref-1": {"label": "Parent · commentary excerpt", "url": "https://x.com/TimJGraham/status/2130516218998059041"},
-    "x-ap-pbs-headline-variants-source": {"label": "AP report on PBS", "url": "https://www.pbs.org/newshour/nation/nyc-is-on-pace-for-its-fewest-murders-since-1944-liang-jiecais-killing-has-muted-the-celebration"},
-    "x-ap-pbs-headline-variants-ref-1": {"label": "Parent · original eight claims on X", "url": "https://x.com/antonruizenor/status/2133027525076922575"},
-    "x-ap-pbs-headline-variants-ref-2": {"label": "PBS News · Dec 12 card with earlier wording", "url": "https://bsky.app/profile/pbsnews.org/post/3n4ipmgpz372o"},
-    "x-ap-pbs-headline-variants-ref-3": {"label": "The Journal · AP copy retaining that wording", "url": "https://www.the-journal.com/articles/associated-press/nyc-is-on-pace-for-its-fewest-murders-since-1944-liang-jiecais-killing-has-muted-the-celebration/"},
     "x-npr-listener-justice-biography-ref-2": {"label": "Parent · commentary, not a newsroom post", "url": "https://x.com/peterboghossian/status/2131526928532447489"},
     "x-cnn-msnow-nbc-rally-snapshot-source": {"label": "CNN · 2 p.m. ET hour", "url": "https://transcripts.cnn.com/show/cnr/date/2026-12-12/segment/02"},
     "x-cnn-msnow-nbc-rally-snapshot-ref-1": {"label": "Reporter · earlier source of the anthem clip", "url": "https://x.com/CB_Cotton/status/2131804954952335832"},
@@ -1025,29 +1020,6 @@
       "checks": [
         "x-pbs-wedge-priority-ref-1",
         "x-pbs-interview-excerpt-ref-1"
-      ]
-    },
-    {
-      "id": "x-ap-pbs-headline-variants",
-      "subject": "pbs-ap",
-      "platform": "X",
-      "date": "2026-12-15",
-      "reviewed": "2026-12-19",
-      "topic": "A changed headline",
-      "url": "https://x.com/biotechnooby/status/2133040853254058075",
-      "observation": "A reply to the eight-claim post said AP changed a headline about Liang’s death muting a celebration of falling murder totals after public pressure.",
-      "context": "The PBS link preview at 3:10 p.m. ET on Dec 12, another wire host and AP’s own audio listing all used “muted the celebration.” The PBS page now says “renewed fears over safety.” The article addresses Asian Americans’ safety concerns. The AP listing confirms use of the wording, not who changed the PBS page or whether public pressure caused a change.",
-      "access": "Read the reply and parent; resolved the publisher card’s short link to the exact PBS-hosted AP page and read another syndication. No primary AP explanation for the alleged pressure or rationale was located. This is separate from the Dec 7 PBS interview.",
-      "coverage": "x-ap-pbs-headline-variants-source",
-      "checks": [
-        "x-ap-pbs-headline-variants-ref-1",
-        "x-ap-pbs-headline-variants-ref-2",
-        "x-ap-pbs-headline-variants-ref-3"
-      ],
-      "checkIds": [
-        "pbs-liang-bsky-citywide",
-        "ap-liang-citywide",
-        "ap-liang-audio-citywide"
       ]
     },
     {
