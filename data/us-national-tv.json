@@ -11097,7 +11097,7 @@
       "name": "Newsmax",
       "country": "US",
       "medium": "Television",
-      "audit": "Checked Newsmax TV program pages, the official YouTube channel and public TV archive listings. Direct article requests returned 403; no usable national caption feed was found. Official listings identify subjects and guests but cannot establish the questioning or answers. Compared the December Huang TV listing, Short and Daily compilation excerpt. Verified new funeral channel metadata and two indexed court and guest leads. Full pages or complete broadcasts were not established.",
+      "audit": "Checked the official channel, public TV listings, the Newsmax Daily feed and four dated podcast editions. Direct article requests returned 403 and no usable national caption feed was found. The public descriptions of the march, family interview and funeral are evidence of presentation. Selected automatic transcripts add context, not full broadcasts or separate bookings.",
       "items": [
         {
           "id": "newsmax-national",
@@ -11105,7 +11105,7 @@
           "date": "2026-12-07",
           "title": "National Report: Daniel Penny calls out AOC’s silence on NYC subway killing of Chinese immigrant",
           "url": "https://www.youtube.com/watch?v=ea3uVAjISg8",
-          "format": "TV reporting clip listing",
+          "format": "National Report · official channel description",
           "access": "Official channel title, posting metadata and description only. No transcript or playback.",
           "observation": "The upload title foregrounds Daniel Penny’s criticism. The description also refers to marchers going to City Hall, demands for safety and the president’s offer.",
           "time": "2026-12-07T12:45:00-05:00",
@@ -11125,9 +11125,9 @@
           "date": "2026-12-10",
           "title": "Rob Schmitt Tonight: Liang family lawyer on juvenile law",
           "url": "https://www.youtube.com/watch?v=jqwCexYdr2k",
-          "format": "TV interview listing",
+          "format": "Rob Schmitt Tonight · official channel description",
           "access": "The full television interview is not verified. A Dec 11 Newsmax Daily excerpt now confirms part of the exchange; see the related audio item.",
-          "observation": "The listing identifies a family interview on juvenile law, prior histories and fear of anti-Asian hate. The host’s precise questions and response are not available.",
+          "observation": "The publisher describes an interview about juvenile law, prior histories and fear of anti-Asian hate. The Dec 11 compilation preserves part of the questioning, not the full TV exchange.",
           "time": "2026-12-10T20:45:02-05:00",
           "by": "Rob Schmitt Tonight",
           "words": "The title attributes to counsel a lack of justice “under the current statutes.”",
@@ -11426,6 +11426,108 @@
           "by": "Newsmax",
           "voices": "The mayor appears in a tribute; the listing does not identify enough of the discussion to assess who challenged the boycott claim or its prevalence.",
           "reviewed": "2026-12-19"
+        },
+        {
+          "id": "newsmax-daily-visas",
+          "case": "liang",
+          "date": "2026-12-08",
+          "time": "2026-12-08T14:31:00-05:00",
+          "title": "From Murder in Manhattan to Medicaid Millions in Minnesota",
+          "url": "https://podcasts.apple.com/us/podcast/from-murder-in-manhattan-to-medicaid-millions-in-minnesota/id1673504840?i=1000806408945",
+          "format": "Podcast · TV audio compilation",
+          "material": "audio",
+          "dateBasis": "upload",
+          "review": "automatic",
+          "reviewed": "2026-12-19",
+          "by": "The Newsmax Daily · Rob Schmitt, Greta Van Susteren and Jeanine Pirro",
+          "access": "Official feed and Apple timestamp, converted to Eastern. Selected passages in a third-party automatic transcript, not playback. Times follow that cut and can shift with ads.",
+          "observation": "The opening discusses family visas, the president’s response and Schmitt’s political explanation. The episode title says Manhattan; the attack was in Brooklyn. The title is not a source for the location.",
+          "voices": "Schmitt’s policy attribution is commentary. In a later excerpt from The Record, Pirro discusses the initial term and immediately adds that it may be renewed.",
+          "podcast": {
+            "show": "The NEWSMAX Daily",
+            "basis": "automatic",
+            "passage": "About 00:51–03:58 · visas and Schmitt’s argument. 08:23–10:17 · Van Susteren and Pirro on juvenile law.",
+            "check": "The reference to 18 months at about 09:34 is followed around 09:38 by possible annual extensions. The excerpt is not a second appearance or evidence of an unqualified final ceiling.",
+            "url": "https://fight.fudgie.org/search/show/nd/episode/20261208_from-murder-in-manhattan-to-me_6bb44b51"
+          },
+          "links": [
+            {
+              "label": "The Newsmax Daily · publisher feed",
+              "url": "https://feeds.megaphone.fm/NMAX7952712385"
+            },
+            {
+              "label": "The Record · related Dec 7 upload",
+              "url": "https://www.youtube.com/watch?v=0gJD4fQzrdQ"
+            }
+          ]
+        },
+        {
+          "id": "newsmax-daily-foley",
+          "case": "liang",
+          "date": "2026-12-14",
+          "time": "2026-12-14T11:01:00-05:00",
+          "title": "G20 Summit in South Florida",
+          "url": "https://podcasts.apple.com/us/podcast/g20-summit-in-south-florida/id1673504840?i=1000807459007",
+          "format": "Podcast · TV audio compilation",
+          "material": "audio",
+          "dateBasis": "upload",
+          "review": "automatic",
+          "reviewed": "2026-12-19",
+          "by": "The Newsmax Daily · Saturday Agenda and Wake Up America Weekend",
+          "access": "Publisher feed and Apple release time, converted to Eastern. Read selected third-party automatic transcript passages, not the full recording. The clock is specific to that copy.",
+          "observation": "A Foley Square report includes chants to change the law and two community interviews on safe travel and accountability. A separate segment revisits a legislator’s case for changing penalties.",
+          "voices": "Two people at the rally describe what justice and safety mean to them. In the following excerpt Rep. Nicole Malliotakis calls for parental accountability. Her contrast between 18 months and life is a policy argument, not a prediction of the court outcome.",
+          "podcast": {
+            "show": "The NEWSMAX Daily",
+            "basis": "automatic",
+            "passage": "About 11:05–14:43 · Foley Square, including interviews at 12:47–13:55. 14:52–19:49 · Malliotakis.",
+            "check": "The guest’s comparison leaves out possible extensions. The related weekend upload and this excerpt are the same booking. The march interviews are distinct from her comments.",
+            "url": "https://fight.fudgie.org/search/show/nd/episode/20261214_g20-summit-in-south-florida_fc7ba685"
+          },
+          "links": [
+            {
+              "label": "The Newsmax Daily · publisher feed",
+              "url": "https://feeds.megaphone.fm/NMAX7952712385"
+            },
+            {
+              "label": "Wake Up America Weekend · Dec 13 upload",
+              "url": "https://www.youtube.com/watch?v=fzEFtdupEJ0"
+            }
+          ]
+        },
+        {
+          "id": "newsmax-daily-venue",
+          "case": "liang",
+          "date": "2026-12-15",
+          "time": "2026-12-15T10:15:00-05:00",
+          "title": "The Scales of Justice and the G20",
+          "url": "https://podcasts.apple.com/us/podcast/the-scales-of-justice-and-the-g20/id1673504840?i=1000807665712",
+          "format": "Podcast · TV audio compilation",
+          "material": "audio",
+          "dateBasis": "upload",
+          "review": "automatic",
+          "reviewed": "2026-12-19",
+          "by": "The Newsmax Daily · legal panel and former mayor interview",
+          "access": "Publisher feed and Apple timestamp, converted to Eastern. Selected third-party automatic transcript passages only. No full audio or broadcast review.",
+          "observation": "The legal panel discusses the decision to retain one case in criminal court and the possibility of extending placement in another. The subsequent discussion concerns the city’s response and the former mayor’s political interpretation.",
+          "voices": "Andrew Napolitano is an analyst, not the judge in these proceedings. Rudy Giuliani’s theory of responsibility is a former official’s view, not evidence of causation.",
+          "podcast": {
+            "show": "The NEWSMAX Daily",
+            "basis": "automatic",
+            "passage": "About 05:46–08:57 · legal panel, including extensions near 07:12. 09:14–15:06 · Giuliani.",
+            "check": "The earlier panel distinguishes an initial period from later judicial action. The later political segment is not an interview with the officials now responsible for the case. These are approximate times in the secondary cut.",
+            "url": "https://fight.fudgie.org/search/show/nd/episode/20261215_the-scales-of-justice-and-the-_53abb645"
+          },
+          "links": [
+            {
+              "label": "The Newsmax Daily · publisher feed",
+              "url": "https://feeds.megaphone.fm/NMAX7952712385"
+            },
+            {
+              "label": "Family Court Act · extension by petition and hearing",
+              "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -11456,10 +11558,13 @@
         {
           "show": "The NEWSMAX Daily",
           "passage": "The Newsmax Daily: 17 listings, Nov 25–Dec 18 · The Rob Carson Show: 47 listings, Nov 25–Dec 18 · Greg Kelly Reports: 16 listings, Nov 25–Dec 18 · The Gerry Callahan Show: 17 listings, Nov 25–Dec 18",
-          "check": "The Dec 11 compilation includes part of the Schmitt interview with Huang. Earlier Dec 4 notes for Gerry Callahan mention an attempted-murder case, not the subsequent death. They are not a verified TV report.",
-          "limit": "Counts refer to feed titles and descriptions screened in the stated period, not complete listens, case mentions or all available editions. Other listings below are leads only.",
+          "check": "The Daily covers family visas and Pirro on Dec 8, excerpts Schmitt’s interview with Huang on Dec 11, includes Foley Square interviews and Malliotakis on Dec 14, then returns to the court decision and Giuliani on Dec 15. Earlier Dec 4 Gerry Callahan notes mention attempted murder, not the subsequent death.",
+          "limit": "Counts are feed listings screened, not listens or case matches. We checked selected automatic transcript passages. Repeated TV appearances and podcast excerpts are not new interviews, full original reports or proof of what every broadcast contained.",
           "ids": [
-            "newsmax-daily-huang"
+            "newsmax-daily-visas",
+            "newsmax-daily-huang",
+            "newsmax-daily-foley",
+            "newsmax-daily-venue"
           ],
           "links": [
             {

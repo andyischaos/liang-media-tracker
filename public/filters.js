@@ -2,6 +2,7 @@ const form = document.getElementById("filters");
 const results = document.getElementById("results");
 const total = document.getElementById("total");
 const rated = document.getElementById("rated");
+const scoped = document.getElementById("scoped");
 const clear = document.querySelector("button[form=filters]");
 const refine = form.querySelector(".refine");
 const empty = document.getElementById("no-results");
@@ -95,6 +96,7 @@ function update() {
   const size = rows.length.toLocaleString("en-US");
   total.textContent = `${matches === rows.length ? size : `${matches.toLocaleString("en-US")} of ${size}`} ${total.dataset.unit}${rows.length === 1 ? "" : "s"}`;
   if (rated) rated.textContent = rows.filter(row => !row.hidden && row.dataset.score !== "").length;
+  if (scoped) scoped.textContent = rows.filter(row => !row.hidden && ["presentation", "visibility"].includes(row.dataset.assessment)).length;
   if (finder) finder.href = values.q ? `sources/?${new URLSearchParams({ q: values.q })}` : "sources/";
   clear.hidden = !Object.values(values).some(Boolean);
   if (refine) {

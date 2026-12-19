@@ -874,14 +874,19 @@
           "url": "https://www.channelnewsasia.com/watch/hundreds-attend-chinese-chef-jacky-liangs-funeral-in-brooklyn-6726861",
           "format": "CNA Singapore · New York correspondent video, 2:13",
           "review": "partial",
-          "access": "Page and synopsis only. Published Dec 19 at 13:45:19 Singapore time, upload 13:52:22, or 00:45:19 and 00:52:22 ET, respectively. Stored page time in Pacific. No full audio, transcript or video sequence verified.",
-          "observation": "The synopsis identifies Mitch McCann reporting from New York. It foregrounds Liang’s family, work and new life. This is a genuine broadcaster listing distinct from the AP article, but the synopsis cannot establish guest or clip choices.",
+          "access": "Only the page and synopsis count here. Published Dec 19 at 13:45:19 Singapore time, player upload 13:52:22 (00:45:19 and 00:52:22 ET). The page clock is stored in Pacific time. The separate YouTube upload at 00:55:41 ET was 2 minutes 41 seconds after the main cutoff. It is later context only, not another report.",
+          "observation": "Mitch McCann’s New York report is identified in the published synopsis. It describes the fatal beating and remembers Liang’s family, work and new life. The AP funeral article on the same site is not his script.",
+          "voices": "Later context only: the matching YouTube edition’s automatic transcript and sampled labels identify public tributes from the mayor and governor and, at about 1:31–1:54, family lawyer Elizabeth Mo remembering Liang as a father and son. These were not interviews. We do not backdate this material to the earlier listing.",
           "reviewed": "2026-12-19",
           "time": "2026-12-18T21:45:19-08:00",
           "by": "Mitch McCann",
           "dateBasis": "listing",
           "material": "tv",
           "links": [
+            {
+              "label": "Later context only · CNA upload, Dec 19 at 00:55:41 ET",
+              "url": "https://www.youtube.com/watch?v=F8DqP94GrY4"
+            },
             {
               "label": "Related AP report on CNA",
               "url": "https://www.channelnewsasia.com/world/liang-jiecai-funeral-family-new-york-killing-6726031"
@@ -1465,10 +1470,12 @@
           "id": "peoples-daily-online-liang-march",
           "case": "liang",
           "date": "2026-12-06",
+          "time": "2026-12-06T15:32+08:00",
+          "reviewed": "2026-12-19",
           "title": "纽约华人厨师遇袭身亡 数千民众游行呼吁保障公共安全",
           "url": "https://world.people.com.cn/n1/2026/1206/c1002-40846542.html",
           "format": "Original Chinese photo report with interviews",
-          "access": "Full article and captions, New York dateline Dec 5, online Dec 6. Not the print edition.",
+          "access": "Full article and captions. The New York dateline and march are Dec 5. The publisher’s online clock is Dec 6 at 15:32 Beijing time, not an earlier publication or a print edition.",
           "by": "邓圩、朱子于",
           "observation": "Starts with the bridge march and the wish to get home safely, then turns to how age affects jurisdiction. Reports a question about punishment that the cousin declined to answer.",
           "words": "“涉嫌” marks suspected involvement. The subheading on juvenile justice presents a question rather than forecasting punishment.",
@@ -1627,7 +1634,7 @@
       "name": "South China Morning Post",
       "country": "Hong Kong, China",
       "medium": "Newspaper",
-      "audit": "Only public openings, captions and video descriptions were available. A subscription may be required. None of these items are rated. Dates use the articles’ Published lines (UTC+08:00), not the topic index’s update times. The search did not verify a Milwaukee match. New public openings, photo captions and listings through the funeral were accessible; the entire live file requires registration. The inaccessible portion does not establish what a guest said and cannot qualify as reporting evidence.",
+      "audit": "We matched the public bylines, titles and openings of two SCMP reports with complete editions credited to the paper in The Star, Malaysia. We counted each report once. Dates follow SCMP’s Hong Kong publication clock, not a later reprint or topic index. Other accessible material includes openings, captions and video descriptions. The full live file requires registration. No Milwaukee match was verified.",
       "items": [
         {
           "id": "scmp-liang-online",
@@ -1932,16 +1939,28 @@
           "time": "2026-12-11T08:36+08:00",
           "title": "Jacky Liang’s murder case has global resonance as Asian-Americans’ grief and anger grow",
           "url": "https://www.scmp.com/news/china/diplomacy/article/3377660/jacky-liangs-murder-case-has-global-resonance-asian-americans-grief-and-anger-grow",
-          "format": "China / Diplomacy · dispatch preview",
-          "access": "Opening paragraphs only.",
+          "format": "China / Diplomacy · New York dispatch",
+          "access": "SCMP byline, opening and caption at 08:36 HKT on Dec 11. Complete credited text in The Star, Malaysia, Dec 12 at 21:00 MYT. The full Hong Kong layout was not available.",
           "by": "Mark Magnier in New York",
-          "observation": "A student bringing flowers to a platform memorial connects Liang's work to her own experience of long restaurant shifts. This is a reported encounter, not a studio invitation.",
-          "review": "partial",
+          "observation": "A student with restaurant experience opens and closes the story. The report describes Liang’s hope of opening a restaurant and supporting his family. It mentions possible release after 18 months, not a mandatory final limit, and distinguishes the third person’s alleged role.",
+          "voices": "Yang Ziyan worries about her parents’ reaction to her commute. Russell Jeung discusses cumulative anti-Asian trauma before cautioning against assuming motive. His alternative explanations are possibilities, not findings about these defendants. Christopher Herrmann discusses risk in confined spaces.",
+          "review": "full",
+          "reviewed": "2026-12-19",
           "reports": {
             "attack": "2026-12-11",
             "death": "2026-12-11"
           },
-          "dateBasis": "preview"
+          "dateBasis": "original",
+          "links": [
+            {
+              "label": "Dec 12 · full credited SCMP text in The Star",
+              "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/12/jacky-liangs-murder-case-has-global-resonance-as-asian-americans-grief-and-anger-grow"
+            },
+            {
+              "label": "Governor’s Dec 8 announcement · training and deployment",
+              "url": "https://www.governor.ny.gov/news/video-audio-photos-rush-transcript-governor-hochul-makes-subway-safety-announcement"
+            }
+          ]
         },
         {
           "id": "scmp-liang-vigil-video",
@@ -2102,17 +2121,25 @@
           "time": "2026-12-15T02:00+08:00",
           "title": "Teen pleads not guilty to murder in New York subway beating of Chinese chef Jacky Liang",
           "url": "https://www.scmp.com/news/china/diplomacy/article/3378060/teen-pleads-not-guilty-murder-new-york-subway-beating-chinese-chef-jacky-liang",
-          "format": "China / Diplomacy · court preview",
-          "access": "First paragraphs of the report on the Dec 14 US hearing. Published Dec 15 in Hong Kong, updated 2:23 am.",
+          "format": "China / Diplomacy · court report",
+          "access": "Dec 14 US hearing. SCMP opening, caption and byline, published Dec 15 at 02:00 HKT and updated at 02:23. Full credited edition in The Star, Malaysia, Dec 16 at 21:02 MYT.",
           "by": "Han Li in Washington",
-          "observation": "Leads with the not-guilty plea and distinguishes the two Family Court cases. The deck relates the hearing to a wider youth-law debate.",
+          "observation": "The report separates the plea from the prosecution’s account, distinguishes the two murder allegations from the lesser case and notes uncertainty about what prompted shouting outside court. It describes calls for safer transit and reform of juvenile law.",
+          "voices": "United Chinese Americans president Haipei Shue describes new involvement in public advocacy. The DA discusses the evidence. The mayor addresses harassment and safety. Neither official’s remarks establish that the reporter challenged them.",
           "visuals": "AFP caption identifies a rally outside Family Court in Brooklyn.",
-          "review": "partial",
+          "review": "full",
+          "reviewed": "2026-12-19",
           "reports": {
             "attack": "2026-12-15",
             "death": "2026-12-15"
           },
-          "dateBasis": "preview"
+          "dateBasis": "original",
+          "links": [
+            {
+              "label": "Dec 16 · full credited SCMP text in The Star",
+              "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/16/teen-pleads-not-guilty-to-murder-in-new-york-subway-beating-of-chinese-chef-jacky-liang"
+            }
+          ]
         },
         {
           "id": "scmp-floyd-asia",
@@ -2324,7 +2351,14 @@
           "format": "World · service recording listing, 242:41",
           "review": "partial",
           "access": "Publisher metadata and synopsis only. Updated at 01:50 HKT Dec 19. The duration of the recording is not a measure of original reporting airtime.",
-          "observation": "The synopsis describes mourners and the planned burial. It uses collective language for the earlier train and platform incident. The listing does not support claims about the actual speeches, edit or full video.",
+          "observation": "The synopsis describes mourners and the planned burial. It groups three teenagers across the train and platform incident. It does not establish the content of the speeches, edit or full recording.",
+          "words": "“Three teenagers allegedly attacked him on a Brooklyn subway train and platform” can suggest all three took part throughout. It does not explicitly distinguish the two alleged pursuers, as the separate court coverage does.",
+          "links": [
+            { "label": "SCMP · separate court account in The Star", "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/16/teen-pleads-not-guilty-to-murder-in-new-york-subway-beating-of-chinese-chef-jacky-liang" },
+            { "label": "SCMP · Dec 18 release description distinguishes the allegations", "url": "https://www.scmp.com/video/world/3378605/jacky-liang-killing-us-judge-releases-15-year-old-girl-arrested-new-york-subway-attack" },
+            { "label": "Brooklyn DA · Dec 14 allegations, not a verdict", "url": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/" },
+            { "label": "Times World · comparable wording in the opening", "url": "https://cn.nytimes.com/china/20261209/china-subway-train-attacks/dual/" }
+          ],
           "reviewed": "2026-12-19",
           "time": "2026-12-18T22:24:00+08:00",
           "by": "Joe Kainz; AP and family via AP credited for footage",
@@ -3269,7 +3303,7 @@
       "name": "CityNews Toronto",
       "country": "Canada",
       "medium": "Television",
-      "audit": "Checked a Toronto item with on-location interviews, the 2020 demonstrations at the same square, and a Milwaukee AP page. Photographs and video descriptions distinguished from the quoted interviews. No inference about changes between initial and revised text.",
+      "audit": "The Toronto field report links to a Dec 5 AP dispatch. We distinguish that pickup and the separate Dec 18 morning CNN package from the station’s own rally interviews and afternoon funeral report. We checked complete publisher captions and selected on-screen credits for both Dec 18 clips, not continuous footage. The earlier tracker entry incorrectly credited the CNN clip to Laura Aguirre; she reported the later package.",
       "items": [
         {
           "id": "citynews-toronto-liang-square",
@@ -3363,15 +3397,54 @@
           "date": "2026-12-18",
           "title": "Funeral held for Jacky Liang in New York, as calls for justice continue",
           "url": "https://toronto.citynews.ca/video/2026/12/18/funeral-held-for-jacky-liang-in-new-york-as-calls-for-justice-continue/",
-          "format": "CityNews Toronto · video page",
-          "review": "partial",
-          "access": "Publisher page metadata and synopsis. Published 11:02 a.m., modified 11:19 a.m. ET. No playable transcript obtained; no speaker-order claim.",
-          "observation": "The social preview describes continuing calls for justice. The visible synopsis credits Laura Aguirre and emphasizes family, friends and supporters paying tribute. They do not establish what the complete edit included.",
+          "format": "CNN report carried by CityNews · 1:25",
+          "review": "syndicated",
+          "access": "CityNews player 6409891807112, updated 11:19:13 a.m. ET. Checked the complete English subtitle track and sampled on-screen credits, not every frame.",
+          "observation": "Lorinc reports on workers’ fears and Hochul’s response. At 1:07–1:18 the report distinguishes two charged in the death from the third defendant’s release. This is not the later CityNews tribute.",
+          "voices": "A closing speaker objects to being seen as an easy target. Lorinc signs off at 1:22.",
+          "visuals": "The lower third at 0:09 identifies John Lorinc and CNN. This is a pickup on the Toronto site, not reporting by Laura Aguirre.",
+          "sampled": true,
           "reviewed": "2026-12-19",
           "time": "2026-12-18T11:02:02-05:00",
-          "by": "Laura Aguirre",
-          "dateBasis": "listing",
+          "by": "John Lorinc, CNN · carried by CityNews Toronto",
+          "dateBasis": "pickup",
           "material": "tv"
+        },
+        {
+          "id": "citynews-toronto-liang-death-ap",
+          "case": "liang",
+          "date": "2026-12-05",
+          "time": "2026-12-05T01:43:01-05:00",
+          "title": "A Chinese immigrant chef dies after an NYC subway attack, 12-year-old among charged",
+          "url": "https://toronto.citynews.ca/2026/12/05/a-chinese-immigrant-chef-dies-after-an-nyc-subway-attack-12-year-old-among-charged/",
+          "format": "AP article on CityNews Toronto",
+          "by": "The Associated Press",
+          "access": "AP dispatch as updated Dec 5 at 10:46 a.m. ET. The Toronto rally report links to it. The posted time does not date every line in the update.",
+          "observation": "The report identifies Liang, his journey home, the assault, his death and the DA’s planned response. It includes his cousin on family and work. This establishes distribution, not Toronto staff reporting or a broadcast.",
+          "dateBasis": "pickup",
+          "review": "syndicated",
+          "reviewed": "2026-12-19",
+          "reports": { "attack": "2026-12-05", "death": "2026-12-05" }
+        },
+        {
+          "id": "citynews-toronto-liang-funeral-pm",
+          "case": "liang",
+          "date": "2026-12-18",
+          "time": "2026-12-18T16:32:29-05:00",
+          "dateBasis": "original",
+          "title": "Funeral held for man killed on New York subway platform",
+          "url": "https://toronto.citynews.ca/video/2026/12/18/funeral-held-for-man-killed-on-new-york-subway-platform/",
+          "format": "CityNews report · 1:36",
+          "material": "tv",
+          "by": "Laura Aguirre, CityNews",
+          "review": "full",
+          "reviewed": "2026-12-19",
+          "access": "CityNews player 6409904971112, publisher timestamp 4:32:29 p.m. ET, displayed update 4:38 p.m. Complete English publisher subtitles and selected on-screen credits, not continuous visual review. The sign-off at 1:32 matches the synopsis.",
+          "observation": "At 0:10–0:25 the report contrasts the son’s journey to the funeral with Liang’s planned family visit. From 0:51 it discusses Asian American safety and the proposed benefit of fare gates without claiming they would have prevented the assault.",
+          "voices": "Excerpts of the governor, the mayor and the family lawyer at the service, not studio interviews. The lawyer contrasts unseen kitchen work with public recognition.",
+          "sampled": true,
+          "visuals": "At about 1:19 the on-screen label identifies the speaker as a lawyer representing the family.",
+          "reports": { "attack": "2026-12-18", "death": "2026-12-18" }
         }
       ],
       "comparisons": [
@@ -3390,6 +3463,12 @@
           ],
           "analysis": "The local article marks motive as unresolved despite a participant's hate-crime label. The imported Milwaukee headline attributes a targeted-attack assessment to police.",
           "limit": "This compares published attribution only, not CityNews reporting speed. The Milwaukee article is AP copy and only its opening was examined."
+        },
+        {
+          "kind": "within",
+          "ids": ["citynews-toronto-liang-funeral-video", "citynews-toronto-liang-funeral-pm"],
+          "analysis": "The morning CNN package emphasizes workers’ fears and separates the allegations. Laura Aguirre’s later CityNews report emphasizes the interrupted family reunion and closes with family counsel on Liang’s work.",
+          "limit": "Two different packages on the Toronto site, not two Toronto originals. The times document publication, not broadcast order."
         }
       ],
       "scope": "International",
@@ -3400,7 +3479,7 @@
       "name": "CTV News",
       "country": "Canada",
       "medium": "Television",
-      "audit": "Read regional video pages and publisher metadata. Used visible page datelines, which can differ from later asset upload dates. No playback or speaker-level coding. A Floyd memorial replay returned no usable date and was excluded; the dated 2020 politics page is included only for its visible framing.",
+      "audit": "We checked five regional video pages, the Montreal upload on CTV News and the Toronto report on CP24. Public descriptions, sampled frames and automatic captions serve different purposes. The page dates can precede the corresponding uploads. We do not treat automatic captions as certified speech or as another report.",
       "items": [
         {
           "id": "ctv-liang-sudbury",
@@ -3426,10 +3505,19 @@
           "time": "2026-12-12T17:42-05:00",
           "title": "Montrealers join global day to commemorate Jacky Laing and highlight anti-Asian hate",
           "url": "https://www.ctvnews.ca/montreal/video/2026/12/12/montrealers-join-global-day-to-commemorate-jacky-laing-and-highlight-anti-asian-hate/",
-          "format": "CTV Montreal · video listing, 1:55",
-          "access": "Title, description and visible Dec 12 dateline. Asset metadata is Dec 13. No playback.",
-          "observation": "The page mentions hundreds gathering and connects the event to anti-Asian hate. “Laing” is the spelling on the publisher's page, not an alternate attribution.",
-          "review": "partial",
+          "format": "CTV Montreal · regional news package",
+          "access": "Page dated Dec 12 at 5:42 p.m. ET; CTV News upload Dec 13 at 9:19:29 a.m. ET. Automatic English cues from about 0:03 through sign-off and selected frames, not a publisher transcript or a complete visual review.",
+          "observation": "The title links the gathering to anti-Asian hate. The approximate 0:14–0:55 passage connects Liang’s family plans and a local family’s restaurant work. The later section turns to a second memorial and calls for education and visible patrols.",
+          "words": "The CTV page and upload title use “Laing” while the YouTube description says “Liang.” This is one reused heading, not evidence of a spoken error.",
+          "voices": "Around 0:55 the automatic transcript attributes concerns about rising anti-Asian hate to organizers. At roughly 1:09–1:48 speakers discuss police visibility in the metro and Chinatown. We did not use automatic labels to identify people.",
+          "sampled": true,
+          "visuals": "The sampled interview frames show CTV microphones. They do not establish a full broadcast lineup.",
+          "review": "automatic",
+          "reviewed": "2026-12-19",
+          "material": "tv",
+          "links": [
+            { "label": "CTV News · same Montreal package on YouTube", "url": "https://www.youtube.com/watch?v=iIDJ-M1KDAk" }
+          ],
           "dateBasis": "listing"
         },
         {
@@ -3439,11 +3527,22 @@
           "time": "2026-12-12T18:15-05:00",
           "title": "Toronto holds vigil in solidary with killed Brooklyn chef Jacky Liang",
           "url": "https://www.ctvnews.ca/toronto/video/2026/12/12/toronto-holds-vigil-in-solidary-with-killed-brooklyn-chef-jacky-liang/",
-          "format": "CTV Toronto · video listing, 2:31",
-          "access": "Description, visible time and duration metadata only. “Solidary” is the published wording.",
+          "format": "CTV Toronto · regional news package",
+          "access": "CTV and CP24 pages Dec 12 at 6:15 p.m. ET, CP24 upload 7:04:16 p.m. ET. Complete automatic transcript and selected frames. The wording is not publisher-certified.",
           "by": "Sean Leathong",
-          "observation": "CTV describes a downtown report about marchers calling for accountability. No guest comments or editing inferred.",
-          "review": "partial",
+          "observation": "The public synopsis describes marchers calling for accountability. The approximate 0:23–0:42 cues emphasize justice and the 1:36 passage broadens the issue to transit safety. Local speakers connect the commute to parents and work.",
+          "words": "Two speech-recognition passes on the same recording suggest inconsistencies in the dates and alleged roles around 0:07 and 0:42–0:52. These are not independent sources. No spoken error is attributed or counted on that basis.",
+          "sampled": true,
+          "visuals": "The 0:02 frame shows CTV Toronto branding and anchors Andria Case and Rahim Ladhani. Reporter Sean Leathong appears at 0:23.",
+          "review": "automatic",
+          "reviewed": "2026-12-19",
+          "material": "tv",
+          "links": [
+            { "label": "CP24 · credited CTV Toronto package", "url": "https://www.cp24.com/video/2026/12/12/toronto-holds-vigil-in-solidary-with-killed-brooklyn-chef-jacky-liang/" },
+            { "label": "CP24 · same report and automatic cues", "url": "https://www.youtube.com/watch?v=Fik26kQXpZM" },
+            { "label": "DA · dates of the assault and death", "url": "https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/" },
+            { "label": "DA · Dec 14 allegations and two pursuers", "url": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/" }
+          ],
           "reports": {
             "attack": "2026-12-12",
             "death": "2026-12-12"
@@ -4617,9 +4716,61 @@
       "name": "Sky News",
       "country": "United Kingdom",
       "medium": "Television",
-      "audit": "Sky denied access to the linked court and family reports, protest video and Milwaukee pages. This is not a confirmed paywall. Search results showed updates, not verified publication dates. No item was rated or treated as evidence of silence. Publisher returned HTTP 403. An indexed video title is not sufficient to verify the upload time or footage.",
-      "items": [],
-      "comparisons": [],
+      "audit": "Sky’s own pages returned HTTP 403. We read two complete versions credited to Sky News on Yahoo UK. The family update links directly to Sky’s earlier indictment report. The timestamps are the host’s updates converted to New York time, not first publication or airtime. No finding about Sky’s broadcast lineup or footage follows.",
+      "items": [
+        {
+          "id": "sky-news-liang-indictment",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T17:03-05:00",
+          "title": "Boy, 17, indicted over killing of Chinese chef after thousands-strong protest and Donald Trump's offer to NYC",
+          "url": "https://uk.news.yahoo.com/boy-17-indicted-over-killing-220300179.html",
+          "format": "Sky News · court and march report",
+          "by": "Sky News, distributed by Yahoo UK",
+          "access": "Complete credited text, updated Dec 7 at 22:03 UTC. The Sky page was restricted. No playback or claim that the earlier edition was identical.",
+          "observation": "The opening identifies Liang and the violent attack. The text partly credits AP for its account of earlier conduct on the train, Liang’s flight and two alleged pursuers. It distinguishes an indictment from a verdict and reports the family’s visa request.",
+          "voices": "The report describes crowds demanding justice, photographs of other Asian victims outside the courthouse, and remarks from the DA, the mayor and the president. It does not quote a family interview.",
+          "words": "The account calls 18 months a maximum without describing possible extensions. It also gives 11:20 p.m. for the incident, unlike the DA’s later account of about 9:20 p.m.",
+          "dateBasis": "update",
+          "review": "full",
+          "reviewed": "2026-12-19",
+          "reports": { "attack": "2026-12-07", "death": "2026-12-07" },
+          "links": [
+            { "label": "Sky News · restricted original", "url": "https://news.sky.com/story/boy-17-indicted-over-killing-of-chinese-chef-after-thousands-strong-protest-and-donald-trumps-offer-to-nyc-13621360" },
+            { "label": "Dec 14 · DA chronology and allegations", "url": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/" },
+            { "label": "New York · extension of placement", "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3" }
+          ]
+        },
+        {
+          "id": "sky-news-liang-family",
+          "case": "liang",
+          "date": "2026-12-12",
+          "time": "2026-12-12T20:00-05:00",
+          "title": "Family of Chinese chef killed in subway attack arrive in US, Trump confirms",
+          "url": "https://uk.news.yahoo.com/family-chinese-chef-killed-subway-010000344.html",
+          "format": "Sky News · family travel and national gatherings",
+          "by": "Sky News, distributed by Yahoo UK",
+          "access": "Full credited text, updated Dec 13 at 01:00 UTC, Dec 12 at 8 p.m. ET. The original Sky page was restricted. Host clock only, not a first edition.",
+          "observation": "The follow-up describes Liang’s journey from work, two boys pursuing him after he left the train and the separate misdemeanor case. It attributes the family’s arrival to a presidential announcement. The number of events comes from organizers’ plans, not measured attendance.",
+          "voices": "Trump’s statements and penalty demands dominate. The report also describes calls for subway safety, more than 100 planned events according to United Chinese Americans, and mourners with candles and white flowers chanting at the station.",
+          "dateBasis": "update",
+          "review": "full",
+          "reviewed": "2026-12-19",
+          "reports": { "attack": "2026-12-12", "death": "2026-12-12" },
+          "links": [
+            { "label": "Sky News · restricted original", "url": "https://news.sky.com/story/family-of-chinese-chef-killed-in-subway-attack-arrive-in-us-trump-confirms-13623244" },
+            { "label": "Earlier Sky report linked by the family story", "url": "https://news.sky.com/story/boy-17-indicted-over-killing-of-chinese-chef-after-thousands-strong-protest-and-donald-trumps-offer-to-nyc-13621360" }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "kind": "within",
+          "ids": ["sky-news-liang-indictment", "sky-news-liang-family"],
+          "analysis": "The first account leads with an indictment and reports marchers’ demands. The later headline leads with family travel and credits Trump. Both describe a pursuit by two. The second makes the difference between initial involvement and the platform allegation explicit.",
+          "limit": "The two credited articles address different developments. The later story does not repeat the absolute placement limit, but it does not correct it. Neither host update shows how Sky covered the case on air."
+        }
+      ],
       "scope": "International",
       "desk": "Television and web",
       "links": [
@@ -4646,7 +4797,7 @@
       "name": "ABS-CBN News",
       "country": "Philippines",
       "medium": "Television",
-      "audit": "ABS-CBN News in the Philippines is separate from ABC News in the United States. The index listed two Liang pages and a Milwaukee item, but the publisher restricted all three. Titles and dates come from listings. We could not review the reports, confirm air dates or rate them. Dec 19 Philippine listing located, direct access HTTP 403. No verified original timestamp, byline, clip or article content; not treated as a verified report.",
+      "audit": "ABS-CBN News in the Philippines is separate from ABC News in the US. We checked three official uploads, including an ANC bulletin, plus restricted web listings. The public descriptions and on-screen text establish what was presented, not the origin of every interview, complete broadcast transcripts or priority in a newscast. Upload times are in New York time, not airtime.",
       "items": [
         {
           "id": "abs-cbn-liang-charges",
@@ -4681,6 +4832,66 @@
           "dateBasis": "indexed"
         },
         {
+          "id": "abs-cbn-liang-riders",
+          "case": "liang",
+          "date": "2026-12-07",
+          "time": "2026-12-07T21:15:05-05:00",
+          "dateBasis": "upload",
+          "title": "NYC subway riders call for safety after fatal Brooklyn station attack | ABS-CBN News",
+          "url": "https://www.youtube.com/watch?v=YxOo7KQzSEg",
+          "by": "ABS-CBN News · production credited to Aleksandra Michalska",
+          "format": "Official channel report · 5:13",
+          "review": "partial",
+          "reviewed": "2026-12-19",
+          "access": "Full official description and channel metadata, posted Dec 8 in Manila. No complete transcript or assessment of the edit.",
+          "observation": "The description names Liang, the station and the fatal assault. A hospitality worker describes fear for his mother and coworkers after dark; a student wants more police nearby.",
+          "voices": "Commuters, not identified as relatives or spokespeople for the community. The separate 91-second Reuters edit is not this 313-second version. We cannot establish who conducted the interviews.",
+          "reports": { "attack": "2026-12-07", "death": "2026-12-07" },
+          "links": [
+            { "label": "Reuters · separate 1:31 edit", "url": "https://www.youtube.com/watch?v=9-x9_7pcgzw" }
+          ]
+        },
+        {
+          "id": "abs-cbn-liang-anc-indictment",
+          "case": "liang",
+          "date": "2026-12-08",
+          "time": "2026-12-08T20:30:17-05:00",
+          "dateBasis": "upload",
+          "title": "Teen indicted on murder charges in Chinese chef's death",
+          "url": "https://www.youtube.com/watch?v=slbn1LwNjbo",
+          "by": "ABS-CBN News · ANC, The World Tonight",
+          "format": "Television bulletin · 1:02 upload",
+          "review": "automatic",
+          "reviewed": "2026-12-19",
+          "access": "The publisher identifies the Dec 8 edition. Upload Dec 9 in Manila. Sampled graphics and automatic speech checks from the opening through about 0:50, with overlap. No certified transcript.",
+          "observation": "The on-screen headline describes an indictment over the beating death, not a conviction. The automatic text suggests the presenter distinguished the two court paths, left a hate-crime charge open and reported accountability demands.",
+          "words": "Near 0:20–0:25 the automatic text suggests a claim about an 18-month maximum. The number is not in the graphic. Without verified wording we do not count a legal error.",
+          "sampled": true,
+          "visuals": "The studio opening identifies ANC. At 0:15, 0:26 and 0:37, the graphic links the indictment to the chef’s beating death. At 0:48 and 0:57, the screen promotes other programming.",
+          "reports": { "attack": "2026-12-08", "death": "2026-12-08" },
+          "links": [
+            { "label": "Family Court Act · initial placement", "url": "https://www.nysenate.gov/legislation/laws/FCT/353.3" },
+            { "label": "Family Court Act · extension", "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3" }
+          ]
+        },
+        {
+          "id": "abs-cbn-liang-vigil",
+          "case": "liang",
+          "date": "2026-12-11",
+          "time": "2026-12-11T02:04:59-05:00",
+          "dateBasis": "upload",
+          "title": "New Yorkers hold vigil for slain Chinese immigrant chef | ABS-CBN News",
+          "url": "https://www.youtube.com/watch?v=nKtqq5-a5UU",
+          "by": "ABS-CBN News · production and editing by Eva Weininger, writing by Eva Weininger and Daphne Psaledakis",
+          "format": "Official channel report · 3:14",
+          "review": "partial",
+          "reviewed": "2026-12-19",
+          "access": "Public channel description and publication details checked. Vigil Dec 10, upload Dec 11 in New York and Manila. No full playback or independent attribution of the field interviews.",
+          "observation": "The description gives the Nov 25 and Dec 4 dates, quotes a Chinese American community member on grief and anger and a visitor asking the mayor to make the subway safer. No answer to that request is shown in the copy.",
+          "words": "It describes three attacking Liang on the subway, not three carrying out the fatal platform beating.",
+          "reports": { "attack": "2026-12-11", "death": "2026-12-11" }
+        },
+        {
           "id": "abs-cbn-milwaukee-listing",
           "case": "milwaukee",
           "date": "2026-12-12",
@@ -4694,7 +4905,7 @@
       ],
       "comparisons": [],
       "scope": "International",
-      "desk": "Broadcast network · web listings only",
+      "desk": "Broadcast network · channel uploads and web listings",
       "links": [
         {
           "label": "ABS-CBN News · Mourners say goodbye to Chinese chef killed in NY subway station (restricted)",

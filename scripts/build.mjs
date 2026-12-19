@@ -25,15 +25,18 @@ for (const name of readdirSync(data).sort()) {
 const compiled = compile(input);
 const pages = render(input, compiled);
 const indexResults = compiled.records.map(({ id, index }) => ({
-  id, fullReports: index.count, reportIds: index.reports.map(item => item.id),
+  id, assessment: index.assessment, fullReports: index.count, reportIds: index.reports.map(item => item.id),
+  presentationIds: index.presentation?.examples.map(p => p.id) ?? [],
+  distinctNewsDevelopments: index.presentation?.broad ?? null,
   judgmentPoints: index.judgmentPoints, actionPoints: index.actionPoints, totalPoints: index.totalPoints,
   actions: {
     attack: index.actions.attack, death: index.actions.death,
     accountability: { kind: index.actions.accountability.kind, confirmed: index.actions.accountability.confirmed,
       ids: index.actions.accountability.ids },
   },
-  startingGrade: index.startingGrade, findingCount: index.findings.length, directCount: index.directCount,
-  accuracyCount: index.accuracyCount, afterDirect: index.afterDirect, accuracyCeiling: index.accuracyCeiling,
+  startingGrade: index.startingGrade, sampleCeiling: index.sampleCeiling, findingCount: index.findings.length,
+  directCount: index.directCount, afterDirect: index.afterDirect, directCeiling: index.directCeiling,
+  accuracyCount: index.accuracyCount, accuracyCeiling: index.accuracyCeiling,
   checks: index.breadth?.checks ?? null, evidenceCeiling: index.evidenceCeiling, grade: index.value,
 }));
 const items = input.outlets.flatMap(record => record.items);

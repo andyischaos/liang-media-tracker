@@ -7010,7 +7010,7 @@
       "name": "Axios",
       "country": "US",
       "medium": "Digital",
-      "audit": "Rechecked name variants and references to the subway, public safety, rallies and funeral through Dec 19 at 00:53 ET. No dedicated staff item verified; newsletter and audio coverage may not be fully indexed.",
+      "audit": "The visibility check covers dated national article URLs and image captions from Nov 25 through Dec 18, plus three dated Top Stories lists. We also checked the Dec 18 Boston newsletter and its CBS link. This is not a full-text search, a record of homepage impressions or a finding about every local, audio or subscriber edition.",
       "items": [
         {
           "id": "axios-floyd-mayor",
@@ -7019,9 +7019,11 @@
           "title": "Minneapolis mayor calls for arrest of officer involved in George Floyd death",
           "url": "https://www.axios.com/2020/05/27/george-floyd-minneapolis-mayor-officer",
           "format": "News",
-          "access": "Indexed title and dated URL only; 403.",
-          "observation": "The headline attributes a demand for an arrest to a mayor. It is a reference item, not evidence that Axios chose not to cover another event.",
-          "dateBasis": "indexed"
+          "by": "Orion Rummler",
+          "access": "Full public report read on recheck, after earlier restrictions. The publisher’s May index also identifies this destination.",
+          "observation": "The report attributes the call for an arrest to the Minneapolis mayor, describes protests and notes the FBI inquiry. It is a check on whether the index identifies other cases, not a close match for Liang’s circumstances.",
+          "dateBasis": "original",
+          "reviewed": "2026-12-19"
         }
       ],
       "comparisons": [],
@@ -7633,6 +7635,10 @@
           },
           "links": [
             {
+              "label": "Times · Dec 12 fundraiser and relationship",
+              "url": "https://cn.nytimes.com/usa/20261214/liang-jiecai-vigil-nyc/dual/"
+            },
+            {
               "label": "AP · interview with Liang’s cousin",
               "url": "https://abcnews.com/US/wireStory/cousin-chinese-chef-killed-new-york-family-struggling-138801887"
             },
@@ -7698,11 +7704,19 @@
           "title": "Our Measure of Justice for Jacky Liang Must Not Be Dehumanization or Vengeance",
           "url": "https://truthout.org/articles/our-measure-of-justice-for-jacky-liang-must-not-be-dehumanization-or-vengeance/",
           "format": "Opinion",
-          "access": "The original check covered a headline and byline. The text was available on follow-up, but access varied on recheck. Signed opinion, not news reporting.",
+          "access": "Read the full signed opinion on follow-up. Access varied. The essay’s linked review was checked against the same DOI in PubMed Central. Not a staff news report.",
           "by": "Diane Wong",
-          "observation": "Diane Wong discusses the harm to Chinese migrant workers and cites the cousin’s appeal against hatred in arguing for community action. The essay does not establish that every relative supports her policy position.",
+          "observation": "Wong recalls Liang making food for colleagues, describes harm to Chinese migrant workers and cites Wu’s refusal to hate in arguing for community action. His broader calls for accountability and legal change are not included. The essay does not say he opposed prosecution.",
+          "words": "The statement that policing does not prevent violence is broader than the linked review’s conclusions. In the same essay, the reported 1 a.m. time and the reference to planned charges conflict with the DA’s chronology and the Dec 7 filings.",
           "review": "opinion",
-          "dateBasis": "indexed"
+          "dateBasis": "original",
+          "reviewed": "2026-12-19",
+          "links": [
+            { "label": "Cited review · findings and limits", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8356497/" },
+            { "label": "Times · family demands and differing proposals", "url": "https://cn.nytimes.com/usa/20261210/jacky-liang-subway-death-asian-american-reaction/dual/" },
+            { "label": "Times · Dec 7 filings", "url": "https://cn.nytimes.com/usa/20261208/subway-attack-chef-brooklyn-murder-charge/dual/" },
+            { "label": "Brooklyn DA · timeline and separate cases", "url": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/" }
+          ]
         },
         {
           "id": "truthout-liang-social-justice",
@@ -9694,9 +9708,13 @@
             {
               "label": "Times reconstruction · uncertainty about the handshake",
               "url": "https://cn.nytimes.com/usa/20261218/jacky-liang-subway-attack-encounter/dual/"
+            },
+            {
+              "label": "Brooklyn DA · Dec 14 allegation about who held whose hand",
+              "url": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/"
             }
           ],
-          "words": "Max says Liang held on during the handshake. The Times reconstruction says who prolonged it was unclear. That is a real difference in certainty. The interview does not say he caused or deserved the attack. This is not the newsletter’s argument about Trump.",
+          "words": "Max says Liang held on during the handshake. The DA alleges that an accomplice held Liang’s hand. The Times reconstruction says who prolonged the contact was unclear. We cannot settle that question from these accounts. The interview does not say Liang caused or deserved the attack.",
           "visuals": "Publisher notes identify a Boston rally photograph by Jonathan Wiggs. No independent examination of the incident footage or claims about its edits."
         }
       ],
@@ -9768,7 +9786,7 @@
             "death": "2026-12-16"
           },
           "observation": "Kim places the contact with Liang’s cap before his response and flight. The platform account identifies two boys. The article distinguishes initial placement from a possible extension. Kim reports on a planning call and a San Francisco rally.",
-          "words": "Kim states her skepticism about hate-crime legislation. She also describes being surprised by organizers’ effort to avoid racial scapegoating.",
+          "words": "Kim voices skepticism about hate-crime legislation and a form of “Asian pessimism.” She describes retired judge Julie Tang’s speech as both forceful and “cynical.” She also describes being surprised by organizers’ effort to avoid racial scapegoating.",
           "voices": "The report includes family counsel, organizers and a chef’s daughter describing discrimination. Her father invokes Floyd while rejecting collective blame. Their views are not treated as a consensus.",
           "access": "Full article text, identified as first-person analysis with original reporting rather than a straight news brief. Publisher metadata converted to Eastern. Access may depend on subscription limits.",
           "links": [

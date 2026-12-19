@@ -747,7 +747,7 @@
           "url": "https://nypost.com/2026/12/12/opinion/intolerance-didnt-kill-jacky-liang-feral-nyc-thugs-did/",
           "by": "Post Editorial Board",
           "format": "Opinion · institutional editorial",
-          "access": "Read the editorial. It is neither a news report nor the Dec 7 outside guest column. Not counted toward the two-report minimum.",
+          "access": "Read the editorial. It is neither a news report nor the Dec 7 outside guest column. It does not add an original report.",
           "observation": "The board calls anti-Asian prejudice secondary to enforcement and describes fighting hate as “abstract vapor.” It also acknowledges legitimate concerns and possible animosity. That is an editorial argument, not a finding about motive or a description of every reporter’s position.",
           "voices": "Its account reduces the AAPI signatories’ joint response to translation funding. Their statement also asks the DA for swift justice and calls for safety and recognition of violence. This repeats the same underlying statement dispute, not another independent event.",
           "review": "opinion",
@@ -6584,7 +6584,17 @@
       "name": "THE CITY / The City Reporter · FAQ NYC",
       "country": "US",
       "medium": "Digital",
-      "audit": "The City Reporter’s two FAQ NYC discussions are separate from their promotions. Neither the episode pages nor the selected audio establishes the content of an entire show. The June 2020 field report is a different format. The two existing FAQ NYC show pages embed Fireside 532 and 533. Selected program audio was checked locally rather than inferring content from the blurbs. Discussion and automatic-only notes are not qualifying original reports. No separate later report was verified in the publisher surname search.",
+      "audit": "The City Reporter’s surname search returned the Dec 7 and 14 FAQ NYC pages. The pages embed Fireside episodes 532 and 533. The Dec 14 page and Dec 15 feed listing are one episode. We checked public copy and selected machine-transcribed passages, not two complete programs. These are host discussions, not original news reports. Other coverage could be missing from the search.",
+      "links": [
+        {
+          "label": "The City Reporter · publisher search",
+          "url": "https://www.thecityreporter.nyc/?s=Liang"
+        },
+        {
+          "label": "FAQ NYC · episode feed",
+          "url": "https://feeds.fireside.fm/faqnyc/rss"
+        }
+      ],
       "items": [
         {
           "id": "thecity-liang-call",

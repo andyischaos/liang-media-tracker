@@ -2029,7 +2029,21 @@
       "harm": null,
       "voice": null,
       "scrutiny": null,
-      "limit": "Two FAQ NYC discussions, only selected machine-transcribed passages, and two promotions. They provide content evidence but not two fully reviewed original news reports. No grade. A June 2020 article is a different genre and cannot fill the gap.",
+      "limit": "The two public FAQ NYC pages and the feed establish two host discussions, not two original news reports. We checked selected machine-transcribed passages, not either full show. A promotion and a feed listing are not new appearances.",
+      "presentations": [
+        {
+          "id": "thecity-liang-call",
+          "type": "discussion",
+          "development": "Visa request and public safety",
+          "note": "The Dec 7 page and episode 532 contrast public accounts of a call about policing and family visas. The reviewed passage relates late-night transit fear to earlier anti-Asian attacks. Neither official is interviewed."
+        },
+        {
+          "id": "thecity-liang-trains",
+          "type": "discussion",
+          "development": "Sustained attention and late-night commutes",
+          "note": "The Dec 14 page asks why Liang remains in the headlines and challenges people who discount fear on the last train stops at night. The hosts qualify speculation about the confrontation. The Dec 15 feed entry is the same episode, 533."
+        }
+      ],
       "versions": [
         {
           "ids": [
@@ -2066,7 +2080,7 @@
           "thecity-liang-call",
           "thecity-liang-trains"
         ],
-        "reason": "FAQ NYC’s Dec 7 panel contrasts the federal offer and the mayor’s account of requesting visas. Dec 14 is also host discussion. Selected machine-transcribed audio and promotions do not establish a direct question, an independently resolved conflict, or two full original reports."
+        "reason": "The hosts contrast the federal offer and the mayor’s account of requesting visas. Neither a direct question to an official nor an independent resolution of those accounts is established."
       },
       "visibility": {
         "ids": [
@@ -4657,13 +4671,38 @@
         "newsmax-chan-agenda",
         "newsmax-malliotakis-funeral",
         "newsmax-release-copy",
-        "newsmax-funeral"
+        "newsmax-funeral",
+        "newsmax-daily-visas",
+        "newsmax-daily-foley",
+        "newsmax-daily-venue"
       ],
       "harm": null,
       "voice": null,
       "scrutiny": null,
-      "limit": "The fuller TV interview remains unavailable in this review. The Dec 18 court and legislative pages were indexed excerpts. Neither commentary, a short replay nor a press-agency pickup satisfies the minimum.",
-      "summary": "No grade. The podcast excerpt establishes the family attorney’s policy position and the interviewer’s leading question. It does not establish two full original news reports.",
+      "limit": "We checked what the network itself wrote about these reports. Newsmax.com pages were restricted and complete official captions were not available. Secondary transcripts help locate exchanges, but they do not establish the full broadcast or justify a deduction for speech.",
+      "summary": "The channel’s descriptions connect the killing with marchers’ demands, the family lawyer’s concerns and Liang’s life. Political criticism often leads the titles. The assessment is of visible publication choices, not a review of complete television reports.",
+      "presentations": [
+        {
+          "id": "newsmax-national",
+          "type": "news",
+          "development": "March to City Hall",
+          "violence": "The National Report title identifies the subway killing of a Chinese immigrant, leading with Daniel Penny’s criticism.",
+          "response": "The network’s description of Sarah Williamson’s report names Liang and describes demonstrators calling for justice and greater public safety."
+        },
+        {
+          "id": "newsmax-huang",
+          "type": "news",
+          "development": "Family lawyer’s response to juvenile law",
+          "violence": "The Dec 10 channel description identifies the killing of the Brooklyn chef.",
+          "response": "It introduces family counsel Aileen Huang on juvenile law and anti-Asian fear. The Short and next day’s podcast excerpt promote the same interview."
+        },
+        {
+          "id": "newsmax-funeral",
+          "type": "news",
+          "development": "Funeral and tribute",
+          "response": "The channel describes the mayor’s tribute to Liang’s devotion to family and ambition to start a business, alongside a discussion about a boycott. The description cannot show how competing claims were tested on air."
+        }
+      ],
       "versions": [
         {
           "ids": [
@@ -4671,11 +4710,25 @@
             "newsmax-huang-short",
             "newsmax-daily-huang"
           ],
-          "note": "Dec 10 appearance, Short and excerpt on The NEWSMAX Daily are one booking. Hearing the excerpt does not turn the unreviewed original into a complete report."
+          "note": "The Dec 10 appearance, Short and Newsmax Daily excerpt are one booking. The Dec 11 chapter starts around 21:13 in the indexed cut. Huang distinguishes frustration with the law from confidence in prosecutors."
+        },
+        {
+          "ids": [
+            "newsmax-record-pirro",
+            "newsmax-daily-visas"
+          ],
+          "note": "The Dec 8 compilation reuses the Pirro interview, including the immediate qualification about possible renewal. The opening on visas is separate context, not a second booking."
+        },
+        {
+          "ids": [
+            "newsmax-malliotakis-weekend",
+            "newsmax-daily-foley"
+          ],
+          "note": "One Malliotakis appearance in two cuts. The Foley Square interviews in the compilation are separate from her comments. Neither cut qualifies as a full original in this review."
         }
       ],
       "findings": [],
-      "screen": "Schmitt advances a recidivism explanation while counsel distinguishes the family’s frustration from its trust in prosecutors. The Dec 18 indexed release copy refers to an initial period. No conclusion about unreviewed material.",
+      "screen": "Pirro immediately qualifies the 18-month figure. The excerpt with Malliotakis lacks that qualification; Napolitano discusses extensions in a different program. The Dec 18 indexed release copy refers to an initial period. No inference about edits, host intent or unreviewed speech follows.",
       "visibility": {
         "ids": [
           "newsmax-national",
@@ -6254,10 +6307,40 @@
       "harm": null,
       "voice": null,
       "scrutiny": null,
-      "limit": "No pair of accessible full Post staff reports. The Dec 18 page could not be read, although the publisher’s own post and card verify its framing. The available Post Reports feed ends in October. No meaningful denominator for rating the underlying news or audio.",
+      "limit": "We assessed the Post’s public captions and cards. The Dec 18 article could not be read in full, and the available Post Reports feed ends in October. We cannot assess the articles’ complete sourcing, tone or audio coverage.",
+      "presentations": [
+        {
+          "id": "washington-post-liang-social-rallies",
+          "type": "news",
+          "development": "Rallies in the US and abroad",
+          "violence": "The Post’s Dec 12 caption names Liang and describes a fatal beating at a New York subway station.",
+          "response": "It reports demonstrations in several countries. The estimate refers to the combined turnout, not a verified New York crowd count."
+        },
+        {
+          "id": "washington-post-liang-social-fund",
+          "type": "news",
+          "development": "Support for Liang’s family",
+          "response": "A separate caption describes fundraising for Liang’s family and attributes its ranking to GoFundMe. The card and the linked headline cover the same campaign."
+        },
+        {
+          "id": "washington-post-liang-social-funeral",
+          "type": "news",
+          "development": "Mayor’s funeral tribute",
+          "violence": "The Dec 18 card identifies Liang as the victim of a subway beating.",
+          "response": "The text connects the mayor’s remarks to Asian American neighbors’ fears. It does not show how much of the article was devoted to relatives."
+        }
+      ],
       "findings": [],
       "screen": "The two funeral updates progress from those in attendance to the mayor’s remarks on Asian American fear. A politician-led headline cannot show whether the body displaced family demands. The absence of a dated Post Reports listing is not evidence of editorial silence.",
       "versions": [
+        {
+          "ids": ["washington-post-liang-rallies", "washington-post-liang-social-rallies"],
+          "note": "One report on demonstrations and the caption linking to it."
+        },
+        {
+          "ids": ["washington-post-liang-fundraiser", "washington-post-liang-social-fund"],
+          "note": "The family fundraiser story and the image post share one subject and destination."
+        },
         {
           "ids": [
             "washington-post-liang-funeral",
@@ -6305,7 +6388,47 @@
       "harm": null,
       "voice": null,
       "scrutiny": null,
-      "limit": "The additional Dec 18 title names Liang; no full article review follows from that. Earlier publisher posts precede some indexed dates. No two complete news texts or verified dedicated audio reports were available.",
+      "limit": "The Journal’s own public captions and cards are more specific than several indexed headlines. We could not verify the full articles, a dedicated audio report or the placement of the stories. A share date need not be the original publication date.",
+      "presentations": [
+        {
+          "id": "wsj-liang-social-security",
+          "type": "news",
+          "development": "Death and subway safety demands",
+          "violence": "The Dec 8 caption names Liang and attributes the account of the beating and Dec 4 death to law enforcement.",
+          "response": "The Journal describes residents’ shock and calls for improved subway security. Its caption predates the indexed explainer."
+        },
+        {
+          "id": "wsj-liang-social-court",
+          "type": "news",
+          "development": "Decision on trial venue",
+          "response": "The Dec 14 post attributes the adult-court decision to a judge. The preview includes the not-guilty plea, distinguishing the ruling from a verdict."
+        },
+        {
+          "id": "wsj-liang-social-gates",
+          "type": "news",
+          "development": "Expansion of the gate program",
+          "violence": "The Dec 15 caption identifies the fatal beating of a chef on a subway platform.",
+          "response": "It reports a safety proposal for 50 additional stations. A proposed measure is not evidence it would have prevented the attack."
+        }
+      ],
+      "versions": [
+        {
+          "ids": ["wsj-liang-indictment", "wsj-liang-social-indictment"],
+          "note": "The indictment caption and the next day’s indexed article concern one decision."
+        },
+        {
+          "ids": ["wsj-liang-explainer", "wsj-liang-social-security"],
+          "note": "The security caption links to the explainer indexed later. They count once."
+        },
+        {
+          "ids": ["wsj-liang-court", "wsj-liang-social-court"],
+          "note": "The court card adds context about the plea to the linked headline."
+        },
+        {
+          "ids": ["wsj-liang-gates", "wsj-liang-social-gates"],
+          "note": "One policy update and its promotion."
+        }
+      ],
       "findings": [],
       "screen": "The civic farewell title is different from the earlier security and court promotions. Headlines do not establish the prominence of relatives, legal caveats or the article’s tone. The mayor’s appearance in another story is not evidence for or against case coverage.",
       "accountability": {
@@ -6803,9 +6926,70 @@
       "harm": null,
       "voice": null,
       "scrutiny": null,
-      "limit": "No dedicated original verified in the available national and local search through the cutoff. A newsletter reference or brief audio mention might not be indexed. This is a gap in the sample, not a finding of neglect.",
-      "findings": [],
-      "screen": "No accessible original report met the test. Search limitations cannot support a finding of deliberate omission.",
+      "summary": "No destination about Liang was identifiable in the checked national index. The same method identified three reports on another fatal rail attack in an equal-length period. This grade covers that visibility gap alone.",
+      "limit": "A generic URL can hide a mention. Captions are absent for some items, sitemaps can change and local newsletters, audio and subscription products have different distribution. This is not a count of articles mentioning Liang or a claim that Axios never covered him.",
+      "findings": [
+        {
+          "id": "national-index",
+          "kind": "coverage",
+          "title": "No identifiable Liang destination in the dated national index",
+          "impact": "direct",
+          "impactReason": "A reader looking through this publisher index could identify a comparable rail killing but not Liang’s case. This is a visibility assessment, not a finding about unseen writing, audience exposure or intent.",
+          "window": "Nov 25–Dec 18, 2026, inclusive. All 24 dates are represented. Three additional Top Stories checks cover the death, the charge announcement and the funeral.",
+          "reason": "Neither the dated national URLs nor the available image captions identified a Liang story. We also found no identifiable Liang headline in the Dec 4, 7 or 18 Top Stories lists. The Dec 4 list included Fort Hood and Bolton; the Dec 7 list included international and political news; the Dec 18 list led with Mangione’s sentencing. The Dec 5 and 12 lists were unavailable, not negative findings.",
+          "baseline": "The 24 dates starting with the Aug 22, 2025 killing of Iryna Zarutska on Charlotte light rail yielded identifiable stories on Sep 8, 9 and 10. The Sep 9 charge story was also in Top Stories. In a separate New York check, the first 15 dates starting with each death yielded no identifiable Liang match among 379 national URLs, but an identifiable Jordan Neely report among 567. The May 4, 2023 Neely homicide ruling also appears in Top Stories.",
+          "counter": "The Charlotte reports followed the release of video and federal action. Liang survived nine days after the attack; no equivalent federal charge in his case was verified. The Neely case raised different restraint and charging questions. A local transit link shows why no match in a national index cannot establish total silence. These checks cannot establish an ethnic double standard or measure readership.",
+          "ids": [],
+          "contextIds": ["axios-floyd-mayor"],
+          "inventory": {
+            "method": "We combined both months’ publisher sitemaps for each period and deduplicated national URLs of the form /year/month/day/story by path date, not last modification. We excluded Local and Pro. We checked URL words and available image captions for names, spelling variants, transit, station, occupation, anti-Asian violence and related political leads. The Liang window includes 68 addresses from the November file and 490 from December, including a Nov 30 address.",
+            "sample": {
+              "label": "Liang · identifiable destinations",
+              "from": "2026-11-25",
+              "through": "2026-12-18",
+              "days": 24,
+              "urls": 558,
+              "captions": 479,
+              "matches": 0,
+              "links": [
+                { "label": "November 2026 index", "url": "https://www.axios.com/sitemaps/nov-2026.xml" },
+                { "label": "December 2026 index", "url": "https://www.axios.com/sitemaps/dec-2026.xml" }
+              ]
+            },
+            "control": {
+              "label": "Zarutska · identifiable destinations",
+              "from": "2025-08-22",
+              "through": "2025-09-14",
+              "days": 24,
+              "urls": 724,
+              "captions": 653,
+              "matches": 3,
+              "links": [
+                { "label": "August 2025 index", "url": "https://www.axios.com/sitemaps/aug-2025.xml" },
+                { "label": "September 2025 index", "url": "https://www.axios.com/sitemaps/sep-2025.xml" }
+              ]
+            },
+            "examples": [
+              { "label": "Sep 8 · political response", "url": "https://www.axios.com/2025/09/08/iryna-zarutska-stabbing-video-republicans-maga" },
+              { "label": "Sep 9 · federal charge", "url": "https://www.axios.com/2025/09/09/ukrainian-refugee-stabbing-death-nc-suspect-federal-charge" },
+              { "label": "Sep 10 · president’s demand", "url": "https://www.axios.com/2025/09/10/trump-charlotte-stabbing-suspect-ukranian-refugee" }
+            ],
+            "counterexample": "The Dec 18 Axios Boston newsletter, item 3, linked to a CBS Boston story on transit patrols. The newsletter did not name Liang. The linked CBS story did. That is a route to coverage, not a verified Axios report about Liang."
+          },
+          "links": [
+            { "label": "Top Stories · Dec 4", "url": "https://www.axios.com/top/2026/12/04" },
+            { "label": "Top Stories · Dec 7", "url": "https://www.axios.com/top/2026/12/07" },
+            { "label": "Top Stories · Dec 18", "url": "https://www.axios.com/top/2026/12/18" },
+            { "label": "Top Stories · Charlotte, Sep 9, 2025", "url": "https://www.axios.com/top/2025/09/09" },
+            { "label": "Top Stories · Neely, May 4, 2023", "url": "https://www.axios.com/top/2023/05/04" },
+            { "label": "Neely · subway ruling", "url": "https://www.axios.com/2023/05/04/jordan-neely-chokehold-subway-death-homicide" },
+            { "label": "Neely · May 1–15 index check", "url": "https://www.axios.com/sitemaps/may-2023.xml" },
+            { "label": "Axios Boston · Dec 18 check, rolling newsletter", "url": "https://www.axios.com/newsletters/axios-boston" },
+            { "label": "CBS Boston · the story the newsletter linked", "url": "https://www.cbsnews.com/boston/news/mbta-police-increasing-patrols-attacks-nyc-boston/" }
+          ]
+        }
+      ],
+      "screen": "The May 2020 index also identifies reporting on George Floyd. That is a check on the method, not another counted omission. The separate review through Dec 19 at 1:24 p.m. ET included selected newsletters and public posts, not a complete social or audio archive. Later rolling lists did not extend the matched days.",
       "accountability": {
         "kind": "unverified",
         "ids": [],
@@ -6813,7 +6997,15 @@
       },
       "visibility": {
         "ids": [],
-        "reason": "No placement could be established. A newsletter or local brief could have escaped the search."
+        "reason": "The matched national inventories and dated Top Stories lists test discoverability, not where every story ran. The separate Boston link led to a CBS account.",
+        "links": [
+          { "label": "Additional check · May 2020 index", "url": "https://www.axios.com/sitemaps/may-2020.xml" },
+          { "label": "Axios · publication indexes", "url": "https://www.axios.com/sitemap.xml" },
+          { "label": "Boston newsletter · rolling", "url": "https://www.axios.com/newsletters/axios-boston" },
+          { "label": "PM newsletter · rolling", "url": "https://www.axios.com/newsletters/axios-pm" },
+          { "label": "Philadelphia newsletter · rolling", "url": "https://www.axios.com/newsletters/axios-philadelphia" },
+          { "label": "Axios on Bluesky · selected posts", "url": "https://bsky.app/profile/axios.com" }
+        ]
       }
     },
     {
@@ -7025,8 +7217,50 @@
       "harm": null,
       "voice": null,
       "scrutiny": null,
-      "limit": "Eight restricted news openings and two opinions. No pair of full staff news reports. The sample cannot show how any inaccessible article handled qualifications or corrections later in its text.",
-      "findings": [],
+      "limit": "Eight restricted news openings and two opinions. The visible passages establish particular choices, not how the rest of an article handled attribution, qualifications or corrections. The subscription prompt itself is not a negative finding.",
+      "presentations": [
+        {
+          "id": "washington-examiner-liang-death",
+          "type": "news",
+          "development": "Death after hospitalization",
+          "violence": "The Dec 5 staff preview identifies the Brooklyn chef returning home and distinguishes the attack from his death nine days later."
+        },
+        {
+          "id": "washington-examiner-liang-visas",
+          "type": "news",
+          "development": "Visas for relatives and indictment",
+          "violence": "The opening reports a fatal subway beating and a murder indictment, not a conviction.",
+          "response": "It describes travel permission for the family and attributes the request to the mayor."
+        },
+        {
+          "id": "washington-examiner-liang-release",
+          "type": "news",
+          "development": "Family Court release",
+          "response": "The Dec 17 account distinguishes the initial confrontation from the beating. The heading refers to the broader case, not a murder charge against the person released."
+        },
+        {
+          "id": "washington-examiner-liang-fundraiser",
+          "type": "news",
+          "development": "Support for the family",
+          "response": "The public opening describes support for the family, but its count of donations and identification of the organizer conflict with other reporting."
+        }
+      ],
+      "findings": [
+        {
+          "id": "fundraiser",
+          "kind": "framing",
+          "title": "The fundraiser opening misstates the organizer and scale",
+          "reason": "The Dec 12 preview calls the organizer Liang’s brother and reports over 158,800,000 donations for about $12 million. A same-day Times account identifies Wu as his cousin and reports nearly 160,000 sources. AP also identifies Wu as his cousin.",
+          "counter": "The report recognizes support for the family. The figures are not synchronized; we do not substitute an exact count or infer what a later paragraph or correction might say.",
+          "ids": ["washington-examiner-liang-fundraiser"],
+          "impact": "accuracy",
+          "impactReason": "The visible errors inflate apparent support and misidentify the relative. They do not diminish the violence against Liang or discredit the family.",
+          "links": [
+            { "label": "Times · Dec 12 account of the vigil and fundraiser", "url": "https://cn.nytimes.com/usa/20261214/liang-jiecai-vigil-nyc/dual/" },
+            { "label": "AP · interview with Liang’s cousin", "url": "https://abcnews.com/US/wireStory/cousin-chinese-chef-killed-new-york-family-struggling-138801887" }
+          ]
+        }
+      ],
       "screen": "The Dec 8 editorial opening groups three people in the killing. The Dec 11 and 17 news openings distinguish the allegations. The Dec 12 fundraising preview’s kinship and donation count are questionable, but no full-article score follows from restricted text.",
       "accountability": {
         "kind": "unverified",
@@ -7058,7 +7292,15 @@
       "harm": null,
       "voice": null,
       "scrutiny": null,
-      "limit": "One op-ed and its post, not two news reports. The newly accessible text acknowledges harm to Chinese migrant workers. Wong highlights a cousin’s rejection of hate to argue for community measures; that does not capture every family demand or establish that the family endorses her position.",
+      "limit": "One signed opinion and its promotion. Wong highlights Wu’s rejection of hate but omits his parallel demand for accountability and legal change. She does not say he opposed prosecution. The family’s endorsement of her position cannot be inferred.",
+      "presentations": [
+        {
+          "id": "truthout-liang-justice",
+          "type": "opinion",
+          "development": "Debate over justice and prevention",
+          "note": "Diane Wong recalls Liang humming as he cooked, making food for colleagues and planning to visit family. She argues for community-led safety programs. The related post promotes that argument. This is a signed opinion, not a staff news investigation."
+        }
+      ],
       "versions": [
         {
           "ids": [
@@ -7068,8 +7310,23 @@
           "note": "One signed argument and the post linking to it."
         }
       ],
-      "findings": [],
-      "screen": "The published essay acknowledges harm to migrant workers while arguing against vengeance. That is a position about remedies, not evidence by itself that the news desk dismissed Liang. Its promotion is not another report.",
+      "findings": [
+        {
+          "id": "policing-study",
+          "kind": "framing",
+          "title": "The cited study does not support a blanket policing claim",
+          "reason": "Wong writes that “policing does not prevent violence.” Her linked systematic review reports reduced violent crime overall in the interventions studied, with benefits associated with community and problem-solving approaches. Aggressive order maintenance did not show the same benefit.",
+          "counter": "The research concerns particular responses to disorder. It cannot show whether more subway officers would have prevented this assault. Advocacy for alternatives is not itself the error.",
+          "ids": ["truthout-liang-justice"],
+          "impact": "accuracy",
+          "impactReason": "The claim about prevention goes beyond the cited evidence. It is not a denial of anti-Asian violence or a finding of hostility.",
+          "links": [
+            { "label": "Braga, Welsh and Schnell · 2019 review, sections 1.3–1.4", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8356497/" },
+            { "label": "DOI linked by the essay", "url": "https://journals.sagepub.com/doi/10.1002/cl2.1050" }
+          ]
+        }
+      ],
+      "screen": "The essay also places the commute at 1 a.m., unlike the DA’s roughly 9:20 p.m. chronology. It describes plans for murder charges even though separate filings had been reported by Dec 7. These are contextual checks on the same work, not additional deductions.",
       "accountability": {
         "kind": "unverified",
         "ids": [
@@ -7100,8 +7357,43 @@
       "harm": null,
       "voice": null,
       "scrutiny": null,
-      "limit": "Three print or web opinions and four opinion programs or edited excerpts, not two independent news reports. No grade. Program descriptions and dated excerpts are not a transcript of every full show.",
-      "findings": [],
+      "limit": "This assessment covers published opinions, not a staff news sample. The factual check concerns a signed column’s account of a public document, not the writer’s political position. Podcast descriptions and excerpts do not establish the content of every full show.",
+      "presentations": [
+        {
+          "id": "daily-signal-liang-policy",
+          "type": "opinion",
+          "development": "Council response and public safety",
+          "note": "Jarrett Stepman’s Dec 14 column calls for enforcement and presents a request for translation as the caucus’s answer to the violence. The signed statement is available for a direct comparison."
+        },
+        {
+          "id": "daily-signal-liang-commute",
+          "type": "opinion",
+          "development": "Safety for transit-dependent workers",
+          "note": "The Dec 15 column compares two commuters and argues that wealthier residents can avoid risks others face. Its policy preference cannot show what would have prevented either death."
+        }
+      ],
+      "findings": [
+        {
+          "id": "language-access",
+          "kind": "framing",
+          "title": "An opinion column misrepresents a request for help reporting crime",
+          "reason": "Stepman asks what the caucus proposed to do about violence, answers with translation services and mocks the idea of a multilingual warning sign. The signed statement first calls for swift justice. The language request concerns reporting crimes and getting help. It does not propose a sign to stop an assault.",
+          "counter": "The sign is the columnist’s sarcasm, not presented as a literal quotation from the caucus. He identifies the violence and can legitimately question the spending priority. The problem is the preceding characterization of what the members requested, not opposition to their proposal.",
+          "ids": ["daily-signal-liang-policy"],
+          "impact": "direct",
+          "impactReason": "The column substitutes an ineffective remedy for the community’s actual request. This finding is limited to the published opinion, not an unseen news report.",
+          "links": [
+            {
+              "label": "Dec 4 · original statement, paragraphs 1 and 3",
+              "url": "https://pbs.twimg.com/media/HYs78RKW0AAwTva?format=jpg&name=large"
+            },
+            {
+              "label": "Statement posted by Council Member Sandra Ung",
+              "url": "https://x.com/CMSandraUng/status/2128862159736361464"
+            }
+          ]
+        }
+      ],
       "screen": "Stepman turns a request for language access into a hypothetical warning sign. The actual statement separately asks for justice and discusses reporting crimes. Hanson’s claim about silence from Schumer and Jeffries also conflicts with prior reporting. Criticism of public officials, by itself, is not the issue.",
       "summary": "The commentary demands accountability but misrepresents part of the response from Asian American council members. The signed statement begins by requesting swift justice. Its later request for translation concerns reporting crime and seeking help, not preventing the attack by displaying a sign.",
       "accountability": {
@@ -7729,10 +8021,23 @@
         "vox-liang-bluesky",
         "vox-liang-surveillance"
       ],
-      "harm": null,
-      "voice": null,
-      "scrutiny": null,
-      "limit": "One full reported podcast interview. The signed newsletter and its promotion are one other editorial example, not a second news report. No grade. The audio content assessment rests on the publisher transcript, not a claim of independent playback or an exact time match between releases.",
+      "harm": {
+        "score": 2,
+        "reason": "The Dec 17 interview describes Liang returning from work, the repeated approaches on the train and his attempt to leave before two youths followed him. Max sounds more certain about the handshake than the Times reconstruction, but the sequence does not make Liang the initiator.",
+        "ids": ["vox-liang-surveillance"]
+      },
+      "voice": {
+        "score": 2,
+        "reason": "King asks about race and the protests. Max explains the request to investigate bias and why riders can feel unsafe regardless of the legal finding. Marchers and officials are heard in clips rather than a full interview with the family.",
+        "ids": ["vox-liang-surveillance"]
+      },
+      "scrutiny": {
+        "score": 1,
+        "reason": "Max says Liang held on during the handshake. The DA alleges an accomplice held Liang’s hand. The Times says who prolonged contact was unclear. None settles the point. The separate newsletter subheading and promotion also describe conduct categorically while proceedings were pending.",
+        "counter": "The interview distinguishes the allegations, explains possible extensions and warns that video alone cannot establish motive. The newsletter’s political judgment is about broader hostility, not the cause of this attack.",
+        "ids": ["vox-liang-surveillance", "vox-liang-newsletter", "vox-liang-bluesky"]
+      },
+      "limit": "The one original is the Dec 17 Today, Explained interview, assessed from Vox’s complete transcript, not an independent listen. The signed Dec 7 newsletter and its promotion are one commentary example, not a second news report or a finding that the newsroom blamed a politician for the attack.",
       "summary": "Dewey’s “he deserves that blame” concerns broader anti-Asian hostility and rhetoric. It is not a claim Trump caused the attack. In a separate Dec 17 interview King and Max discuss repeated approaches to Liang, his flight, questions about targeting, protest demands, evidentiary limits and possible placement extensions.",
       "versions": [
         {
@@ -7760,7 +8065,7 @@
           "vox-liang-bluesky",
           "vox-liang-surveillance"
         ],
-        "reason": "The early newsletter and social promotion are distinct from the later reporting discussion about surveillance. One fully reviewed original is not enough to grade."
+        "reason": "The Dec 7 newsletter and its promotion predate the reported interview on Dec 17. The interview opens with Liang’s case under an episode title about surveillance."
       }
     },
     {
@@ -7928,9 +8233,17 @@
       "harm": null,
       "voice": null,
       "scrutiny": null,
-      "limit": "The available news text is AP or AFP. The new Mitch McCann page falls inside the cutoff by its actual Singapore timestamp; no complete transcript or clip review. Two independent original reports have not been established.",
+      "limit": "One CNA correspondent package and six wire pickups. Only the original page and synopsis of the broadcast package count here. The related YouTube edition arrived 2 minutes 41 seconds after the main cutoff and is later context only, not a second report.",
+      "presentations": [
+        {
+          "id": "channel-newsasia-liang-funeral-tv",
+          "type": "listing",
+          "development": "Funeral in Brooklyn",
+          "note": "The publisher synopsis for Mitch McCann’s report describes the beating and remembers Liang’s family, work and hopes. It is separate from the hosted AP dispatch but does not reveal the full broadcast."
+        }
+      ],
       "findings": [],
-      "screen": "The funeral AP article distinguishes two alleged pursuers. There is also a named CNA correspondent video, not merely AP copy, but a verified description and duration cannot establish whose requests or challenges made it into the segment.",
+      "screen": "The AP interview reports the cousins’ restaurant plans. The AP funeral article distinguishes two alleged pursuers. Neither is the script of Mitch McCann’s report. Officials’ tributes in the later upload are not interviews or evidence that the earlier page contained their words.",
       "accountability": {
         "kind": "unverified",
         "ids": [
@@ -8164,10 +8477,22 @@
         "peoples-daily-online-liang-representation-gt",
         "peoples-daily-online-liang-human-rights"
       ],
-      "harm": null,
-      "voice": null,
-      "scrutiny": null,
-      "limit": "One original march report interviews the cousin, respects his choice not to discuss punishment and includes a former prosecutor. Xinhua and Global Times pickups, a ministry video listing and Chi Zao’s commentary do not supply a second fully reviewed original report.",
+      "harm": {
+        "score": 2,
+        "reason": "The report distinguishes the assault, Liang’s death and the subsequent march. It identifies him as a chef from Guangdong and describes his relatives’ grief and travel arrangements. It gives little detail on the encounter itself.",
+        "ids": ["peoples-daily-online-liang-march"]
+      },
+      "voice": {
+        "score": 2,
+        "reason": "The reporter lets Jimmy Wu explain his hopes for prevention and records his decision not to discuss punishment. Zhuang’s calls for patrols, family support and language access are presented as her requests, not the family’s words.",
+        "ids": ["peoples-daily-online-liang-march"]
+      },
+      "scrutiny": {
+        "score": 2,
+        "reason": "A former prosecutor explains how age and the allegations affect jurisdiction and why a prediction would be premature. The report does not establish that the city was asked to answer the marchers’ specific requests.",
+        "ids": ["peoples-daily-online-liang-march"]
+      },
+      "limit": "One original march report. Dec 5 is the New York dateline; the website gives Dec 6 at 15:32 in Beijing. Xinhua and Global Times pickups, a ministry video listing and Chi Zao’s commentary do not supply a second fully reviewed original report.",
       "findings": [],
       "screen": "The one verified original interviews relatives and a former prosecutor. Xinhua and Global Times republications, a video listing and commentary remain excluded. No additional independent verified funeral report in this check.",
       "accountability": {
@@ -8233,12 +8558,26 @@
         "scmp-liang-burial",
         "scmp-liang-london-opinion"
       ],
-      "harm": null,
-      "voice": null,
-      "scrutiny": null,
-      "limit": "The live file asks readers to register beyond its public introduction. Other additions are public openings, headlines, agency copy, opinion and video descriptions. No subscription or registration barrier was bypassed. The four-hour listing is not proof that four hours of speech were reviewed.",
+      "harm": {
+        "score": 2,
+        "reason": "The memorial dispatch describes Liang’s hope of opening a restaurant, his family responsibilities and the difficulty of living apart. The court account places the attack after his long shift. The early public opening connects the death with workers’ vulnerability.",
+        "ids": ["scmp-liang-memorial", "scmp-liang-court", "scmp-liang-online"]
+      },
+      "voice": {
+        "score": 2,
+        "reason": "Jeung discusses cumulative anti-Asian trauma before cautioning against assuming motive. The memorial report returns to the student and her family at the close. The court report gives an organizer room to explain participation and demands for justice, safety and legal change.",
+        "counter": "The alternatives Jeung raises could shift attention from targeting. The story attributes them rather than establishing an explanation for this attack. The public funeral introduction includes family grief and demands for action.",
+        "ids": ["scmp-liang-memorial", "scmp-liang-court", "scmp-liang-funeral-live"]
+      },
+      "scrutiny": {
+        "score": 2,
+        "reason": "The court report attributes the evidence account to prosecutors and separates the cases. The memorial story describes release after 18 months as a possibility, not a final legal ceiling. The service synopsis is less precise about who acted on the platform.",
+        "counter": "The separate Dec 18 court opening and video description expressly distinguish alleged escalation on the train from the fatal beating. A question about possible bias in a headline is not a finding of motive.",
+        "ids": ["scmp-liang-court", "scmp-liang-memorial", "scmp-liang-service-video", "scmp-liang-release", "scmp-liang-release-video", "scmp-liang-bias-question"]
+      },
+      "limit": "Two SCMP articles were read in complete credited editions in The Star. Other openings, listed videos and a registration-limited live file do not add originals. The Dec 5 staff preview establishes the death report’s date. We did not review four hours of funeral footage.",
       "findings": [],
-      "screen": "The Dec 18 court deck expressly excludes participation in the fatal assault. The funeral live introduction includes tougher-penalty and safety demands. The word “succumbed” in the five-moments opening follows an explicit description of violence. These are verified public passages, not full-report judgments.",
+      "screen": "The service synopsis says three allegedly attacked Liang on a “train and platform.” As in the Times World introduction, this groups the overall incident without explicitly saying that three pursued him or delivered the fatal beating. We flag the ambiguity but do not count a separate role finding. The memorial report says up to 300 Guard members were authorized, not that all deployed. The governor’s announcement distinguished training from deployment.",
       "versions": [
         {
           "ids": [
@@ -8251,21 +8590,31 @@
       "accountability": {
         "kind": "unverified",
         "ids": [
+          "scmp-liang-memorial",
+          "scmp-liang-court",
           "scmp-liang-bias-question",
           "scmp-liang-stop-hate",
           "scmp-liang-patrols",
           "scmp-liang-funeral-live"
         ],
-        "reason": "Unknown beyond the public excerpts. A questioning headline, an announcement and the live introduction’s summary of reform demands do not establish a reporter challenge or agency response."
+        "reason": "The reports cover the mayor’s response and criticism of the delay. They do not establish a newsroom challenge to City Hall. Comparing the governor’s announcement with the paper’s wording is our check, not SCMP’s.",
+        "links": [
+          { "label": "Dec 8 · governor on 35 additional stations and training 300 personnel", "url": "https://www.governor.ny.gov/news/video-audio-photos-rush-transcript-governor-hochul-makes-subway-safety-announcement" }
+        ]
       },
       "visibility": {
         "ids": [
           "scmp-liang-online",
           "scmp-liang-bias-question",
+          "scmp-liang-memorial",
+          "scmp-liang-court",
           "scmp-liang-service-video",
           "scmp-liang-funeral-live"
         ],
-        "reason": "The Dec 5 opening and later headlines address grief, possible bias and the funeral. Numerous listings cannot substitute for full access or show how prominent a report was."
+        "reason": "The Dec 5 opening and later headlines address grief, possible bias and the funeral. Two full texts are available in credited copies. Numerous listings cannot establish homepage position or readership.",
+        "links": [
+          { "label": "SCMP · Dec 13 rally description, not a full video review", "url": "https://www.scmp.com/video/world/3377870/thousands-rally-major-us-cities-honour-jacky-liang-chinese-chef-killed-new-york-subway-attack" }
+        ]
       }
     },
     {
@@ -8555,31 +8904,47 @@
     {
       "id": "citynews-toronto",
       "reviewedIds": [
+        "citynews-toronto-liang-death-ap",
         "citynews-toronto-liang-square",
         "citynews-toronto-liang-rallies-ap",
-        "citynews-toronto-liang-funeral-video"
+        "citynews-toronto-liang-funeral-video",
+        "citynews-toronto-liang-funeral-pm"
       ],
-      "harm": null,
-      "voice": null,
-      "scrutiny": null,
-      "limit": "One Toronto original carries commuters’ testimony and distinguishes a participant’s view from unresolved motive. The other rally report is AP copy. The local Floyd article at the same square is a comparator, not a second Liang work.",
+      "harm": {
+        "score": 2,
+        "reason": "The Toronto dispatch describes Liang’s late shift, his effort to get away and the pursuit by two boys. The afternoon funeral report contrasts his planned family visit with his son’s journey to the service and closes with recognition of his work.",
+        "ids": ["citynews-toronto-liang-square", "citynews-toronto-liang-funeral-pm"]
+      },
+      "voice": {
+        "score": 2,
+        "reason": "People in Nathan Phillips Square tell CityNews about their own commutes, immigrant parents and demands for safety. The funeral package addresses Asian American safety and gives family counsel the closing perspective. The official remarks are service excerpts, not interviews.",
+        "ids": ["citynews-toronto-liang-square", "citynews-toronto-liang-funeral-pm"]
+      },
+      "scrutiny": {
+        "score": 2,
+        "reason": "The rally story reports a participant’s hate-crime interpretation but states that motive remains under investigation. It distinguishes the allegations. The afternoon report describes the proposed benefit of new gates without testing effectiveness.",
+        "ids": ["citynews-toronto-liang-square", "citynews-toronto-liang-funeral-pm"]
+      },
+      "limit": "The Dec 5 death story and a separate rally dispatch are AP pickups. The Dec 18 morning video is CNN’s. Only the Dec 12 Toronto field account and the afternoon report by Laura Aguirre count as separate CityNews originals. Complete subtitles do not establish every visual choice.",
       "findings": [],
-      "screen": "The new clip description names the funeral reporter and emphasizes tributes. It is not a second fully reviewed report. The earlier local rally reporting and AP coverage remain distinct.",
+      "screen": "We corrected our own attribution of the morning clip after checking the CNN lower third and John Lorinc’s sign-off. It was not an error by CityNews. The rally article labels the AP photograph as a Brooklyn vigil rather than the Toronto gathering.",
       "accountability": {
         "kind": "unverified",
         "ids": [
           "citynews-toronto-liang-square",
-          "citynews-toronto-liang-funeral-video"
+          "citynews-toronto-liang-funeral-pm"
         ],
-        "reason": "Commuters directly described fear; Mayor Chow echoed safety concerns at the rally. There is no documented policy challenge or specific request and answer. The later video description cannot supply one."
+        "reason": "Commuters directly described fear. Mayor Chow’s rally speech and the New York officials’ funeral remarks do not establish a reporter challenge or a specific demand put to those officials."
       },
       "visibility": {
         "ids": [
+          "citynews-toronto-liang-death-ap",
           "citynews-toronto-liang-square",
           "citynews-toronto-liang-rallies-ap",
-          "citynews-toronto-liang-funeral-video"
+          "citynews-toronto-liang-funeral-video",
+          "citynews-toronto-liang-funeral-pm"
         ],
-        "reason": "Local reporting features the Toronto gathering. An AP pickup and a funeral video description do not make a second fully reviewed original."
+        "reason": "An AP story was available Dec 5, before the local rally report on Dec 12. On Dec 18 the site carried a CNN package in the morning and a different CityNews report in the afternoon. The times do not establish broadcast order."
       }
     },
     {
@@ -8594,9 +8959,29 @@
       "harm": null,
       "voice": null,
       "scrutiny": null,
-      "limit": "Five regional listings now include Winnipeg and Victoria. They establish case-related programming, not full spoken content, which guests were challenged or broadcast placement. No qualifying pair.",
+      "limit": "We verified the Dec 12 Montreal and Toronto packages against the corresponding CTV and CP24 uploads. They cover the same day of remembrance. Automatic captions are leads, not verified speech. Sudbury, Winnipeg and Victoria remain listings, not evidence of a later independent news development.",
+      "presentations": [
+        {
+          "id": "ctv-liang-montreal",
+          "type": "screen",
+          "development": "Montreal commemoration",
+          "note": "The page and CTV upload identify the Montreal gathering and anti-Asian hate. The sampled frames show CTV interviews. The automatic captions suggest speakers discussed transit and Chinatown patrols, not a verified official reply."
+        },
+        {
+          "id": "ctv-liang-toronto",
+          "type": "screen",
+          "development": "Toronto vigil",
+          "note": "The credited CP24 upload and sampled on-screen labels confirm the CTV Toronto package. The public synopsis describes demands for accountability. It is the same report across the two sites."
+        },
+        {
+          "id": "ctv-liang-victoria",
+          "type": "listing",
+          "development": "Victoria vigil",
+          "note": "The Dec 14 heading identifies Liang as a father and the synopsis locates the gathering outside City Hall. This is a video listing, not a transcript."
+        }
+      ],
       "findings": [],
-      "screen": "A surname error is visible in one listing; no transcript established what a presenter said. A listing cannot qualify as an original report.",
+      "screen": "“Laing” on the Montreal page and upload is one reused title error. The description and other regions use Liang. We flag it without treating it as a recurring pattern. Apparent Toronto date and role discrepancies come from recognition software on the same audio; they are not verified or scored as spoken errors.",
       "accountability": {
         "kind": "unverified",
         "ids": [
@@ -8604,7 +8989,7 @@
           "ctv-liang-montreal",
           "ctv-liang-victoria"
         ],
-        "reason": "Unknown. The listings establish topics and locations, not the questions aired, requests made to authorities or any response."
+        "reason": "The reporting features calls for greater police visibility and public safety. We could not verify that a reporter put a specific request to officials or tested the response."
       },
       "visibility": {
         "ids": [
@@ -8613,7 +8998,7 @@
           "ctv-liang-montreal",
           "ctv-liang-victoria"
         ],
-        "reason": "Regional listings document community gatherings. Their titles do not establish segment length, placement or the full exchanges."
+        "reason": "The Dec 12 Montreal and Toronto reports address local gatherings. Additional listings document the regional focus. A later upload of the same package does not establish a second report or its position in a bulletin."
       }
     },
     {
@@ -8853,49 +9238,107 @@
     },
     {
       "id": "sky-news",
-      "reviewedIds": [],
-      "harm": null,
-      "voice": null,
-      "scrutiny": null,
-      "limit": "The family-arrival and indictment pages returned HTTP 403. No accessible original item with verified publication details in this sample. Search previews are not proof of article content, a paywall or silence.",
-      "findings": [],
-      "screen": "A new mayoral funeral video listing was located but the source returned HTTP 403. No basis for a verified gap, attribution of speech or an inferred paywall.",
+      "reviewedIds": ["sky-news-liang-indictment", "sky-news-liang-family"],
+      "harm": {
+        "score": 2,
+        "reason": "Both articles name Liang and describe the pursuit after he fled. The later report places his commute after work and distinguishes the third person’s role. The earlier group description is less precise, and the biographical detail is brief.",
+        "ids": ["sky-news-liang-indictment", "sky-news-liang-family"]
+      },
+      "voice": {
+        "score": 2,
+        "reason": "Marchers’ demands, photographs of Asian victims, the vigil and calls for safe travel are visible. Officials, particularly Trump, speak more directly than relatives or riders in these accounts.",
+        "ids": ["sky-news-liang-indictment", "sky-news-liang-family"]
+      },
+      "scrutiny": {
+        "score": 1,
+        "reason": "The court account presents the initial placement limit as a maximum without explaining renewals. Its 11:20 p.m. incident time also differs from the DA’s later chronology. The family article quotes presidential policy demands without testing them.",
+        "counter": "The first report labels the recording partial and credits AP for details. The later account separates the two alleged pursuers from the third case and identifies the source of the event estimate.",
+        "ids": ["sky-news-liang-indictment", "sky-news-liang-family"]
+      },
+      "limit": "These are two different web reports credited to Sky, each counted once, not Yahoo originals. The clocks belong to the updated UK copies. We could not compare every word with the restricted Sky editions or verify related broadcasts.",
+      "findings": [
+        {
+          "id": "placement",
+          "kind": "framing",
+          "title": "An initial placement period described as the maximum",
+          "reason": "The Dec 7 account says the youngest accused could face a maximum of 18 months. The statute limits the initial placement and permits a court to grant extensions after a petition and hearing.",
+          "counter": "The initial limit is real and extensions are discretionary. The later article separates the cases and does not repeat the figure, but it does not explain renewal or correct the prior story.",
+          "ids": ["sky-news-liang-indictment"],
+          "contextIds": ["sky-news-liang-family"],
+          "impact": "accuracy",
+          "impactReason": "The account understates possible court action. It does not minimize the harm to Liang or reject the calls for safety.",
+          "links": [
+            { "label": "Family Court Act § 353.3(5) · initial placement", "url": "https://www.nysenate.gov/legislation/laws/FCT/353.3" },
+            { "label": "Family Court Act § 355.3 · extension", "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3" }
+          ]
+        }
+      ],
+      "screen": "The early description groups three on the train but the sequence identifies two alleged pursuers. This is not an explicit claim that all three delivered the fatal beating. The incident time discrepancy is not another deduction for the same work.",
       "accountability": {
         "kind": "unverified",
-        "ids": [],
-        "reason": "Unknown. Restricted pages and indexed titles do not show either questioning or neglect."
+        "ids": ["sky-news-liang-indictment", "sky-news-liang-family"],
+        "reason": "Sky reports the mayor’s visa request, the president’s announcement and the prosecutor’s position. These accounts do not establish a challenge, independent check or request put to officials by Sky."
       },
       "visibility": {
-        "ids": [],
-        "reason": "No placement could be verified from the inaccessible pages. This does not establish an omission from any particular bulletin."
+        "ids": ["sky-news-liang-indictment", "sky-news-liang-family"],
+        "reason": "Both the court action and later family arrival were headline subjects. These are credited web versions, not evidence of the timing or prominence of a national television broadcast."
       }
     },
     {
       "id": "abs-cbn",
       "reviewedIds": [
         "abs-cbn-liang-charges",
-        "abs-cbn-liang-plea"
+        "abs-cbn-liang-plea",
+        "abs-cbn-liang-riders",
+        "abs-cbn-liang-anc-indictment",
+        "abs-cbn-liang-vigil"
       ],
       "harm": null,
       "voice": null,
       "scrutiny": null,
-      "limit": "The Dec 8 and 15 listings indicate coverage of charges and the plea; both article requests returned HTTP 403. Neither a full ABS-CBN News story nor an on-air exchange was verified. This Philippine outlet is not US ABC News.",
+      "limit": "The Philippine channel’s public descriptions and ANC graphic are verifiable. They do not establish which interviews the network conducted, the source of every script or the complete edit. The Dec 8 and 15 web articles and a separate funeral link remained restricted. The US network ABC is a different outlet.",
+      "presentations": [
+        {
+          "id": "abs-cbn-liang-riders",
+          "type": "news",
+          "development": "Safety at Fort Hamilton Parkway",
+          "violence": "The Dec 7 channel description identifies Liang’s fatal beating after he left the D train.",
+          "response": "It gives a hospitality worker’s concern for his mother and coworkers and a student’s request for more police near the station."
+        },
+        {
+          "id": "abs-cbn-liang-anc-indictment",
+          "type": "screen",
+          "development": "ANC indictment bulletin",
+          "note": "The on-screen text describes an indictment over a beating death, not a verdict. A possible legal error in the automatically generated speech notes is unconfirmed and does not affect the grade."
+        },
+        {
+          "id": "abs-cbn-liang-vigil",
+          "type": "news",
+          "development": "New York vigil",
+          "violence": "The Dec 11 description distinguishes the Nov 25 assault from the Dec 4 death.",
+          "response": "It gives a Chinese American attendee’s grief and anger and a visitor’s request for safer travel. These are the channel’s published selections, not verified ABS-CBN interviews."
+        }
+      ],
       "findings": [],
-      "screen": "The Philippine funeral link also returned HTTP 403. A dated search listing without verifiable page timing or text is kept as an access lead, not rated. This is not ABC News.",
+      "screen": "The vigil description does not explicitly assign the fatal platform beating to all three. An apparent 18-month maximum in automatic text is not on the verified ANC graphic. Neither that wording nor a possible timeline discrepancy is counted as a spoken error.",
       "accountability": {
         "kind": "unverified",
         "ids": [
-          "abs-cbn-liang-charges",
-          "abs-cbn-liang-plea"
+          "abs-cbn-liang-riders",
+          "abs-cbn-liang-vigil",
+          "abs-cbn-liang-anc-indictment"
         ],
-        "reason": "Unknown. The two Philippine publisher listings do not establish what a reporter asked, checked or aired."
+        "reason": "A rider’s or visitor’s demand for action is not evidence that an interviewer put that demand to the mayor or obtained a reply."
       },
       "visibility": {
         "ids": [
           "abs-cbn-liang-charges",
-          "abs-cbn-liang-plea"
+          "abs-cbn-liang-plea",
+          "abs-cbn-liang-riders",
+          "abs-cbn-liang-anc-indictment",
+          "abs-cbn-liang-vigil"
         ],
-        "reason": "Publisher listings document the charges and later plea. We cannot infer broadcast priority from two titles."
+        "reason": "Official uploads cover riders, the charge announcement and a vigil. The date of a YouTube upload is not the hour a bulletin aired. The web listings do not establish the full scripts or running order."
       }
     },
     {
@@ -9960,9 +10403,23 @@
         "new-yorker-liang-kim",
         "new-yorker-liang-political-scene"
       ],
-      "harm": null,
-      "voice": null,
-      "scrutiny": null,
+      "harm": {
+        "score": 2,
+        "reason": "Kim describes Liang’s work and family, the contact with his cap before he reacted, and his flight. She distinguishes three in the encounter on the train from two alleged pursuers on the platform.",
+        "ids": ["new-yorker-liang-kim"]
+      },
+      "voice": {
+        "score": 1,
+        "reason": "Kim invokes “Asian pessimism” and calls retired judge Julie Tang’s speech “cynical.” The speech included a personal account of fear. The framing risks discounting that safety testimony even while quoting the speaker.",
+        "counter": "Kim tests her expectation of a vindictive message against a planning call. She reports organizers rejecting scapegoating, requests for language access and a chef’s daughter describing harassment. The characterization alone does not establish a separate direct finding.",
+        "ids": ["new-yorker-liang-kim"]
+      },
+      "scrutiny": {
+        "score": 1,
+        "reason": "The article uses national victimization comparisons to question perceptions of vulnerability, without showing how those figures apply to local riders. The related written episode summary further blurs responsibility by grouping all three on the platform.",
+        "counter": "Kim distinguishes initial placement from extensions and reports the family lawyer’s distinction between a hateful act and a legal hate crime. The DA’s comments came via Fox. The podcast description is not a verified statement on air.",
+        "ids": ["new-yorker-liang-kim", "new-yorker-liang-political-scene"]
+      },
       "findings": [
         {
           "id": "platform-description",
@@ -9991,10 +10448,10 @@
             }
           ],
           "impact": "accuracy",
-          "impactReason": "The publisher’s episode summary overstates alleged participation. This is not a verified spoken error, and a single report cannot establish a grade."
+          "impactReason": "The publisher’s episode summary overstates alleged participation. This is a written accuracy problem, not a verified spoken error or a reversal of Liang’s role."
         }
       ],
-      "summary": "The magazine’s podcast description places all three youths in the beating on the platform. The linked reporting and the sampled discussion distinguish two. That presentation can be checked even though there is insufficient independent reporting here for a grade.",
+      "summary": "The reported article distinguishes the alleged roles. The written podcast description incorrectly puts three people in the platform beating. It is a related presentation of the same reporting, not another original.",
       "limit": "One fully read, first-person reported analysis. The related panel and distribution of its description are not additional originals. One comparison with a signed 2020 comment does not establish a pattern across the magazine.",
       "versions": [
         {
