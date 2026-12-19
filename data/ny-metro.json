@@ -5,7 +5,7 @@
       "name": "New York Post",
       "country": "US",
       "medium": "Newspaper",
-      "audit": "Reviewed the Post’s Metro reporting, a restaurant feature and separate opinion and syndicated work. Checked the council statement and NBC transcript against the Post’s descriptions and its promotions. Publication times are not video uploads or later edits. No graphic footage was reviewed. The case archive, Dec 17 court report, Dec 18 funeral texts, two Pod Force One releases and the corresponding columns were checked separately. The NY POSTcast feed checked ended Aug 11, so it does not document the December lineup.",
+      "audit": "Reviewed the Post’s Metro reporting, a restaurant feature and separate opinion and syndicated work. Checked the council statement and NBC transcript against the Post’s descriptions and its promotions. Publication times are not video uploads or later edits. No graphic footage was reviewed. The case archive, Dec 17 court report, Dec 18 funeral texts, two Pod Force One releases and the corresponding columns were checked separately. The NY POSTcast feed checked ended Aug 11, so it does not document the December lineup. We also checked early unnamed reports, court and agency inquiries, transit data and the Dec 12–17 staffing exchange. Descriptive titles identify the additional reports. The courthouse Short was sampled; for the train Short we used text only. A reported demand is not necessarily a question the Post asked.",
       "items": [
         {
           "id": "nypost-liang-appeal",
@@ -17,7 +17,7 @@
           "format": "Metro news · police appeal",
           "access": "Full text and captions; no video viewed.",
           "by": "Amanda Woods",
-          "observation": "An unnamed 42-year-old, D train, station, time and hospital tie this next-day report to Liang. It pairs the attack with a separate Bronx incident. The police-sourced explanation about noise was disputed in subsequent family accounts.",
+          "observation": "The unnamed 42-year-old rider, D train, Fort Hamilton Parkway, timing and hospital link this next-day report to Liang. It also covers an unrelated Bronx incident. The Nov 28 text changes the police account about quiet; his mother-in-law disputes it on Nov 29. This does not show an edit to the original.",
           "words": "goons; crazed pair; hot-headed",
           "voices": "Police and unnamed law-enforcement sources; no direct witness account of the exchange.",
           "visuals": "Captions distinguish a stock D train photo and police stills from the second incident.",
@@ -38,7 +38,18 @@
           "review": "full",
           "reports": {
             "attack": "2026-11-26"
-          }
+          },
+          "reviewed": "2026-12-19",
+          "links": [
+            {
+              "label": "Nov 28 · text changes, caption lags",
+              "url": "https://nypost.com/2026/11/28/us-news/boy-12-charged-with-attempted-murder-in-brooklyn-subway-attack/"
+            },
+            {
+              "label": "Nov 29 · family interview",
+              "url": "https://nypost.com/2026/11/29/us-news/shattered-kin-of-nyc-straphanger-beaten-by-12-year-old-thug-speak-out/"
+            }
+          ]
         },
         {
           "id": "nypost-liang-family",
@@ -50,7 +61,7 @@
           "format": "Metro news · family interview",
           "access": "Full text and captions; no footage viewed.",
           "by": "Jennifer Bain and Jorge Fitz-Gibbon",
-          "observation": "The paper revisits its Nov 26 police explanation. The mother-in-law says the rider did not answer; the story says police and relatives now saw the encounter as apparently random. Neither account establishes motive.",
+          "observation": "After the Nov 28 text revised an early police explanation, the Nov 29 family report records a direct objection. Liang’s mother-in-law says he did not answer. Neither the initial noise claim nor the later description of a seemingly random encounter establishes motive.",
           "words": "punk; kiddie thug; heartless hoodlums",
           "voices": "Wife and mother-in-law interviewed by the Post; the police account is explicitly described as having changed.",
           "signals": {
@@ -70,7 +81,8 @@
           "review": "full",
           "reports": {
             "attack": "2026-11-29"
-          }
+          },
+          "reviewed": "2026-12-19"
         },
         {
           "id": "nypost-liang-video",
@@ -113,7 +125,7 @@
           "title": "NYC chef dies from vicious subway stomping, teens expected to face murder charges",
           "url": "https://nypost.com/2026/12/04/us-news/nyc-chef-dies-from-vicious-subway-stomping-teens-expected-to-face-murder-charges/",
           "format": "Metro news · death update",
-          "access": "Full text and captions, updated Dec 4. Source contains disturbing images; no playback.",
+          "access": "Full text and captions. Posted 2:41:05 p.m. ET, updated 6:02:44 p.m. The later text records a police correction, not a verified correction to the Dec 2 article. No playback.",
           "by": "Joe Marino, Khristina Narizhnaya, Ben Kochman and David Propper",
           "observation": "The story moves from Liang's work and family to possible charge upgrades in two jurisdictions. The updated text records a police correction concerning a third youth's charges.",
           "words": "vicious; stomach-churning; ruthless",
@@ -137,7 +149,8 @@
           "reports": {
             "attack": "2026-12-04",
             "death": "2026-12-04"
-          }
+          },
+          "reviewed": "2026-12-19"
         },
         {
           "id": "nypost-liang-mayor",
@@ -183,7 +196,7 @@
           "format": "Metro news · demonstration",
           "access": "Full text and photo captions; no playback.",
           "by": "Jennifer Bain and Rich Calder",
-          "observation": "Leads with anger at the mayor, then reports the family's safety message, demands for policing, and criticism of officials' communication. It explicitly notes police had not found evidence for a hate-crime claim.",
+          "observation": "Leads with anger at the mayor, then reports the family's safety message, demands for policing, and criticism of officials' communication. It explicitly notes police had not found evidence for a hate-crime claim. The reference to late Friday concerns the Dec 4 response. The paper had already reported a Dec 2 public statement on the assault.",
           "words": "soft-on-crime; epidemic; sluggish",
           "voices": "Councilmember Susan Zhuang criticizes the mayor. Cousin Jiming Wu describes the family's shared wish to get home safely. Speaker Julie Menin calls for patrols.",
           "visuals": "Bridge march, signs, Zhuang with a megaphone and a portrait of Liang, per captions.",
@@ -205,7 +218,8 @@
           "reports": {
             "attack": "2026-12-05",
             "death": "2026-12-05"
-          }
+          },
+          "reviewed": "2026-12-19"
         },
         {
           "id": "nypost-liang-column",
@@ -335,7 +349,14 @@
           "reports": {
             "attack": "2026-12-14",
             "death": "2026-12-14"
-          }
+          },
+          "links": [
+            {
+              "label": "Related courthouse Short · sampled",
+              "url": "https://www.youtube.com/watch?v=2xwepRuGFTQ"
+            }
+          ],
+          "reviewed": "2026-12-19"
         },
         {
           "id": "nypost-floyd-mayor",
@@ -420,10 +441,33 @@
           "format": "Political reaction · explicit two-case comparison",
           "access": "Full updated article; relevant national interview passage read, no playback.",
           "by": "Emily Lefroy",
-          "observation": "Contrasts the mayor's criticism of Republican silence with Councilmember Phil Wong's same-day versus seven-day claim. The piece dates a Liang-related post to Dec 2, before his death, and quotes Milwaukee's police chief on targeting.",
-          "words": "silence — mayor; seven days — Wong",
+          "observation": "The Post obtained Phil Wong’s criticism. The mayor’s Dec 2 post came seven days after the assault. His Milwaukee post was embedded by WKOW on Dec 11. NBC, not the Post, asked about targeting. Here the Post preserves the mayor’s time qualification but generalizes one interpretation to the Asian American community.",
+          "words": "The account also assigns the fatal beating to three, not merely three arrests. This overstates alleged roles. The Post had already reported the police correction and two separate murder cases. The later DA chronology is a cross-check, not a verdict.",
           "voices": "Wong spoke to the Post; Mamdani spoke on NBC. Zhuang addresses the subsequent closed-door apology.",
-          "visuals": "Captions identify an NBC appearance, police outside the mosque and a Liang video still. The footage was not watched."
+          "visuals": "Captions identify an NBC appearance, police outside the mosque and a Liang video still. The footage was not watched.",
+          "reviewed": "2026-12-19",
+          "links": [
+            {
+              "label": "Dec 2 · assault statement, marked edited",
+              "url": "https://x.com/NYCMayor/status/2128244404267995444"
+            },
+            {
+              "label": "Dec 4 · death statement",
+              "url": "https://x.com/NYCMayor/status/2129078068656456059"
+            },
+            {
+              "label": "Dec 11 · mayor’s Milwaukee response, 17:01 ET",
+              "url": "https://x.com/NYCMayor/status/2131509665754206311"
+            },
+            {
+              "label": "Dec 11 · WKOW embedded text and date",
+              "url": "https://www.wkow.com/nyc-mayor-mamdanis-response-to-milwaukee-shooting/html_67f1d349-851e-4bbc-bf78-068821d2e213.html"
+            },
+            {
+              "label": "Dec 14 · DA account of the separate proceedings",
+              "url": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/"
+            }
+          ]
         },
         {
           "id": "nypost-liang-social-appeal",
@@ -645,7 +689,7 @@
           "observation": "The story distinguishes the Dec 2 statement on the Nov 25 assault from the Dec 4 death announcement and family visit. The Dec 5 march story had pointed to late Friday instead. Seven days here runs from the assault, not the death; neither source dates the first private contact.",
           "voices": "Zhuang sought public action; Chu disputed the mayor’s explanation. The report also carried his answer, quarterly meeting pledge and a more receptive assessment from Li via the Times. It credits Gothamist and the Times for first reporting the apology.",
           "review": "full",
-          "reviewed": "2026-12-17",
+          "reviewed": "2026-12-19",
           "links": [
             {
               "label": "Mayor on X · Dec 2 assault response, marked edited",
@@ -662,6 +706,10 @@
             {
               "label": "Post’s Dec 13 comparison with Milwaukee",
               "url": "https://nypost.com/2026/12/13/us-news/fellow-dem-blasts-mamdanis-double-standard-for-calling-out-gop-on-mosque-shooting/"
+            },
+            {
+              "label": "The Times · Dec 9 meeting and missed town hall",
+              "url": "https://cn.nytimes.com/usa/20261210/mamdani-jacky-liang-asian-leaders-subway-attack/dual/"
             }
           ]
         },
@@ -793,13 +841,17 @@
           "format": "News · open-letter coverage",
           "access": "Read the Post’s text and attributed excerpts. The company’s linked letter returned 403; the full letter and survey were not independently verified.",
           "observation": "The article gives space to Zhao’s argument that people changing how they travel out of fear will not appear in crime totals. It reports his call for public goals on assaults and perceived safety. His argument concerns community impact, not proof of individual motive.",
-          "voices": "Zhao is identified as Citadel Securities CEO and a founding board member of the organization whose survey he cites. He says he never met Liang.",
+          "voices": "Zhao is identified as Citadel Securities CEO and a founding board member of the organization whose survey he cites. He says he never met Liang. The source is an open letter, not an interview. The report draws on the paper’s earlier analysis of major crime per ride.",
           "review": "full",
-          "reviewed": "2026-12-17",
+          "reviewed": "2026-12-19",
           "links": [
             {
               "label": "Open letter linked by the Post · access limited",
               "url": "https://www.citadelsecurities.com/news-and-insights/peng-zhao/an-open-letter-from-peng-zhao-jacky-liang-and-i-came-to-america-with-the-same-dream/"
+            },
+            {
+              "label": "Dec 9 · reported offenses per ride",
+              "url": "https://nypost.com/2026/12/09/us-news/nyc-straphangers-are-now-more-likely-to-see-subway-crime-compared-to-pre-pandemic/"
             }
           ]
         },
@@ -1084,6 +1136,386 @@
               "url": "https://feeds.megaphone.fm/RSV3568468229"
             }
           ]
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-arrest-revision",
+          "date": "2026-11-28",
+          "time": "2026-11-28T11:18:16-05:00",
+          "url": "https://nypost.com/2026/11/28/us-news/boy-12-charged-with-attempted-murder-in-brooklyn-subway-attack/",
+          "by": "Tina Moore",
+          "title": "First arrest and changed police account",
+          "format": "Metro · arrest report",
+          "observation": "Still unnamed. Police sources first reported a request for quiet but later indicated an apparently random attack. The text describes a hat incident; a caption still repeats the old noise claim. This is not a determination of motive.",
+          "review": "full",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed. Updated 2026-11-28 at 23:33:02 ET. The first version may differ.",
+          "reviewed": "2026-12-19",
+          "reports": {
+            "attack": "2026-11-28"
+          },
+          "words": "Police sources revised their account of a request for quiet. A caption still gives the old explanation."
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-named-health",
+          "date": "2026-12-01",
+          "time": "2026-12-01T10:14:58-05:00",
+          "url": "https://nypost.com/2026/12/01/us-news/nyc-straphanger-attacked-by-12-year-old-thug-likely-brain-dead-after-beatdown-sources/",
+          "by": "Joe Marino, Fenix Suriel, Anthony Blair and Jorge Fitz-Gibbon",
+          "title": "Liang’s family on his condition and delayed notification",
+          "format": "Metro · revised hospital and court dispatch",
+          "observation": "Names him as Liang Jie Chai in the revised body. Wu told the Post the prognosis was uncertain; another passage credits ABC7. The paper reports a translator shortage delayed family notification, not that it caused the assault.",
+          "review": "full",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed. Updated 2026-12-02 at 00:18:03 ET. The first version may differ.",
+          "reviewed": "2026-12-19",
+          "reports": {
+            "attack": "2026-12-01"
+          }
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-named-arrest",
+          "date": "2026-12-01",
+          "time": "2026-12-01T14:07:29-05:00",
+          "url": "https://nypost.com/2026/12/01/us-news/second-underage-thug-busted-in-vicious-straphanger-beat-down-that-left-chef-likely-brain-dead/",
+          "by": "Jorge Fitz-Gibbon and Anthony Blair",
+          "title": "Second arrest; named victim and uncertainty over a third person",
+          "format": "Metro · arrest brief",
+          "observation": "Body uses Liang Jie Chai and credits Wu’s comments to ABC7. It says the trigger and the third person’s role were unclear. Publication and modification times match; not an archived first edition.",
+          "review": "full",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed.",
+          "reviewed": "2026-12-19",
+          "reports": {
+            "attack": "2026-12-01"
+          }
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-third-arrest",
+          "date": "2026-12-02",
+          "time": "2026-12-02T20:34:08-05:00",
+          "url": "https://nypost.com/2026/12/02/us-news/girl-16-charged-with-attempted-murder-in-vicious-nyc-chef-beatdown-on-subway/",
+          "by": "Marie Pohl, Joe Marino and Daniel Cody",
+          "title": "Third arrest under an initial police account later corrected",
+          "format": "Metro · police report",
+          "observation": "The article cites police and sources for an initial attempted-murder allegation. The Dec 4 death report records the NYPD’s subsequent correction. The Dec 2 page retains the older account.",
+          "review": "full",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed. Updated 2026-12-02 at 23:25:04 ET. The first version may differ.",
+          "reviewed": "2026-12-19",
+          "reports": {
+            "attack": "2026-12-02"
+          },
+          "links": [
+            {
+              "label": "Dec 4 · police correction noted",
+              "url": "https://nypost.com/2026/12/04/us-news/nyc-chef-dies-from-vicious-subway-stomping-teens-expected-to-face-murder-charges/"
+            }
+          ]
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-court-petition",
+          "date": "2026-12-07",
+          "time": "2026-12-07T14:34:22-05:00",
+          "url": "https://nypost.com/2026/12/07/us-news/13k-sign-online-petition-to-remove-softie-judge-from-fatal-subway-beating-of-jie-cai-liang/",
+          "by": "Jorge Fitz-Gibbon",
+          "title": "Petition for review of the presiding judge’s comments",
+          "format": "Metro · judicial oversight",
+          "observation": "Reports a request for independent review, reassignment and an explanation, quotes the judge and the petition’s presumption-of-innocence clause, and records no reply from the state Office of Court Administration. A petition is not a finding of misconduct.",
+          "review": "full",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-city-priorities",
+          "date": "2026-12-08",
+          "time": "2026-12-08T14:19:15-05:00",
+          "url": "https://nypost.com/2026/12/08/us-news/mamdani-filmed-tax-the-rich-hype-video-while-nyc-subway-violence-raged-in-utterly-tone-deaf-move-critics/",
+          "by": "Craig McCarthy",
+          "title": "City Hall’s priorities on the day Liang died",
+          "format": "City Hall · schedule and outreach",
+          "observation": "Cites insiders on a filming schedule and an invitation email obtained by the paper, quotes complaints about the response and records no reply to a comment request. The email does not establish when the mayor first knew or a reason for the delay.",
+          "review": "full",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed.",
+          "reviewed": "2026-12-19",
+          "visuals": "A caption attributes the platform assault to three despite the police correction reported on Dec 4. Its “earlier this month” also misdates the Nov 25 attack, not a separate incident."
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-patrol-funding",
+          "date": "2026-12-08",
+          "time": "2026-12-08T12:31:41-05:00",
+          "url": "https://nypost.com/2026/12/08/us-news/nypd-deploying-100-more-officers-on-subways-after-brutal-killing-of-jacky-liang/",
+          "by": "Craig McCarthy and Vaughn Golden",
+          "title": "Subway patrols, Guard deployments and who pays",
+          "format": "City Hall and Albany · response",
+          "observation": "Separates the mayor’s 100-officer deployment from Guard personnel added at 35 stations. Hochul’s office gave figures to the Post. Reporters contrast renewed funding with their prior reporting that the state contribution ran out in July and the city covered costs.",
+          "links": [
+            {
+              "label": "Sep 21 · prior state and city funding arrangement, not a Liang story",
+              "url": "https://nypost.com/2026/09/21/us-news/hochuls-funding-for-extra-nyc-subway-cops-has-run-out-forcing-mamdani-to-honor-adams-era-ot-deal/"
+            }
+          ],
+          "review": "full",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed. Updated 2026-12-08 at 16:21:43 ET. The first version may differ.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-per-ride",
+          "date": "2026-12-09",
+          "time": "2026-12-09T17:42:54-05:00",
+          "url": "https://nypost.com/2026/12/09/us-news/nyc-straphangers-are-now-more-likely-to-see-subway-crime-compared-to-pre-pandemic/",
+          "by": "Haley Brown",
+          "title": "Testing a transit-safety claim using reported offenses per ride",
+          "format": "Metro · data analysis, case context only",
+          "observation": "Checks NYPD’s low total count against MTA rides. Reports one major offense per 590,000 rides through November versus one per 679,000 in 2019. Ridership fell faster than totals. Different measures and pandemic windows; not an estimate of any group’s risk or proof the counts were false.",
+          "review": "full",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed. Updated 2026-12-09 at 18:35:12 ET. The first version may differ.",
+          "reviewed": "2026-12-19",
+          "incidental": true
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-public-silence",
+          "date": "2026-12-11",
+          "time": "2026-12-11T15:20:45-05:00",
+          "url": "https://nypost.com/2026/12/11/us-news/obama-blasted-for-silence-on-fatal-subway-beating-of-jacky-liang/",
+          "by": "Jesse O’Neill",
+          "title": "Floyd comparison, criticism of a former president and dissent",
+          "format": "Politics · public reactions",
+          "observation": "Gives both Chinese social-media criticism and objections to the comparison. Credits the South China Morning Post for counts; records outreach to Obama, not an answer. A caption attributes the beating to all three despite the revised police account.",
+          "review": "full",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-school-response",
+          "date": "2026-12-12",
+          "time": "2026-12-12T10:21:18-05:00",
+          "url": "https://nypost.com/2026/12/12/us-news/nyc-teen-accused-in-jacky-liangs-murder-pointed-knife-at-girl-when-he-was-10-school-never-called-police/",
+          "by": "David Spector",
+          "title": "Earlier school interventions and a child-services referral question",
+          "format": "Metro · agency records and direct inquiry",
+          "observation": "The Post says it reviewed education records on suspensions, attendance and follow-up and asked whether child services had been called. Education would not discuss a specific case; child services cited confidentiality. An alleged failure to notify police is attributed to NYPD sources, not proved by those replies.",
+          "review": "full",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed.",
+          "reviewed": "2026-12-19",
+          "voices": "The reported transport barrier complicates an inference of parental indifference. Confidentiality does not establish how officials acted. We did not inspect private records."
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-staffing",
+          "date": "2026-12-12",
+          "time": "2026-12-12T17:18:11-05:00",
+          "url": "https://nypost.com/2026/12/12/us-news/mamdani-rejects-menins-plea-to-hire-more-nypd-cops-following-murder-of-jacky-liang-as-nyc-estimates-7-5b-more-in-tax-revenue-than-expected/",
+          "by": "Rich Calder",
+          "title": "Staffing demand, budget forecast and mayor’s answer",
+          "format": "City Hall · staffing",
+          "observation": "Menin told the Post why she wanted 580 more officers for late-shift workers like Liang. The article reports the mayor’s defense of a 35,000 budgeted force and the 100-officer reassignment. A council revenue forecast is not a hiring commitment or proof of available funds.",
+          "review": "full",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed. Updated 2026-12-12 at 18:04:10 ET. The first version may differ.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-transfer-hearing",
+          "date": "2026-12-14",
+          "time": "2026-12-14T12:30:20-05:00",
+          "url": "https://nypost.com/2026/12/14/us-news/jacky-liang-subway-murder-suspect-17-tries-passing-the-buck-to-younger-pal/",
+          "by": "Kyle Schnitzer and Jorge Fitz-Gibbon",
+          "title": "Defense request for transfer to Family Court denied",
+          "format": "Courts · criminal proceeding",
+          "observation": "Separates defense counsel’s argument about participation from the judge’s injury and evidence findings. It explains why this case remained in criminal court rather than assuming the indictment automatically decided transfer. Not the separate Family Court custody hearing.",
+          "review": "full",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-survivor",
+          "date": "2026-12-14",
+          "time": "2026-12-14T16:48:34-05:00",
+          "url": "https://nypost.com/2026/12/14/us-news/thai-model-once-attacked-in-nyc-subway-station-asks-when-will-this-cycle-finally-end-after-liang-slaying/",
+          "by": "David Propper",
+          "title": "Previous subway victim asks what has changed",
+          "format": "Metro · testimonial and context",
+          "observation": "A prior victim’s statement calls for safe travel across groups. The story distinguishes her lawyer’s concerns in other cases from the provisional view of Brooklyn prosecutors on Liang. It also recalls Michelle Go. Not an independent finding about motive.",
+          "review": "full",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-jeffries",
+          "date": "2026-12-14",
+          "time": "2026-12-14T19:42:14-05:00",
+          "url": "https://nypost.com/2026/12/14/us-news/hakeem-jeffries-on-heinous-jacky-liang-nyc-subway-slaying-prosecute-alleged-teen-killers-to-full-extent-of-the-law/",
+          "by": "Paul Steinhauser and Thomas English",
+          "title": "Jeffries on prosecution, current evidence and wider anti-Asian hate",
+          "format": "Politics · news conference",
+          "observation": "The next day’s article and caption say the mayor spoke about evidence so far and reproduce the time limit. Jeffries distinguishes the pending investigation from wider anti-Asian hate. A press conference question is reported, but no named interviewer is credited.",
+          "review": "full",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-fare-gates",
+          "date": "2026-12-15",
+          "time": "2026-12-15T09:37:36-05:00",
+          "url": "https://nypost.com/2026/12/15/us-news/hochul-plans-to-install-350m-modern-fare-gates-at-over-50-nyc-subway-stations/",
+          "by": "Kevin Sheehan, Haley Brown, Vaughn Golden and David Propper",
+          "title": "Governor’s fare-gate plan versus calls for safer trains",
+          "format": "Albany and Metro · public safety",
+          "observation": "Hochul’s evidence concerns fare evasion, not an observed cut in assaults. Riders and Passengers United challenge the plan’s reach; Assemblymember Lester Chang tells the Post he favors legal reforms. The advocacy group’s claim the gates were already funded is not independently established here.",
+          "review": "full",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed. Updated 2026-12-15 at 18:10:50 ET. The first version may differ.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-hochul-fox",
+          "date": "2026-12-15",
+          "time": "2026-12-15T16:59:53-05:00",
+          "url": "https://nypost.com/2026/12/15/us-news/hochul-says-parents-should-be-held-responsible-for-kids-after-jacky-liang-nyc-subway-murder/",
+          "by": "Jorge Fitz-Gibbon",
+          "title": "Governor on parents, court powers and possible legislation",
+          "format": "Albany · report of FOX 5 interview",
+          "observation": "The article again calls 18 months the maximum but then reports Hochul’s statement that judges can keep a youth longer. It does not reconcile the two or explain the process. Her support for responsibility is not an announced bill. FOX 5 asked the questions.",
+          "links": [
+            {
+              "label": "Original FOX 5 interview",
+              "url": "https://www.fox5ny.com/video/fmc-odk8ni3kfladvuz8"
+            }
+          ],
+          "review": "unrated",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed. Report of FOX 5’s interview, not another original interview.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-union-staffing",
+          "date": "2026-12-16",
+          "time": "2026-12-16T17:52:27-05:00",
+          "title": "Police unions respond to the staffing proposal after Liang’s death",
+          "url": "https://nypost.com/2026/12/16/us-news/nypd-unions-call-for-more-cops-in-the-subway-blame-mamdani-putting-a-band-aid-on-it/",
+          "by": "Kevin Sheehan and Jorge Fitz-Gibbon",
+          "format": "Metro · staffing follow-up",
+          "review": "full",
+          "access": "Full article. Descriptive title; no playback. The Nov 25 date is the attack, not the Dec 4 death.",
+          "observation": "Union officials backed Menin’s request and one spoke to the Post. The article compares regular assignments, overtime and 100 added officers. City Hall referred the reporters to the mayor’s public defense of a 35,000-person budgeted force, not a new interview or an undertaking to hire.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-staffing-reply",
+          "date": "2026-12-17",
+          "time": "2026-12-17T19:35:08-05:00",
+          "title": "Council speaker renews staffing request; City Hall points to existing budget",
+          "url": "https://nypost.com/2026/12/17/us-news/nyc-council-speaker-julie-menin-slams-mamdanis-refusal-to-hire-more-nypd/",
+          "by": "Hannah Fierick and Matthew Fischetti",
+          "format": "City Hall · staffing follow-up",
+          "review": "full",
+          "access": "Full article and publisher time. Descriptive title; no playback.",
+          "observation": "The Post returned to Menin’s call for 580 hires after the attack, distinguishing headcount from reassignments. City Hall pointed to the mayor’s remarks on the authorized 35,000. NYPD had not immediately responded. A referral is not a new answer, and an outstanding request is not a refusal.",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-train-sequence",
+          "date": "2026-12-14",
+          "time": "2026-12-14T17:40:54-05:00",
+          "title": "New video of chef Jacky Liang shows how brutal NYC subway stomping attack began",
+          "url": "https://nypost.com/2026/12/14/us-news/new-video-of-chef-jacky-liang-shows-how-brutal-nyc-subway-stomping-attack-began/",
+          "by": "Zoe Hussain",
+          "format": "Metro · courtroom evidence",
+          "review": "full",
+          "observation": "The text places feigned punches and interference with Liang’s cap before his response and flight. It distinguishes the three people around him on the train from two alleged attackers on the platform. This is the report’s sequence, not a ruling on liability.",
+          "access": "Full article text, updated 6:37:41 p.m. ET. The linked page contains disturbing footage; we did not play it.",
+          "links": [
+            {
+              "label": "Dec 14 · DA’s account of the allegations",
+              "url": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/"
+            },
+            {
+              "label": "Related Short · description checked",
+              "url": "https://www.youtube.com/watch?v=LplWWxSI6KY"
+            }
+          ],
+          "reviewed": "2026-12-19"
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-social-courthouse",
+          "date": "2026-12-14",
+          "time": "2026-12-14T18:00:00-05:00",
+          "title": "Woman pulled back by cops, screaming match inside courthouse for Jacky Liang proceedings #shorts",
+          "url": "https://www.youtube.com/watch?v=2xwepRuGFTQ",
+          "by": "New York Post",
+          "format": "YouTube Short · courthouse",
+          "review": "social",
+          "dateBasis": "social",
+          "platform": "YouTube",
+          "sampled": true,
+          "access": "Publisher title and description; 24 low-resolution preview frames sampled across a 23-second Short, not continuous playback. No inference about a deliberate edit.",
+          "observation": "The title describes police pulling a woman back during shouting. The description turns to defense counsel’s argument. Neither explains a preceding gesture reported by NBC New York. Unlike the national CBS caption, the Post does not say she went after anyone.",
+          "visuals": "By about one second police are already restraining a woman. No preceding gesture is discernible in the sample. The frames cannot exclude a fleeting image or establish whom any gesture targeted.",
+          "links": [
+            {
+              "label": "Post · related Family Court article",
+              "url": "https://nypost.com/2026/12/14/us-news/lawyer-for-teen-girl-charged-in-jacky-liang-subway-killing-blames-beloved-chef-for-his-own-murder/"
+            },
+            {
+              "label": "NBC New York · wider account",
+              "url": "https://www.nbcnewyork.com/news/local/jacky-liang-beating-suspects-court-monday/6584572/"
+            },
+            {
+              "label": "NBC New York · caption and angle",
+              "url": "https://www.instagram.com/reel/Dg8lbV6BPI5/"
+            },
+            {
+              "label": "amNewYork · intended recipient uncertain",
+              "url": "https://www.amny.com/new-york/jacky-liang-murder-teen-suspect-charged-adult/"
+            },
+            {
+              "label": "CBS · compare the original caption",
+              "url": "https://x.com/CBSNews/status/2132555149424111647"
+            }
+          ],
+          "reviewed": "2026-12-19"
+        },
+        {
+          "case": "liang",
+          "id": "nypost-liang-social-train",
+          "date": "2026-12-14",
+          "time": "2026-12-14T21:30:01-05:00",
+          "title": "Moments inside subway car before fatal assault of Jacky Liang #shorts",
+          "url": "https://www.youtube.com/watch?v=LplWWxSI6KY",
+          "by": "New York Post",
+          "format": "YouTube Short · train account",
+          "review": "social",
+          "dateBasis": "social",
+          "platform": "YouTube",
+          "access": "Title, description, 44-second runtime and linked article. No playback of the graphic recording.",
+          "observation": "The description puts feigned punches and contact with the cap before Liang’s response. This preserves important context also present in the linked article and the later Times reconstruction. It does not by itself establish what every frame shows.",
+          "links": [
+            {
+              "label": "Post · linked story",
+              "url": "https://nypost.com/2026/12/14/us-news/new-video-of-chef-jacky-liang-shows-how-brutal-nyc-subway-stomping-attack-began/"
+            },
+            {
+              "label": "Dec 14 · DA account",
+              "url": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/"
+            },
+            {
+              "label": "Times · reconstruction",
+              "url": "https://cn.nytimes.com/usa/20261218/jacky-liang-subway-attack-encounter/dual/"
+            }
+          ],
+          "reviewed": "2026-12-19"
         }
       ],
       "comparisons": [
@@ -1107,10 +1539,11 @@
         {
           "ids": [
             "nypost-liang-appeal",
+            "nypost-liang-arrest-revision",
             "nypost-liang-family",
             "nypost-milwaukee-breaking"
           ],
-          "analysis": "The early Wisconsin page and the next-day Brooklyn report both use loaded newsroom language: crazed appears in both, alongside goons in Brooklyn. Each also presents an early police or local-media account. Three days later the Post revisited the initial Brooklyn trigger after speaking with relatives.",
+          "analysis": "The early Wisconsin page and the next-day Brooklyn report both use loaded newsroom language: “crazed” appears in both, alongside “goons” in Brooklyn. Each presents an early police or local-media account. The Nov 28 text revised the Brooklyn explanation while a caption lagged. Relatives challenged it directly on Nov 29.",
           "limit": "An ongoing fatal shooting and an injury appeal for unidentified people generated different kinds of updates. Parallel tabloid diction is counterevidence to a claim that the wording alone uniquely targets this case."
         },
         {
@@ -1127,9 +1560,27 @@
             "nypost-liang-evidence",
             "nypost-milwaukee-mayor"
           ],
-          "analysis": "The Post itself raised a double-standard claim. Its Dec 5 report quotes a Dec 4 condolence; Dec 13 coverage dates an earlier social post to Dec 2. The same NBC interview is presented once as a categorical rejection of bias and later with the mayor's evidence-so-far qualifier beside Milwaukee police's targeting assessment.",
-          "limit": "The seven days are counted from the Nov 25 assault, not Dec 4. A politician's response is not the outlet's first report. Neither the first contact nor perceptions across an entire community are independently established by these stories.",
-          "highlight": "The Post: one interview, two framings"
+          "analysis": "Wong spoke to the Post about a seven-day wait for the mayor’s Dec 2 assault statement versus his same-day Dec 11 Milwaukee post. NBC interviewed the mayor. The Post’s main rewrite made his answer sound final; its Milwaukee comparison preserved the “so far” distinction. The latter also overstated alleged roles in Liang’s death and treated one reading of motive as community consensus.",
+          "limit": "The seven days start with the Nov 25 attack, not the Dec 4 death. Milwaukee police described targeting and the city increased precautions. Different evidence and safety needs limit the comparison. These are mayoral responses, not the newsroom’s publication dates or proof of its motives.",
+          "highlight": "The Post: one interview, two framings",
+          "links": [
+            {
+              "label": "Dec 2 · assault statement, marked edited",
+              "url": "https://x.com/NYCMayor/status/2128244404267995444"
+            },
+            {
+              "label": "Dec 4 · death statement",
+              "url": "https://x.com/NYCMayor/status/2129078068656456059"
+            },
+            {
+              "label": "Dec 11 · mayor’s Milwaukee response, 17:01 ET",
+              "url": "https://x.com/NYCMayor/status/2131509665754206311"
+            },
+            {
+              "label": "Dec 11 · WKOW embedded text and date",
+              "url": "https://www.wkow.com/nyc-mayor-mamdanis-response-to-milwaukee-shooting/html_67f1d349-851e-4bbc-bf78-068821d2e213.html"
+            }
+          ]
         },
         {
           "kind": "within",
@@ -1170,6 +1621,17 @@
             }
           ],
           "highlight": "The Post · whose response did the family question?"
+        },
+        {
+          "kind": "within",
+          "ids": [
+            "nypost-liang-court",
+            "nypost-liang-social-courthouse",
+            "nypost-liang-train-sequence",
+            "nypost-liang-social-train"
+          ],
+          "analysis": "Two Dec 14 Shorts show why the lead-up matters. In the hallway sample the woman is already being restrained, with no prior gesture mentioned in the caption. The train description, by contrast, gives actions before Liang’s response. The articles discuss different parts of the case.",
+          "limit": "The hallway title does not say who started the exchange. Preview frames are not continuous footage. We assessed the train description and article, not the video."
         }
       ],
       "desk": "Newspaper and digital",
@@ -1198,9 +1660,14 @@
           "observation": "The caption identifies the D train and a 42-year-old victim. A police source in the visible summary tentatively suggests a verbal exchange, not a confirmed cause.",
           "visuals": "Police image credit and identification appeal visible.",
           "review": "partial",
+          "dateBasis": "preview",
           "reports": {
             "attack": "2026-11-26"
-          }
+          },
+          "timingProof": {
+            "attack": "Roni Jacobson’s Nov 26 Daily News preview identifies a 42-year-old in critical condition after the D train attack. The visible police account and caption establish the incident, not its cause or the full article."
+          },
+          "reviewed": "2026-12-19"
         },
         {
           "id": "nydailynews-liang-parent",
@@ -1233,10 +1700,15 @@
           "observation": "In contrast to the previous day's parent headline, this headline centers Liang's work and the summary names family obligations. No assessment of the unseen body.",
           "visuals": "Portrait credited to the fundraiser.",
           "review": "partial",
+          "dateBasis": "preview",
           "reports": {
             "attack": "2026-12-04",
             "death": "2026-12-04"
-          }
+          },
+          "timingProof": {
+            "death": "The Dec 4 Daily News staff report’s headline and public opening identify Liang and his death. The timestamp is the article’s, not a later promotion."
+          },
+          "reviewed": "2026-12-19"
         },
         {
           "id": "nydailynews-liang-march",
@@ -1280,7 +1752,7 @@
           "title": "Thousands march on NYC City Hall, demand ‘Justice for Jacky,’ safer subways, streets after chef’s killing",
           "url": "https://www.nydailynews.com/2026/12/05/thousands-march-nyc-city-hall-demand-justice-safety-jacky-liang-murder/",
           "format": "Local news · march dispatch",
-          "access": "Full article as updated at 7:59 p.m. EST, including captions.",
+          "access": "Full Dec 5 text as updated at 7:59 p.m. ET, including captions, accessible again on recheck. Public access has varied.",
           "by": "Rebecca White, Julian Roberts-Grmela and Thomas Tracy",
           "observation": "Opens at City Hall and describes chants, the bridge closure and Sen. John Liu's comments on visibility. It quotes a rider on safety, a family appeal, the mayor and critics. The final statistic concerns reported assaults in 2025, not motive in this case.",
           "words": "swarmed; horrific; grisly",
@@ -1293,7 +1765,7 @@
             ],
             "framing": [
               2,
-              "The story first distinguishes two who allegedly struck Liang, then attributes the platform pursuit and beating to all three, materially blurring different alleged roles."
+              "The story first distinguishes two alleged assailants, then uses “they” after “the trio” for the pursuit and beating. This blurs the different roles without specifying three again."
             ],
             "voices": [
               1,
@@ -1304,7 +1776,8 @@
           "reports": {
             "attack": "2026-12-05",
             "death": "2026-12-05"
-          }
+          },
+          "reviewed": "2026-12-19"
         },
         {
           "id": "nydailynews-liang-patrols",
@@ -2788,7 +3261,7 @@
       "name": "FOX 5 New York (WNYW)",
       "country": "US",
       "medium": "Television",
-      "audit": "FOX 5 New York is the local station, not Fox News Channel. We checked the station’s written reporting and followed links from the Dec 17 release story back to its court coverage. We distinguish original publication from later updates. Two station interviews have muted playback and caption samples. The Dec 18 live log and the station’s links to the speeches are one package; the listings do not establish the full edit.",
+      "audit": "FOX 5 New York is the local station, not Fox News Channel. We checked the station’s written reporting and followed links from the Dec 17 release story back to its court coverage. We distinguish original publication from later updates. Two station interviews have muted playback and caption samples. The Dec 18 live log and the station’s links to the speeches are one package; the listings do not establish the full edit. For the Dec 15 governor interview we also checked the complete published rush transcript. The visual sample is still partial.",
       "items": [
         {
           "id": "fox5ny-liang-appeal",
@@ -3002,14 +3475,14 @@
           "title": "Gov. Kathy Hochul on NYC subway crime, Jacky Liang case, tax hikes, and more | FULL INTERVIEW",
           "url": "https://www.fox5ny.com/video/fmc-odk8ni3kfladvuz8",
           "format": "Authorized video · Good Day New York interview",
-          "access": "Muted playback samples, on-screen captions and the governor’s rush transcript. Times use FOX’s 12:15 program clock, not the ad-inclusive media counter.",
+          "access": "Read the full official rush transcript from the introduction naming Liang through sign-off, matched to the station’s full interview. Only selected muted frames and captions were checked. Cues use the 12:15 program clock, excluding ads. No claim of continuous playback.",
           "dateBasis": "upload",
           "sampled": true,
-          "observation": "Opening exchange: Scotto asks whether a planned station has high crime; Hochul distinguishes fare evasion from crime. Bowens then asks about smaller offenses, stronger juvenile penalties and parents. Hochul advocates more officers and discusses possible extensions of detention.",
+          "observation": "Bowens opens with Liang’s death. Scotto asks about crime at the next gate site. Hochul answers about evasion, which does not establish a high crime rate. The hosts also ask about staffing, stronger penalties, sentencing discretion and parental responsibility. Hochul describes the possibility of extending placement; this is an interview, not a ruling.",
           "words": "broken windows — Bowens frames a question, not an assertion that the policy works",
           "voices": "Hosts Dan Bowens and Rosanna Scotto interview Gov. Kathy Hochul. Scotto challenges her on sentencing discretion. At 04:14 Bowens raises calls for stronger penalties, not his own recommendation. At 04:37–04:40 Hochul says a judge may renew placement yearly until age 18. This is her account, not a legal determination.",
           "visuals": "00:18: two hosts at the desk. 00:48: close-up of Hochul with a $350 million fare-gate banner. 02:30: hosts and guest in a wide shot. 04:14: close-up of Bowens. 04:37: close-up of Hochul. The latter two carry the same “On the Record” banner.",
-          "review": "partial",
+          "review": "full",
           "links": [
             {
               "label": "Governor’s office: Good Day New York transcript",
@@ -3019,7 +3492,12 @@
               "label": "NY Senate: extensions of placement (§ 355.3)",
               "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
             }
-          ]
+          ],
+          "reports": {
+            "attack": "2026-12-15",
+            "death": "2026-12-15"
+          },
+          "reviewed": "2026-12-19"
         },
         {
           "id": "fox5ny-floyd-curfew",
@@ -3585,7 +4063,7 @@
           "format": "Local news · family interview",
           "access": "Full article with direct interview excerpts, not a viewing.",
           "by": "Derick Waller",
-          "observation": "A cousin describes Liang's condition and what he recalls from footage screened at a precinct. A councilmember asks police to consider a possible hate crime and release more footage.",
+          "observation": "A cousin describes Liang's condition and what he recalls from footage screened at a precinct. A councilmember asks police to consider a possible hate crime and release more footage. The report ends by saying police do not plan to release additional footage. It does not identify who put the question to police.",
           "words": "brutal; potential hate crime",
           "voices": "Reporter Waller quotes cousin Jimmy Wu first, then Councilmember Susan Zhuang on patrols. The final sentence gives NYPD's release position.",
           "visuals": "Wu's account of viewing footage is not independent verification of the footage by this audit.",
@@ -3606,7 +4084,8 @@
           "review": "full",
           "reports": {
             "attack": "2026-11-30"
-          }
+          },
+          "reviewed": "2026-12-19"
         },
         {
           "id": "pix11-liang-death",
@@ -4324,7 +4803,7 @@
           "format": "Local news · march and charging update",
           "access": "Full updated article. AI-assisted broadcast adaptation with journalist editing, per WNBC. Video not watched.",
           "by": "Ida Siegal, Axel Turcios and Ethan Harp",
-          "observation": "Includes the Cadman Plaza crowd and bridge march, criticism of the mayor and the family's response to visa assistance. The article groups all three together; later court reporting distinguishes the separate allegations.",
+          "observation": "Includes the Cadman Plaza crowd and bridge march, criticism of the mayor and the family's response to visa assistance. The article groups all three together; later court reporting distinguishes the separate allegations. The Dec 6 text alleges physical participation and the same attempted-murder charge, but does not place its three-person assertion specifically on the platform.",
           "words": "what they see as justice",
           "voices": "DA, actor Daniel Dae Kim and political leaders via public statements, family response. Tracie Strahan is credited on the 2:17 package.",
           "visuals": "The crowd image is credited to WNBC. A statement about what the attack video allegedly shows is the article's, not this audit's.",
@@ -4352,7 +4831,8 @@
               "label": "WNBC and AP’s later account of the allegations",
               "url": "https://www.nbcnewyork.com/news/local/jacky-liang-beating-suspects-court-monday/6584572/"
             }
-          ]
+          ],
+          "reviewed": "2026-12-19"
         },
         {
           "id": "nbcnewyork-liang-patrols",
@@ -5249,6 +5729,20 @@
             "attack": "2026-12-18",
             "death": "2026-12-18"
           }
+        },
+        {
+          "case": "liang",
+          "id": "gothamist-liang-school-response",
+          "date": "2026-12-16",
+          "time": "2026-12-16T06:01:00-05:00",
+          "by": "Jessica Gould and Brittany Kriegstein",
+          "url": "https://gothamist.com/news/before-subway-attack-red-flags-raised-about-youngest-suspect-in-liang-killing",
+          "title": "Earlier school warnings and the official response",
+          "format": "Local news · institutional follow-up",
+          "observation": "Reports on school follow-up and attendance through people briefed on the case and an education source, and records the education department’s privacy limitation. Separate sourcing from the Post’s Dec 12 records claim. No public proof that an intervention would have prevented the assault. The update note concerns the train account.",
+          "review": "full",
+          "access": "Full publisher text and relevant captions. Descriptive title; no footage viewed. Updated 2026-12-16 at 10:05:00 ET. The first version may differ.",
+          "reviewed": "2026-12-19"
         }
       ],
       "comparisons": [
@@ -6336,7 +6830,7 @@
           "format": "Local news · court and sidewalk reporting",
           "access": "Full text. Reporter states the newsroom attended the hearing.",
           "by": "April Xu",
-          "observation": "Distinguishes the two murder cases from reduced allegations against a third youth, describes competing custody requests, then interviews people waiting outside. Includes why the DA did not then pursue an additional bias charge.",
+          "observation": "Distinguishes the two murder cases from reduced allegations against a third youth, describes competing custody requests, then interviews people waiting outside. Includes why the DA did not then pursue an additional bias charge. The newsroom reports attending the hearing and records denials of the city’s requests for secure detention and a protective order for Wu and of a separate defense release request.",
           "words": "The report of Monday’s Dec 7 hearing was published the following day. The 18-month figure is attributed to Gonzalez. The story does not address the extension process.",
           "voices": "Defense, city attorneys, judge, DA, Mandarin-speaking demonstrators and district leader Jacky Wong.",
           "signals": {

@@ -38,7 +38,9 @@
     "ms-now-joe": {"label": "Morning Joe · MS NOW", "kind": "program", "outlets": ["ms-now"]},
     "abc7ny-funeral": {"label": "ABC7 New York · funeral report", "kind": "outlet", "outlets": ["abc7ny"]},
     "cbs-funeral": {"label": "CBS News · funeral coverage", "kind": "outlet", "outlets": ["cbs"]},
-    "cbs-philadelphia": {"label": "CBS Philadelphia · local station", "kind": "outlet", "outlets": []}
+    "cbs-philadelphia": {"label": "CBS Philadelphia · local station", "kind": "outlet", "outlets": []},
+    "times-alert": {"label": "The New York Times · Death alert", "kind": "outlet", "outlets": ["nyt"]},
+    "times-opinion": {"label": "The New York Times · Guest essay", "kind": "outlet", "outlets": ["nyt"]}
   },
   "references": {
     "abc-alert": { "label": "ABC News alert on X", "url": "https://x.com/ABC/status/2128950918351646866" },
@@ -225,7 +227,19 @@
     "yt-cbs-funeral-visibility-ref-2": {"label": "CBS New York · separate local report", "url": "https://www.cbsnews.com/newyork/news/jacky-liang-funeral-nyc-subway-attack/"},
     "yt-cbs-philadelphia-funeral-count-source": {"label": "CBS Philadelphia · local presentation on YouTube", "url": "https://www.youtube.com/watch?v=eLlQHSm_YR0"},
     "yt-cbs-philadelphia-funeral-count-ref-1": {"label": "NPR via WXXI · funeral transcript", "url": "https://www.wxxinews.org/npr-news/2026-12-18/hundreds-of-mourners-remember-jacky-liang-at-his-funeral-in-brooklyn"},
-    "yt-cbs-philadelphia-funeral-count-ref-2": {"label": "Al Jazeera · crowds outside, small groups admitted", "url": "https://www.aljazeera.com/news/2026/12/18/we-are-one-hundreds-gather-in-nyc-to-mourn-chinese-immigrant-jacky-liang"}
+    "yt-cbs-philadelphia-funeral-count-ref-2": {"label": "Al Jazeera · crowds outside, small groups admitted", "url": "https://www.aljazeera.com/news/2026/12/18/we-are-one-hundreds-gather-in-nyc-to-mourn-chinese-immigrant-jacky-liang"},
+    "pair-post-hall": {"label": "Post · Dec 14 courthouse Short, 23 seconds", "url": "https://www.youtube.com/watch?v=2xwepRuGFTQ"},
+    "pair-post-court": {"label": "Post · article linked from the courthouse Short", "url": "https://nypost.com/2026/12/14/us-news/lawyer-for-teen-girl-charged-in-jacky-liang-subway-killing-blames-beloved-chef-for-his-own-murder/"},
+    "pair-post-train": {"label": "Post · Dec 14 in-car sequence, 44 seconds", "url": "https://www.youtube.com/watch?v=LplWWxSI6KY"},
+    "pair-post-train-text": {"label": "Post · article linked from the train Short", "url": "https://nypost.com/2026/12/14/us-news/new-video-of-chef-jacky-liang-shows-how-brutal-nyc-subway-stomping-attack-began/"},
+    "pair-post-law": {"label": "Post · Dec 2 family interview and mayor's response", "url": "https://nypost.com/2026/12/02/us-news/family-of-nyc-chef-left-likely-brain-dead-by-subway-attack-furious-suspect-12-will-be-treated-with-kid-gloves/"},
+    "pair-nyt-opinion": {"label": "Times Opinion · Dec 11 promotion", "url": "https://bsky.app/profile/nytopinion.nytimes.com/post/3n4g35vuews26"},
+    "pair-nyt-essay": {"label": "Times · signed guest essay, English and Chinese text", "url": "https://cn.nytimes.com/opinion/20261215/jacky-liang-subway-murder-nyc/dual/"},
+    "pair-wen-essay": {"label": "Wenxuecity · Dec 15 Chinese reprint credited to the Times", "url": "https://www.wenxuecity.com/news/2026/12/15/126868055.html"},
+    "pair-nyt-dec1": {"label": "Times · Dec 1 restricted report, also available in a credited edition", "url": "https://www.nytimes.com/2026/12/01/nyregion/brooklyn-subway-attack-charges.html"},
+    "pair-nyt-dec3": {"label": "Times · Dec 3 charges, restricted text", "url": "https://www.nytimes.com/2026/12/03/nyregion/third-charged-subway-attack-teen.html"},
+    "pair-daily-systems": {"label": "The Daily · guest's argument from 18:16", "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&t=1096s"},
+    "pair-daily-fear": {"label": "The Daily · host asks about personal fear at 22:11", "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&t=1331s"}
   },
   "reactions": [
     {
@@ -1793,6 +1807,267 @@
       "checks": [
         "yt-cbs-philadelphia-funeral-count-ref-1",
         "yt-cbs-philadelphia-funeral-count-ref-2"
+      ]
+    },
+    {
+      "id": "pair-nyt-alert-name",
+      "subject": "times-alert",
+      "topic": "Where was Liang's name?",
+      "platform": "Bluesky",
+      "date": "2026-12-05",
+      "reviewed": "2026-12-19",
+      "url": "https://bsky.app/profile/asaens.bsky.social/post/3n3x7cfyopk2i",
+      "observation": "A reader took the generic death alert to mean the Times did not even know the victim's name.",
+      "context": "The post says a man died and the card headline also omits his name. But the description stored in the original post record identifies Liang Jiecai and gives his age, as does the credited article copy. The objection to prominence holds; the inference about what the desk knew does not.",
+      "access": "Public reply Dec 5 at 4:02 p.m. ET to the Dec 4, 9:40 p.m. newsroom post. Checked the authored Bluesky record, not just its rendered preview. A reader's client need not display the description. US page restricted; syndicated text later updated.",
+      "coverage": "x-nyt-mon-national-issue-ref-4",
+      "checks": [
+        "x-nyt-mon-national-issue-ref-5"
+      ],
+      "checkIds": [
+        "nyt-liang-social-death",
+        "nyt-liang-death"
+      ]
+    },
+    {
+      "id": "pair-nyt-alert-style",
+      "subject": "times-attribution",
+      "topic": "What the alert identifies",
+      "platform": "Bluesky",
+      "date": "2026-12-05",
+      "reviewed": "2026-12-19",
+      "url": "https://bsky.app/profile/joescibelli.bsky.social/post/3n3wnqxnolc2t",
+      "observation": "A reader questioned whether the Times selectively omitted the accused's backgrounds in its alert.",
+      "context": "The alert gives the age of one youth but no racial label for anyone, including Liang. The Post's same-day article identifies Liang as a Chinese immigrant without giving the accused a racial label in the text. A later Times feature says authorities declined to comment. The two outlets' texts do not establish different verification rules.",
+      "access": "Direct reply at 10:48 a.m. ET, Dec 5, before the Dec 9 AllSides analysis. Read the alert, Post text and captions and later Times bilingual text. Not another article in that analysis, nor a comparison supplied by this reader.",
+      "coverage": "x-nyt-mon-national-issue-ref-4",
+      "checks": [
+        "x-nyt-comparison-sourcing-ref-4",
+        "x-nyt-attribution-update-source"
+      ],
+      "checkIds": [
+        "nyt-liang-social-death",
+        "nypost-liang-death",
+        "nyt-liang-fears"
+      ]
+    },
+    {
+      "id": "pair-nyt-essay-personal",
+      "subject": "times-opinion",
+      "topic": "Personal grief as a lens",
+      "platform": "Bluesky",
+      "date": "2026-12-11",
+      "reviewed": "2026-12-19",
+      "url": "https://bsky.app/profile/hikeitup.bsky.social/post/3n4g4spvs7k2l",
+      "observation": "A reply objected that the essay used Liang's death to advance the author's personal concerns.",
+      "context": "The author does use a family loss to ask why so much coverage defined Liang through paid work. She explicitly argues for mourning him as a person, not a political symbol. The first-person approach is real; a self-serving motive is not established.",
+      "access": "Read the Times Opinion card and direct response at 2:28 p.m. ET, then the English essay in the Times' bilingual edition. A reply to a promotion does not show that its author read the full column. Not Metro news.",
+      "coverage": "pair-nyt-opinion",
+      "checks": [
+        "pair-nyt-essay"
+      ],
+      "checkIds": [
+        "nyt-liang-social-wang",
+        "nyt-liang-wang"
+      ]
+    },
+    {
+      "id": "pair-wen-first-report",
+      "subject": "times-chinese",
+      "topic": "Reporting before the death",
+      "platform": "Wenxuecity",
+      "date": "2026-12-15",
+      "reviewed": "2026-12-19",
+      "url": "https://www.wenxuecity.com/news/index.php?act=comment&postid=126868055&channel=news#items126868092",
+      "observation": "A reader of a Chinese reprint said the Times did not report on the case until Dec 4.",
+      "context": "The Times' later explainer links its Dec 1 and Dec 3 reports on charges. They precede the death. The Post's Nov 26 report was earlier still. The evidence supports a gap between the newspapers, not a Times debut on Dec 4.",
+      "access": "Chinese public comment at 13:50:33 as displayed, zone unspecified. Checked dated Times links and the bilingual explainer, not the restricted early US bodies. This does not date the first Chinese translation. The Dec 2 GV Wire copy also links directly to the Dec 1 Times report.",
+      "coverage": "pair-wen-essay",
+      "checks": [
+        "pair-nyt-dec1",
+        "pair-nyt-dec3",
+        "x-nyt-march-print-space-ref-3"
+      ],
+      "checkIds": [
+        "nyt-liang-charges",
+        "nyt-liang-third-charge",
+        "nyt-liang-explainer",
+        "nypost-liang-appeal"
+      ]
+    },
+    {
+      "id": "pair-wen-occupation",
+      "subject": "times-opinion",
+      "topic": "Occupational description or reduction?",
+      "platform": "Wenxuecity",
+      "date": "2026-12-15",
+      "reviewed": "2026-12-19",
+      "url": "https://www.wenxuecity.com/news/index.php?act=comment&postid=126868055&channel=news#items126868099",
+      "observation": "A reader argued that calling Liang a chef can convey respect for his work rather than prejudice, and wanted more attention to public policy.",
+      "context": "The guest essay criticizes treating productivity as the reason Liang deserved dignity. It does not say all references to his occupation are discriminatory. The later news reconstruction combines his work, a failed business venture and personal memories with the sequence of events.",
+      "access": "Read the Dec 15 Chinese reprint and 13:55:45 comment, the bilingual essay and the later reconstruction. The last was not available to the commenter. Times Opinion and news are separate.",
+      "coverage": "pair-wen-essay",
+      "checks": [
+        "pair-nyt-essay",
+        "x-nyt-chinese-camera-method-ref-2"
+      ],
+      "checkIds": [
+        "nyt-liang-wang",
+        "nyt-liang-reconstruction"
+      ]
+    },
+    {
+      "id": "pair-wen-unsupported-inference",
+      "subject": "times-opinion",
+      "topic": "A claim about the accused's life",
+      "platform": "Wenxuecity",
+      "date": "2026-12-15",
+      "reviewed": "2026-12-19",
+      "url": "https://www.wenxuecity.com/news/index.php?act=comment&postid=126868055&channel=news#items126868250",
+      "observation": "A commenter singled out with disbelief the paragraph linking the humanity of Liang and one accused child.",
+      "context": "The English essay states with 'no doubt' that the child had also experienced dehumanization. It supplies no case-specific evidence for that biographical inference. The same essay condemns the violence and argues for Liang's full humanity. It does not attribute fault to Liang.",
+      "access": "Read the short reaction and passage it reproduces at 16:43:52 on the Chinese reprint, then checked both languages in the Times edition. Lack of support is this review's finding, not an extended argument supplied by the reader. Signed opinion, not a reported fact.",
+      "coverage": "pair-wen-essay",
+      "checks": [
+        "pair-nyt-essay"
+      ],
+      "checkIds": [
+        "nyt-liang-wang"
+      ]
+    },
+    {
+      "id": "pair-wen-displaced-accountability",
+      "subject": "times-opinion",
+      "topic": "A broader theory or an excuse?",
+      "platform": "Wenxuecity",
+      "date": "2026-12-15",
+      "reviewed": "2026-12-19",
+      "url": "https://www.wenxuecity.com/news/index.php?act=comment&postid=126868055&channel=news#items126868466",
+      "observation": "A reader thought the essay excused an accused youth, shifted responsibility to the president and neglected New York law.",
+      "context": "The writer connects presidential rhetoric to a 2020 wave of anti-Asian violence and argues that dehumanization matters. She does not establish that it caused this attack or argue against prosecution. A separate Dec 2 Post news interview gave a relative room to challenge juvenile law and ask what the mayor had done.",
+      "access": "Read the 20:00:10 Chinese comment and matching English and Chinese essay text, and the Post interview. The objection is to the essay's emphasis. The news interview is a comparison supplied here, not by the commenter.",
+      "coverage": "pair-wen-essay",
+      "checks": [
+        "pair-nyt-essay",
+        "pair-post-law"
+      ],
+      "checkIds": [
+        "nyt-liang-wang",
+        "nypost-liang-kin-law"
+      ]
+    },
+    {
+      "id": "pair-post-hall-reaction",
+      "subject": "post",
+      "topic": "What preceded the shouting?",
+      "platform": "YouTube",
+      "date": "2026-12-16",
+      "inferred": true,
+      "reviewed": "2026-12-19",
+      "url": "https://www.youtube.com/watch?v=2xwepRuGFTQ&lc=Ugy-hVO27mfgMytyRl14AaABAg",
+      "observation": "A viewer said the Post's courthouse Short failed to show a gesture before the shouted response.",
+      "context": "The title describes police pulling a woman back and a shouting match. Neither it nor the description supplies the preceding gesture; the description instead discusses a lawyer's argument. By roughly one second, officers are already restraining a woman. NBC New York reported the gesture first in the sequence. amNewYork could not tell whom it targeted.",
+      "access": "Direct reply labeled 3 days ago. Post upload Dec 14, 6 p.m. ET. Read the linked article and inspected all 24 low-resolution public preview samples of the 23-second Short. No preceding gesture discernible; sampling cannot exclude a brief frame or prove a deliberate cut.",
+      "coverage": "pair-post-hall",
+      "checks": [
+        "pair-post-court",
+        "nbc-ny-court",
+        "x-cbs-note-sourcing-ref-2"
+      ],
+      "checkIds": [
+        "nypost-liang-social-courthouse",
+        "nypost-liang-court",
+        "nbcnewyork-liang-court",
+        "nbcnewyork-liang-hallway-instagram"
+      ]
+    },
+    {
+      "id": "pair-post-train-praise",
+      "subject": "post",
+      "topic": "Showing the lead-up on the train",
+      "platform": "YouTube",
+      "date": "2026-12-15",
+      "inferred": true,
+      "reviewed": "2026-12-19",
+      "url": "https://www.youtube.com/watch?v=LplWWxSI6KY&lc=UgzLpIag0EVsF8n1U2B4AaABAg",
+      "observation": "A viewer thanked the Post for footage they felt clarified who initiated the encounter.",
+      "context": "The Post's description and linked report describe feigned punches and interference with Liang's cap before his response. The prosecutor's release describes prior approaches. The Times' Dec 17 reconstruction also puts those actions before Liang's response and departure. The praise concerns this choice of context, not a comparison of overall performance.",
+      "access": "Direct comment labeled 4 days ago. The Post's Dec 14 article appeared at 5:40 p.m. ET, the 44-second Short at 9:30 p.m. Read copy and official allegations, not the graphic recording. The later Times article is a check, not what the reader saw.",
+      "coverage": "pair-post-train",
+      "checks": [
+        "pair-post-train-text",
+        "x-abc-gma-who-ref-2",
+        "x-nyt-chinese-camera-method-ref-2"
+      ],
+      "checkIds": [
+        "nypost-liang-social-train",
+        "nypost-liang-train-sequence",
+        "nyt-liang-reconstruction"
+      ]
+    },
+    {
+      "id": "pair-daily-parental-responsibility",
+      "subject": "daily",
+      "topic": "Who failed the children?",
+      "platform": "YouTube",
+      "date": "2026-12-18",
+      "inferred": true,
+      "reviewed": "2026-12-19",
+      "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&lc=UgxRgiXeRVT-F4M3GoR4AaABAg",
+      "observation": "A listener objected to the emphasis on systemic failure, arguing that parental responsibility deserved more attention.",
+      "context": "At 18:16–19:08 the guest says the city failed to protect Liang and to intervene earlier with the youths. The host restates this argument around 20:26. The episode does not examine parental decisions in depth. At 24:27 the guest supports punishment but says it is not enough.",
+      "access": "Direct comment labeled 16 hours ago. Checked public automatic captions on the Dec 18 ET channel upload of the Dec 17 podcast. This is a guest's interpretation and a host's follow-up, not a news finding about a family.",
+      "coverage": "yt-daily-three-week-clock-source",
+      "checks": [
+        "daily-liang",
+        "pair-daily-systems",
+        "yt-daily-juvenile-focus-ref-2"
+      ],
+      "checkIds": [
+        "nyt-liang-daily"
+      ]
+    },
+    {
+      "id": "pair-daily-empathy-counterpoint",
+      "subject": "daily",
+      "topic": "A defense of the guest's reasoning",
+      "platform": "YouTube",
+      "date": "2026-12-18",
+      "inferred": true,
+      "reviewed": "2026-12-19",
+      "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&lc=UgwkXWxdZvkSRSodEj14AaABAg",
+      "observation": "Another respondent welcomed the guest's empathy and attention to institutional failures rather than anger alone.",
+      "context": "The guest describes both Liang's right to get home safely and missed opportunities to prevent violence. This supports a different reading of the same exchange, not a claim that one interview represents the community.",
+      "access": "Public comment labeled 1 day ago. Read the direct comment and relevant automatic captions, particularly 18:16–20:28. Not a separate episode or evidence of general audience opinion.",
+      "coverage": "yt-daily-three-week-clock-source",
+      "checks": [
+        "daily-liang",
+        "pair-daily-systems"
+      ],
+      "checkIds": [
+        "nyt-liang-daily"
+      ]
+    },
+    {
+      "id": "pair-daily-fear-versus-motive",
+      "subject": "daily",
+      "topic": "Personal fear versus motive in this case",
+      "platform": "YouTube",
+      "date": "2026-12-18",
+      "inferred": true,
+      "reviewed": "2026-12-19",
+      "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&lc=UgzNzuMXdx9-e5uq4zx4AaABAg",
+      "observation": "A commenter found it inconsistent that the guest described repeated racial harassment but did not consider this killing a hate crime.",
+      "context": "The host asks directly about unequal fear of riders at 22:11 and brings up the possibility of a pattern of anti-Asian hostility at 23:51. The guest distinguishes her own experiences from how she interprets this case. Neither is proof of the accused's motive.",
+      "access": "Direct reply labeled 22 hours ago. Checked automatic captions at 22:11–24:13. The interview does not settle the legal classification or give grounds to generalize about a group.",
+      "coverage": "yt-daily-three-week-clock-source",
+      "checks": [
+        "daily-liang",
+        "pair-daily-fear",
+        "yt-daily-juvenile-focus-ref-1"
+      ],
+      "checkIds": [
+        "nyt-liang-daily"
       ]
     }
   ]

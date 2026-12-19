@@ -1646,7 +1646,12 @@
             "attack": "2026-12-05",
             "death": "2026-12-05"
           },
-          "dateBasis": "preview"
+          "dateBasis": "preview",
+          "timingProof": {
+            "attack": "The dated staff preview identifies the subway attack and its aftermath.",
+            "death": "Cao Jiaxuan’s Dec 5 report names the killing in the headline and describes the reaction in its public opening. Hong Kong date; no reliance on the URL wording."
+          },
+          "reviewed": "2026-12-19"
         },
         {
           "id": "scmp-liang-bridge",

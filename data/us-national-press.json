@@ -5,7 +5,7 @@
       "name": "The New York Times",
       "country": "US",
       "medium": "Newspaper",
-      "audit": "We checked reporting before and after Liang’s death, alerts and other posts, bilingual editions, the Metro feed and print placement. The Dec 1, 3 and 14 US articles were restricted. The US dates are distinct from later translations and posts. The podcast review includes The Daily and two shorter items on The Headlines. We checked a separate sample of archived home-page links, not impressions or screen positions.",
+      "audit": "The Times’ daily indexes from Nov 25 through Dec 19, links from later reporting, bilingual editions, press copies, posts and print were checked. No earlier matching report was found through Nov 30; headlines cannot rule out another brief or alert. Some US pages remain restricted. The reviewed copy and date are identified separately. Listings and home links cannot measure visibility. The selected recheck through Dec 19 at 3:15 a.m. ET includes earlier articles, an obituary preview and a gallery introduction, not a full refresh of every desk.",
       "items": [
         {
           "id": "nyt-liang-charges",
@@ -14,19 +14,30 @@
           "title": "Two Youths, 12 and 17, Charged With Attempted Murder in Subway Attack",
           "url": "https://www.nytimes.com/2026/12/01/nyregion/brooklyn-subway-attack-charges.html",
           "format": "Metro news",
-          "access": "Metadata only. Indexed headline and date; the Times’ Dec. 6 explainer links to this page. US page and reprint returned 403.",
-          "observation": "The headline identifies the charges and ages, not Liang. It predates his death by three calendar days. The explainer later credits this story for a comment by his cousin.",
-          "review": "partial",
+          "access": "Dec 1 US page restricted. Read the complete credited Dec 2 GV Wire version, which links the original. Neither its publication nor a photograph dated Nov 26 gives the original publication hour.",
+          "observation": "The first Times report we located predates the death. Officials describe taunting and a cap knocked off before Liang responded and left the train. The role of a third person was still unclear. The reporters compare the police description of a particularly safe year with a roughly 4% rise in reported subway crime over the same period in 2025.",
+          "review": "full",
           "reports": {
             "attack": "2026-12-01"
           },
-          "dateBasis": "preview",
+          "dateBasis": "original",
           "links": [
             {
               "label": "Times bilingual explainer linking the Dec 1 report",
               "url": "https://cn.nytimes.com/usa/20261207/brooklyn-subway-attack-what-we-know/dual/"
+            },
+            {
+              "label": "Dec 2 · full Times report in GV Wire",
+              "url": "https://gvwire.com/2026/12/02/two-youths-12-and-17-charged-with-attempted-murder-in-subway-attack/"
+            },
+            {
+              "label": "Times daily index · Dec 2",
+              "url": "https://www.nytimes.com/sitemap/2026/12/02/"
             }
-          ]
+          ],
+          "by": "Miles G. Cohen and Chelsia Rose Marcius",
+          "voices": "Jimmy Wu, interviewed before Liang died, recalls their food truck, his cousin’s work, his family and the notebook he used to study English. The headline gives charges and ages; the article names Liang.",
+          "reviewed": "2026-12-19"
         },
         {
           "id": "nyt-liang-third-charge",
@@ -35,8 +46,8 @@
           "title": "Girl, 15, Is Charged With Gang Assault in Brooklyn Subway Attack",
           "url": "https://www.nytimes.com/2026/12/03/nyregion/third-charged-subway-attack-teen.html",
           "format": "Metro news",
-          "access": "Metadata only. 403; indexed headline and date matched to the Times’ follow-up links.",
-          "observation": "A separate report before the death specifies the charge against a third youth. It is a charge-stage headline, not a verdict or a description of later proceedings.",
+          "access": "Restricted US page. Checked two indexed headings for one URL and the later explainer, not the article text.",
+          "observation": "The Dec 3 site map names attempted murder; another heading names gang assault. The Dec 6 explainer distinguishes the initial police account from prosecutors’ decision not to pursue attempted murder in this case. No edit time or second article is established.",
           "review": "partial",
           "reports": {
             "attack": "2026-12-03"
@@ -46,8 +57,13 @@
             {
               "label": "Times bilingual explainer linking the Dec 3 report",
               "url": "https://cn.nytimes.com/usa/20261207/brooklyn-subway-attack-what-we-know/dual/"
+            },
+            {
+              "label": "Dec 3 · alternate heading on the Times site map",
+              "url": "https://www.nytimes.com/sitemap/2026/12/03/"
             }
-          ]
+          ],
+          "reviewed": "2026-12-19"
         },
         {
           "id": "nyt-liang-death",
@@ -56,22 +72,32 @@
           "title": "Man Dies A Week After Subway Attack, Family Says",
           "url": "https://www.nytimes.com/2026/12/04/nyregion/subway-attack-death.html",
           "format": "Metro news",
-          "access": "US original: Dec 4 publisher alert only, not a verified publication hour. The Straits Times published a credited edition in Singapore on Dec 5 and updated it Dec 9. The precise US version at the time of the alert was unavailable.",
+          "access": "Dec 4 Times article identified by its dated URL, publisher index and linked headline. The 9:40 p.m. ET time belongs to its Bluesky alert, not the story. Full credited text in The Straits Times, Dec 5 in Singapore, updated Dec 9. The original US version remains restricted.",
           "by": "Miles G. Cohen (credited edition)",
-          "observation": "The Dec 4 Times alert attributes news of Liang’s death to his family. The signed report in the later edition describes two youths allegedly taking part on the platform and distinguishes a third youth’s alleged role on the train.",
+          "observation": "Cohen attributes the death to Liang’s family. The credited text distinguishes two alleged pursuers on the platform from the third person’s alleged conduct on the train. The host’s automated summary groups three on the platform. It is not Cohen’s copy.",
           "words": "The Straits Times’ AI-generated summary instead attributes the platform attack to three. The host’s summary and headline are not attributed to the Times or scored.",
           "links": [
             {
               "label": "Read the credited Straits Times edition",
               "url": "https://www.straitstimes.com/world/united-states/chinese-immigrant-who-suffered-severe-head-injuries-after-attack-by-teens-in-brooklyn-subway-dies"
+            },
+            {
+              "label": "Times daily index · Dec 5",
+              "url": "https://www.nytimes.com/sitemap/2026/12/05/"
+            },
+            {
+              "label": "Dec 4 · Times alert and card",
+              "url": "https://bsky.app/profile/nytimes.com/post/3n3vboinrkl2i"
             }
           ],
-          "review": "partial",
+          "review": "full",
           "reports": {
             "attack": "2026-12-04",
             "death": "2026-12-04"
           },
-          "dateBasis": "preview"
+          "dateBasis": "original",
+          "voices": "The family asks for full accountability. Wu recalls running and music, Liang’s studies and separation from family.",
+          "reviewed": "2026-12-19"
         },
         {
           "id": "nyt-liang-riders",
@@ -81,7 +107,7 @@
           "url": "https://www.nytimes.com/2026/12/06/nyregion/jacky-liang-jiecai-subway-attack-protest.html",
           "format": "Metro news",
           "by": "Miles G. Cohen and Chelsia Rose Marcius (credited edition)",
-          "access": "The Dec 6 US page was restricted. The signed Dec 8 edition in The San Juan Daily Star was readable. It may differ from the original web version. A user-uploaded Dec 8 print issue places the story on A19; we could not authenticate the subscriber edition.",
+          "access": "US page dated Dec 6 restricted. Full signed Dec 8 version in The San Juan Daily Star checked against the opening and byline on A19 in the Dec 8 Times copy. Counted once, not a claim that the US web text was identical.",
           "observation": "The signed edition opens with Liang’s commute and the march. It reports Asian American marchers’ fear and calls for protection separately from prosecutors’ assessment that they had not established ethnic targeting.",
           "voices": "Susan Zhuang describes late shifts and getting home safely. Julie Menin calls for more police resources. The story also quotes commuters and the transit authority chair and distinguishes overall crime from felony assaults.",
           "links": [
@@ -94,12 +120,13 @@
               "url": "https://archive.org/details/the-new-york-times-december-8-2026/page/n18/mode/1up"
             }
           ],
-          "review": "partial",
+          "review": "full",
           "reports": {
             "attack": "2026-12-06",
             "death": "2026-12-06"
           },
-          "dateBasis": "preview"
+          "dateBasis": "original",
+          "reviewed": "2026-12-19"
         },
         {
           "id": "nyt-liang-explainer",
@@ -172,6 +199,14 @@
             {
               "label": "NY Senate: extensions of placement (§ 355.3)",
               "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
+            },
+            {
+              "label": "12-08 · video listed by the Times, not reviewed",
+              "url": "https://www.nytimes.com/video/us/100000011331612/jacky-cai-liang-nyc-subway-attack-murder-charge.html"
+            },
+            {
+              "label": "Daily site map · 12-08, not an air date",
+              "url": "https://www.nytimes.com/sitemap/2026/12/08/"
             }
           ]
         },
@@ -220,7 +255,7 @@
           "by": "Amy Qin",
           "observation": "Contrasts demands for stronger policing and sentencing with preventive approaches, including education. Explains why an initial placement limit need not be the final period of detention and closes with the family’s reform request.",
           "words": "“What should justice look like?” frames a disagreement over remedies rather than a consensus.",
-          "voices": "Susan Zhuang and Yiatin Chu urge enforcement; Bethany Li and Vanessa Leung address prevention and resources. The family’s position comes through Jimmy Wu and lawyer Jennifer Wu.",
+          "voices": "Susan Zhuang and Yiatin Chu urge enforcement; Bethany Li and Vanessa Leung address prevention and resources. The family’s position comes through Jimmy Wu and lawyer Jennifer Wu. Amy Qin attributes the argument about racism, capitalism and imperialism to novelist Viet Thanh Nguyen. She mentions fierce pushback but quotes Nguyen describing it, without a critic answering him directly there. The article does not identify his theory as the cause of this attack.",
           "visuals": "Captions locate the Brooklyn Bridge march, the station and an interview subject remembering a different case in San Francisco.",
           "signals": {
             "wording": [
@@ -247,7 +282,8 @@
               "label": "NY Senate: extensions of placement (§ 355.3)",
               "url": "https://www.nysenate.gov/legislation/laws/FCT/355.3"
             }
-          ]
+          ],
+          "reviewed": "2026-12-19"
         },
         {
           "id": "nyt-liang-mayor",
@@ -347,11 +383,12 @@
           "format": "Guest opinion",
           "access": "Full English essay in the Times’ Dec. 15 bilingual edition, linking the Dec. 11 US Opinion original.",
           "by": "Qian Julie Wang",
-          "observation": "Drawing on her father’s death, Wang argues that profiles emphasizing Liang’s shifts and productivity tell too little about him as a person. This is the author’s argument about coverage, not a finding of the news desk.",
+          "observation": "Wang argues that Liang deserved to be mourned as a person, not valued only for paid work. She quotes his cousin on love and safe travel rather than his full call for justice. She also asserts with “no doubt” that a child accused in the case had himself been dehumanized, without giving case-specific evidence.",
           "words": "Wang questions why “labor as a chef” should validate a person’s worth.",
-          "voices": "First-person essay, with a family appeal and public statements used to illustrate the argument.",
+          "voices": "This is Wang’s inference in a signed guest essay, not a Metro finding. She connects presidential rhetoric to an earlier wave of anti-Asian violence, not to a proven cause of this attack. She condemns the violence and does not blame Liang.",
           "review": "opinion",
-          "dateBasis": "original"
+          "dateBasis": "original",
+          "reviewed": "2026-12-19"
         },
         {
           "id": "nyt-liang-vigil",
@@ -407,15 +444,15 @@
           "title": "Long-Simmering Racial Tensions Rise After Fatal Subway Attack of Jacky Liang",
           "url": "https://www.nytimes.com/2026/12/14/nyregion/jacky-liang-subway-attack-black-asian.html",
           "format": "Metro news",
-          "access": "Dec 14 publisher feed and US link only for the online version; the Dec 16 A15 headline, deck and positions were separately verified in a public issue. No full online text assessment.",
+          "access": "US web text restricted. We read the Dec 15 Times News Service report in West Hawaii Today and the Dec 16 print companion on A15. These are versions of one story; the Dec 14 live wording may differ.",
           "by": "Ashley Southall and Kaja Andric",
-          "observation": "The feed description points to online stereotyping and tensions between Black and Asian Americans. It is not a finding about the motive for the incident.",
-          "review": "partial",
+          "observation": "The article covers a rally against stereotyping. It opens with support for justice for Liang. Paragraph two groups promoting stereotypes and questioning a racial motive as ways some people online stoked animosity, without quoting a post or separating a request for investigation from stereotyping.",
+          "review": "full",
           "reports": {
             "attack": "2026-12-14",
             "death": "2026-12-14"
           },
-          "dateBasis": "preview",
+          "dateBasis": "original",
           "links": [
             {
               "label": "Dec 16 · print companion at lower left, A15",
@@ -424,9 +461,19 @@
             {
               "label": "Archived Times home links · 12-18 08:15 ET",
               "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-18T08%3A15%3A43.560638-05%3A00.hyperlinks.json"
+            },
+            {
+              "label": "Dec 15 · read the credited Times report",
+              "url": "https://www.westhawaiitoday.com/2026/12/15/nation-world-news/long-simmering-racial-tensions-rise-after-killing-of-jacky-liang/"
+            },
+            {
+              "label": "Dec 16 · issue text, search for “racial tensions”",
+              "url": "https://archive.org/download/the-new-york-times-december-16-2026/The%20New%20York%20Times%20-%20December%2016%2C%202026_djvu.txt"
             }
           ],
-          "reviewed": "2026-12-19"
+          "reviewed": "2026-12-19",
+          "voices": "Yusef Salaam and Bethany Li argue against generalizing. Li describes fear and invisibility among Asian New Yorkers. Her warning against making policy from a rare case refers to the age of someone facing a murder allegation, not how often riders face harassment. No advocate answers that argument in this report.",
+          "words": "“Promoting stereotypes” and “questioning whether race played a role” appear together in the credited text. It says “some,” not all demonstrators."
         },
         {
           "id": "nyt-liang-plea",
@@ -460,7 +507,17 @@
             "attack": "2026-12-14",
             "death": "2026-12-14"
           },
-          "dateBasis": "original"
+          "dateBasis": "original",
+          "links": [
+            {
+              "label": "12-15 · video listed by the Times, not reviewed",
+              "url": "https://www.nytimes.com/video/nyregion/100000011344997/teenager-adult-trial-subway-murder.html"
+            },
+            {
+              "label": "Daily site map · 12-15, not an air date",
+              "url": "https://www.nytimes.com/sitemap/2026/12/15/"
+            }
+          ]
         },
         {
           "id": "nyt-liang-gates",
@@ -469,15 +526,27 @@
           "title": "Hochul to Add More Subway Gates to Deter Fare Evasion After Killing of Jacky Liang",
           "url": "https://www.nytimes.com/2026/12/15/nyregion/jacky-liang-subway-gates-hochul.html",
           "format": "Transit policy news",
-          "access": "Publisher RSS and dated US permalink only; article returned 403. Feed time not assumed to be original publication time.",
+          "access": "Web headline and date from publisher RSS; US body restricted. Read Stefanos Chen’s complete print account on Dec 16, A15, not the original web text. One report.",
           "by": "Stefanos Chen",
-          "observation": "The feed connects a planned expansion of modern fare gates to accounts of fare evasion. It does not establish that gates would have prevented the attack.",
-          "review": "partial",
+          "observation": "Chen reports plans to expand the gate rollout from 150 to 200 stations. He tests police reassurance against Vital City’s figures: 646 reported subway felony assaults through Dec 6, up from 548 for the same period in 2025. Ridership remained below 2019, so similar crime totals need not mean the same rate per rider.",
+          "review": "full",
           "reports": {
             "attack": "2026-12-15",
             "death": "2026-12-15"
           },
-          "dateBasis": "preview"
+          "dateBasis": "original",
+          "voices": "Hochul, interviewed by the Times, points to a correlation with fare evasion. MTA board member David R. Jones cautions against equating fare evasion with criminality. Neither the correlation nor the plan shows that gates would have prevented this attack.",
+          "reviewed": "2026-12-19",
+          "links": [
+            {
+              "label": "Dec 16 · lead story on A15",
+              "url": "https://archive.org/details/the-new-york-times-december-16-2026/page/n14/mode/1up"
+            },
+            {
+              "label": "Dec 16 · issue text, search for “646 felony”",
+              "url": "https://archive.org/download/the-new-york-times-december-16-2026/The%20New%20York%20Times%20-%20December%2016%2C%202026_djvu.txt"
+            }
+          ]
         },
         {
           "id": "nyt-milwaukee-alert",
@@ -669,6 +738,14 @@
             {
               "label": "Times explainer",
               "url": "https://cn.nytimes.com/usa/20261207/brooklyn-subway-attack-what-we-know/dual/"
+            },
+            {
+              "label": "12-06 · video listed by the Times, not reviewed",
+              "url": "https://www.nytimes.com/video/nyregion/100000011328255/subway-attack-death-rally.html"
+            },
+            {
+              "label": "Daily site map · 12-06, not an air date",
+              "url": "https://www.nytimes.com/sitemap/2026/12/06/"
             }
           ],
           "platform": "YouTube",
@@ -902,13 +979,13 @@
           "title": "Prosecutors Use Federal Law to Intervene in Subway Attacks, Following Jacky Liang’s Death",
           "url": "https://bsky.app/profile/nytimes.com/post/3n4takyea5m22",
           "format": "Breaking news · related policy context",
-          "access": "Bluesky text, link card, resolved link and Metro RSS. The US article was restricted.",
+          "access": "Bluesky text, link card, resolved link and Metro RSS. The US article was restricted. Also checked the English article in the Dec 17 bilingual edition. The share stays a social record.",
           "by": "The New York Times",
-          "observation": "The caption describes federal intervention in two subway attacks. Only the headline adds Liang’s death as the backdrop. This is not evidence of federal charges in his case.",
+          "observation": "The caption describes federal intervention in two subway attacks. Only the headline adds Liang’s death as the backdrop. This is not evidence of federal charges in his case. The linked story checks the claim of a surge against felony assaults and overall transit crime, reports prosecutors’ responses and a mayoral spokesman declining comment. The federal cases concern other attacks. Liang is background, not a separate investigation.",
           "review": "social",
           "platform": "Bluesky",
           "dateBasis": "social",
-          "reviewed": "2026-12-17",
+          "reviewed": "2026-12-19",
           "links": [
             {
               "label": "Dec. 16 article (restricted)",
@@ -917,6 +994,14 @@
             {
               "label": "Times Metro RSS · rolling titles and descriptions",
               "url": "https://rss.nytimes.com/services/xml/rss/nyt/NYRegion.xml"
+            },
+            {
+              "label": "Dec 17 · full English policy article",
+              "url": "https://cn.nytimes.com/usa/20261217/subway-attacks-tisch-indictment-fbi/dual/"
+            },
+            {
+              "label": "Dec 19 · related policy listing only, not a verified case report",
+              "url": "https://www.nytimes.com/2026/12/19/nyregion/tisch-mamdani-liang-crime.html"
             }
           ]
         },
@@ -1027,7 +1112,7 @@
           "access": "Full Times English text and US Metro RSS. The bilingual edition posted Dec 18 at 01:37:58 UTC, Dec 17 at 8:37:58 p.m. Eastern. Neither that clock nor the later feed stamp establishes the first US hour. The later Chinese-language X post describes the reporting methods and links to the same reconstruction. It is not a second report.",
           "by": "Andy Newman, Chelsia Rose Marcius and Miles G. Cohen; the US feed also credits Jamie Leventhal",
           "observation": "The report first places Liang leaving work, then traces repeated approaches before describing his response and effort to leave. It recounts his failed food-cart venture and a colleague’s memory of his singing. Lengthy youth profiles include both difficulties and favorable memories. The story notes protests over anti-Asian violence and no hate-crime classification.",
-          "words": "The bilingual English heading and a Dec 18 home link say “Fatal Encounter.” The Chinese headline identifies Liang and his death. The US Metro feed teaser says “murder.” A Dec 16 home link for a reconstruction involving Alex Pretti also uses “Fatal Encounter,” this time naming the people involved.",
+          "words": "The bilingual English heading and a Dec 18 home link say “Fatal Encounter.” The Chinese headline identifies Liang and his death. The US Metro feed teaser says “murder.” A Dec 16 home link for a reconstruction involving Alex Pretti also uses “Fatal Encounter,” this time naming the people involved. A US index heading names Liang and the subway but retains “Fatal Encounter.” The phrase “horsing around” in the report refers to earlier conduct, before the alleged approaches.",
           "voices": "A co-worker, people familiar with the youths, court material and officials. The account flags uncertain details and says the boys denied the allegations; neither set of parents could be reached.",
           "visuals": "The reporters cite train and station cameras and phone video, plus interviews and court records. They cannot tell who prolonged a handshake. This review covers the published English account, not an independent video reconstruction.",
           "signals": {
@@ -1070,6 +1155,14 @@
             {
               "label": "Dec 16 home link · the same “fatal encounter” wording for Alex Pretti",
               "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-16T08%3A19%3A20.638662-05%3A00.hyperlinks.json"
+            },
+            {
+              "label": "Dec 18 · US index, alternate headline naming Liang",
+              "url": "https://www.nytimes.com/sitemap/2026/12/18/"
+            },
+            {
+              "label": "Dec 14 · DA’s account of the alleged sequence",
+              "url": "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/"
             }
           ],
           "reviewed": "2026-12-19"
@@ -1189,8 +1282,8 @@
           "title": "‘It Just Exploded’: Big Turnout in Liang Protests Stuns Activists",
           "url": "https://www.nytimes.com/2026/12/18/us/liang-jiecai-protests-chinese-americans.html",
           "format": "Archived publisher headline · linked web article",
-          "access": "Title as captured in a third-party public homepage link inventory. Date from the US article path, not the capture clock. US page restricted; no article judgment.",
-          "observation": "The morning link describes activists’ surprise at turnout. The evening wording drops the opening quotation but retains the turnout focus. The text and attendance methodology were not available.",
+          "access": "US article path, home links, site map and national RSS preview. The morning link predates the rolling feed time. Restricted body; no assessment of the article’s sources or methods.",
+          "observation": "The morning home link describes activists’ surprise. The evening wording drops the opening quotation. The US feed names Liang Jiecai and describes more than 100 rallies against 30 hoped for. Those are events, not a verified city or crowd count.",
           "review": "partial",
           "reviewed": "2026-12-19",
           "dateBasis": "preview",
@@ -1206,8 +1299,25 @@
             {
               "label": "Archived Times home links · 12-18 21:22 ET",
               "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-18T21%3A22%3A09.643922-05%3A00.hyperlinks.json"
+            },
+            {
+              "label": "US national feed · rolling",
+              "url": "https://rss.nytimes.com/services/xml/rss/nyt/US.xml"
+            },
+            {
+              "label": "Times site map · Dec 18",
+              "url": "https://www.nytimes.com/sitemap/2026/12/18/"
+            },
+            {
+              "label": "12-13 · video listed by the Times, not reviewed",
+              "url": "https://www.nytimes.com/video/us/100000011341897/protests-asian-american-immigrant-jacky-liang.html"
+            },
+            {
+              "label": "Daily site map · 12-13, not an air date",
+              "url": "https://www.nytimes.com/sitemap/2026/12/13/"
             }
-          ]
+          ],
+          "by": "Amy Qin"
         },
         {
           "id": "nyt-liang-funeral-live",
@@ -1258,6 +1368,14 @@
             {
               "label": "Gentle, joyful, devoted: What we learned about Liang from the eulogies at his funeral.",
               "url": "https://www.nytimes.com/live/2026/12/18/nyregion/jacky-liang-funeral/gentle-joyful-devoted-what-we-learned-about-liang-from-the-eulogies-at-his-funeral"
+            },
+            {
+              "label": "12-18 · video listed by the Times, not reviewed",
+              "url": "https://www.nytimes.com/video/nyregion/100000011354634/jacky-liang-funeral-mamdani-hochul.html"
+            },
+            {
+              "label": "Daily site map · 12-18, not an air date",
+              "url": "https://www.nytimes.com/sitemap/2026/12/18/"
             }
           ]
         },
@@ -1290,7 +1408,7 @@
           "title": "Mourners Gather at Jacky Liang’s Funeral, Saying They See Themselves in Him",
           "url": "https://www.nytimes.com/2026/12/18/nyregion/jacky-liang-funeral-service.html",
           "format": "Metro · signed funeral report and linked English edition",
-          "access": "Dec 18 US report established by Metro RSS and the 9:22 p.m. ET link archive. Related bilingual edition carries 09:08 UTC Dec 19, after the 05:53 UTC cutoff. Its English text is retrospective context only; exact US body at cutoff unavailable.",
+          "access": "US headline and summary documented Dec 18 via Metro RSS and the 9:22 p.m. ET link archive. The bilingual version is stamped Dec 19, 4:08 a.m. ET, outside even the 3:15 a.m. targeted check. Later context only, not a full report at cutoff.",
           "observation": "The archived headline uses “We Are Jacky”; the Metro feed centers mourners recognizing themselves in Liang. The related English text recalls cooking for friends and studying English. It also reports demands for more patrols, stronger penalties and an inquiry into bias, then differentiates the court cases.",
           "review": "partial",
           "reviewed": "2026-12-19",
@@ -1323,8 +1441,8 @@
           "title": "Photos: At Jacky Liang’s Funeral, Mourners Pour Into Brooklyn to Pay Respects",
           "url": "https://www.nytimes.com/2026/12/18/nyregion/jacky-liang-funeral-photos.html",
           "format": "Metro · gallery",
-          "access": "US headline, description and credits verified in Dec 18 Metro RSS; US body restricted. Bilingual page is stamped after cutoff; not used for scoring.",
-          "observation": "The gallery headline foregrounds mourners in Brooklyn. A related English edition cites a mourner’s memories of his father and official remarks on fear. It shares material with the main service report; photographs were not independently assessed.",
+          "access": "US feed verified Dec 18; US body restricted. The bilingual text was posted Dec 19 at 2:11:44 a.m. ET, after the main cutoff but within the selected 3:15 a.m. check. Introduction read, not a review of the photographs or an independent report.",
+          "observation": "The gallery centers mourners, including a mourner’s memory of his father. The introduction describes anti-Asian violence, community fear and a safety pledge. It shares material with the service coverage.",
           "review": "partial",
           "reviewed": "2026-12-19",
           "dateBasis": "preview",
@@ -1339,7 +1457,7 @@
               "url": "https://rss.nytimes.com/services/xml/rss/nyt/NYRegion.xml"
             },
             {
-              "label": "Companion photo report · edition timestamp uncertain",
+              "label": "Dec 19, 2:11 a.m. ET · bilingual gallery introduction",
               "url": "https://cn.nytimes.com/usa/20261219/jacky-liang-funeral-photos/dual/"
             }
           ]
@@ -1475,6 +1593,34 @@
               "url": "https://www.nytimes.com/2026/12/18/nyregion/jacky-liang-funeral-subway-attack.html"
             }
           ]
+        },
+        {
+          "case": "liang",
+          "id": "nyt-liang-obituary",
+          "date": "2026-12-19",
+          "time": "2026-12-19T03:00:20-05:00",
+          "dateBasis": "indexed",
+          "followUp": {
+            "asOf": "2026-12-19T03:15:00-05:00"
+          },
+          "title": "An Immigrant Chef, Liang “Jacky” Jiecai Became a Symbol After a Brutal Death",
+          "by": "Andy Newman, Keith Bradsher and Miles G. Cohen",
+          "url": "https://www.nytimes.com/2026/12/19/nyregion/jacky-liang-obituary.html",
+          "format": "Metro · obituary preview",
+          "review": "paywall",
+          "access": "Metro feed and daily index. Timestamp is the feed entry, not a verified first publication hour. Restricted text; not a full report or a timing or grade input.",
+          "observation": "The preview names his village, describes his restaurant work and connects his death with Asian American mobilization. It cannot establish the depth of the biography.",
+          "links": [
+            {
+              "label": "Metro feed · rolling",
+              "url": "https://rss.nytimes.com/services/xml/rss/nyt/NYRegion.xml"
+            },
+            {
+              "label": "Dec 19 · daily index",
+              "url": "https://www.nytimes.com/sitemap/2026/12/19/"
+            }
+          ],
+          "reviewed": "2026-12-19"
         }
       ],
       "comparisons": [
@@ -7355,7 +7501,12 @@
             "attack": "2026-12-05",
             "death": "2026-12-05"
           },
-          "dateBasis": "preview"
+          "dateBasis": "preview",
+          "timingProof": {
+            "attack": "The Dec 5 article’s public opening identifies Liang and the Brooklyn subway attack.",
+            "death": "Rena Rowe’s dated headline and opening distinguish the attack from Liang’s death nine days later. The rest of the page is restricted."
+          },
+          "reviewed": "2026-12-19"
         },
         {
           "id": "washington-examiner-liang-visas",

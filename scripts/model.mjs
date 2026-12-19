@@ -19,14 +19,24 @@ export const judgments = [
   "Severe or repeated adverse treatment", "Material or recurring concern", "Basic or mixed", "Sustained care",
 ];
 export const findingKinds = { wording: "Softened wording", framing: "Misleading framing", coverage: "Coverage gap" };
-const maximumByFindings = [5, 3, 2, 1.5, 1];
+const impacts = { direct: "Direct treatment", accuracy: "Accuracy or context" };
+const accountabilityKinds = {
+  question: "Question to an official",
+  records: "Records or data check",
+  field: "Field check",
+  request: "Specific request to an official",
+  unverified: "Not established",
+};
+const promptThrough = { attack: "2026-11-26", death: "2026-12-05" };
+const gradeThresholds = [0, 5, 7, 9];
+const accuracyCeilings = [null, 4, 3, 2];
 export const evidenceRules = {
-  8: {
+  4: {
     threeReports: "At least three distinct original reports",
     developments: "Two dated developments in separate reports",
     challenge: "A specific objection checked against counterevidence",
   },
-  9: {
+  5: {
     fourReports: "At least four distinct original reports",
     comparison: "A comparable case at this newsroom",
     presentation: "A second format or a separately verified version",
@@ -43,14 +53,20 @@ export const indexMethod = {
     "Basic fair or mixed handling. The reporting addresses the question, but support is limited or uneven.",
     "Sustained, specific care on this question across at least two independent reports. This does not mean every item was fair.",
   ],
-  scope: "The three judgments describe the broader sample. Independent material findings set the maximum grade. The points determine how far the grade rises from 1 toward that maximum.",
+  scope: "Three judgments assess the broader reporting. Three additional checks ask what the newsroom documented promptly and how it held public officials to account. A specific material finding can change the grade.",
   minimum,
-  scale: { min: 1, max: 5, decimalPlaces: 1 },
-  calculation: "rawSum = harm + voice + scrutiny (0–9). Grade = 1 + (maximum − 1) × countedSum ÷ 9. Round only the final result to the nearest tenth. No grade if any judgment is null or fewer than two independent original reports qualify. Higher means fairer treatment in this sample.",
-  maximumByFindings,
-  counting: "Maximum grades for 0, 1, 2, 3 and 4 or more independent findings, respectively. Count a repeated issue once, not once per link, category or day. No second deduction, curve or quota.",
+  scale: { min: 1, max: 5, decimalPlaces: 0 },
+  promptThrough,
+  timing: "One point per verified attack or death report by the corresponding inclusive date. Use the fact’s reports date, not an earlier publication time. Only the newsroom’s own reporting or a verified dated preview qualifies. No credit for pickups, opinion, listings alone, replays or social posts. A missing confirmation is not a finding of silence.",
+  accountabilityKinds,
+  accountability: "One point at most for a reviewed original that challenges an official, independently tests a public claim or response, or puts a specific demand to the responsible office and documents the answer or outstanding request. Merely repeating claims or another outlet’s interview does not qualify.",
+  gradeThresholds,
+  calculation: "Total points = judgment points (0–9) + documented actions (0–3). Minimum point totals for starting grades 1, 2, 3 and 4 are 0, 5, 7 and 9. No grade if any judgment is unknown or fewer than two independent originals qualify. Grades are whole numbers, not rounded averages. Higher means fairer treatment in this sample.",
+  impacts,
+  accuracyCeilings,
+  counting: "Subtract one grade per independent direct treatment finding from the starting grade, down to 1. Accuracy or context findings only set a ceiling: none, 4, 3 or 2 for zero, one, two or at least three. Take the lower result. Count each issue once across versions and categories. No curve or quota.",
   evidenceRules,
-  upperGrades: "countedSum equals rawSum except when there are no findings and evidence is limited. Using 8 points requires the first set of checks; otherwise at most 7 count (4.1). Using 9 requires both sets; otherwise at most 8 count (4.6). evidenceCeiling records only an applied evidence limit, not a finding.",
+  upperGrades: "Grade 4 or higher requires all grade 4 checks. A 5 also requires all grade 5 checks, all nine judgment points, documented accountability, at least one prompt report and no findings. evidenceCeiling is an applied limit on the evidence, not a finding.",
   findingKinds,
   findings: "Check the complete alert or headline, the surrounding reporting and comparable alternatives. Framing must materially change the portrayal of Liang, community concerns or accountability. A coverage finding needs an identified window or edition, a record of what ran and a fair baseline. Missing search results, criticism and audience volume do not qualify.",
   sample: "Only fully reviewed original Liang news reports in reviewedIds count. Passing references are excluded. Related versions count once. Corroborated publisher posts, document titles and podcast descriptions can inform a judgment or a finding about presentation but cannot add a report or establish what was said on air.",
@@ -190,7 +206,7 @@ function validateLinks(links, label) {
   }
 }
 
-function validateItem(item, outlet, through, urls, asOf) {
+function validateItem(item, outlet, through, urls, asOf, pressAsOf) {
   const { id, date, time, review, reports, signals } = item;
   fields(item, ["id", "date", "title", "url", "format", "access", "observation"], outlet.id);
   check(id.startsWith(`${outlet.id}-`) && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(id), `Invalid item ID: ${id}`);
@@ -220,15 +236,23 @@ function validateItem(item, outlet, through, urls, asOf) {
     check(text(time) && time.startsWith(`${date}T`)
       && /T([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d+)?)?(Z|[+-]\d\d:[0-5]\d)$/.test(time)
       && Number.isFinite(Date.parse(time)), `${id}: time must match date and include its offset`);
-    if (asOf) check(Date.parse(time) <= Date.parse(asOf), `${id}: published after the refresh cutoff`);
+    if (asOf && Date.parse(time) > Date.parse(asOf)) {
+      check(pressAsOf && item.followUp?.asOf === pressAsOf && !item.followUp.revised
+        && Date.parse(time) <= Date.parse(pressAsOf), `${id}: published after the refresh cutoff`);
+    }
   }
   if (item.followUp !== undefined) {
     check(asOf && time && item.reviewed && item.followUp, `${id}: a later revision needs the original and review dates`);
     const { revised, asOf: end } = item.followUp;
     validateCutoff(end, asOf.slice(0, 10));
-    check(text(revised) && revised.startsWith(`${item.reviewed}T`) && revised.endsWith(end.slice(-6))
-      && Date.parse(asOf) < Date.parse(revised) && Date.parse(revised) <= Date.parse(end),
-      `${id}: revision outside the separate follow-up window`);
+    if (revised === undefined) {
+      check(Date.parse(time) > Date.parse(asOf) && end === pressAsOf,
+        `${id}: new follow-up items must fall in the press window`);
+    } else {
+      check(text(revised) && revised.startsWith(`${item.reviewed}T`) && revised.endsWith(end.slice(-6))
+        && Date.parse(asOf) < Date.parse(revised) && Date.parse(revised) <= Date.parse(end),
+        `${id}: revision outside the separate follow-up window`);
+    }
   }
   for (const name of ["by", "words", "voices", "visuals", "passage", "documentTitle"]) {
     if (item[name] !== undefined) fields(item, [name], id);
@@ -270,6 +294,13 @@ function validateItem(item, outlet, through, urls, asOf) {
       `${id}: invalid reporting milestone ${event}`);
     day(reported, date > events[event].date ? date : events[event].date, through, `${id}: ${event}`);
   }
+  if (item.timingProof !== undefined) {
+    check(["partial", "paywall"].includes(review) && !item.unavailable && item.timingProof
+      && !["pickup", "indexed", "listing", "social"].includes(item.dateBasis) && !item.podcast
+      && Object.keys(item.timingProof).length && Object.entries(item.timingProof).every(([event, note]) =>
+        Object.hasOwn(promptThrough, event) && reports?.[event] && text(note)),
+      `${id}: explain the dated newsroom preview and the milestone it proves`);
+  }
   if (signals === undefined) return;
   check(review === "full", `${id}: only fully reviewed original news may have ratings`);
   check(Object.keys(signals).length, `${id}: empty ratings`);
@@ -295,11 +326,13 @@ function checkedFindings(review, items, evaluated, originals, work) {
   check(Array.isArray(review.findings), `${review.id}: findings must be an explicit list`);
   return review.findings.map(finding => {
     const label = `${review.id} finding`;
-    fields(finding, ["id", "kind", "title", "reason", "counter"], label);
+    fields(finding, ["id", "kind", "title", "reason", "counter", "impact", "impactReason"], label);
     const { id, kind, links, ids, contextIds = [] } = finding;
     check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) && !names.has(id), `${label}: invalid or repeated finding ID ${id}`);
     names.add(id);
     check(Object.hasOwn(findingKinds, kind), `${label}: unknown finding type`);
+    check(Object.hasOwn(impacts, finding.impact) && (kind !== "coverage" || finding.impact === "direct"),
+      `${label}: assign one valid impact; a documented coverage gap affects treatment directly`);
     const sources = sourcesFor(ids, items, label);
     const context = sourcesFor(contextIds, items, label);
     validateLinks(links, label);
@@ -320,6 +353,48 @@ function checkedFindings(review, items, evaluated, originals, work) {
     }
     return { ...finding, sources, context };
   });
+}
+
+function checkedActions(review, items, evaluated, originals) {
+  const { id, accountability, visibility } = review;
+  const cited = new Set();
+  function evidence(entry, label) {
+    check(entry && typeof entry === "object", `${id}: missing ${label} review`);
+    fields(entry, ["reason"], `${id} ${label}`);
+    validateLinks(entry.links, `${id} ${label}`);
+    const sources = sourcesFor(entry.ids, items, `${id} ${label}`);
+    check(sources.every(item => evaluated.includes(item)), `${id}: ${label} evidence outside the Liang review`);
+    for (const source of sources) cited.add(source);
+    return sources;
+  }
+  const sources = evidence(accountability, "accountability");
+  check(Object.hasOwn(accountabilityKinds, accountability.kind), `${id}: unsupported accountability check`);
+  const confirmed = accountability.kind !== "unverified";
+  if (confirmed) {
+    fields(accountability, ["limit"], `${id} accountability`);
+    check(sources.length && sources.every(item => originals.includes(item)),
+      `${id}: accountability requires reviewed original reporting`);
+  }
+  const context = sourcesFor(accountability.contextIds ?? [], items, `${id} accountability context`);
+  check(context.every(item => evaluated.includes(item) && !sources.includes(item)),
+    `${id}: invalid accountability context`);
+  for (const source of context) cited.add(source);
+  const placement = { ...visibility, sources: evidence(visibility, "visibility") };
+  check(placement.sources.length || !evaluated.length, `${id}: cite the visibility evidence`);
+
+  function ownReport(event) {
+    const candidates = evaluated.filter(item =>
+      (originals.includes(item) || item.timingProof?.[event]) && !["pickup", "listing"].includes(item.dateBasis));
+    const report = earliest(candidates, event);
+    if (!report) return null;
+    const source = items.get(report.id);
+    cited.add(source);
+    return { ...report, prompt: report.date <= promptThrough[event], proof: source.timingProof?.[event] };
+  }
+  return {
+    attack: ownReport("attack"), death: ownReport("death"),
+    accountability: { ...accountability, confirmed, sources, context }, visibility: placement, cited,
+  };
 }
 
 function checkedBreadth(review, items, comparisons, evaluated, originals, work, count) {
@@ -384,19 +459,21 @@ function checkedBreadth(review, items, comparisons, evaluated, originals, work, 
     fourReports: count >= 4, comparison: !!comparison, presentation: !!presentation,
     resolved: challenge?.status === "resolved",
   };
-  const meets = points => Object.keys(evidenceRules[points]).every(key => checks[key]);
-  const maxPoints = !meets(8) ? 7 : !meets(9) ? 8 : 9;
-  return { developments, challenge, comparison, presentation, checks, maxPoints, cited };
+  const meets = grade => Object.keys(evidenceRules[grade]).every(key => checks[key]);
+  const maxGrade = !meets(4) ? 3 : !meets(5) ? 4 : 5;
+  return { developments, challenge, comparison, presentation, checks, maxGrade, cited };
 }
 
 function indexFor(review, items, comparisons) {
-  if (!review) return { value: null, rawSum: null, countedSum: null, maximum: null, breadth: null, evidenceCeiling: null,
+  if (!review) return { value: null, actions: null, breadth: null, evidenceCeiling: null,
     count: 0, reports: [], parts: [], versions: [], findings: [] };
   const { id, limit, summary, reviewedIds, versions = [] } = review;
   fields(review, ["limit"], id);
   if (summary !== undefined) fields(review, ["summary"], id);
   if (review.screen !== undefined) fields(review, ["screen"], id);
-  check(!["grade", "value", "score", "ceiling", "base", "rawSum", "countedSum", "maximum", "evidenceCeiling", "checks"].some(key => key in review),
+  check(!["grade", "value", "score", "ceiling", "base", "rawSum", "countedSum", "maximum", "evidenceCeiling",
+    "checks", "judgmentPoints", "actionPoints", "totalPoints", "startingGrade", "directCount", "accuracyCount",
+    "accuracyCeiling", "afterDirect", "actions"].some(key => key in review),
     `${id}: calculate the grade, do not supply it`);
   const evaluated = sourcesFor(reviewedIds, items, id);
   check(evaluated.every(i => i.case === "liang"), `${id}: the review sample must be Liang items`);
@@ -450,17 +527,26 @@ function indexFor(review, items, comparisons) {
     return { key, name, score: part.score, reason: part.reason, counter: part.counter, sources };
   });
   const findings = checkedFindings(review, items, evaluated, originals, work);
+  const actions = checkedActions(review, items, evaluated, originals);
   const complete = count >= minimum && parts.every(part => part.score !== null);
-  const rawSum = complete ? parts.reduce((sum, part) => sum + part.score, 0) : null;
-  const maximum = complete ? maximumByFindings[Math.min(findings.length, maximumByFindings.length - 1)] : null;
-  const needsBreadth = complete && !findings.length && rawSum > 7;
-  const breadth = needsBreadth || review.breadth
+  const judgmentPoints = complete ? parts.reduce((sum, part) => sum + part.score, 0) : null;
+  const prompt = [actions.attack, actions.death].filter(report => report?.prompt).length;
+  const actionPoints = complete ? prompt + Number(actions.accountability.confirmed) : null;
+  const totalPoints = complete ? judgmentPoints + actionPoints : null;
+  const startingGrade = complete ? gradeThresholds.filter(min => totalPoints >= min).length : null;
+  const breadth = startingGrade === 4 || review.breadth
     ? checkedBreadth(review, items, comparisons, evaluated, originals, work, count) : null;
-  const countedSum = needsBreadth ? Math.min(rawSum, breadth.maxPoints) : rawSum;
-  const value = complete ? Math.round((1 + (maximum - 1) * countedSum / 9) * 10) / 10 : null;
-  const evidenceCeiling = countedSum !== rawSum ? value : null;
-  return { value, rawSum, countedSum, maximum, breadth, evidenceCeiling, count, atMinimum: complete && count === minimum, reports,
-    parts, versions: groups, findings, screen: review.screen, limit, summary };
+  const directCount = findings.filter(f => f.impact === "direct").length;
+  const accuracyCount = findings.length - directCount;
+  const afterDirect = complete ? Math.max(1, startingGrade - directCount) : null;
+  const accuracyCeiling = complete ? accuracyCeilings[Math.min(accuracyCount, accuracyCeilings.length - 1)] : null;
+  const topCandidate = judgmentPoints === 9 && actions.accountability.confirmed && prompt > 0 && !findings.length;
+  const beforeEvidence = complete ? Math.min(topCandidate ? 5 : afterDirect, accuracyCeiling ?? 5) : null;
+  const evidenceCeiling = breadth && beforeEvidence > breadth.maxGrade ? breadth.maxGrade : null;
+  const value = evidenceCeiling ?? beforeEvidence;
+  return { value, judgmentPoints, actionPoints, totalPoints, startingGrade, directCount, accuracyCount,
+    afterDirect, accuracyCeiling, evidenceCeiling, actions, breadth, count, atMinimum: complete && count === minimum,
+    reports, parts, versions: groups, findings, screen: review.screen, limit, summary };
 }
 
 function earliest(items, event) {
@@ -470,6 +556,7 @@ function earliest(items, event) {
     if (date && (!first || date < first.date)) {
       first = { id: item.id, date, days: daysAfter(date, event) };
       if (date !== item.date) first.basis = "update";
+      else if (item.review === "syndicated") first.basis = "pickup";
       else if (item.dateBasis) first.basis = item.dateBasis;
     }
   }
@@ -637,20 +724,23 @@ function printContrast(contrast, subject, records, printReview, assessed) {
   const other = records.find(record => record.id === contrast.outlet);
   check(other && other !== subject, "Invalid print comparison outlet");
   fields(contrast, ["limit"], "Print comparison");
+  if (contrast.overview !== undefined) fields(contrast, ["overview"], "Print comparison");
   check(Array.isArray(contrast.points) && contrast.points.length, "Missing print comparison evidence");
   const outlets = [subject, other];
   const items = new Map(outlets.flatMap(o => o.items.map(item => [item.id, { outlet: o.id, item }])));
+  const reactions = new Map(outlets.flatMap(o => o.reactions.map(entry => [entry.id, entry])));
   const points = contrast.points.map(point => {
     fields(point, ["label", "observation"], "Print comparison");
     validateLinks(point.links, point.label);
     if (point.linksLabel !== undefined) check(text(point.linksLabel) && point.links?.length,
       `${point.label}: missing archive links`);
     const sources = sourcesFor(point.ids ?? [], items, point.label);
+    const responses = sourcesFor(point.responseIds ?? [], reactions, `${point.label} audience checks`);
     check(sources.length || point.links?.length, `${point.label}: missing source`);
-    return { ...point, sources };
+    return { ...point, sources, responses };
   });
   for (const record of outlets) record.printComparison = true;
-  return { outlets, points, limit: contrast.limit, log: printLog(printReview, subject, other, assessed) };
+  return { outlets, points, overview: contrast.overview, limit: contrast.limit, log: printLog(printReview, subject, other, assessed) };
 }
 
 function claimReview({ supplement, assessed, asOf, tweet, claims, eveningMatrix, printReview }, records, reactions) {
@@ -704,10 +794,14 @@ function claimReview({ supplement, assessed, asOf, tweet, claims, eveningMatrix,
 }
 
 export function compile(input) {
-  const { through, supplement, assessed, asOf, outlets } = input;
+  const { through, supplement, assessed, asOf, pressAsOf, outlets } = input;
   day(through, events.attack.date, "9999-12-31", "Review cutoff");
   if (supplement !== undefined) day(supplement, through, "9999-12-31", "Follow-up review");
   if (asOf !== undefined) validateCutoff(asOf, assessed ?? supplement ?? through);
+  if (pressAsOf !== undefined) {
+    validateCutoff(pressAsOf, asOf?.slice(0, 10) ?? through);
+    check(Date.parse(pressAsOf) > Date.parse(asOf), "Press follow-up must be after the main cutoff");
+  }
   check(Array.isArray(outlets) && outlets.length, "No outlets to publish");
   const assessments = new Map();
   if (assessed !== undefined || input.reviews !== undefined) {
@@ -738,7 +832,7 @@ export function compile(input) {
     const byId = new Map();
     for (const item of items) {
       if (item.reviewed !== undefined) day(item.reviewed, through, asOf?.slice(0, 10) ?? assessed ?? supplement ?? through, item.id);
-      validateItem(item, outlet, item.reviewed ?? through, urls, asOf);
+      validateItem(item, outlet, item.reviewed ?? through, urls, asOf, pressAsOf);
       check(!itemIds.has(item.id), `Repeated item ID: ${item.id}`);
       itemIds.add(item.id);
       byId.set(item.id, item);

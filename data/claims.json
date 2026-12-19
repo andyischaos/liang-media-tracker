@@ -125,7 +125,92 @@
       "topic": "AllSides and the Times",
       "contrast": {
         "outlet": "nypost",
+        "overview": "The earliest Post report we found preceded the Times report by five days. Both papers reported Liang’s death on Dec 4 and checked government claims. Three findings lowered the Times grade: print placement, a softened headline and the framing of requests to investigate bias. The Post misrepresented a community request and made an open question sound settled. The grades describe this coverage, not either newsroom’s intent.",
         "points": [
+          {
+            "label": "An unnamed rider on Nov 26, not a first identification",
+            "observation": "The Post reported at 4:18:57 p.m. ET on Nov 26. The D train, station, hospital, age and time tie its unnamed rider to this case. The Nov 28 text revised the police account about quiet, though a caption still repeated it. Family interviews followed on Nov 29. A Dec 1 arrest brief at 2:07 p.m. used a spelling variant of Liang’s name. We cannot date the first identification more precisely.",
+            "ids": ["nypost-liang-appeal", "nypost-liang-arrest-revision", "nypost-liang-family", "nypost-liang-named-arrest"]
+          },
+          {
+            "label": "The Times was later, but reported before the death",
+            "observation": "The first Times article we located is dated Dec 1, five calendar days after the Post report. Its credited copy interviews Jimmy Wu and describes the lead-up. Both papers reported the death Dec 4. The Post article was posted at 2:41 p.m. ET. The 9:40 p.m. Times timestamp belongs to a Bluesky alert, not the original article. It cannot prove an hourly reporting gap.",
+            "ids": ["nyt-liang-charges", "nyt-liang-third-charge", "nypost-liang-death", "nyt-liang-death", "nyt-liang-social-death"],
+            "responseIds": [
+              "pair-wen-first-report",
+              "pair-nyt-alert-name",
+              "pair-nyt-alert-style"
+            ]
+          },
+          {
+            "label": "What the Post asked officials",
+            "observation": "The Post sought a response from court administration on Dec 7 and City Hall on Dec 8. No answer was reported in those stories. On Dec 12, education and child-services officials cited privacy limits on a referral question. Julie Menin separately explained why she wanted 580 additional officers. The Post distinguished that demand from moving 100 officers. On Dec 16 and 17 City Hall referred the paper to the mayor’s staffing defense; NYPD had not immediately replied on Dec 17.",
+            "ids": ["nypost-liang-court-petition", "nypost-liang-city-priorities", "nypost-liang-school-response", "nypost-liang-staffing", "nypost-liang-union-staffing", "nypost-liang-staffing-reply"]
+          },
+          {
+            "label": "What the Times checked at City Hall",
+            "observation": "On Dec 9 the Times reconstructed a private apology from attendees, reported the mayor’s explanation and noted the safety town hall he missed. The Post’s Dec 10 story explicitly credits Gothamist and the Times and adds criticism. The Post obtained Phil Wong’s comparison with Milwaukee. NBC’s Kristen Welker, not either paper, asked the mayor about targeting and penalties. FOX 5 questioned the governor about gates and sentencing.",
+            "ids": ["nyt-liang-mayor", "nypost-liang-apology", "nypost-milwaukee-mayor", "nypost-liang-evidence", "nypost-liang-hochul-fox"],
+            "links": [
+              { "label": "Gothamist · attendee and City Hall accounts", "url": "https://gothamist.com/news/mamdani-apologizes-for-response-to-fatal-beating-of-immigrant-chef" },
+              { "label": "NBC · complete exchange with the mayor", "url": "https://www.nbcnews.com/meet-the-press/transcripts/meet-press-december-13-2026-rcna614234" },
+              { "label": "FOX 5 · governor’s rush transcript", "url": "https://www.governor.ny.gov/news/audio-rush-transcript-governor-hochul-guest-fox-5s-good-day-new-york-2" }
+            ]
+          },
+          {
+            "label": "Both tested the safety numbers",
+            "observation": "The Dec 1 Times story put police reassurance beside a roughly 4% rise in reported subway crime. The Post’s Dec 9 analysis compared one major offense per 590,000 rides with one per 679,000 in 2019. On Dec 16, the Times’ A15 gate story included a Hochul interview and figures from Vital City: 646 felony assaults through Dec 6 versus 548 a year earlier, with ridership still below 2019. Totals, rates, assault counts and feelings of safety answer different questions. No figure shows that gates would have prevented the attack.",
+            "ids": ["nyt-liang-charges", "nyt-liang-riders-edition", "nypost-liang-per-ride", "nypost-liang-zhao", "nyt-liang-gates", "nypost-liang-fare-gates"]
+          },
+          {
+            "label": "Did a call to investigate become a stereotype?",
+            "observation": "The Times’ Dec 14 story on a rally against stereotyping groups “promoting stereotypes” with “questioning whether race played a role.” It gives no example to distinguish stereotyping from seeking a bias inquiry. No advocate for an inquiry answers there. Bethany Li’s closing warning about policy draws on the rarity of a murder charge at that age, not the prevalence of harassment. The article says “some,” recognizes Asian riders’ fear and invisibility and does not label all marchers. Other reporting quotes demands for an investigation.",
+            "ids": ["nyt-liang-tensions", "nyt-liang-fears", "nyt-liang-juvenile-law", "nypost-liang-kin-law", "nypost-liang-survivor"]
+          },
+          {
+            "label": "A novelist’s theory, not a finding about the attack",
+            "observation": "Amy Qin’s Dec 9 Times article attributes claims about racism, capitalism and imperialism to Viet Thanh Nguyen. He describes the backlash without a critic answering him directly there. But the story also gives enforcement advocates room and closes with Wu’s demands for accountability and prevention. It does not present the theory as the cause of this attack. The Post’s editorial treats possible group-specific hostility as secondary to crime. An editorial is not staff news either.",
+            "ids": ["nyt-liang-debate", "nyt-liang-vigil", "nypost-liang-board"]
+          },
+          {
+            "label": "A reader’s objection to an unsupported inference",
+            "observation": "In a signed Times guest essay, Qian Julie Wang says an accused child had “no doubt” also been dehumanized. A reader questioned that passage. The essay offers no case-specific basis for the claim. Its larger argument is that Liang deserved to be valued beyond his labor. It does not blame him, excuse the violence or establish a political cause. The Post’s separate family interview let Wu press for legal change. The essay and reactions are not news-grade inputs.",
+            "ids": ["nyt-liang-wang", "nyt-liang-social-wang", "nypost-liang-kin-law"],
+            "responseIds": [
+              "pair-wen-unsupported-inference",
+              "pair-wen-displaced-accountability",
+              "pair-wen-occupation",
+              "pair-nyt-essay-personal"
+            ]
+          },
+          {
+            "label": "The headline and the train sequence",
+            "observation": "A short English Times headline says “Fatal Encounter” without naming Liang or the assault. A longer US heading names Liang and the subway. The Times named Floyd and police custody in an earlier reconstruction. The same week as the Liang story, it also used “Fatal Encounter” for Alex Pretti, naming him and federal agents. The short heading softens the violence, but the phrase alone does not prove an ethnic double standard. The full Times reconstruction and the Post’s train account both describe contact before Liang responded and fled.",
+            "ids": ["nyt-liang-reconstruction", "nyt-floyd-reconstruction", "nypost-liang-train-sequence", "nypost-liang-social-train"],
+            "links": [
+              { "label": "Reconstruction · bilingual edition", "url": "https://cn.nytimes.com/usa/20261218/jacky-liang-subway-attack-encounter/dual/" },
+              { "label": "Times Chinese · X promotion", "url": "https://x.com/nytchinese/status/2133799737182830974" },
+              { "label": "A Second-by-Second Account of Pretti’s Fatal Encounter With Federal Agents", "url": "https://www.nytimes.com/2026/12/15/us/alex-pretti-jesus-ochoa-shooting-timeline.html" },
+              { "label": "Dec. 16 home link · the same “fatal encounter” wording for Alex Pretti", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-16T08%3A19%3A20.638662-05%3A00.hyperlinks.json" },
+              { "label": "Dec. 18 home links · Liang reconstruction, service and turnout", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-18T08%3A15%3A43.560638-05%3A00.hyperlinks.json" }
+            ],
+            "responseIds": [
+              "pair-post-train-praise"
+            ]
+          },
+          {
+            "label": "The missing lead-up at the courthouse",
+            "observation": "A viewer questioned a Post Short. Its title and description do not mention the preceding gesture. In 24 low-resolution samples over 23 seconds, the woman is already being restrained by about one second. The title describes shouting and restraint without saying who started it. CBS’s national caption said she “went after” relatives. The same test asks whether the framing assigns aggression. The Post sample lacks context but does not establish that stronger claim, a deliberate cut or the gesture’s target.",
+            "ids": ["nypost-liang-social-courthouse", "nypost-liang-court"],
+            "links": [
+              { "label": "CBS · disputed caption", "url": "https://x.com/CBSNews/status/2132555149424111647" },
+              { "label": "NBC New York · wider view and caption", "url": "https://www.instagram.com/reel/Dg8lbV6BPI5/" },
+              { "label": "amNewYork · recipient uncertain", "url": "https://www.amny.com/new-york/jacky-liang-murder-teen-suspect-charged-adult/" }
+            ],
+            "responseIds": [
+              "pair-post-hall-reaction"
+            ]
+          },
           {
             "label": "Dec 19: a prominent Times A1 and a Post referral",
             "observation": "Near the center top of the Times front page, Lexi Parra’s funeral photograph and caption name Liang and direct readers to A13. Immediately below, “A Six-Minute Subway Ride That Turned Deadly” begins on A1 and continues to A12. It describes his work and family, protests against anti-Asian violence, the legal classification and juvenile justice. The Post led on Mangione but directed readers to pages 10–13 for the family’s demand for justice. These are front-page observations, not a check of the inside pages.",
@@ -170,6 +255,10 @@
               { "label": "Dec 7 · national edition complaint on X", "url": "https://x.com/ClayTravis/status/2130027653038034960" },
               { "label": "Dec 8 · A19", "url": "https://archive.org/details/the-new-york-times-december-8-2026/page/n18/mode/1up" },
               { "label": "Cohen and Marcius · signed edition", "url": "https://www.sanjuandailystar.com/post/fatal-beating-of-chef-on-subway-platform-rekindles-passengers-fears" }
+            ],
+            "responseIds": [
+              "x-nyt-mon-national-issue",
+              "x-nyt-march-print-space"
             ]
           },
           {
@@ -213,17 +302,19 @@
             ]
           },
           {
-            "label": "A later podcast and a reconstruction",
-            "observation": "The Dec 17 listener interview on The Daily came 13 days after the death. The host explained why the show waited. The Headlines covered the response on Dec 9. The English web headline of the reconstruction said “Fatal Encounter” without naming anyone, while the Chinese headline names Liang. A Floyd reconstruction named him and police custody. The same week as the Liang headline the Times used “Fatal Encounter” for Alex Pretti, naming him and federal agents. The phrase alone does not demonstrate an ethnic double standard.",
-            "ids": ["nyt-liang-daily", "nyt-liang-reconstruction", "nyt-floyd-reconstruction", "nyt-liang-headlines-patrols"],
+            "label": "A later podcast, and two ways of hearing it",
+            "observation": "The Daily gave a listener an extended interview 13 days after the death. The Headlines had covered the response on Dec 9. On the Dec 17 episode, the guest describes harassment but separates it from what she believes happened here. Barbaro raises the opposing view about a pattern of anti-Asian hostility. The guest wants punishment and institutional change. Listeners disagreed about the emphasis on systemic failure. These are selected comments, not a vote.",
+            "ids": ["nyt-liang-daily", "nyt-liang-headlines-patrols", "nyt-liang-headlines-funeral"],
             "links": [
               { "label": "The Daily · Dec 17", "url": "https://podcasts.apple.com/us/podcast/the-killing-of-jacky-liang-and-the-reckoning-it-provoked/id1200361736?i=1000808020207" },
               { "label": "Publisher feed", "url": "https://feeds.simplecast.com/Sl5CSM3S" },
-              { "label": "Reconstruction · bilingual edition", "url": "https://cn.nytimes.com/usa/20261218/jacky-liang-subway-attack-encounter/dual/" },
-              { "label": "Times Chinese · X promotion", "url": "https://x.com/nytchinese/status/2133799737182830974" },
-              { "label": "A Second-by-Second Account of Pretti’s Fatal Encounter With Federal Agents", "url": "https://www.nytimes.com/2026/12/15/us/alex-pretti-jesus-ochoa-shooting-timeline.html" },
-              { "label": "Dec. 16 home link · the same “fatal encounter” wording for Alex Pretti", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-16T08%3A19%3A20.638662-05%3A00.hyperlinks.json" },
-              { "label": "Dec. 18 home links · Liang reconstruction, service and turnout", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-18T08%3A15%3A43.560638-05%3A00.hyperlinks.json" }
+              { "label": "The Daily · guest's argument from 18:16", "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&t=1096s" },
+              { "label": "The Daily · host asks about personal fear at 22:11", "url": "https://www.youtube.com/watch?v=ndQoEpaREWQ&t=1331s" }
+            ],
+            "responseIds": [
+              "pair-daily-parental-responsibility",
+              "pair-daily-empathy-counterpoint",
+              "pair-daily-fear-versus-motive"
             ]
           },
           {
@@ -252,9 +343,14 @@
               { "label": "Dec 18 · 08:15 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-18T08%3A15%3A43.560638-05%3A00.hyperlinks.json" },
               { "label": "Dec 18 · 21:22 ET · case link", "url": "https://archive.org/download/nytimes-2026/nytimes-2026-12-18T21%3A22%3A09.643922-05%3A00.hyperlinks.json" }
             ]
+          },
+          {
+            "label": "A sharper accusation can still be wrong",
+            "observation": "Post captions on Dec 8 and 11 and its Dec 13 Milwaukee comparison say three carried out the fatal beating. The earlier police correction and subsequent reports distinguish the allegations. Its comparison also treats one view of motive as community consensus. A Times alert and World introduction group three in the broader episode, but do not explicitly say all three delivered the fatal beating. The signed Times death story identifies two alleged pursuers. A host’s automated summary is not the Times’ text.",
+            "ids": ["nypost-liang-city-priorities", "nypost-liang-public-silence", "nypost-milwaukee-mayor", "nypost-liang-death", "nyt-liang-social-death", "nyt-liang-beijing", "nyt-liang-death"]
           }
         ],
-        "limit": "We counted any identifiable story, photo or referral on both papers’ front pages for the same 24 dates. A tabloid cover and a broadsheet front page are different formats. The comparison cannot establish placement in every edition or online. Print versions, references and repeated claims do not add independent reports or extra findings."
+        "limit": "We counted any identifiable story, photo or referral on both papers’ front pages for the same 24 dates. A tabloid cover and a broadsheet front page are different formats. The comparison cannot establish placement in every edition or online. Print versions, references and repeated claims do not add independent reports or extra findings. The Post’s early reporting, print priority and specific inquiries matter. So do the Times’ own checks and both papers’ errors. The Dec 7 X complaint matches the text of the checked national copy. Responses do not establish an overall reader ranking or hostility by a newsroom."
       },
       "claim": "AllSides counted seven of eight New York Times articles as mentioning Liang’s race but not that of the accused.",
       "finding": "That is Julie Mastrine’s Dec 9 AllSides count, not our count of Times articles. It concerns mentions anywhere in the articles. The exception matches a Dec 8 Times passage attributing descriptions to online commenters while noting officials declined to comment.",
