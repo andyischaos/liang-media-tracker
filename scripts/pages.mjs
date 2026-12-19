@@ -7,6 +7,7 @@ const editionDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "num
 const escapes = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const h = value => String(value).replace(/[&<>"']/g, char => escapes[char]);
 const count = (n, unit) => `${n.toLocaleString("en-US")} ${unit}${n === 1 ? "" : "s"}`;
+const decimal = grade => grade.toFixed(indexMethod.scale.decimalPlaces);
 const date = (iso, short = false) => `<time datetime="${iso}">${(short ? shortDate : longDate).format(Date.parse(iso))}</time>`;
 const reviewed = iso => `Reviewed <time datetime="${iso}">${editionDate.format(Date.parse(iso))}</time>`;
 function cutoff(asOf, zone = "America/New_York") {
@@ -94,7 +95,7 @@ const columns = [
   { key: "attack", label: "Attack report", note: "From Nov 25", asc: ["attack", "Earliest attack report"], desc: ["attack-desc", "Latest attack report"] },
   { key: "death", label: "Death report", note: "From Dec 4", asc: ["death", "Earliest death report"], desc: ["death-desc", "Latest death report"] },
   { key: "items", label: "Liang items", asc: ["items-asc", "Fewest Liang items"], desc: ["items", "Most Liang items"] },
-  { key: "score", label: "Liang’s Index", note: "Higher is fairer", asc: ["low", "Low · most concerns"], desc: ["high", "High · fairest"] },
+  { key: "score", label: "Liang’s Index", note: "1–5 · Higher is fairer", asc: ["low", "Grade · low first"], desc: ["high", "Grade · high first"] },
 ];
 
 function column({ key, label, note, asc, desc }) {
@@ -113,7 +114,7 @@ function filters() {
       ${select("medium", "Medium", [["", "All media"], ...choices(media)])}
       ${select("scope", "Scope", [["", "All regions"], ...choices(scopes)])}
       ${select("evidence", "Evidence available", [
-        ["", "All records"], ["liang", "Liang items"], ["rated", "Grade available"], ["limited", "Finding limits grade"],
+        ["", "All records"], ["liang", "Liang items"], ["rated", "Grade available"], ["limited", "Lower maximum"],
         ["challenge", "High-grade checks"], ["evidence-limit", "Evidence limits grade"], ["sparse", "Insufficient data"],
         ["cross", "Across cases"], ["within", "Within Liang"], ["podcast", "Podcasts"], ["social", "Publisher posts"], ["reactions", "Audience reactions"], ["gap", "No Liang item found"],
       ])}</div>
@@ -140,17 +141,18 @@ function timing(first, detailed = false) {
 }
 
 function score({ index, liang }) {
-  const { value } = index;
+  const { value, rawSum, countedSum, maximum } = index;
   const sample = `<small>${liang.length ? count(index.count, "full report") : "No Liang items"}</small>`;
   if (value === null) return `<div class="score"><span class="missing">Insufficient data</span>${sample}</div>`;
-  const band = value <= 3 ? "low" : value >= 8 ? "high" : "mid";
+  const band = value <= 2 ? "low" : value >= 4 ? "high" : "mid";
+  const grade = decimal(value);
   return `<div class="score grade-${band}">
-    <strong aria-hidden="true">${value}<span>/10</span></strong>
-    <meter min="1" max="10" optimum="10" value="${value}" aria-label="Liang’s Index"
-      aria-valuetext="${value} out of 10; higher is fairer in this sample"></meter>
+    <strong aria-hidden="true">${grade}<span>/5</span></strong>
+    <meter min="1" max="5" optimum="5" value="${grade}" aria-label="Liang’s Index"
+      aria-valuetext="${grade} out of 5; higher is fairer in this sample"></meter>
     ${sample}
-    ${index.ceiling !== null ? `<small class="effect">Base ${index.base} · limit ${index.ceiling}</small>` : ""}
-    ${index.evidenceCeiling !== null ? `<small class="effect">Base ${index.base} · evidence limit ${index.evidenceCeiling}</small>` : ""}
+    <small class="effect">Raw ${rawSum}/9 · max ${decimal(maximum)}</small>
+    ${countedSum !== rawSum ? `<small>Evidence: ${countedSum}/9 used</small>` : ""}
   </div>`;
 }
 
@@ -181,14 +183,14 @@ function row(record) {
   flags.push(...new Set(comparisons.map(pair => pair.kind)));
   if (record.posts.length) flags.push("social");
   if (liang.some(item => item.podcast)) flags.push("podcast");
-  if (index.ceiling !== null) flags.push("limited");
+  if (index.value !== null && index.findings.length) flags.push("limited");
   if (index.breadth) flags.push("challenge");
   if (index.evidenceCeiling !== null) flags.push("evidence-limit");
   if (reactions.length) flags.push("reactions");
   return `<tr data-name="${searchText(record)}" data-medium="${record.medium}" data-scope="${record.scope}"
       data-outlet="${h(record.name)}" data-country="${h(record.country)}"
       data-evidence="${flags.join(" ")}" data-attack="${attack?.date ?? ""}" data-death="${death?.date ?? ""}"
-      data-score="${index.value ?? ""}" data-items="${liang.length}">
+      data-score="${index.value === null ? "" : decimal(index.value)}" data-items="${liang.length}">
     <th scope="row"><a href="${pathFor(record)}">${h(record.name)}</a>
       <small>${meta(record)}<span class="mobile-base"> · ${locationLabel(record)}</span></small></th>
     <td class="base">${locationLabel(record)}</td>
@@ -220,9 +222,9 @@ function home(records, edition) {
       </div>
       <img class="illustration" src="press.svg" width="220" height="180" alt="">
       <aside class="primer">
-        <h2><mark>Liang’s Index</mark> <span>1–10</span></h2>
-        <p><span class="grade-key"><b class="grade-low">1 · More concerns</b><b class="grade-high">10 · Fairer</b></span>
-          We check for anti-East Asian bias in coverage. Findings limit grades to 5, 3 or 1. <a href="method/#top-grades">A 9 or 10 needs stronger evidence.</a></p>
+        <h2><mark>Liang’s Index</mark> <span>1–5</span></h2>
+        <p><span class="grade-key"><b class="grade-low">1.0 · More concerns</b><b class="grade-high">5.0 · Fairer</b></span>
+          We check for anti-East Asian bias. <a href="method/#limits-on-grades">Findings set the maximum.</a> Three judgments determine the grade within that range.</p>
         <a class="text-link" href="method/#index">How we grade ${arrow}</a>
       </aside>
     </section>
@@ -238,11 +240,11 @@ function home(records, edition) {
       ${filters()}
       ${resultLine(records.length, "outlet", `<span id="rated">${rated}</span> graded · Earliest found · Nov 25 attack / Dec 4 death`)}
       <table>
-        <caption class="sr-only">Outlets, country or territory, earliest documented reports, item counts and Liang’s Index. Higher grades mean fairer coverage in the sample. Open an outlet for its evidence.</caption>
+        <caption class="sr-only">Outlets, country or territory, earliest documented reports, item counts and Liang’s Index from 1 to 5. Higher grades mean fairer coverage in the sample. Open an outlet for its evidence.</caption>
         <thead><tr>${columns.map(column).join("")}<th scope="col"><span class="sr-only">Record</span></th></tr></thead>
         <tbody id="results">${records.map(row).join("")}</tbody>
       </table>
-      <p class="footnote">The index assesses presentation in this sample, not intent or motive. One substantiated finding limits a grade to 5, two to 3, and three or more to 1. A grade needs two distinct original reports reviewed in full and evidence on all three questions. <a href="?evidence=challenge">High-grade checks</a> test whether there is enough evidence for a 9 or 10. Limited evidence is not a finding of bias. Item totals include posts, previews and commentary. Flags mark the newsroom’s country or territory. A missing date is not evidence of silence. <a href="method/#timing">Timing rules</a>.</p>
+      <p class="footnote">Raw points add up to 9 across harm, community voice and scrutiny. The maximum grade is 5.0 with no material findings, 3.0 with one, 2.0 with two, 1.5 with three and 1.0 with four or more. A grade needs two independent full reports and all three judgments. Grades above 4.1 require <a href="?evidence=challenge">stronger evidence</a>. We assess presentation, not intent. Item totals include posts, previews and commentary. Flags mark the newsroom’s country or territory. A missing date is not evidence of silence. <a href="method/#timing">Timing rules</a>.</p>
     </section>`,
   });
 }
@@ -632,18 +634,17 @@ function responseLinks(replies) {
 }
 
 function decision(index) {
-  if (index.ceiling === null) return "";
-  const effect = index.base > index.ceiling ? `The grade falls from ${index.base} to ${index.value}.`
-    : `The base grade of ${index.base} is already at or below this limit.`;
-  return `${count(index.findings.length, "finding")} · maximum ${index.ceiling}/10. ${effect}`;
+  const points = index.rawSum === index.countedSum ? `${index.rawSum}/9 points`
+    : `${index.rawSum}/9 raw points, ${index.countedSum} used`;
+  return `${count(index.findings.length, "finding")} · maximum ${decimal(index.maximum)} · ${points} → ${decimal(index.value)}/5`;
 }
 
 function findingsBlock(record) {
   const { index } = record;
   if (!index.findings.length) return "";
   return `<section id="findings">
-    <h3>${index.ceiling === null ? "Findings without a grade" : "What limits this grade"}</h3>
-    ${index.ceiling !== null ? `<p class="finding">${decision(index)}</p>` : ""}
+    <h3>${index.value === null ? "Findings without a grade" : "What limits this grade"}</h3>
+    ${index.value === null ? "" : `<p class="finding">${decision(index)}</p>`}
     ${index.findings.map(f => `<div class="case-finding" id="finding-${f.id}">
       <span class="eyebrow">${findingKinds[f.kind]}</span>
       <h4>${h(f.title)}</h4>
@@ -670,11 +671,11 @@ function findingsBlock(record) {
 function evidenceDecision(index) {
   if (index.value === null) return "The evidence check cannot substitute for the minimum sample or missing judgments.";
   if (index.evidenceCeiling !== null) {
-    return `Base ${index.base}/10, limited to ${index.value}/10 by the available evidence. This is not a finding of bias.`;
+    return `Only ${index.countedSum} of ${index.rawSum} raw points count, giving ${decimal(index.value)}/5. This is a limit on the evidence, not a finding of bias.`;
   }
-  if (index.ceiling !== null) return `The findings limit this sample to ${index.ceiling}/10. Meeting the evidence requirements below does not offset a finding.`;
-  if (index.value === 10) return "This sample meets the requirements for 10. That does not mean every story was fair.";
-  return `The evidence check does not change the base grade of ${index.base}/10.`;
+  if (index.findings.length) return `The findings set a maximum of ${decimal(index.maximum)}. The checks below neither offset the findings nor reduce the grade again.`;
+  if (index.value === 5) return "This sample earned all 9 points and passed both evidence checks with no material findings. That does not mean every story was fair.";
+  return `All ${index.rawSum} points count toward ${decimal(index.value)}/5. A 5.0 requires all 9 points and both sets of checks.`;
 }
 
 function breadthBlock(record) {
@@ -692,8 +693,8 @@ function breadthBlock(record) {
       <p><strong>What the evidence shows:</strong> ${h(challenge.answer)}</p>
       <details><summary>Counterevidence and context</summary>${sources(challenge.counterIds)}</details>
     </div>` : ""}
-    <div class="requirements">${Object.entries(evidenceRules).map(([grade, rules]) => `<div>
-      <h4>${grade === "9" ? "For 9 or 10" : "Also required for 10"}</h4>
+    <div class="requirements">${Object.entries(evidenceRules).map(([points, rules]) => `<div>
+      <h4>${points === "8" ? "For grades above 4.1" : "Also required for 5.0"}</h4>
       <ul>${Object.entries(rules).map(([key, label]) =>
         `<li><strong class="${checks[key] ? "met" : "missing"}">${checks[key] ? "Met" : key === "resolved" && challenge ? "Open" : "Not shown"}</strong> ${h(label)}</li>`).join("")}</ul>
     </div>`).join("")}</div>
@@ -717,8 +718,8 @@ function basis(record) {
     ${breadthBlock(record)}
     ${index.screen ? `<p class="note"><strong>Other checks:</strong> ${h(index.screen)}</p>` : ""}
     <p class="limit"><strong>Limits:</strong> ${h(index.limit)}</p>
-    ${index.base !== null ? `<h3 class="base-heading">Base assessment · ${index.base}/10</h3>
-      <p class="limit">These judgments describe the broader sample.${index.ceiling !== null ? ` The findings above limit the grade even where the reporting showed sustained care.` : ""}</p>` : ""}
+    ${index.value !== null ? `<h3 class="points-heading">Raw points · ${index.rawSum}/9</h3>
+      <p class="limit">These judgments describe the broader sample. ${index.findings.length ? "The findings above set the maximum grade." : "There were no material findings in this sample."}</p>` : ""}
     ${index.parts.map(part => `<section class="measure" id="grade-${part.key}">
       <h3>${part.name}</h3>
       ${part.score === null ? `<span class="missing">Not assessed</span>` : `
@@ -746,7 +747,7 @@ function scorecard(record) {
   return `<aside class="scorecard" aria-label="Liang’s Index and timing">
     <section id="grade">
       <a class="source-return text-link" href="#top">↑ ${h(record.name)} overview</a>
-      <h2><mark>Liang’s Index</mark> · 1–10</h2>${score(record)}
+      <h2><mark>Liang’s Index</mark> · 1–5</h2>${score(record)}
       <p>${graded ? "Higher means fairer treatment of Liang and East Asian communities in this sample."
         : "A grade requires two independent original reports reviewed in full and evidence on all three questions."}</p>
       ${index.findings.length ? `<p class="grade-limit"><a href="#findings">${count(index.findings.length, "finding")}${graded ? "" : " · no grade"} ${arrow}</a>
@@ -758,7 +759,8 @@ function scorecard(record) {
         <dt><a href="#grade-${part.key}">${part.name}</a></dt>
         <dd>${part.score === null ? "Unknown" : `${part.score}/3`}</dd>
       </div>`).join("")}</dl>
-      <p class="note">${graded ? `These judgments describe the broader sample. Adding one point gives ${index.base}/10 before any limit.` : "Unknown does not mean neutral."}</p>` : ""}
+      ${graded ? `<p class="calculation">1 + (${decimal(index.maximum)} − 1) × ${index.countedSum} ÷ 9 → <strong>${decimal(index.value)}/5</strong></p>`
+        : `<p class="note">Unknown does not mean neutral.</p>`}` : ""}
       <a class="text-link" href="../../method/#index">Grading rules ${arrow}</a>
     </section>
     <section>
@@ -779,7 +781,7 @@ function outletPage(record, edition) {
   const episodes = reporting.filter(item => item.podcast);
   return page({
     edition, title: name, section: "Coverage", root: "../../", record,
-    description: `${name} on Liang’s Index: ${record.index.value === null ? "insufficient evidence for a grade" : `${record.index.value}/10`}. Evidence on the treatment of Liang, East Asian community voices and calls for accountability.`,
+    description: `${name} on Liang’s Index: ${record.index.value === null ? "insufficient evidence for a grade" : `${decimal(record.index.value)}/5`}. Evidence on the treatment of Liang, East Asian community voices and calls for accountability.`,
     body: `<div class="page-heading">
       <a href="../../" class="text-link">← All outlets</a>
       <h1>${h(name)}</h1><p class="eyebrow">${locationLabel(record)} · ${meta(record)} · ${stamp}</p>
@@ -883,14 +885,14 @@ function eveningLog(rows) {
 
 function outletFinding(record) {
   const { index } = record;
-  const grade = index.value === null ? "Insufficient data" : `${index.value}/10`;
+  const grade = index.value === null ? "Insufficient data" : `${decimal(index.value)}/5`;
   return `<div class="claim-grade">
     <a href="../${pathFor(record)}#grade">${h(record.name)} · ${grade} ${arrow}</a>
     <small>${count(index.count, "full report")}${index.atMinimum ? " · Small sample" : ""}</small>
-    ${index.ceiling === null ? "" : `<p class="grade-effect">${decision(index)}</p>
-      <div class="citations">${index.findings.map(f =>
-        `<a href="../${pathFor(record)}#finding-${f.id}">${h(f.title)} ${arrow}</a>`).join("")}</div>`}
-    ${index.breadth ? `<p>${evidenceDecision(index)} <a href="../${pathFor(record)}#challenge">Evidence check ${arrow}</a></p>` : ""}
+    ${index.value === null ? "" : `<p class="grade-effect">${decision(index)}</p>`}
+    ${index.findings.length ? `<div class="citations">${index.findings.map(f =>
+        `<a href="../${pathFor(record)}#finding-${f.id}">${h(f.title)} ${arrow}</a>`).join("")}</div>` : ""}
+    ${index.breadth ? `<p><a href="../${pathFor(record)}#challenge">Evidence check ${arrow}</a></p>` : ""}
     ${index.parts.length ? `<small>${index.parts.map(part =>
       `${part.name}: ${part.score === null ? "unknown" : `${part.score}/3`}`).join(" · ")}</small>` : ""}
     ${index.summary || index.limit ? `<p>${h(index.summary ?? index.limit)}</p>` : ""}
@@ -1014,8 +1016,9 @@ function claimsPage(claims, edition, tweet) {
 function methodPage(edition, records) {
   const statement = "https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/";
   const charges = "https://www.brooklynda.org/2026/12/14/brooklyn-teenager-to-be-prosecuted-as-an-adult-for-murder-and-other-charges-in-fatal-beating-of-subway-passenger/";
-  const examples = ["nbc", "nyt", "abc"].map(id => records.find(r => r.id === id && r.index.ceiling !== null)).filter(Boolean);
-  const highCheck = records.find(r => r.index.evidenceCeiling !== null);
+  const examples = ["nbc", "nyt", "abc", "cbs"].map(id =>
+    records.find(r => r.id === id && r.index.value !== null && r.index.findings.length)).filter(Boolean);
+  const highCheck = records.find(r => r.index.evidenceCeiling !== null) ?? records.find(r => r.index.value > 4.1);
   const laterChecks = records.flatMap(r => r.items.filter(i => i.followUp).map(i =>
     `<a href="../${pathFor(r)}#${i.id}">${h(r.name)} · ${h(i.title)}</a> through ${cutoff(i.followUp.asOf)}`));
   return page({
@@ -1025,7 +1028,7 @@ function methodPage(edition, records) {
       <div class="page-heading">
         <p class="eyebrow">Methodology · ${reviewDates(edition)}</p>
         <h1>Reading <em>Liang’s Index</em></h1>
-        <p class="deck">We look for anti-East Asian bias in how newsrooms presented Liang’s case. <strong>1 means the most concerns; 10 means the strongest evidence of fair treatment</strong> in the reviewed sample. A grade is not a finding of hate, intent or criminal motive.</p>
+        <p class="deck">We look for anti-East Asian bias in how newsrooms presented Liang’s case. <strong>1.0 means the most concerns; 5.0 means the strongest evidence of fair treatment</strong> in the reviewed sample. A grade is not a finding of hate, intent or criminal motive.</p>
         <p class="audit"><strong>Research and ratings were AI-assisted.</strong> The ratings are editorial judgments, not a panel consensus.</p>
         <nav class="jump" aria-label="On this page">
           <a href="#index">Grading</a><a href="#top-grades">High grades</a><a href="#podcasts">Podcasts</a><a href="#notes">Editorial notes</a><a href="#timeline">Case timeline</a><a href="#timing">Timing</a><a href="#context">Comparisons</a><a href="#limits">Limits</a>
@@ -1045,20 +1048,30 @@ function methodPage(edition, records) {
         <dl class="rubric">
           ${indexMethod.rubric.map((text, score) => `<div><dt>${score}</dt><dd>${h(text)}</dd></div>`).join("")}
         </dl>
-        <p><strong>One point plus all three judgments</strong> gives a base from 1 to 10. For example, 2 for harm, 1 for voice and 2 for scrutiny give a base of 6. This is not a curve or a ranking.</p>
-        <p>A grade requires at least ${minimum} distinct original Liang news reports reviewed in full and evidence on all three questions. An unknown is not a 0 or a neutral rating. Without either requirement, the result is <strong>Insufficient data</strong>. Two-report samples are marked small. Even larger samples are selective.</p>
-        <h3 id="top-grades">What earns a 9 or 10?</h3>
-        <p>A strong base is not enough. We test the strongest specific objection we could substantiate against the newsroom’s work. A credible objection can come from a reader, but neither its popularity nor the outlet’s reputation counts.</p>
-        <p><strong>For a 9 or 10:</strong> at least three independent original reports, two distinct dated developments covered in separate reports, and a specific challenge linked to sources and counterevidence. Without all three, the grade stops at 8.</p>
-        <p><strong>For a 10:</strong> at least four independent originals, a comparison with this newsroom’s coverage of a similar aspect of another case, and a checked second format or separately verified version. No consequential question about the newsroom’s handling can remain open. If any of these extra checks falls short, the most the sample can earn is 9.</p>
-        <p class="support-outcome">A limit of 8 or 9 means the evidence does not support a higher grade. It is not a finding of bias. The checks never add points, offset a finding or require a particular number of high grades. A 10 describes only the work we checked.</p>
-        <p>For example, a base of 10 with a well-supported challenge check but no comparable case can reach 9 at most. Two well-reviewed reports alone could reach 8. ${highCheck ? `<a href="../${pathFor(highCheck)}#challenge">See ${h(highCheck.name)}’s evidence check</a> · ` : ""}<a href="../?evidence=challenge">Browse the checks</a>.</p>
-        <h3 id="limits-on-grades">One finding can change a grade</h3>
-        <p class="finding"><strong>One independent finding: at most 5/10. Two: at most 3/10. Three or more: 1/10.</strong> We take the lowest of the base and the applicable limits. With a base of 6 and one finding the grade is 5; a base of 4 stays at 4. We never subtract a second penalty.</p>
-        ${examples.length ? `<ul class="sequence grade-examples">${examples.map(record => `<li>
-          <a href="../${pathFor(record)}#findings">${h(record.name)} · ${record.index.base} → ${record.index.value}/10</a>
-          <p>${count(record.index.findings.length, "finding")}: ${record.index.findings.map(f => h(f.title)).join("; ")}.</p>
+        <p>Add the three judgments for <strong>0 to 9 raw points</strong>. A grade requires at least ${minimum} independent original Liang news reports reviewed in full and evidence on all three questions. Otherwise we show <strong>Insufficient data</strong>, not a zero. We flag samples of only two reports.</p>
+        <h3 id="limits-on-grades">How findings set the maximum</h3>
+        <p>An independent finding is a documented, material problem with wording, framing or coverage. We count a recurring problem once, even if it appears in several editions.</p>
+        <dl class="grade-ranges" aria-label="Maximum grade by number of independent findings">
+          ${indexMethod.maximumByFindings.map((maximum, n, all) => `<div>
+            <dt><span>${n}${n === all.length - 1 ? "+" : ""}</span> ${n === 1 ? "finding" : "findings"}</dt>
+            <dd>${decimal(maximum)}<span class="sr-only"> maximum</span></dd>
+          </div>`).join("")}
+        </dl>
+        <p class="finding calculation"><strong>Grade = 1 + (maximum − 1) <span>× points used ÷ 9</span></strong></p>
+        <p>Start at 1. The share of points earned determines how far the grade rises toward the maximum. Round only the result to the nearest tenth. There is no second deduction, curve or quota.</p>
+        <p>With one finding and 7 of 9 points, the grade is <strong>2.6/5</strong>, not the maximum of 3.0. With three findings and 8 of 9 points, the maximum is 1.5 and the grade is <strong>1.4/5</strong>. Four or more findings leave the grade at 1.0 regardless of points.</p>
+        <h3 id="top-grades">What earns a grade above 4.1?</h3>
+        <p>Only samples with <strong>no material findings</strong> can reach the top of the scale. For these samples, we check whether there is enough evidence to count the eighth and ninth points.</p>
+        <p><strong>For 4.6 or higher:</strong> at least three independent original reports, two distinct dated developments covered in separate reports, and a specific objection checked against linked evidence and counterevidence. Otherwise at most 7 points count, for a maximum of 4.1.</p>
+        <p><strong>For 5.0:</strong> all 9 raw points, at least four independent originals, a comparable case at the same newsroom and a second checked format or version. No consequential question about the newsroom’s handling can remain open. If these extra checks fall short, at most 8 points count, for a maximum of 4.6.</p>
+        <p class="support-outcome">Limited evidence is not a finding of bias. If there is a finding, we use all the raw points within the lower range. The high-grade checks do not reduce the result again or offset any finding.</p>
+        <p>${highCheck ? `<a href="../${pathFor(highCheck)}#challenge">See ${h(highCheck.name)}’s evidence check</a> · ` : ""}<a href="../?evidence=challenge">Browse the checks</a></p>
+        ${examples.length ? `<h3>Worked examples from the sample</h3>
+        <ul class="sequence grade-examples">${examples.map(record => `<li>
+          <a href="../${pathFor(record)}#findings">${h(record.name)} · ${decision(record.index)}</a>
+          <p>${record.index.findings.map(f => h(f.title)).join("; ")}.</p>
         </li>`).join("")}</ul>` : ""}
+        <h3>What counts as a material finding?</h3>
         <p><strong>Softened wording.</strong> Does a headline or self-contained alert make the violence or responsibility materially harder to see? We compare the complete wording and direct alternatives available at the time. A term in a quote or a phrase surrounded by explicit identification of the act and who allegedly did it is not automatically a finding.</p>
         ${edition.supplement ? `<p>For example, <a href="../claims/#claim-8">ABC’s death alert</a> said “viciously assaulted” but also “succumbed to his injuries” without saying who inflicted them. We counted the wording once, not once per later use. The same word in a post that explicitly identifies the killing and alleged attackers is different.</p>` : ""}
         <p><strong>Misleading framing.</strong> Did the newsroom materially change how a reader would understand Liang’s actions, the harm, what community members sought, or who could be held accountable? An attributed guest view, a general style concern or an unrelated error does not suffice.</p>

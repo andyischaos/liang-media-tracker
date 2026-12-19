@@ -19,14 +19,14 @@ export const judgments = [
   "Severe or repeated adverse treatment", "Material or recurring concern", "Basic or mixed", "Sustained care",
 ];
 export const findingKinds = { wording: "Softened wording", framing: "Misleading framing", coverage: "Coverage gap" };
-const ceilings = [null, 5, 3, 1];
+const maximumByFindings = [5, 3, 2, 1.5, 1];
 export const evidenceRules = {
-  9: {
+  8: {
     threeReports: "At least three distinct original reports",
     developments: "Two dated developments in separate reports",
     challenge: "A specific objection checked against counterevidence",
   },
-  10: {
+  9: {
     fourReports: "At least four distinct original reports",
     comparison: "A comparable case at this newsroom",
     presentation: "A second format or a separately verified version",
@@ -43,14 +43,15 @@ export const indexMethod = {
     "Basic fair or mixed handling. The reporting addresses the question, but support is limited or uneven.",
     "Sustained, specific care on this question across at least two independent reports. This does not mean every item was fair.",
   ],
-  scope: "The three base judgments describe broader handling across the sample. A separate test looks for specific material exceptions, even in a strong sample. A high base is not a clean record.",
+  scope: "The three judgments describe the broader sample. Independent material findings set the maximum grade. The points determine how far the grade rises from 1 toward that maximum.",
   minimum,
-  calculation: "Base = 1 + harm + voice + scrutiny. The lowest applicable limit wins. No grade if any judgment is null or fewer than two independent original reports qualify. Higher means fairer treatment in this sample, not an endorsement of the outlet.",
+  scale: { min: 1, max: 5, decimalPlaces: 1 },
+  calculation: "rawSum = harm + voice + scrutiny (0–9). Grade = 1 + (maximum − 1) × countedSum ÷ 9. Round only the final result to the nearest tenth. No grade if any judgment is null or fewer than two independent original reports qualify. Higher means fairer treatment in this sample.",
+  maximumByFindings,
+  counting: "Maximum grades for 0, 1, 2, 3 and 4 or more independent findings, respectively. Count a repeated issue once, not once per link, category or day. No second deduction, curve or quota.",
   evidenceRules,
-  upperGrades: "For a possible 9 or 10, all requirements for 9 must be met or the grade stops at 8. A 10 also needs all requirements for 10 or it stops at 9. In indexResults, evidenceCeiling records a reduction for limited evidence, not a finding. The separate ceiling for material findings still applies. No curve or quota.",
+  upperGrades: "countedSum equals rawSum except when there are no findings and evidence is limited. Using 8 points requires the first set of checks; otherwise at most 7 count (4.1). Using 9 requires both sets; otherwise at most 8 count (4.6). evidenceCeiling records only an applied evidence limit, not a finding.",
   findingKinds,
-  ceilings,
-  counting: "Ceilings for 0, 1, 2, 3 or more independent findings, respectively. Null means no ceiling. Count a repeated issue once, not once per link, category or day. No additional subtraction.",
   findings: "Check the complete alert or headline, the surrounding reporting and comparable alternatives. Framing must materially change the portrayal of Liang, community concerns or accountability. A coverage finding needs an identified window or edition, a record of what ran and a fair baseline. Missing search results, criticism and audience volume do not qualify.",
   sample: "Only fully reviewed original Liang news reports in reviewedIds count. Passing references are excluded. Related versions count once. Corroborated publisher posts, document titles and podcast descriptions can inform a judgment or a finding about presentation but cannot add a report or establish what was said on air.",
   signals: "General editorial notes on individual items (0–2 concern levels), not index inputs.",
@@ -383,19 +384,19 @@ function checkedBreadth(review, items, comparisons, evaluated, originals, work, 
     fourReports: count >= 4, comparison: !!comparison, presentation: !!presentation,
     resolved: challenge?.status === "resolved",
   };
-  const meets = grade => Object.keys(evidenceRules[grade]).every(key => checks[key]);
-  const maximum = !meets(9) ? 8 : !meets(10) ? 9 : 10;
-  return { developments, challenge, comparison, presentation, checks, maximum, cited };
+  const meets = points => Object.keys(evidenceRules[points]).every(key => checks[key]);
+  const maxPoints = !meets(8) ? 7 : !meets(9) ? 8 : 9;
+  return { developments, challenge, comparison, presentation, checks, maxPoints, cited };
 }
 
 function indexFor(review, items, comparisons) {
-  if (!review) return { value: null, base: null, ceiling: null, breadth: null, evidenceCeiling: null,
+  if (!review) return { value: null, rawSum: null, countedSum: null, maximum: null, breadth: null, evidenceCeiling: null,
     count: 0, reports: [], parts: [], versions: [], findings: [] };
   const { id, limit, summary, reviewedIds, versions = [] } = review;
   fields(review, ["limit"], id);
   if (summary !== undefined) fields(review, ["summary"], id);
   if (review.screen !== undefined) fields(review, ["screen"], id);
-  check(!["grade", "value", "score", "ceiling", "base", "evidenceCeiling", "checks"].some(key => key in review),
+  check(!["grade", "value", "score", "ceiling", "base", "rawSum", "countedSum", "maximum", "evidenceCeiling", "checks"].some(key => key in review),
     `${id}: calculate the grade, do not supply it`);
   const evaluated = sourcesFor(reviewedIds, items, id);
   check(evaluated.every(i => i.case === "liang"), `${id}: the review sample must be Liang items`);
@@ -450,14 +451,15 @@ function indexFor(review, items, comparisons) {
   });
   const findings = checkedFindings(review, items, evaluated, originals, work);
   const complete = count >= minimum && parts.every(part => part.score !== null);
-  const base = complete ? 1 + parts.reduce((sum, part) => sum + part.score, 0) : null;
-  const ceiling = complete ? ceilings[Math.min(findings.length, ceilings.length - 1)] : null;
-  const eligible = ceiling === null ? base : Math.min(base, ceiling);
-  const breadth = eligible >= 9 || review.breadth
+  const rawSum = complete ? parts.reduce((sum, part) => sum + part.score, 0) : null;
+  const maximum = complete ? maximumByFindings[Math.min(findings.length, maximumByFindings.length - 1)] : null;
+  const needsBreadth = complete && !findings.length && rawSum > 7;
+  const breadth = needsBreadth || review.breadth
     ? checkedBreadth(review, items, comparisons, evaluated, originals, work, count) : null;
-  const evidenceCeiling = breadth && eligible > breadth.maximum ? breadth.maximum : null;
-  const value = evidenceCeiling ?? eligible;
-  return { value, base, ceiling, breadth, evidenceCeiling, count, atMinimum: complete && count === minimum, reports,
+  const countedSum = needsBreadth ? Math.min(rawSum, breadth.maxPoints) : rawSum;
+  const value = complete ? Math.round((1 + (maximum - 1) * countedSum / 9) * 10) / 10 : null;
+  const evidenceCeiling = countedSum !== rawSum ? value : null;
+  return { value, rawSum, countedSum, maximum, breadth, evidenceCeiling, count, atMinimum: complete && count === minimum, reports,
     parts, versions: groups, findings, screen: review.screen, limit, summary };
 }
 

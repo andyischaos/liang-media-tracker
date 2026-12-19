@@ -53,7 +53,7 @@ The eight-claim review in `data/claims.json` preserves the original `tweet` URL 
 
 ## Liang’s Index
 
-The **1–10 grade** examines evidence of anti-East Asian bias in how the outlet presented Liang’s case, not the outlet’s overall reliability, anyone’s intent or the motive for the attack. Higher means fairer treatment in the sample. This is a different question from the old general editorial index.
+The **1–5 grade**, displayed to one decimal place, examines evidence of anti-East Asian bias in how the outlet presented Liang’s case, not the outlet’s overall reliability, anyone’s intent or the motive for the attack. Higher means fairer treatment in the sample. This is a different question from the old general editorial index.
 
 Keep one entry per outlet in `data/reviews.json` → `reviews`. Each has `id`, `reviewedIds` (all evaluated Liang items), `harm` (recognition of harm, dignity and agency), `voice` (family, advocates and East Asian community experience), `scrutiny` (even-handed testing of claims and accountability), `limit` and optionally `summary`. Each judgment is `null` for unknown, or `{score, reason, ids, counter?}`. Link same-outlet source IDs. A comparable case can supply context outside `reviewedIds` but never counts as a Liang report. Set `incidental: true` for passing mentions within otherwise fully reviewed work. State relevant counterevidence and access limits. Use these anchors consistently:
 
@@ -62,27 +62,39 @@ Keep one entry per outlet in `data/reviews.json` → `reviews`. Each has `id`, `
 - **2**: basic fair or mixed handling, with limited or uneven support.
 - **3**: sustained, specific care on that question across at least two independent reports.
 
-The base is one plus the sum of the three judgments. Do not store a total, rank, ceiling or target in a review. Require all three judgments and at least two distinct `full` original Liang reports in `reviewedIds`; otherwise the result is insufficient. Do not substitute zero for unknown. Caption-only, opinion, partial, duplicated, joint, syndicated, audience and automatically transcribed material cannot meet the minimum. A corroborated publisher caption can inform a judgment of presentation. Group versions of the same work under `versions: [{ids, note, links?}]`. Include any correction, note what was verified, and supply independent corroborating links for a single post. Related versions count together; a correction can mitigate an earlier problem, not erase it.
+Require all three judgments and at least two distinct `full` original Liang reports in `reviewedIds`; otherwise the result is insufficient. Do not substitute zero for unknown. Caption-only, opinion, partial, duplicated, joint, syndicated, audience and automatically transcribed material cannot meet the minimum. A corroborated publisher caption can inform a judgment of presentation. Group versions of the same work under `versions: [{ids, note, links?}]`. Include any correction, note what was verified, and supply independent corroborating links for a single post. Related versions count together; a correction can mitigate an earlier problem, not erase it.
+
+### Calculating the grade
+
+Add harm, voice and scrutiny for `rawSum` (0–9). The number of independent material findings sets the available `maximum`, **not the grade itself**:
+
+| Findings | 0 | 1 | 2 | 3 | 4 or more |
+| --- | --- | --- | --- | --- | --- |
+| Maximum | 5.0 | 3.0 | 2.0 | 1.5 | 1.0 |
+
+`countedSum` equals `rawSum` except for the evidence checks below. Calculate **1 + (maximum − 1) × countedSum ÷ 9** and round only the final result to the nearest tenth. For example, 7 points with one finding gives **2.6/5**, and 8 points with three findings gives **1.4/5**. Four or more findings leave a grade of 1.0. Do not apply another deduction, fit a distribution, or store a total, maximum, rank or target in a review.
 
 ### Evidence for high grades
 
-For a possible **9 or 10**, require at least three distinct originals plus both of these in `review.breadth`. Otherwise the maximum is **8** for limited evidence, not bias.
+Only with **zero findings** can the evidence checks restrict how many raw points count. To count the eighth point (4.6/5), require at least three distinct originals plus both of these in `review.breadth`. Otherwise at most seven points count (4.1/5). Limited evidence is not a finding of bias.
 
 - `developments: [{date, label, id}]`: at least two distinct, dated developments covered by different original works. Use the development date, not a repost date. Merely running two stories does not qualify.
 - `challenge: {objection, ids, answer, counterIds, status, links?}`: the strongest credible objection, its source IDs, and the answer with counterevidence including an original report. The status is `open` if a consequential qualification remains on the handling, otherwise `resolved`. Cite external discussion as context, never votes.
 
-A **10** also requires at least four originals, a resolved challenge and both checks below. Otherwise the grade cannot exceed **9**. Omit a check when the evidence is missing; never invent a match. A 10 applies only to this sample. There is no quota.
+A **5.0/5** requires all nine points, all the checks above, at least four originals, a resolved challenge and both checks below. Otherwise, even with the first set of checks, at most eight points count (4.6/5). Omit a check when the evidence is missing; never invent a match. Evidence checks do not change the calculation for outlets with findings.
 
 - `comparison: {number, note}` identifies a one-based same-outlet cross-case comparison and explains which aspect can fairly be compared. A different case elsewhere in the archive is not sufficient.
 - `presentation: {ids, note}` links two verified presentations including an original: another format or a separately checked edition of the same work. Explain the contrast. Two unrelated articles of the same format do not suffice.
 
 ### Material findings
 
-Every review has a `findings` array (empty if none qualify). One substantiated independent finding limits the grade to **5**, two to **3**, three or more to **1**. Use the lower of the base and that limit, never another subtraction. Count one recurring problem only once across categories, editions or days. Each finding needs a stable `id`, `kind` (`wording`, `framing`, `coverage`), `title`, `reason`, `counter`, same-outlet primary `ids` and any supporting `contextIds` or external `links`. Do not use the same primary work in more than one finding. `screen` records other objections considered and why they do not qualify.
+Every review has a `findings` array (empty if none qualify). Count one recurring problem only once across categories, editions or days. Each finding needs a stable `id`, `kind` (`wording`, `framing`, `coverage`), `title`, `reason`, `counter`, same-outlet primary `ids` and any supporting `contextIds` or external `links`. Do not use the same primary work in more than one finding. `screen` records other objections considered and why they do not qualify.
 
-The three judgments describe the broader sample, not an assertion that every item is fair. A single material exception can limit even a high base. Read the entire alert or headline and available context, not isolated words. A framing concern must materially affect this case, its treatment of Liang, community voices or accountability. Explain what the reader could misunderstand and in which direction. An accountability error alone does not establish hostility. A `coverage` finding must include a checked `window`, a comparable `baseline` and source links documenting both. Missing search hits, archive gaps or an audience allegation are not evidence of omission.
+The three judgments describe the broader sample, not an assertion that every item is fair. A single material exception can narrow the available range even with high raw points. Read the entire alert or headline and available context, not isolated words. A framing concern must materially affect this case, its treatment of Liang, community voices or accountability. Explain what the reader could misunderstand and in which direction. An accountability error alone does not establish hostility. A `coverage` finding must include a checked `window`, a comparable `baseline` and source links documenting both. Missing search hits, archive gaps or an audience allegation are not evidence of omission.
 
-No points are assigned for speed, volume, demographic labels, legal classification, political views, outrage, guest opinions or punishment demands. Use `outlets/<id>/#grade` for the basis, `#challenge` for upper-grade checks and `#findings` for material findings. Directory filters `?evidence=challenge`, `?evidence=evidence-limit` and `?evidence=limited` distinguish the checks, limited support and material findings. The download includes `indexMethod`, source-linked `reviews` and generated `indexResults` with qualifying IDs, counts, base, `ceiling` for findings, `checks` for upper-grade requirements, any applied `evidenceCeiling` and final grade. Missing evidence never raises a grade or cancels a finding. The `?evidence=sample` and `?evidence=basis` source filters distinguish original reports from cited evidence.
+No points are assigned for speed, volume, demographic labels, legal classification, political views, outrage, guest opinions or punishment demands. Use `outlets/<id>/#grade` for the basis, `#challenge` for upper-grade checks and `#findings` for material findings. Directory filters `?evidence=challenge`, `?evidence=evidence-limit` and `?evidence=limited` distinguish the checks, limited support and material findings. The `?evidence=sample` and `?evidence=basis` source filters distinguish original reports from cited evidence.
+
+The download includes `indexMethod`, source-linked `reviews` and generated `indexResults` with qualifying report IDs and counts, `rawSum`, `countedSum`, `findingCount`, `maximum`, `checks`, any applied `evidenceCeiling` and numeric `grade`. For insufficient evidence the sums, maximum and grade are `null`, even if a finding is documented. `indexMethod.evidenceRules` uses point thresholds, not grade values.
 
 ## Audience discussions
 
