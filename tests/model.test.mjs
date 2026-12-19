@@ -292,27 +292,39 @@ test("a later revision gets its own cutoff without extending the publication win
   assert.throws(() => compile(input), /after the refresh cutoff/);
 });
 
-test("podcast cues distinguish an episode from its radio source, social share and partial evidence", () => {
+test("episodes appear once in the outlet timeline and remain searchable alongside radio", () => {
   const radio = item(1, { material: "audio" });
   const episode = item(2, {
-    material: "audio", review: "duplicate", voices: "The host questions the guest.",
+    date: "2026-12-05", material: "audio", review: "duplicate", voices: "The host questions the guest.",
     podcast: { show: "The briefing", passage: "At 02:30", check: "The guest challenges the premise.",
       basis: "transcript", url: "https://example.org/transcript" },
   });
   const post = item(3, { review: "social", dateBasis: "social", platform: "X" });
-  const input = assessment([radio, episode, post], { versions: [{ ids: [radio.id, episode.id, post.id], note: "One exchange." }] });
+  const input = assessment([episode, post, radio], { versions: [{ ids: [radio.id, episode.id, post.id], note: "One exchange." }] });
+  input.outlets[0].items.push(item(4, {
+    case: "floyd", date: "2020-06-01", review: undefined, material: "audio", voices: "Organizers.",
+    podcast: { show: "The briefing", passage: "Opening", check: "March coverage.", basis: "sample" },
+  }));
   const pages = render(input);
   assert.equal(compile(input).records[0].index.count, 1);
-  assert.match(pages.get("index.html"), /event=liang&amp;evidence=podcast/);
+  const home = pages.get("index.html");
+  assert.doesNotMatch(home, /href="[^"]*evidence=podcast|Podcasts \(/);
+  assert.match(home, /Liang items<\/span><strong>3<\/strong>\s*<small>1 post · 1 podcast episode/);
   const sources = pages.get("sources/index.html");
-  assert.equal(sources.match(/data-evidence="[^"]*\bpodcast\b/g).length, 1);
+  assert.equal(sources.match(/data-evidence="[^"]*\bpodcast\b/g).length, 2);
+  assert.equal(sources.match(/<h1>/g).length, 1);
+  assert.doesNotMatch(sources, /podcast-info|href="[^"]*evidence=podcast/);
+  assert.match(sources, /<option value="podcast">Podcasts<\/option>/);
   assert.match(sources, /data-evidence="audio radio\b/);
   assert.match(sources, /href="https:\/\/example.org\/transcript">At 02:30/);
-  assert.match(sources, /1 episode note from 1 newsroom/);
-  assert.match(sources, /The briefing<span class="episode-title">Episode: Test report/);
+  assert.match(sources, /href="\.\.\/outlets\/paper\/#paper-2">The briefing<span class="episode-title">Episode: Test report/);
   const outlet = pages.get("outlets/paper/index.html");
-  assert.match(outlet, /id="podcasts"[\s\S]*href="#paper-2">At 02:30/);
-  assert.match(outlet, /The guest challenges the premise\./);
+  assert.doesNotMatch(outlet, /id="podcasts"|href="#podcasts"|evidence=podcast/);
+  const coverage = outlet.match(/<section id="liang"[\s\S]*?<\/section>/)[0];
+  assert.deepEqual([...coverage.matchAll(/<article class="source" id="([^"]+)"/g)].map(m => m[1]), [radio.id, episode.id]);
+  assert.match(coverage, /Podcast · Publisher transcript[\s\S]*The host questions the guest\./);
+  assert.match(coverage, /The briefing[\s\S]*href="https:\/\/example.org\/transcript">At 02:30[\s\S]*The guest challenges the premise\./);
+  assert.match(outlet, /id="context"[\s\S]*id="paper-4"[\s\S]*Podcast · Selected passages/);
   episode.review = "full";
   episode.podcast.basis = "sample";
   assert.throws(() => compile(input), /incomplete podcast/);
@@ -338,7 +350,9 @@ test("a corroborated podcast description can support one finding but cannot qual
   const { index } = compile(input).records[0];
   assert.equal(index.count, 2);
   assert.equal(index.value, 1);
-  assert.match(render(input).get("sources/index.html"), /Publisher description, not a transcript/);
+  const pages = render(input);
+  assert.match(pages.get("sources/index.html"), /Publisher description, not a transcript/);
+  assert.match(pages.get("outlets/paper/index.html"), /id="paper-2"[\s\S]*Podcast · Listing only[\s\S]*What the listing shows:[\s\S]*href="#finding-example-2"/);
 });
 
 test("a document title must be verified and tied to the report, not promoted to another original", () => {
@@ -368,6 +382,7 @@ test("matched broadcasts and feed screenings stay separate from stories and list
   const detail = pages.get("outlets/paper/index.html");
   assert.match(detail, /id="lineups"[\s\S]*Day one[\s\S]*Court story in the opening/);
   assert.match(detail, /id="program-1"[\s\S]*Not playback./);
+  assert.match(pages.get("sources/index.html"), /href="\.\.\/outlets\/paper\/#program-1"/);
   assert.doesNotMatch(detail, /id="podcasts"/);
   assert.equal(compile(input).records[0].index.count, 2);
   second.url = first.url + "?utm_source=alias";

@@ -10,8 +10,6 @@ const rows = Array.from(results.children);
 const finder = document.getElementById("find-sources");
 const examples = document.querySelector(".search-examples");
 const postOptions = form.querySelector(".post-options");
-const sourceIntro = document.querySelector(".source-intro");
-const podcastInfo = document.querySelector(".podcast-info");
 const sortControl = form.elements.namedItem("sort");
 const headers = [...document.querySelectorAll("thead th[data-key]")];
 const url = new URL(location.href);
@@ -66,10 +64,6 @@ for (const header of headers) {
 
 let previousSort;
 function update() {
-  if (podcastInfo) {
-    sourceIntro.hidden = form.elements.evidence.value === "podcast";
-    podcastInfo.hidden = !sourceIntro.hidden;
-  }
   if (postOptions) {
     postOptions.hidden = form.elements.evidence.value !== "social";
     if (postOptions.hidden) form.elements.platform.value = "";

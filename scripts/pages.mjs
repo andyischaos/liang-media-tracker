@@ -193,11 +193,12 @@ function pairCounts(comparisons) {
 
 function row(record) {
   const { index, attack, death, comparisons, reactions, liang } = record;
+  const episodes = liang.filter(item => item.podcast).length;
   const flags = [liang.length ? "liang" : "gap"];
   flags.push(index.value !== null ? "rated" : "sparse");
   flags.push(...new Set(comparisons.map(pair => pair.kind)));
   if (record.posts.length) flags.push("social");
-  if (liang.some(item => item.podcast)) flags.push("podcast");
+  if (episodes) flags.push("podcast");
   if (index.value !== null && index.findings.length) flags.push("limited");
   if (index.directCount) flags.push("direct");
   if (index.count) flags.push("originals");
@@ -221,7 +222,8 @@ function row(record) {
     <td><span class="cell-label">Attack report</span>${timing(attack)}</td>
     <td><span class="cell-label">Death report</span>${timing(death)}</td>
     <td class="amount"><span class="cell-label">Liang items</span><strong>${liang.length}</strong>
-      <small>${[record.posts.length && count(record.posts.length, "post"), pairCounts(comparisons)].filter(Boolean).join(" · ")
+      <small>${[record.posts.length && count(record.posts.length, "post"), episodes && count(episodes, "podcast episode"),
+        pairCounts(comparisons)].filter(Boolean).join(" · ")
         || count(record.sourceCount - liang.length, "other source")}</small></td>
     <td><span class="cell-label">Liang’s Index</span>${score(record)}
       ${index.assessment === "single" ? `<a class="finding-link" href="${pathFor(record)}#${index.reports[0].id}">Report notes ${arrow}</a>` : ""}
@@ -239,7 +241,6 @@ function home(records, edition) {
   const items = records.reduce((n, outlet) => n + outlet.liang.length, 0);
   const rated = records.filter(outlet => outlet.index.value !== null).length;
   const scoped = records.filter(outlet => outlet.index.presentation || outlet.index.inventory).length;
-  const podcasts = records.flatMap(record => record.liang.filter(item => item.podcast));
   return page({
     edition, title: "Who covered Liang?", section: "Coverage", root: "./", interactive: true,
     description: "Compare when and how newsrooms covered Jacky Liang’s case. Explore Liang’s Index, reporting timelines, interviews, source notes and corrections.",
@@ -257,9 +258,8 @@ function home(records, edition) {
         <a class="text-link" href="method/#index">How we grade ${arrow}</a>
       </aside>
     </section>
-    ${edition.supplement || podcasts.length ? `<aside class="follow-up" aria-label="Latest review">
+    ${edition.supplement || edition.assessed ? `<aside class="follow-up" aria-label="Latest review">
       <span class="eyebrow">${edition.asOf ? `Main check · ${cutoff(edition.asOf)}` : `${date(edition.assessed ?? edition.supplement ?? edition.through, true)} follow-up`}</span>
-      ${podcasts.length ? `<a href="sources/?event=liang&amp;evidence=podcast">Podcasts (${podcasts.length}) ${arrow}</a>` : ""}
       ${edition.supplement ? `<a href="claims/">Coverage analysis ${arrow}</a>` : ""}
       ${records.some(r => r.printComparison) ? `<a href="claims/#times-post">Times vs. Post ${arrow}</a>` : ""}
       <a href="audience/">Audience responses ${arrow}</a>
@@ -466,9 +466,6 @@ function sourcesPage(records, edition) {
   items.sort((a, b) => b.item.date.localeCompare(a.item.date));
   const unique = records.reduce((n, record) => n + record.sourceCount, 0);
   const posts = records.flatMap(record => record.posts);
-  const podcasts = items.filter(({ item }) => item.podcast);
-  const caseEpisodes = podcasts.filter(({ item }) => item.case === "liang");
-  const podcastOutlets = new Set(caseEpisodes.map(({ record }) => record.id));
   const programs = records.filter(r => r.programChecks.length);
   const networks = [...new Set(posts.map(post => post.platform))].sort();
   const publishers = records.filter(record => record.posts.length).length;
@@ -477,10 +474,11 @@ function sourcesPage(records, edition) {
     ["", "All cases"], ["liang", "Jacky Liang"], ["milwaukee", "Milwaukee"], ["floyd", "George Floyd / BLM"],
   ]) + select("medium", "Outlet medium", [["", "All outlet types"], ...media.map(name => [name, name])])
     + select("evidence", "Material", [
-      ["", "All material"], ["podcast", "Podcasts"], ["radio", "Radio only"], ["social", "Publisher posts"], ["changes", "Updates & corrections"],
+      ["", "All material"], ["social", "Publisher posts"], ["changes", "Updates & corrections"],
       ...(edition.asOf ? [["refreshed", "Latest checks"]] : []),
       ["sample", "Index sample"], ["basis", "Index citations"],
       ["article", "Articles & pages"], ["tv", "TV & video"], ["audio", "Radio & podcasts"],
+      ["podcast", "Podcasts"], ["radio", "Radio only"],
       ["program", "Shows & clips"], ["sampled", "Video samples"], ["voices", "Speaker notes"], ["rated", "Editorial notes"],
     ]) + `<div class="post-options" hidden>${select("platform", "Publisher platform", [
       ["", "All platforms"], ...networks.map(name => [name, name]),
@@ -494,28 +492,21 @@ function sourcesPage(records, edition) {
     description: "Search source notes by guest, presenter, show, article or outlet. Open the original or go directly to a segment’s context.",
     body: `<div class="page-heading">
       <p class="eyebrow">Source finder · ${reviewDates(edition)}</p>
-      <div class="source-intro">
-        <h1>Guests, clips <em>&amp; reports.</em></h1>
-        <p class="deck">Search by guest, show, headline or outlet. Notes distinguish descriptions from verified speech and images. External material may be disturbing.</p>
-        <nav class="jump search-examples" aria-label="Example searches" hidden>
-          ${podcasts.length ? `<a class="post-link" href="?evidence=podcast">All podcasts (${podcasts.length})</a>` : ""}
-          <a class="post-link" href="?evidence=social">Publisher posts (${posts.length})</a>
-          ${edition.asOf ? `<a href="?evidence=refreshed">Latest checks</a>` : ""}
-          <a href="?q=Susan+Zhuang">Susan Zhuang</a>
-          <a href="?q=Meet+the+Press&amp;evidence=program">Meet the Press</a>
-          <a href="?q=The+Lead&amp;medium=Television&amp;evidence=program">The Lead</a>
-          <a href="?evidence=sampled">Video frame samples</a>
-        </nav>
-      </div>
-      <div class="podcast-info" hidden>
-        <h1>Podcast <em>guide.</em></h1>
-        <p class="deck">${caseEpisodes.length ? `Liang coverage: ${count(caseEpisodes.length, "episode note")} from ${count(podcastOutlets.size, "newsroom")}. ` : ""}Some episode titles name other stories. Use the time cues or speaker notes; ads can shift the clock. <a class="text-link" href="../method/#podcasts">What we checked ${arrow}</a></p>
-        ${programs.length ? `<details class="reading-note">
-          <summary>Show-by-show checks and missing editions</summary>
-          <div class="citations">${programs.flatMap(r => r.programChecks.map((entry, n) =>
-            `<a href="../${pathFor(r)}#program-${n + 1}">${h(r.name)} · ${h(entry.show)} ${arrow}</a>`)).join("")}</div>
-        </details>` : ""}
-      </div>
+      <h1>Guests, clips <em>&amp; reports.</em></h1>
+      <p class="deck">Search by guest, show, headline or outlet. Notes distinguish descriptions from verified speech and images. External material may be disturbing.</p>
+      <nav class="jump search-examples" aria-label="Example searches" hidden>
+        <a class="post-link" href="?evidence=social">Publisher posts (${posts.length})</a>
+        ${edition.asOf ? `<a href="?evidence=refreshed">Latest checks</a>` : ""}
+        <a href="?q=Susan+Zhuang">Susan Zhuang</a>
+        <a href="?q=Meet+the+Press&amp;evidence=program">Meet the Press</a>
+        <a href="?q=The+Lead&amp;medium=Television&amp;evidence=program">The Lead</a>
+        <a href="?evidence=sampled">Video frame samples</a>
+      </nav>
+      ${programs.length ? `<details class="reading-note">
+        <summary>Show-by-show checks and missing editions</summary>
+        <div class="citations">${programs.flatMap(r => r.programChecks.map((entry, n) =>
+          `<a href="../${pathFor(r)}#program-${n + 1}">${h(r.name)} · ${h(entry.show)} ${arrow}</a>`)).join("")}</div>
+      </details>` : ""}
     </div>
     <section class="directory source-list" aria-label="Source directory">
       ${searchForm("sources", options, "Search guests, shows and stories")}
@@ -864,7 +855,6 @@ function outletPage(record, edition) {
   const { name, liang, comparisons, other, reactions, posts } = record;
   const reporting = liang.filter(item => item.review !== "social");
   const stamp = edition.asOf ? `Main cutoff: ${cutoff(edition.asOf)}` : reviewDates(edition);
-  const episodes = reporting.filter(item => item.podcast);
   return page({
     edition, title: name, section: "Coverage", root: "../../", record,
     description: `${name} on Liang’s Index: ${record.index.value === null ? "not graded" : `${record.index.value}/5`}. ${indexMethod.assessmentLabels[record.index.assessment]}. ${scopeNote(record.index)}`,
@@ -882,7 +872,6 @@ function outletPage(record, edition) {
         ${record.index.findings.length ? `<a href="#findings">${record.index.value === null ? "Findings without a grade" : "Concerns in the coverage"}</a>` : ""}
         ${record.index.breadth ? `<a href="#challenge">Evidence check</a>` : ""}
         ${record.editionChecks.length ? `<a href="#lineups">Broadcast checks</a>` : ""}
-        ${episodes.length ? `<a href="#podcasts">Podcasts (${episodes.length})</a>` : ""}
         ${record.programChecks.length ? `<a href="#programs">Program checks</a>` : ""}
         <a href="#liang">Coverage (${reporting.length})</a>
         ${posts.length ? `<a href="#posts">Publisher posts (${posts.length})</a>` : ""}
@@ -906,12 +895,6 @@ function outletPage(record, edition) {
               `<p><strong>${out(entry.url, entry.label)}</strong> ${h(entry.record)}</p>`).join("")}
             <p class="limit">${h(pair.limit)}</p>
           </details>`).join("")}
-        </section>` : ""}
-        ${episodes.length ? `<section id="podcasts" class="block">
-          <h2>Podcasts</h2>
-          <p>Some titles name other stories. Open an episode for the passage, speakers and review limits.</p>
-          ${itemLinks(episodes)}
-          <a class="text-link" href="../../sources/?event=liang&amp;evidence=podcast">All Liang podcast notes ${arrow}</a>
         </section>` : ""}
         ${record.programChecks.length ? `<section id="programs" class="block">
           <h2>Program checks</h2>
@@ -1179,7 +1162,7 @@ function methodPage(edition, records) {
         <p>The directory starts with the largest full-report samples. Item totals include previews, commentary and <a href="../sources/?evidence=social">publisher posts</a>. Distinct source links need not be independent investigations.</p>
         <p>The publisher sample covers public accounts on Bluesky, YouTube, X, TikTok and Instagram. We checked account names, publisher links, channel credits and available dates. Some posts show only a day; titles may be descriptive labels. A second post promoting one article is not a second investigation. Limited search access means the sample cannot tell us how often an outlet posted overall.</p>
         <h3 id="podcasts">How we check podcasts</h3>
-        <p>The <a href="../sources/?event=liang&amp;evidence=podcast">podcast guide</a> distinguishes full listening or a full publisher transcript from selected passages, automatic transcription and episode listings. Time cues refer to the edition checked and may shift with advertising. Where no precise clock was available, we identify a passage instead.</p>
+        <p>Episodes appear alongside other reporting in each outlet’s dated coverage. The notes distinguish full listening or a full publisher transcript from selected passages, automatic transcription and episode listings. Time cues refer to the edition checked and may shift with advertising. Where no precise clock was available, we identify a passage instead.</p>
         <p>Only fully reviewed original reporting can qualify. We group a radio segment, podcast recut and related posts as one work. A verified description corroborated by a second publisher source can show how an episode was presented. It does not establish what a host said or earn an additional report. Automatic transcripts, extracts and listings cannot independently support a judgment about the recording.</p>
         <p>Program checks list searches of feeds and descriptions. These counts are not listening totals. A show may cover Liang under an unrelated title. A television transcript does not establish that every word survived in the podcast, and a newsletter is not evidence of a spoken segment.</p>
         <p>The linked titles include translated headlines and descriptive labels for segments, not necessarily the original wording at first publication.</p>
